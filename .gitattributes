@@ -1,2 +1,10 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Force specific formats on checkout
+*.bat text eol=crlf
+*.sh  text eol=lf
+
+# Guard known binaries
+*.png -text
+*.jpg binary
