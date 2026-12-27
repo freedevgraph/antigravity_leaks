@@ -1,0 +1,32 @@
+name: "google/api/indexed_resource.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "IndexedResource"
+  field {
+    name: "resource_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resourceType"
+  }
+  field {
+    name: "permissions"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "permissions"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "IndexedResourceProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

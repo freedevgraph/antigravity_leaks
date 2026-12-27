@@ -1,0 +1,428 @@
+name: "google/api/monitoring_migration.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "MonitoringMigration"
+  field {
+    name: "monitoring_backend"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.MonitoringMigration.MonitoringBackend"
+    json_name: "monitoringBackend"
+  }
+  field {
+    name: "metric_mappings"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoringMigration.MetricMapping"
+    json_name: "metricMappings"
+  }
+  field {
+    name: "schema_info"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoringMigration.SchemaInfo"
+    json_name: "schemaInfo"
+  }
+  field {
+    name: "alias_metric_info"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoringMigration.AliasMetricInfo"
+    json_name: "aliasMetricInfo"
+  }
+  nested_type {
+    name: "MetricMapping"
+    field {
+      name: "metric"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "metric"
+    }
+    field {
+      name: "monitored_resource"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "monitoredResource"
+    }
+    field {
+      name: "label_mappings"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MonitoringMigration.MetricMapping.LabelMapping"
+      json_name: "labelMappings"
+    }
+    nested_type {
+      name: "LabelMapping"
+      field {
+        name: "source_label"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "sourceLabel"
+      }
+      field {
+        name: "destination_metric_label"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        oneof_index: 0
+        json_name: "destinationMetricLabel"
+      }
+      field {
+        name: "destination_resource_label"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        oneof_index: 0
+        json_name: "destinationResourceLabel"
+      }
+      options {
+      }
+      oneof_decl {
+        name: "destination_label"
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "SchemaInfo"
+    field {
+      name: "target_schema_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "targetSchemaName"
+    }
+    field {
+      name: "logged_resource_type"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MonitoringMigration.SchemaInfo.LoggedResourceType"
+      json_name: "loggedResourceType"
+    }
+    field {
+      name: "label_translation"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MonitoringMigration.SchemaInfo.LabelTranslation"
+      json_name: "labelTranslation"
+    }
+    field {
+      name: "constant_values"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MonitoringMigration.SchemaInfo.ConstantValue"
+      json_name: "constantValues"
+    }
+    field {
+      name: "hashed_values"
+      number: 5
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MonitoringMigration.SchemaInfo.HashedValue"
+      json_name: "hashedValues"
+    }
+    field {
+      name: "recipe_values"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MonitoringMigration.SchemaInfo.RecipeValue"
+      json_name: "recipeValues"
+    }
+    field {
+      name: "specialized_schema_state"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MonitoringMigration.SchemaInfo.SpecializedSchemaState"
+      json_name: "specializedSchemaState"
+    }
+    field {
+      name: "shared_resource"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "sharedResource"
+    }
+    nested_type {
+      name: "LoggedResourceType"
+      field {
+        name: "type"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "type"
+      }
+    }
+    nested_type {
+      name: "TypedLabelValue"
+      field {
+        name: "int64_value"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        oneof_index: 0
+        json_name: "int64Value"
+      }
+      field {
+        name: "bool_value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_BOOL
+        oneof_index: 0
+        json_name: "boolValue"
+      }
+      field {
+        name: "string_value"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        oneof_index: 0
+        json_name: "stringValue"
+      }
+      oneof_decl {
+        name: "value"
+      }
+    }
+    nested_type {
+      name: "LabelTranslation"
+      field {
+        name: "external_label"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "externalLabel"
+      }
+      field {
+        name: "target_schema_label"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "targetSchemaLabel"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "ConstantValue"
+      field {
+        name: "target_schema_label"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "targetSchemaLabel"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.api.MonitoringMigration.SchemaInfo.TypedLabelValue"
+        json_name: "value"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "RecipeValue"
+      field {
+        name: "recipe_label"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "recipeLabel"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.api.MonitoringMigration.SchemaInfo.TypedLabelValue"
+        json_name: "value"
+      }
+      field {
+        name: "expansion_prefixes"
+        number: 3
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "expansionPrefixes"
+      }
+      field {
+        name: "expansion_values"
+        number: 4
+        label: LABEL_REPEATED
+        type: TYPE_MESSAGE
+        type_name: ".google.api.MonitoringMigration.SchemaInfo.TypedLabelValue"
+        json_name: "expansionValues"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "HashedValue"
+      field {
+        name: "target_schema_label"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "targetSchemaLabel"
+      }
+      field {
+        name: "hash_source"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.api.MonitoringMigration.SchemaInfo.HashedValue.Source"
+        json_name: "hashSource"
+      }
+      enum_type {
+        name: "Source"
+        value {
+          name: "UNKNOWN"
+          number: 0
+        }
+        value {
+          name: "METRIC_TYPE"
+          number: 1
+        }
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "SpecializedSchemaState"
+      field {
+        name: "stage"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.api.MonitoringMigration.SchemaInfo.SpecializedSchemaState.MigrationStage"
+        json_name: "stage"
+      }
+      field {
+        name: "present_target_schema_labels"
+        number: 2
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "presentTargetSchemaLabels"
+      }
+      field {
+        name: "absent_target_schema_labels"
+        number: 3
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "absentTargetSchemaLabels"
+      }
+      field {
+        name: "present_metric_prefixes"
+        number: 4
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "presentMetricPrefixes"
+      }
+      field {
+        name: "absent_metric_prefixes"
+        number: 5
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "absentMetricPrefixes"
+      }
+      enum_type {
+        name: "MigrationStage"
+        value {
+          name: "NONE"
+          number: 0
+        }
+        value {
+          name: "IN_PROGRESS"
+          number: 1
+        }
+      }
+      options {
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "AliasMetricInfo"
+    field {
+      name: "monarch_metric_name"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "monarchMetricName"
+    }
+    field {
+      name: "write_metric_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      oneof_index: 0
+      json_name: "writeMetricName"
+      proto3_optional: true
+    }
+    field {
+      name: "resource_types"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "resourceTypes"
+    }
+    field {
+      name: "project_override"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "projectOverride"
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_write_metric_name"
+    }
+  }
+  enum_type {
+    name: "MonitoringBackend"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "STACKDRIVER"
+      number: 1
+    }
+    value {
+      name: "CLOUD_MONARCH"
+      number: 2
+    }
+  }
+  options {
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "MonitoringAutomationMigrationProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

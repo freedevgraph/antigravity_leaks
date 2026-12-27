@@ -1,0 +1,47 @@
+name: "devtools/jetski/telemetry/extensions/battle_mode_metadata.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/cortex_pb/cortex.proto"
+message_type {
+  name: "BattleModeMetadata"
+  field {
+    name: "parent_trajectory_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parentTrajectoryId"
+  }
+  field {
+    name: "parent_cascade_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parentCascadeId"
+  }
+  field {
+    name: "battle_mode_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cortex_pb.BattleModeInfo"
+    json_name: "battleModeInfo"
+  }
+  options {
+    features {
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "BattleModeMetadataOuterClass"
+  features {
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/java/protobuf/java_features.proto"

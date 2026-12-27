@@ -1,0 +1,290 @@
+name: "devtools/ai/flow/autocomplete/logging.proto"
+package: "devtools.ai.autocomplete"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "LogEntry"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  field {
+    name: "used_contexts"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".devtools.ai.autocomplete.ContextKind"
+    options {
+    }
+    json_name: "usedContexts"
+  }
+  field {
+    name: "left_context_hash"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+      deprecated: true
+    }
+    json_name: "leftContextHash"
+  }
+  field {
+    name: "right_context_hash"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+      deprecated: true
+    }
+    json_name: "rightContextHash"
+  }
+  field {
+    name: "cursor"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "cursor"
+  }
+  field {
+    name: "model_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelId"
+  }
+  field {
+    name: "model_latency_micros"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "modelLatencyMicros"
+  }
+  field {
+    name: "probability"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "probability"
+  }
+  field {
+    name: "cached"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "cached"
+  }
+  field {
+    name: "suggestion_length"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "suggestionLength"
+  }
+  field {
+    name: "selection"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.ai.autocomplete.SelectionInfo"
+    json_name: "selection"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "SelectionInfo"
+  field {
+    name: "score_model_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "scoreModelId"
+  }
+  field {
+    name: "penalty"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "penalty"
+  }
+  field {
+    name: "threshold"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "threshold"
+  }
+  field {
+    name: "utility"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "utility"
+  }
+  field {
+    name: "grounds"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.ai.autocomplete.Grounds"
+    options {
+    }
+    json_name: "grounds"
+  }
+  field {
+    name: "prefix_length"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "prefixLength"
+  }
+  field {
+    name: "content_words"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "contentWords"
+  }
+  field {
+    name: "contained_words"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "containedWords"
+  }
+  field {
+    name: "copied_prefix"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "copiedPrefix"
+  }
+  field {
+    name: "typed_length"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "typedLength"
+  }
+  field {
+    name: "multiline"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "multiline"
+  }
+  field {
+    name: "mid_word"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "midWord"
+  }
+  field {
+    name: "copy_length"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "copyLength"
+  }
+}
+enum_type {
+  name: "ContextKind"
+  value {
+    name: "CONTEXT_KIND_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CONTEXT_KIND_FILE"
+    number: 1
+  }
+  value {
+    name: "CONTEXT_KIND_USER_TURN"
+    number: 2
+  }
+  value {
+    name: "CONTEXT_KIND_MODEL_RESPONSE"
+    number: 3
+  }
+  value {
+    name: "CONTEXT_KIND_MODEL_THOUGHT"
+    number: 4
+  }
+}
+enum_type {
+  name: "Grounds"
+  value {
+    name: "GROUNDS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "GROUNDS_COPY"
+    number: 1
+  }
+  value {
+    name: "GROUNDS_STANDARD"
+    number: 2
+  }
+  value {
+    name: "GROUNDS_LIKELY"
+    number: 3
+  }
+  value {
+    name: "GROUNDS_GUESS"
+    number: 4
+  }
+}
+options {
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2026

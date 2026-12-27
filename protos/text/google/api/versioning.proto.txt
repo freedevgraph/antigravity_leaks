@@ -1,0 +1,123 @@
+name: "google/api/versioning.proto"
+package: "google.api"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "VersioningRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "restriction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "restriction"
+  }
+}
+message_type {
+  name: "VersioningFileInfo"
+  field {
+    name: "original_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "originalName"
+  }
+  field {
+    name: "original_proto_package"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "originalProtoPackage"
+  }
+  field {
+    name: "new_api_version"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "newApiVersion"
+  }
+  field {
+    name: "original_file_options"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FileOptions"
+    json_name: "originalFileOptions"
+  }
+}
+extension {
+  name: "versioning_file_info"
+  extendee: ".proto2.FileOptions"
+  number: 244132745
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VersioningFileInfo"
+  json_name: "versioningFileInfo"
+}
+extension {
+  name: "api_versioning"
+  extendee: ".proto2.ServiceOptions"
+  number: 143069646
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VersioningRule"
+  json_name: "apiVersioning"
+}
+extension {
+  name: "method_versioning"
+  extendee: ".proto2.MethodOptions"
+  number: 143069646
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VersioningRule"
+  json_name: "methodVersioning"
+}
+extension {
+  name: "message_versioning"
+  extendee: ".proto2.MessageOptions"
+  number: 143069646
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VersioningRule"
+  json_name: "messageVersioning"
+}
+extension {
+  name: "field_versioning"
+  extendee: ".proto2.FieldOptions"
+  number: 143069646
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VersioningRule"
+  json_name: "fieldVersioning"
+}
+extension {
+  name: "enum_versioning"
+  extendee: ".proto2.EnumOptions"
+  number: 143069646
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VersioningRule"
+  json_name: "enumVersioning"
+}
+extension {
+  name: "value_versioning"
+  extendee: ".proto2.EnumValueOptions"
+  number: 143069646
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VersioningRule"
+  json_name: "valueVersioning"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "VersioningProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

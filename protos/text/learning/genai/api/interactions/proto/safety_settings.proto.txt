@@ -1,0 +1,150 @@
+name: "learning/genai/api/interactions/proto/safety_settings.proto"
+package: "genai"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "learning/genai/api/genai_versioning.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "SafetySetting"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.HarmCategory"
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "threshold"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.SafetySetting.HarmBlockThreshold"
+    options {
+    }
+    json_name: "threshold"
+  }
+  field {
+    name: "method"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.SafetySetting.HarmBlockMethod"
+    options {
+    }
+    json_name: "method"
+  }
+  enum_type {
+    name: "HarmBlockThreshold"
+    value {
+      name: "HARM_BLOCK_THRESHOLD_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BLOCK_LOW_AND_ABOVE"
+      number: 1
+    }
+    value {
+      name: "BLOCK_MEDIUM_AND_ABOVE"
+      number: 2
+    }
+    value {
+      name: "BLOCK_ONLY_HIGH"
+      number: 3
+    }
+    value {
+      name: "BLOCK_NONE"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "OFF"
+      number: 5
+    }
+  }
+  enum_type {
+    name: "HarmBlockMethod"
+    value {
+      name: "HARM_BLOCK_METHOD_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SEVERITY"
+      number: 1
+    }
+    value {
+      name: "PROBABILITY"
+      number: 2
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+enum_type {
+  name: "HarmCategory"
+  value {
+    name: "HARM_CATEGORY_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "HARM_CATEGORY_HATE_SPEECH"
+    number: 1
+  }
+  value {
+    name: "HARM_CATEGORY_DANGEROUS_CONTENT"
+    number: 2
+  }
+  value {
+    name: "HARM_CATEGORY_HARASSMENT"
+    number: 3
+  }
+  value {
+    name: "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+    number: 4
+  }
+  value {
+    name: "HARM_CATEGORY_CIVIC_INTEGRITY"
+    number: 5
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "HARM_CATEGORY_IMAGE_HATE"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "HARM_CATEGORY_IMAGE_HARASSMENT"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT"
+    number: 9
+    options {
+    }
+  }
+  value {
+    name: "HARM_CATEGORY_JAILBREAK"
+    number: 10
+  }
+}
+options {
+  java_package: "com.google.genai"
+}
+syntax: "editions"
+edition: EDITION_2024

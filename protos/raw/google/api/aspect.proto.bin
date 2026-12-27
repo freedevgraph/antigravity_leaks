@@ -1,0 +1,20 @@
+
+google/api/aspect.proto
+google.apigoogle/api/field_behavior.protogoogle/api/inclusion.protogoogle/protobuf/struct.proto"Î
+Aspect
+kind (	Rkind+
+spec (2.google.protobuf.StructRspec9
+rules (2.google.api.Aspect.AspectRuleB‚ARrulese
+
+AspectRule 
+selector (	B‚ARselector5
+config (2.google.protobuf.StructB‚ARconfigBåä’€“Ê
+,package:google/api/serviceconsumermanagement
+$package:google/api/servicemanagement
+package:google/api/serviceusage
+&package:google/cloud/servicenetworking
+-package:google/internal/api/servicemanagement
+-package:google/internal/api/servicemanagement
+(package:google/internal/cloud/apigateway
+?package:java/com/google/developers/console/testing/fakebackends
+com.google.apiBAspectProtoPbproto3

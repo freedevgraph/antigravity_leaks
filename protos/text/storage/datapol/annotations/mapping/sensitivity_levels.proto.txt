@@ -1,0 +1,40 @@
+name: "storage/datapol/annotations/mapping/sensitivity_levels.proto"
+package: "datapol.mapping"
+enum_type {
+  name: "Sensitivity"
+  value {
+    name: "DS_UNDEFINED"
+    number: 0
+  }
+  value {
+    name: "DS_PERSONALLY_IDENTIFIABLE_INFORMATION"
+    number: 1
+  }
+  value {
+    name: "DS_POSSIBLY_IDENTIFYING_ATTRIBUTES"
+    number: 2
+  }
+  value {
+    name: "DS_HIGH_ENTROPY_FIELDS"
+    number: 3
+  }
+  value {
+    name: "DS_NOT_SENSITIVE"
+    number: 4
+  }
+  options {
+    features {
+      enum_type: CLOSED
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_package: "com.google.protos.datapol.mapping"
+  java_outer_classname: "SensitivityProto"
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024
+option_dependency: "third_party/protobuf/cpp_features.proto"

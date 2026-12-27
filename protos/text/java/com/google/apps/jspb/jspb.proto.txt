@@ -1,0 +1,132 @@
+name: "java/com/google/apps/jspb/jspb.proto"
+package: "jspb"
+dependency: "net/proto2/proto/descriptor.proto"
+enum_type {
+  name: "JsType"
+  value {
+    name: "INT52"
+    number: 0
+  }
+  value {
+    name: "NUMBER"
+    number: 1
+  }
+  value {
+    name: "STRING"
+    number: 2
+  }
+  value {
+    name: "GBIGINT"
+    number: 3
+  }
+  reserved_range {
+    start: 100
+    end: 100
+  }
+}
+extension {
+  name: "ignore"
+  extendee: ".proto2.FieldOptions"
+  number: 17702
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "ignore"
+}
+extension {
+  name: "jstype"
+  extendee: ".proto2.FieldOptions"
+  number: 17703
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".jspb.JsType"
+  json_name: "jstype"
+}
+extension {
+  name: "use_broken_java_unsigned_serialization_behavior"
+  extendee: ".proto2.FieldOptions"
+  number: 17705
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  options {
+    deprecated: true
+  }
+  json_name: "useBrokenJavaUnsignedSerializationBehavior"
+}
+extension {
+  name: "allow_broken_java_unsigned_deserialization_behavior"
+  extendee: ".proto2.FieldOptions"
+  number: 17706
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  options {
+    deprecated: true
+  }
+  json_name: "allowBrokenJavaUnsignedDeserializationBehavior"
+}
+extension {
+  name: "deprecated_use_binary_values_for_any"
+  extendee: ".proto2.FieldOptions"
+  number: 448127177
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "deprecatedUseBinaryValuesForAny"
+}
+extension {
+  name: "message_id"
+  extendee: ".proto2.MessageOptions"
+  number: 17701
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  options {
+    deprecated: true
+  }
+  json_name: "messageId"
+}
+extension {
+  name: "generate_xid"
+  extendee: ".proto2.MessageOptions"
+  number: 78050980
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "generateXid"
+}
+extension {
+  name: "extensions_may_contain_message_id"
+  extendee: ".proto2.MessageOptions"
+  number: 448127180
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "extensionsMayContainMessageId"
+}
+extension {
+  name: "js_namespace"
+  extendee: ".proto2.FileOptions"
+  number: 17702
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  options {
+    deprecated: true
+  }
+  json_name: "jsNamespace"
+}
+extension {
+  name: "generate_legacy_nullable_accessors"
+  extendee: ".proto2.FileOptions"
+  number: 448127176
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "generateLegacyNullableAccessors"
+}
+extension {
+  name: "generate_binary_format_methods_on_message"
+  extendee: ".proto2.FileOptions"
+  number: 448127179
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  default_value: "true"
+  json_name: "generateBinaryFormatMethodsOnMessage"
+}
+options {
+  java_package: "com.google.apps.jspb"
+  go_package: "google.golang.org/apps/jspb"
+}

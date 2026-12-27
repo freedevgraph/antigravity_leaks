@@ -1,0 +1,960 @@
+name: "privacy/data_governance/attributes/proto/identifiers.proto"
+package: "privacy.data_governance.attributes.classification"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+enum_type {
+  name: "Identifiers"
+  value {
+    name: "ID_UNKNOWN"
+    number: 0
+    options {
+    }
+  }
+  value {
+    name: "ID_NONE"
+    number: 82
+    options {
+    }
+  }
+  value {
+    name: "ID_OTHER"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "ID_GENERIC"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "ID_USER"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "ID_ALPHABET"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "ID_GAIA"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "ID_EMAIL"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "ID_USERNAME"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "ID_EMPLOYEE_USERNAME"
+    number: 89
+    options {
+    }
+  }
+  value {
+    name: "ID_ARES"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "ID_ADS_SAFETY"
+    number: 153
+    options {
+    }
+  }
+  value {
+    name: "ID_PAYMENTS_RISK_DATA"
+    number: 9
+    options {
+    }
+  }
+  value {
+    name: "ID_VERILY_PARTICIPANT"
+    number: 10
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_USER"
+    number: 11
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_USER"
+    number: 12
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_VANITY"
+    number: 13
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_CHANNEL"
+    number: 14
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_CHANNEL"
+    number: 15
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_ARTIST"
+    number: 122
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_POST"
+    number: 16
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_POST"
+    number: 17
+    options {
+    }
+  }
+  value {
+    name: "ID_CLOUD_PROJECT"
+    number: 45
+    options {
+    }
+  }
+  value {
+    name: "ID_CLOUD_RESOURCE_NAME"
+    number: 96
+    options {
+    }
+  }
+  value {
+    name: "ID_CLOUD_RESOURCE_NAME_PSEUDONYMOUS"
+    number: 97
+    options {
+    }
+  }
+  value {
+    name: "ID_SESSION"
+    number: 18
+    options {
+    }
+  }
+  value {
+    name: "ID_EXPERIMENT"
+    number: 19
+    options {
+    }
+  }
+  value {
+    name: "ID_VERILY_STUDY"
+    number: 20
+    options {
+    }
+  }
+  value {
+    name: "ID_VERILY_LOG"
+    number: 21
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_BROWSE"
+    number: 22
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_OFFER_SHORT"
+    number: 23
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_OFFER_SHORT"
+    number: 24
+    options {
+    }
+  }
+  value {
+    name: "ID_PSEUDONYMOUS"
+    number: 25
+    options {
+    }
+  }
+  value {
+    name: "ID_ISOLATED_PSEUDONYMOUS"
+    number: 108
+    options {
+    }
+  }
+  value {
+    name: "ID_REVERSIBLE_PSEUDONYMOUS"
+    number: 112
+    options {
+    }
+  }
+  value {
+    name: "ID_IRREVERSIBLE_PSEUDONYMOUS"
+    number: 123
+    options {
+    }
+  }
+  value {
+    name: "ID_SURROGATE"
+    number: 124
+    options {
+    }
+  }
+  value {
+    name: "ID_ISOLATED_REVERSIBLE_PSEUDONYMOUS"
+    number: 125
+    options {
+    }
+  }
+  value {
+    name: "ID_ISOLATED_IRREVERSIBLE_PSEUDONYMOUS"
+    number: 126
+    options {
+    }
+  }
+  value {
+    name: "ID_ZWIEBACK"
+    number: 27
+    options {
+    }
+  }
+  value {
+    name: "ID_AVOCADO"
+    number: 28
+    options {
+    }
+  }
+  value {
+    name: "ID_BISCOTTI"
+    number: 29
+    options {
+    }
+  }
+  value {
+    name: "ID_BISCOTTI_MOBILE"
+    number: 30
+    options {
+    }
+  }
+  value {
+    name: "ID_MANDELBREAD"
+    number: 31
+    options {
+    }
+  }
+  value {
+    name: "ID_ANDROID_LOGGING2"
+    number: 32
+    options {
+    }
+  }
+  value {
+    name: "ID_ACSA"
+    number: 33
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ID_HERREVAD"
+    number: 34
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_VISITOR"
+    number: 35
+    options {
+    }
+  }
+  value {
+    name: "ID_ALPHABET_RELATIONSHIP"
+    number: 36
+    options {
+    }
+  }
+  value {
+    name: "ID_CUSTOMER"
+    number: 37
+    options {
+    }
+  }
+  value {
+    name: "ID_PARTNER"
+    number: 38
+    options {
+    }
+  }
+  value {
+    name: "ID_PUBLISHER"
+    number: 39
+    options {
+    }
+  }
+  value {
+    name: "ID_CUSTOMER_DASHER"
+    number: 41
+    options {
+    }
+  }
+  value {
+    name: "ID_FIBER"
+    number: 42
+    options {
+    }
+  }
+  value {
+    name: "ID_ADVERTISER"
+    number: 43
+    options {
+    }
+  }
+  value {
+    name: "ID_GOOGLE_ANALYTICS"
+    number: 44
+    options {
+    }
+  }
+  value {
+    name: "ID_CUSTOMER_PAYMENTS"
+    number: 46
+    options {
+    }
+  }
+  value {
+    name: "ID_NEST_USER"
+    number: 47
+    options {
+    }
+  }
+  value {
+    name: "ID_NEST_STRUCTURE"
+    number: 88
+    options {
+    }
+  }
+  value {
+    name: "ID_CUSTOMER_VERILY"
+    number: 48
+    options {
+    }
+  }
+  value {
+    name: "ID_VERILY_AGREEMENT"
+    number: 49
+    options {
+    }
+  }
+  value {
+    name: "ID_SPII"
+    number: 50
+    options {
+    }
+  }
+  value {
+    name: "ID_GOVERNMENT"
+    number: 51
+    options {
+    }
+  }
+  value {
+    name: "ID_NAME"
+    number: 52
+    options {
+    }
+  }
+  value {
+    name: "ID_PHONE_NUMBER"
+    number: 53
+    options {
+    }
+  }
+  value {
+    name: "ID_MEDICAL_RECORD_NUMBER"
+    number: 54
+    options {
+    }
+  }
+  value {
+    name: "ID_HEALTHCARE_INFO"
+    number: 55
+    options {
+    }
+  }
+  value {
+    name: "ID_CARDHOLDER_DATA"
+    number: 56
+    options {
+    }
+  }
+  value {
+    name: "ID_CHD_PAN"
+    number: 57
+    options {
+    }
+  }
+  value {
+    name: "ID_CHD_INFO"
+    number: 58
+    options {
+    }
+  }
+  value {
+    name: "ID_PAYMENTS_INFO"
+    number: 59
+    options {
+    }
+  }
+  value {
+    name: "ID_EQUIPMENT"
+    number: 60
+    options {
+    }
+  }
+  value {
+    name: "ID_NETWORK_ENDPOINT"
+    number: 61
+    options {
+    }
+  }
+  value {
+    name: "ID_IP_ADDRESS"
+    number: 62
+    options {
+    }
+  }
+  value {
+    name: "ID_HARDWARE"
+    number: 63
+    options {
+    }
+  }
+  value {
+    name: "ID_ITEM"
+    number: 64
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_VIDEO"
+    number: 65
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_VIDEO"
+    number: 66
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_PLAYLIST"
+    number: 67
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_PLAYLIST"
+    number: 68
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_VIDEO_DOC"
+    number: 69
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_VIDEO_RAW"
+    number: 70
+    options {
+    }
+  }
+  value {
+    name: "ID_PHOTOS"
+    number: 71
+    options {
+    }
+  }
+  value {
+    name: "ID_PHOTOS_ALBUM"
+    number: 72
+    options {
+    }
+  }
+  value {
+    name: "ID_PHOTOS_EVENT"
+    number: 73
+    options {
+    }
+  }
+  value {
+    name: "ID_PHOTOS_CLUSTER"
+    number: 91
+    options {
+    }
+  }
+  value {
+    name: "ID_PHOTOS_MEDIA_KEY"
+    number: 74
+    options {
+    }
+  }
+  value {
+    name: "ID_PHOTOS_VIPER_VIDEO"
+    number: 75
+    options {
+    }
+  }
+  value {
+    name: "ID_PHOTOS_STREAM"
+    number: 76
+    options {
+    }
+  }
+  value {
+    name: "ID_ANDROID_PLAY"
+    number: 77
+    options {
+    }
+  }
+  value {
+    name: "ID_CLOUD_PROJECT_NUMBER"
+    number: 78
+    options {
+    }
+  }
+  value {
+    name: "ID_OTHER_PII"
+    number: 79
+    options {
+    }
+  }
+  value {
+    name: "ID_SEARCH_EVENT"
+    number: 80
+    options {
+    }
+  }
+  value {
+    name: "ID_GA_CLIENT"
+    number: 83
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_CLAIM"
+    number: 84
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_CLAIM"
+    number: 85
+    options {
+    }
+  }
+  value {
+    name: "ID_FITBIT"
+    number: 86
+    options {
+    }
+  }
+  value {
+    name: "ID_WAZE"
+    number: 156
+    options {
+    }
+  }
+  value {
+    name: "ID_GPAY"
+    number: 87
+    options {
+    }
+  }
+  value {
+    name: "ID_GPAY_GAIA"
+    number: 121
+    options {
+    }
+  }
+  value {
+    name: "ID_BUYSIDE_PUBLISHER_ID_WITH_ATC_ID"
+    number: 90
+    options {
+    }
+  }
+  value {
+    name: "ID_SOFTWARE"
+    number: 92
+    options {
+    }
+  }
+  value {
+    name: "ID_WORKSPACE_ITEM"
+    number: 93
+    options {
+    }
+  }
+  value {
+    name: "ID_FIFE"
+    number: 94
+    options {
+    }
+  }
+  value {
+    name: "ID_BLOBSTORE"
+    number: 95
+    options {
+    }
+  }
+  value {
+    name: "ID_CLOUD_PRINCIPAL"
+    number: 98
+    options {
+    }
+  }
+  value {
+    name: "ID_DUSI"
+    number: 99
+    options {
+    }
+  }
+  value {
+    name: "ID_PAYMENT"
+    number: 100
+    options {
+    }
+  }
+  value {
+    name: "ID_PAYMENTS_INFERRED_REAL"
+    number: 101
+    options {
+    }
+  }
+  value {
+    name: "ID_ACCOUNT_CREDENTIAL"
+    number: 102
+    options {
+    }
+  }
+  value {
+    name: "ID_CRITICAL_PAYMENT_INFO"
+    number: 103
+    options {
+    }
+  }
+  value {
+    name: "ID_LIMITED_USE_PAYMENTS_INFO"
+    number: 104
+    options {
+    }
+  }
+  value {
+    name: "ID_FAROE_MBD_HFALD"
+    number: 105
+    options {
+    }
+  }
+  value {
+    name: "ID_CROSS_DEVICE_SESSION_ID"
+    number: 106
+    options {
+    }
+  }
+  value {
+    name: "ID_ANDROID_APP"
+    number: 107
+    options {
+    }
+  }
+  value {
+    name: "ID_ORG_UNIT_ID"
+    number: 109
+    options {
+    }
+  }
+  value {
+    name: "ID_ADS_NEBULA_CLUSTER_ID"
+    number: 111
+    options {
+    }
+  }
+  value {
+    name: "ID_PLATINUM"
+    number: 113
+    options {
+    }
+  }
+  value {
+    name: "ID_ADWORDS_CUSTOMER"
+    number: 114
+    options {
+    }
+  }
+  value {
+    name: "ID_ADWORDS_USER"
+    number: 115
+    options {
+    }
+  }
+  value {
+    name: "ID_DEVICE"
+    number: 116
+    options {
+    }
+  }
+  value {
+    name: "ID_PUBLISHER_PROVIDED"
+    number: 117
+    options {
+    }
+  }
+  value {
+    name: "ID_ADVERTISER_USER"
+    number: 118
+    options {
+    }
+  }
+  value {
+    name: "ID_SURROGATE_IP"
+    number: 119
+    options {
+    }
+  }
+  value {
+    name: "ID_SURROGATE_PII"
+    number: 120
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_OWNERSHIP_SNAPSHOT"
+    number: 130
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_VIDEO_CONTENT"
+    number: 131
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_POST_COMMENT"
+    number: 132
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_COMMENT"
+    number: 133
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_OWNERSHIP_FINGERPRINT"
+    number: 134
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_OWNERSHIP_SNAPSHOT"
+    number: 135
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_POST_COMMENT"
+    number: 137
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_COMMENT"
+    number: 138
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_OWNERSHIP_FINGERPRINT"
+    number: 139
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_FEATURE"
+    number: 140
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EVENT"
+    number: 141
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EFFECT"
+    number: 142
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_IMAGE"
+    number: 144
+    options {
+    }
+  }
+  value {
+    name: "ID_DYNAMITE_SPACE"
+    number: 145
+    options {
+    }
+  }
+  value {
+    name: "ID_EDU_COURSE"
+    number: 146
+    options {
+    }
+  }
+  value {
+    name: "ID_FIREBASE_INSTALLATION"
+    number: 147
+    options {
+    }
+  }
+  value {
+    name: "ID_FIREBASE_APP"
+    number: 148
+    options {
+    }
+  }
+  value {
+    name: "ID_PLAY_APP"
+    number: 149
+    options {
+    }
+  }
+  value {
+    name: "ID_GPAY_ACTOR"
+    number: 150
+    options {
+    }
+  }
+  value {
+    name: "ID_CLOUD_BILLING_ACCOUNT"
+    number: 151
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_EXTERNAL_SUB_VIDEO_ENTITY"
+    number: 154
+    options {
+    }
+  }
+  value {
+    name: "ID_YOUTUBE_SURROGATE_SUB_VIDEO_ENTITY"
+    number: 155
+    options {
+    }
+  }
+  options {
+  }
+  reserved_range {
+    start: 26
+    end: 26
+  }
+  reserved_range {
+    start: 40
+    end: 40
+  }
+  reserved_range {
+    start: 152
+    end: 152
+  }
+}
+extension {
+  name: "warning"
+  extendee: ".proto2.EnumValueOptions"
+  number: 140599355
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "warning"
+}
+extension {
+  name: "datapol_equivalent"
+  extendee: ".proto2.EnumValueOptions"
+  number: 140605468
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "datapolEquivalent"
+}
+extension {
+  name: "retention_equivalent"
+  extendee: ".proto2.EnumValueOptions"
+  number: 140826283
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "retentionEquivalent"
+}
+extension {
+  name: "youtube_equivalent"
+  extendee: ".proto2.EnumValueOptions"
+  number: 140721134
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "youtubeEquivalent"
+}
+extension {
+  name: "photos_equivalent"
+  extendee: ".proto2.EnumValueOptions"
+  number: 140600857
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "photosEquivalent"
+}
+extension {
+  name: "cloud_label"
+  extendee: ".proto2.EnumValueOptions"
+  number: 176855935
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "cloudLabel"
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes.classification"
+  java_outer_classname: "IdentifiersProtoFile"
+  java_multiple_files: true
+}
+syntax: "proto3"

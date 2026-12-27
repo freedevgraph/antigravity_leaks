@@ -1,0 +1,88 @@
+name: "logs/proto/wireless/performance/mobile/process_stats.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/wireless/performance/mobile/annotations.proto"
+dependency: "privacy/pattributes/annotations/proto_field.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ProcessStats"
+  field {
+    name: "android_process_stats"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.AndroidProcessStats"
+    json_name: "androidProcessStats"
+  }
+  field {
+    name: "ios_process_stats"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.IosProcessStats"
+    options {
+      deprecated: true
+    }
+    json_name: "iosProcessStats"
+  }
+}
+message_type {
+  name: "AndroidProcessStats"
+  field {
+    name: "process_elapsed_time_ms"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "processElapsedTimeMs"
+  }
+  field {
+    name: "is_in_foreground"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isInForeground"
+  }
+  field {
+    name: "thread_count"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "threadCount"
+  }
+  field {
+    name: "process_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "processName"
+  }
+  field {
+    name: "oom_score_adj"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "oomScoreAdj"
+  }
+  field {
+    name: "importance_reason_component"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "importanceReasonComponent"
+  }
+}
+message_type {
+  name: "IosProcessStats"
+}
+options {
+  java_package: "logs.proto.wireless.performance.mobile"
+  java_outer_classname: "ProcessProto"
+  objc_class_prefix: "PRMS"
+}

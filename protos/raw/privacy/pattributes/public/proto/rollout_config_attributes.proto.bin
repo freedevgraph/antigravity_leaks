@@ -1,0 +1,10 @@
+
+@privacy/pattributes/public/proto/rollout_config_attributes.protopgraph.attributesgoogle/api/inclusion.proto+privacy/rollouts/proto/rollout_config.proto"À
+ScopedRolloutConfigk
+per_policy_rollout_configs (2..ptoken.policy_rollouts.PerPolicyRolloutConfigRperPolicyRolloutConfigsG
+ allow_enforcement_mode_downgrade (RallowEnforcementModeDowngrade"ë
+EntityRolloutConfigk
+per_policy_rollout_configs (2..ptoken.policy_rollouts.PerPolicyRolloutConfigRperPolicyRolloutConfigsu
+attributes_dark_launch_config (22.ptoken.policy_rollouts.AttributesDarkLaunchConfigRattributesDarkLaunchConfigJJJJBuä’€“G
+Eproto_file:privacy/data_governance/attributes/proto/annotations.proto
+$com.google.privacy.pgraph.attributesPbeditionspË

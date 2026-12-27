@@ -1,0 +1,2685 @@
+name: "google/cloud/aiplatform/master/tool.proto"
+package: "google.cloud.aiplatform.master"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/cloud/aiplatform/master/api_auth.proto"
+dependency: "google/cloud/aiplatform/master/auth.proto"
+dependency: "google/cloud/aiplatform/master/media_metadata.proto"
+dependency: "google/cloud/aiplatform/master/openapi.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "google/type/interval.proto"
+dependency: "google/type/latlng.proto"
+dependency: "net/proto2/contrib/validator/annotations.proto"
+dependency: "security/credentials/proto/end_user_credentials.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Tool"
+  field {
+    name: "function_declarations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionDeclaration"
+    options {
+    }
+    json_name: "functionDeclarations"
+  }
+  field {
+    name: "retrieval"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Retrieval"
+    options {
+    }
+    json_name: "retrieval"
+  }
+  field {
+    name: "google_search"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.GoogleSearch"
+    options {
+    }
+    json_name: "googleSearch"
+  }
+  field {
+    name: "image_search"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.ImageSearch"
+    options {
+      deprecated: true
+    }
+    json_name: "imageSearch"
+  }
+  field {
+    name: "google_search_retrieval"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GoogleSearchRetrieval"
+    options {
+      deprecated: true
+    }
+    json_name: "googleSearchRetrieval"
+  }
+  field {
+    name: "google_maps"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GoogleMaps"
+    options {
+    }
+    json_name: "googleMaps"
+  }
+  field {
+    name: "enterprise_web_search"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.EnterpriseWebSearch"
+    options {
+    }
+    json_name: "enterpriseWebSearch"
+  }
+  field {
+    name: "parallel_ai_search"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.ParallelAiSearch"
+    options {
+    }
+    json_name: "parallelAiSearch"
+  }
+  field {
+    name: "exa_ai_search"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.ExaAiSearch"
+    options {
+    }
+    json_name: "exaAiSearch"
+  }
+  field {
+    name: "code_execution"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.CodeExecution"
+    options {
+    }
+    json_name: "codeExecution"
+  }
+  field {
+    name: "url_context"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.UrlContext"
+    options {
+    }
+    json_name: "urlContext"
+  }
+  field {
+    name: "computer_use"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.ComputerUse"
+    options {
+    }
+    json_name: "computerUse"
+  }
+  field {
+    name: "bash"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.Bash"
+    options {
+    }
+    json_name: "bash"
+  }
+  field {
+    name: "tool_search"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tool.ToolSearch"
+    options {
+    }
+    json_name: "toolSearch"
+  }
+  nested_type {
+    name: "GoogleSearch"
+    field {
+      name: "time_range_filter"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.type.Interval"
+      options {
+      }
+      json_name: "timeRangeFilter"
+    }
+    field {
+      name: "enhanced_content"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.EnhancedContent"
+      options {
+      }
+      json_name: "enhancedContent"
+    }
+    field {
+      name: "exclude_domains"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "excludeDomains"
+    }
+    field {
+      name: "blocking_confidence"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.master.Tool.PhishBlockThreshold"
+      options {
+      }
+      oneof_index: 0
+      json_name: "blockingConfidence"
+      proto3_optional: true
+    }
+    field {
+      name: "included_domains"
+      number: 5
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "includedDomains"
+    }
+    field {
+      name: "search_types"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.Tool.GoogleSearch.SearchTypes"
+      options {
+      }
+      json_name: "searchTypes"
+    }
+    field {
+      name: "excluded_domains_source"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.ExcludedDomainsSource"
+      options {
+        deprecated: true
+      }
+      json_name: "excludedDomainsSource"
+    }
+    nested_type {
+      name: "WebSearch"
+    }
+    nested_type {
+      name: "ImageSearch"
+    }
+    nested_type {
+      name: "SearchTypes"
+      field {
+        name: "web_search"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.cloud.aiplatform.master.Tool.GoogleSearch.WebSearch"
+        options {
+        }
+        json_name: "webSearch"
+      }
+      field {
+        name: "image_search"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.cloud.aiplatform.master.Tool.GoogleSearch.ImageSearch"
+        options {
+        }
+        json_name: "imageSearch"
+      }
+    }
+    oneof_decl {
+      name: "_blocking_confidence"
+    }
+  }
+  nested_type {
+    name: "ParallelAiSearch"
+    field {
+      name: "api_key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "apiKey"
+    }
+    field {
+      name: "enable_data_retention"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+        deprecated: true
+      }
+      json_name: "enableDataRetention"
+    }
+    field {
+      name: "enable_zero_data_retention"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "enableZeroDataRetention"
+    }
+    field {
+      name: "custom_configs"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Struct"
+      options {
+      }
+      json_name: "customConfigs"
+    }
+  }
+  nested_type {
+    name: "ExaAiSearch"
+    field {
+      name: "api_key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "apiKey"
+    }
+    field {
+      name: "custom_configs"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Struct"
+      options {
+      }
+      json_name: "customConfigs"
+    }
+  }
+  nested_type {
+    name: "ImageSearch"
+  }
+  nested_type {
+    name: "CodeExecution"
+    field {
+      name: "languages"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.master.ExecutableCode.Language"
+      options {
+      }
+      json_name: "languages"
+    }
+  }
+  nested_type {
+    name: "ComputerUse"
+    field {
+      name: "environment"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.master.Tool.ComputerUse.Environment"
+      options {
+      }
+      json_name: "environment"
+    }
+    field {
+      name: "excluded_predefined_functions"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "excludedPredefinedFunctions"
+    }
+    field {
+      name: "enable_prompt_injection_detection"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "enablePromptInjectionDetection"
+    }
+    field {
+      name: "enable_strict_bad_url_check"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "enableStrictBadUrlCheck"
+    }
+    field {
+      name: "disabled_safety_policies"
+      number: 5
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.master.Tool.ComputerUse.SafetyPolicy"
+      options {
+      }
+      json_name: "disabledSafetyPolicies"
+    }
+    enum_type {
+      name: "Environment"
+      value {
+        name: "ENVIRONMENT_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "ENVIRONMENT_BROWSER"
+        number: 1
+      }
+      value {
+        name: "ENVIRONMENT_MOBILE"
+        number: 2
+      }
+      value {
+        name: "ENVIRONMENT_DESKTOP"
+        number: 3
+      }
+    }
+    enum_type {
+      name: "SafetyPolicy"
+      value {
+        name: "SAFETY_POLICY_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "FINANCIAL_TRANSACTIONS"
+        number: 1
+      }
+      value {
+        name: "SENSITIVE_DATA_MODIFICATION"
+        number: 2
+      }
+      value {
+        name: "COMMUNICATION_TOOL"
+        number: 3
+      }
+      value {
+        name: "ACCOUNT_CREATION"
+        number: 4
+      }
+      value {
+        name: "DATA_MODIFICATION"
+        number: 5
+      }
+      value {
+        name: "USER_CONSENT_MANAGEMENT"
+        number: 6
+      }
+      value {
+        name: "LEGAL_TERMS_AND_AGREEMENTS"
+        number: 7
+      }
+    }
+  }
+  nested_type {
+    name: "Bash"
+  }
+  nested_type {
+    name: "ToolSearch"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    field {
+      name: "description"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "description"
+    }
+    field {
+      name: "parameters"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.Schema"
+      options {
+      }
+      json_name: "parameters"
+    }
+    field {
+      name: "execution"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.master.Tool.ToolSearch.ExecutionMode"
+      options {
+      }
+      json_name: "execution"
+    }
+    enum_type {
+      name: "ExecutionMode"
+      value {
+        name: "EXECUTION_MODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "SERVER"
+        number: 1
+      }
+      value {
+        name: "CLIENT"
+        number: 2
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "PhishBlockThreshold"
+    value {
+      name: "PHISH_BLOCK_THRESHOLD_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BLOCK_LOW_AND_ABOVE"
+      number: 30
+    }
+    value {
+      name: "BLOCK_MEDIUM_AND_ABOVE"
+      number: 40
+    }
+    value {
+      name: "BLOCK_HIGH_AND_ABOVE"
+      number: 50
+    }
+    value {
+      name: "BLOCK_HIGHER_AND_ABOVE"
+      number: 55
+    }
+    value {
+      name: "BLOCK_VERY_HIGH_AND_ABOVE"
+      number: 60
+    }
+    value {
+      name: "BLOCK_ONLY_EXTREMELY_HIGH"
+      number: 100
+    }
+  }
+  options {
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_range {
+    start: 9
+    end: 10
+  }
+}
+message_type {
+  name: "UrlContext"
+}
+message_type {
+  name: "EnhancedContent"
+  field {
+    name: "image_search"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.EnhancedContent.ImageSearch"
+    options {
+    }
+    json_name: "imageSearch"
+  }
+  field {
+    name: "youtube_search"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.EnhancedContent.YoutubeSearch"
+    options {
+    }
+    json_name: "youtubeSearch"
+  }
+  nested_type {
+    name: "ImageSearch"
+    field {
+      name: "max_result_count"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "maxResultCount"
+    }
+  }
+  nested_type {
+    name: "YoutubeSearch"
+    options {
+    }
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "ToolUseExample"
+  field {
+    name: "display_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "query"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "query"
+  }
+  field {
+    name: "request_params"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "requestParams"
+  }
+  field {
+    name: "response_params"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "responseParams"
+  }
+  field {
+    name: "response_summary"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "responseSummary"
+  }
+  field {
+    name: "extension_operation"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.ToolUseExample.ExtensionOperation"
+    oneof_index: 0
+    json_name: "extensionOperation"
+  }
+  field {
+    name: "function_name"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "functionName"
+  }
+  nested_type {
+    name: "ExtensionOperation"
+    field {
+      name: "extension"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "extension"
+    }
+    field {
+      name: "operation_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "operationId"
+    }
+  }
+  oneof_decl {
+    name: "Target"
+  }
+}
+message_type {
+  name: "RequestCacheControl"
+  field {
+    name: "mode"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.RequestCacheControl.Mode"
+    options {
+    }
+    oneof_index: 0
+    json_name: "mode"
+    proto3_optional: true
+  }
+  field {
+    name: "ttl"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 1
+    json_name: "ttl"
+    proto3_optional: true
+  }
+  enum_type {
+    name: "Mode"
+    value {
+      name: "MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "AUTO"
+      number: 1
+    }
+    value {
+      name: "EXPLICIT"
+      number: 2
+    }
+    value {
+      name: "OFF"
+      number: 3
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_mode"
+  }
+  oneof_decl {
+    name: "_ttl"
+  }
+}
+message_type {
+  name: "CacheControl"
+  field {
+    name: "ttl"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "ttl"
+    proto3_optional: true
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_ttl"
+  }
+}
+message_type {
+  name: "FunctionDeclaration"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "parameters"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "parameters"
+  }
+  field {
+    name: "parameters_json_schema"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Value"
+    options {
+    }
+    json_name: "parametersJsonSchema"
+  }
+  field {
+    name: "response"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "response"
+  }
+  field {
+    name: "response_json_schema"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Value"
+    options {
+    }
+    json_name: "responseJsonSchema"
+  }
+  field {
+    name: "enable_response_grounding"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "enableResponseGrounding"
+  }
+  field {
+    name: "behavior"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.FunctionDeclaration.Behavior"
+    options {
+    }
+    oneof_index: 0
+    json_name: "behavior"
+    proto3_optional: true
+  }
+  field {
+    name: "defer_loading"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "deferLoading"
+  }
+  field {
+    name: "short_description"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "shortDescription"
+  }
+  field {
+    name: "interim_response"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.FunctionDeclaration.InterimResponse"
+    options {
+    }
+    json_name: "interimResponse"
+  }
+  field {
+    name: "cache_control"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.CacheControl"
+    options {
+    }
+    json_name: "cacheControl"
+  }
+  enum_type {
+    name: "Behavior"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BLOCKING"
+      number: 1
+    }
+    value {
+      name: "NON_BLOCKING"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "InterimResponse"
+    value {
+      name: "INTERIM_RESPONSE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "AUTO"
+      number: 1
+    }
+    value {
+      name: "ENABLED"
+      number: 2
+    }
+    value {
+      name: "DISABLED"
+      number: 3
+    }
+  }
+  oneof_decl {
+    name: "_behavior"
+  }
+}
+message_type {
+  name: "FunctionRemoval"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  options {
+  }
+}
+message_type {
+  name: "FunctionCall"
+  field {
+    name: "id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "args"
+  }
+  field {
+    name: "partial_args"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.PartialArg"
+    options {
+    }
+    json_name: "partialArgs"
+  }
+  field {
+    name: "will_continue"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "willContinue"
+  }
+}
+message_type {
+  name: "PartialArg"
+  field {
+    name: "json_path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "jsonPath"
+  }
+  field {
+    name: "null_value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.protobuf.NullValue"
+    options {
+    }
+    oneof_index: 0
+    json_name: "nullValue"
+  }
+  field {
+    name: "number_value"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    oneof_index: 0
+    json_name: "numberValue"
+  }
+  field {
+    name: "string_value"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "stringValue"
+  }
+  field {
+    name: "bool_value"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 0
+    json_name: "boolValue"
+  }
+  field {
+    name: "will_continue"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "willContinue"
+  }
+  oneof_decl {
+    name: "delta"
+  }
+}
+message_type {
+  name: "FunctionResponsePart"
+  field {
+    name: "inline_data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseBlob"
+    oneof_index: 0
+    json_name: "inlineData"
+  }
+  field {
+    name: "file_data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseFileData"
+    oneof_index: 0
+    json_name: "fileData"
+  }
+  field {
+    name: "retrieval_result"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseRetrievalResult"
+    options {
+    }
+    oneof_index: 0
+    json_name: "retrievalResult"
+  }
+  field {
+    name: "media_resolution"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseMediaResolution"
+    options {
+    }
+    json_name: "mediaResolution"
+  }
+  field {
+    name: "video_metadata"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseVideoMetadata"
+    options {
+    }
+    oneof_index: 1
+    json_name: "videoMetadata"
+  }
+  field {
+    name: "document_metadata"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.DocumentMediaMetadata"
+    options {
+    }
+    oneof_index: 1
+    json_name: "documentMetadata"
+  }
+  field {
+    name: "spreadsheet_metadata"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.SpreadsheetMetadata"
+    options {
+    }
+    oneof_index: 1
+    json_name: "spreadsheetMetadata"
+  }
+  field {
+    name: "audio_metadata"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.AudioMetadata"
+    options {
+    }
+    oneof_index: 1
+    json_name: "audioMetadata"
+  }
+  field {
+    name: "media_processing"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.FunctionResponsePart.MediaProcessing"
+    options {
+    }
+    json_name: "mediaProcessing"
+  }
+  enum_type {
+    name: "MediaProcessing"
+    value {
+      name: "MEDIA_PROCESSING_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "STATIC"
+      number: 1
+    }
+    value {
+      name: "AGENTIC"
+      number: 2
+    }
+    value {
+      name: "AUTO"
+      number: 3
+    }
+  }
+  oneof_decl {
+    name: "data"
+  }
+  oneof_decl {
+    name: "metadata"
+  }
+}
+message_type {
+  name: "FunctionResponseMediaResolution"
+  field {
+    name: "level"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseMediaResolution.Level"
+    options {
+    }
+    oneof_index: 0
+    json_name: "level"
+  }
+  field {
+    name: "num_tokens"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    oneof_index: 0
+    json_name: "numTokens"
+  }
+  enum_type {
+    name: "Level"
+    value {
+      name: "MEDIA_RESOLUTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "MEDIA_RESOLUTION_LOW"
+      number: 1
+    }
+    value {
+      name: "MEDIA_RESOLUTION_MEDIUM"
+      number: 2
+    }
+    value {
+      name: "MEDIA_RESOLUTION_HIGH"
+      number: 3
+    }
+    value {
+      name: "MEDIA_RESOLUTION_ULTRA_HIGH"
+      number: 4
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "value"
+  }
+}
+message_type {
+  name: "FunctionResponseVideoMetadata"
+  field {
+    name: "start_offset"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "startOffset"
+  }
+  field {
+    name: "end_offset"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "endOffset"
+  }
+  field {
+    name: "fps"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "fps"
+  }
+  field {
+    name: "content_layers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseVideoMetadata.ContentLayer"
+    options {
+    }
+    json_name: "contentLayers"
+  }
+  enum_type {
+    name: "ContentLayer"
+    value {
+      name: "CONTENT_LAYER_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FRAMES"
+      number: 1
+    }
+    value {
+      name: "AUDIO"
+      number: 2
+    }
+    value {
+      name: "TRANSCRIPT"
+      number: 3
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "FunctionResponseBlob"
+  field {
+    name: "mime_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "data"
+  }
+  field {
+    name: "display_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+message_type {
+  name: "FunctionResponseFileData"
+  field {
+    name: "mime_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "file_uri"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fileUri"
+  }
+  field {
+    name: "display_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+}
+message_type {
+  name: "FunctionResponseRetrievalResult"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uri"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "content"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "content"
+  }
+  field {
+    name: "display_content"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayContent"
+  }
+  field {
+    name: "query"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "query"
+  }
+  field {
+    name: "annotations"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionResponseRetrievalResult.AnnotationsEntry"
+    options {
+    }
+    json_name: "annotations"
+  }
+  nested_type {
+    name: "AnnotationsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "FunctionResponse"
+  field {
+    name: "id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "response"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "response"
+  }
+  field {
+    name: "parts"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionResponsePart"
+    options {
+    }
+    json_name: "parts"
+  }
+  field {
+    name: "scheduling"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.FunctionResponse.Scheduling"
+    options {
+    }
+    oneof_index: 0
+    json_name: "scheduling"
+    proto3_optional: true
+  }
+  enum_type {
+    name: "Scheduling"
+    value {
+      name: "SCHEDULING_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SILENT"
+      number: 1
+    }
+    value {
+      name: "WHEN_IDLE"
+      number: 2
+    }
+    value {
+      name: "INTERRUPT"
+      number: 3
+    }
+  }
+  oneof_decl {
+    name: "_scheduling"
+  }
+}
+message_type {
+  name: "ExecutableCode"
+  field {
+    name: "language"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.ExecutableCode.Language"
+    options {
+    }
+    json_name: "language"
+  }
+  field {
+    name: "code"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "code"
+  }
+  field {
+    name: "id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "id"
+    proto3_optional: true
+  }
+  enum_type {
+    name: "Language"
+    value {
+      name: "LANGUAGE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PYTHON"
+      number: 1
+    }
+    value {
+      name: "BASH"
+      number: 2
+      options {
+      }
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_id"
+  }
+}
+message_type {
+  name: "CodeExecutionResult"
+  field {
+    name: "outcome"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.CodeExecutionResult.Outcome"
+    options {
+    }
+    json_name: "outcome"
+  }
+  field {
+    name: "output"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "output"
+  }
+  field {
+    name: "id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "id"
+    proto3_optional: true
+  }
+  enum_type {
+    name: "Outcome"
+    value {
+      name: "OUTCOME_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "OUTCOME_OK"
+      number: 1
+    }
+    value {
+      name: "OUTCOME_FAILED"
+      number: 2
+    }
+    value {
+      name: "OUTCOME_DEADLINE_EXCEEDED"
+      number: 3
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_id"
+  }
+}
+message_type {
+  name: "Retrieval"
+  field {
+    name: "vertex_ai_search"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.VertexAISearch"
+    oneof_index: 0
+    json_name: "vertexAiSearch"
+  }
+  field {
+    name: "vertex_rag_store"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.VertexRagStore"
+    options {
+    }
+    oneof_index: 0
+    json_name: "vertexRagStore"
+  }
+  field {
+    name: "external_api"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.ExternalApi"
+    options {
+    }
+    oneof_index: 0
+    json_name: "externalApi"
+  }
+  field {
+    name: "inline_retrieval_results"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.InlineRetrievalResults"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "inlineRetrievalResults"
+  }
+  field {
+    name: "disable_attribution"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "disableAttribution"
+  }
+  field {
+    name: "name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "source"
+    options {
+    }
+  }
+}
+message_type {
+  name: "VertexRagStore"
+  field {
+    name: "rag_corpora"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "ragCorpora"
+  }
+  field {
+    name: "rag_resources"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.VertexRagStore.RagResource"
+    options {
+    }
+    json_name: "ragResources"
+  }
+  field {
+    name: "similarity_top_k"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "similarityTopK"
+    proto3_optional: true
+  }
+  field {
+    name: "vector_distance_threshold"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+      deprecated: true
+    }
+    oneof_index: 1
+    json_name: "vectorDistanceThreshold"
+    proto3_optional: true
+  }
+  field {
+    name: "ranking"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.VertexRagStore.Ranking"
+    options {
+      deprecated: true
+    }
+    json_name: "ranking"
+  }
+  field {
+    name: "rag_retrieval_config"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.RagRetrievalConfig"
+    options {
+    }
+    json_name: "ragRetrievalConfig"
+  }
+  field {
+    name: "store_context"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "storeContext"
+  }
+  nested_type {
+    name: "RagResource"
+    field {
+      name: "rag_corpus"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "ragCorpus"
+    }
+    field {
+      name: "rag_file_ids"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "ragFileIds"
+    }
+  }
+  nested_type {
+    name: "Ranking"
+    field {
+      name: "alpha"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      options {
+      }
+      oneof_index: 0
+      json_name: "alpha"
+      proto3_optional: true
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_alpha"
+    }
+  }
+  oneof_decl {
+    name: "_similarity_top_k"
+  }
+  oneof_decl {
+    name: "_vector_distance_threshold"
+  }
+}
+message_type {
+  name: "VertexAISearch"
+  field {
+    name: "datastore"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "datastore"
+  }
+  field {
+    name: "engine"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "engine"
+  }
+  field {
+    name: "max_results"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "maxResults"
+  }
+  field {
+    name: "filter"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "filter"
+  }
+  field {
+    name: "data_store_specs"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.VertexAISearch.DataStoreSpec"
+    options {
+    }
+    json_name: "dataStoreSpecs"
+  }
+  field {
+    name: "end_user_creds"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".security.credentials.EndUserCredentialsProto"
+    options {
+    }
+    json_name: "endUserCreds"
+  }
+  nested_type {
+    name: "DataStoreSpec"
+    field {
+      name: "data_store"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "dataStore"
+    }
+    field {
+      name: "filter"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "filter"
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ExternalApi"
+  field {
+    name: "api_spec"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.ExternalApi.ApiSpec"
+    options {
+    }
+    json_name: "apiSpec"
+  }
+  field {
+    name: "endpoint"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "endpoint"
+  }
+  field {
+    name: "api_auth"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.ApiAuth"
+    options {
+      deprecated: true
+    }
+    json_name: "apiAuth"
+  }
+  field {
+    name: "auth_config"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.AuthConfig"
+    options {
+    }
+    json_name: "authConfig"
+  }
+  field {
+    name: "simple_search_params"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.ExternalApi.SimpleSearchParams"
+    options {
+    }
+    oneof_index: 0
+    json_name: "simpleSearchParams"
+  }
+  field {
+    name: "elastic_search_params"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.ExternalApi.ElasticSearchParams"
+    options {
+    }
+    oneof_index: 0
+    json_name: "elasticSearchParams"
+  }
+  nested_type {
+    name: "SimpleSearchParams"
+  }
+  nested_type {
+    name: "ElasticSearchParams"
+    field {
+      name: "index"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "index"
+    }
+    field {
+      name: "search_template"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "searchTemplate"
+    }
+    field {
+      name: "num_hits"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "numHits"
+    }
+  }
+  enum_type {
+    name: "ApiSpec"
+    value {
+      name: "API_SPEC_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SIMPLE_SEARCH"
+      number: 1
+    }
+    value {
+      name: "ELASTIC_SEARCH"
+      number: 2
+    }
+  }
+  oneof_decl {
+    name: "params"
+  }
+}
+message_type {
+  name: "InlineRetrievalResults"
+  field {
+    name: "results"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.InlineRetrievalResults.Result"
+    json_name: "results"
+  }
+  nested_type {
+    name: "Result"
+    field {
+      name: "uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "uri"
+    }
+    field {
+      name: "title"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "title"
+    }
+    field {
+      name: "content"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "content"
+    }
+    field {
+      name: "query"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "query"
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "GoogleSearchRetrieval"
+  field {
+    name: "disable_attribution"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "disableAttribution"
+  }
+  field {
+    name: "dynamic_retrieval_config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.DynamicRetrievalConfig"
+    json_name: "dynamicRetrievalConfig"
+  }
+  field {
+    name: "time_range_filter"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.type.Interval"
+    options {
+    }
+    json_name: "timeRangeFilter"
+  }
+  options {
+  }
+}
+message_type {
+  name: "GoogleMaps"
+  field {
+    name: "enable_widget"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "enableWidget"
+  }
+  field {
+    name: "grounding_types"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GoogleMaps.GroundingTypes"
+    options {
+    }
+    json_name: "groundingTypes"
+  }
+  nested_type {
+    name: "StreetviewImagery"
+  }
+  nested_type {
+    name: "Places"
+  }
+  nested_type {
+    name: "Routing"
+  }
+  nested_type {
+    name: "GroundingTypes"
+    field {
+      name: "streetview_imagery"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.GoogleMaps.StreetviewImagery"
+      options {
+      }
+      json_name: "streetviewImagery"
+    }
+    field {
+      name: "places"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.GoogleMaps.Places"
+      options {
+      }
+      json_name: "places"
+    }
+    field {
+      name: "routing"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.GoogleMaps.Routing"
+      options {
+      }
+      json_name: "routing"
+    }
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "EnterpriseWebSearch"
+  field {
+    name: "exclude_domains"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "excludeDomains"
+  }
+  field {
+    name: "blocking_confidence"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.Tool.PhishBlockThreshold"
+    options {
+    }
+    oneof_index: 0
+    json_name: "blockingConfidence"
+    proto3_optional: true
+  }
+  field {
+    name: "excluded_domains_source"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.ExcludedDomainsSource"
+    options {
+      deprecated: true
+    }
+    oneof_index: 1
+    json_name: "excludedDomainsSource"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_blocking_confidence"
+  }
+  oneof_decl {
+    name: "_excluded_domains_source"
+  }
+}
+message_type {
+  name: "ExcludedDomainsSource"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "uri"
+  }
+  options {
+    deprecated: true
+  }
+}
+message_type {
+  name: "DynamicRetrievalConfig"
+  field {
+    name: "mode"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.DynamicRetrievalConfig.Mode"
+    options {
+    }
+    json_name: "mode"
+  }
+  field {
+    name: "dynamic_threshold"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    options {
+    }
+    oneof_index: 0
+    json_name: "dynamicThreshold"
+    proto3_optional: true
+  }
+  enum_type {
+    name: "Mode"
+    value {
+      name: "MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "MODE_DYNAMIC"
+      number: 1
+    }
+  }
+  oneof_decl {
+    name: "_dynamic_threshold"
+  }
+}
+message_type {
+  name: "ToolConfig"
+  field {
+    name: "function_calling_config"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionCallingConfig"
+    options {
+    }
+    json_name: "functionCallingConfig"
+  }
+  field {
+    name: "retrieval_config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.RetrievalConfig"
+    options {
+    }
+    json_name: "retrievalConfig"
+  }
+  field {
+    name: "tool_turn_limit"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "toolTurnLimit"
+  }
+  field {
+    name: "include_server_side_tool_invocations"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "includeServerSideToolInvocations"
+  }
+}
+message_type {
+  name: "FunctionCallingConfig"
+  field {
+    name: "mode"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.FunctionCallingConfig.Mode"
+    options {
+    }
+    json_name: "mode"
+  }
+  field {
+    name: "allowed_function_names"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "allowedFunctionNames"
+  }
+  field {
+    name: "parallel_function_call_config"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.FunctionCallingConfig.AllowedFunctionNames"
+    options {
+    }
+    json_name: "parallelFunctionCallConfig"
+  }
+  field {
+    name: "stream_function_call_arguments"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "streamFunctionCallArguments"
+  }
+  nested_type {
+    name: "AllowedFunctionNames"
+    field {
+      name: "names"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "names"
+    }
+    field {
+      name: "is_optional"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isOptional"
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "Mode"
+    value {
+      name: "MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "AUTO"
+      number: 1
+    }
+    value {
+      name: "ANY"
+      number: 2
+    }
+    value {
+      name: "NONE"
+      number: 3
+    }
+    value {
+      name: "COMPOSITIONAL"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "VALIDATED"
+      number: 5
+      options {
+      }
+    }
+    value {
+      name: "TEST"
+      number: 6
+      options {
+      }
+    }
+  }
+}
+message_type {
+  name: "RetrievalConfig"
+  field {
+    name: "lat_lng"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.type.LatLng"
+    options {
+    }
+    oneof_index: 0
+    json_name: "latLng"
+    proto3_optional: true
+  }
+  field {
+    name: "language_code"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 1
+    json_name: "languageCode"
+    proto3_optional: true
+  }
+  field {
+    name: "time_zone"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 2
+    json_name: "timeZone"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_lat_lng"
+  }
+  oneof_decl {
+    name: "_language_code"
+  }
+  oneof_decl {
+    name: "_time_zone"
+  }
+}
+message_type {
+  name: "RagRetrievalConfig"
+  field {
+    name: "top_k"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "topK"
+  }
+  field {
+    name: "hybrid_search"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.RagRetrievalConfig.HybridSearch"
+    options {
+    }
+    json_name: "hybridSearch"
+  }
+  field {
+    name: "filter"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.RagRetrievalConfig.Filter"
+    options {
+    }
+    json_name: "filter"
+  }
+  field {
+    name: "ranking"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.RagRetrievalConfig.Ranking"
+    options {
+    }
+    json_name: "ranking"
+  }
+  nested_type {
+    name: "HybridSearch"
+    field {
+      name: "alpha"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      options {
+      }
+      oneof_index: 0
+      json_name: "alpha"
+      proto3_optional: true
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_alpha"
+    }
+  }
+  nested_type {
+    name: "Filter"
+    field {
+      name: "metadata_filter"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "metadataFilter"
+    }
+    field {
+      name: "vector_distance_threshold"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      options {
+      }
+      oneof_index: 0
+      json_name: "vectorDistanceThreshold"
+    }
+    field {
+      name: "vector_similarity_threshold"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      options {
+      }
+      oneof_index: 0
+      json_name: "vectorSimilarityThreshold"
+    }
+    oneof_decl {
+      name: "vector_db_threshold"
+    }
+  }
+  nested_type {
+    name: "Ranking"
+    field {
+      name: "rank_count"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      oneof_index: 1
+      json_name: "rankCount"
+      proto3_optional: true
+    }
+    field {
+      name: "rank_service"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.RagRetrievalConfig.Ranking.RankService"
+      options {
+      }
+      oneof_index: 0
+      json_name: "rankService"
+    }
+    field {
+      name: "llm_ranker"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.RagRetrievalConfig.Ranking.LlmRanker"
+      options {
+      }
+      oneof_index: 0
+      json_name: "llmRanker"
+    }
+    nested_type {
+      name: "RankService"
+      field {
+        name: "model_name"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "modelName"
+        proto3_optional: true
+      }
+      oneof_decl {
+        name: "_model_name"
+      }
+    }
+    nested_type {
+      name: "LlmRanker"
+      field {
+        name: "model_name"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "modelName"
+        proto3_optional: true
+      }
+      oneof_decl {
+        name: "_model_name"
+      }
+    }
+    options {
+    }
+    oneof_decl {
+      name: "ranking_config"
+    }
+    oneof_decl {
+      name: "_rank_count"
+    }
+  }
+}
+enum_type {
+  name: "ToolType"
+  value {
+    name: "TOOL_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CUSTOM"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "GOOGLE_SEARCH_WEB"
+    number: 2
+  }
+  value {
+    name: "GOOGLE_SEARCH_IMAGE"
+    number: 7
+  }
+  value {
+    name: "URL_CONTEXT"
+    number: 3
+  }
+  value {
+    name: "CODE_EXECUTION"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "CODE_EXECUTION_BASH"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "BASH"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "GOOGLE_MAPS"
+    number: 8
+  }
+  value {
+    name: "TOOL_RETRIEVER"
+    number: 9
+    options {
+    }
+  }
+  value {
+    name: "MEDIA_PROCESSING"
+    number: 10
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.master"
+  java_outer_classname: "ToolProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.Master"
+  php_namespace: "Google\\Cloud\\AIPlatform\\Master"
+  ruby_package: "Google::Cloud::AIPlatform::Master"
+}
+syntax: "proto3"

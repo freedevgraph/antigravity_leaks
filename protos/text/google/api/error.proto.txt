@@ -1,0 +1,66 @@
+name: "google/api/error.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "CustomError"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CustomErrorRule"
+    options {
+    }
+    json_name: "rules"
+  }
+  field {
+    name: "types"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "types"
+  }
+}
+message_type {
+  name: "CustomErrorRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "is_error_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isErrorType"
+  }
+}
+extension {
+  name: "custom_error"
+  extendee: ".proto2.MessageOptions"
+  number: 79365461
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.CustomErrorRule"
+  json_name: "customError"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ErrorFormatProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

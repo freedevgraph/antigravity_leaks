@@ -1,0 +1,93 @@
+name: "wireless/android/play/playlog/proto/client_info/pancetta.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "PancettaClientInfo"
+  field {
+    name: "device_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deviceId"
+  }
+  field {
+    name: "os"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.PancettaClientInfo.OsType"
+    options {
+    }
+    json_name: "os"
+  }
+  field {
+    name: "app_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "appId"
+  }
+  field {
+    name: "app_version"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "appVersion"
+  }
+  field {
+    name: "mcc_mnc"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mccMnc"
+  }
+  enum_type {
+    name: "OsType"
+    value {
+      name: "OS_TYPE_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "OS_TYPE_MAC"
+      number: 1
+    }
+    value {
+      name: "OS_TYPE_WINDOWS"
+      number: 2
+    }
+    value {
+      name: "OS_TYPE_ANDROID"
+      number: 3
+    }
+    value {
+      name: "OS_TYPE_CROS"
+      number: 4
+    }
+    value {
+      name: "OS_TYPE_LINUX"
+      number: 5
+    }
+    value {
+      name: "OS_TYPE_OPENBSD"
+      number: 6
+    }
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "PancettaProto"
+  java_multiple_files: true
+  cc_enable_arenas: true
+  objc_class_prefix: "CADP"
+}

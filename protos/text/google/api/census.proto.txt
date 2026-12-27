@@ -1,0 +1,51 @@
+name: "google/api/census.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Census"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CensusRule"
+    json_name: "rules"
+  }
+  options {
+  }
+}
+message_type {
+  name: "CensusRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "product_cui"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "productCui"
+  }
+  field {
+    name: "log_product_cui"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "logProductCui"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "CensusProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

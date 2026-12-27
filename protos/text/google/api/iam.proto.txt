@@ -1,0 +1,452 @@
+name: "google/api/iam.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/launch_stage.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Iam"
+  field {
+    name: "launch_stage"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    json_name: "launchStage"
+  }
+  field {
+    name: "resources"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.IamResourceDescriptor"
+    json_name: "resources"
+  }
+  field {
+    name: "environment"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "environment"
+  }
+  field {
+    name: "roles"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.IamRole"
+    json_name: "roles"
+  }
+  field {
+    name: "reader"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reader"
+  }
+  field {
+    name: "writer"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "writer"
+  }
+  field {
+    name: "internal"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Iam.IamServiceConfigInternal"
+    options {
+    }
+    json_name: "internal"
+  }
+  nested_type {
+    name: "IamServiceConfigInternal"
+    field {
+      name: "role_group"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "roleGroup"
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "IamResourceDescriptor"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  field {
+    name: "resource_name_mappings"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.IamResourceNameMapping"
+    options {
+    }
+    json_name: "resourceNameMappings"
+  }
+  field {
+    name: "permissions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.IamPermission"
+    json_name: "permissions"
+  }
+  field {
+    name: "internal"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.IamResourceDescriptor.IamResourceDescriptorInternal"
+    options {
+    }
+    json_name: "internal"
+  }
+  field {
+    name: "member_type_restriction"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.IamResourceDescriptor.MemberTypeRestriction"
+    json_name: "memberTypeRestriction"
+  }
+  field {
+    name: "launch_stage"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    json_name: "launchStage"
+  }
+  nested_type {
+    name: "IamResourceDescriptorInternal"
+    field {
+      name: "name_for_resource"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "nameForResource"
+    }
+    field {
+      name: "single_parent_override"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "singleParentOverride"
+    }
+    field {
+      name: "disable_convert_project_id_or_number"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "disableConvertProjectIdOrNumber"
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "MemberTypeRestriction"
+    value {
+      name: "MEMBER_TYPE_RESTRICTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ALLOW_ALL_USERS"
+      number: 1
+    }
+    value {
+      name: "ALLOW_ALL_AUTHENTICATED_USERS"
+      number: 2
+    }
+    value {
+      name: "ALLOW_ONLY_SPECIFIC_MEMBERS"
+      number: 3
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "IamResourceNameMapping"
+  field {
+    name: "resource_name_pattern"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resourceNamePattern"
+  }
+  field {
+    name: "policy_name_extractor"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "policyNameExtractor"
+  }
+  field {
+    name: "policy_location_extractor"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "policyLocationExtractor"
+  }
+  options {
+  }
+}
+message_type {
+  name: "IamPermission"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "basic_role"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.IamPermission.BasicRole"
+    json_name: "basicRole"
+  }
+  field {
+    name: "type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.IamPermission.PermissionType"
+    json_name: "type"
+  }
+  field {
+    name: "scope"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.IamPermission.PermissionScope"
+    options {
+      deprecated: true
+    }
+    json_name: "scope"
+  }
+  field {
+    name: "launch_stage"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    json_name: "launchStage"
+  }
+  field {
+    name: "parent_only"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "parentOnly"
+  }
+  field {
+    name: "internal"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.IamPermission.IamPermissionInternal"
+    json_name: "internal"
+  }
+  field {
+    name: "index"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "index"
+  }
+  nested_type {
+    name: "IamPermissionInternal"
+    field {
+      name: "custom_role_support_level_override"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.IamPermission.IamPermissionInternal.CustomRoleSupportLevel"
+      json_name: "customRoleSupportLevelOverride"
+    }
+    field {
+      name: "cal_onboarding_ticket"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "calOnboardingTicket"
+    }
+    field {
+      name: "used_for_rpc_security_policy"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "usedForRpcSecurityPolicy"
+    }
+    enum_type {
+      name: "CustomRoleSupportLevel"
+      value {
+        name: "CUSTOM_ROLE_SUPPORT_LEVEL_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "NOT_SUPPORTED"
+        number: 1
+      }
+      value {
+        name: "SUPPORTED"
+        number: 2
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "BasicRole"
+    value {
+      name: "BASIC_ROLE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "READER"
+      number: 1
+    }
+    value {
+      name: "WRITER"
+      number: 2
+    }
+    value {
+      name: "ADMIN"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "PermissionType"
+    value {
+      name: "PERMISSION_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "META_DATA_READ"
+      number: 1
+    }
+    value {
+      name: "META_DATA_WRITE"
+      number: 2
+    }
+    value {
+      name: "DATA_READ"
+      number: 3
+    }
+    value {
+      name: "DATA_WRITE"
+      number: 4
+    }
+  }
+  enum_type {
+    name: "PermissionScope"
+    value {
+      name: "PERMISSION_SCOPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "USER_SCOPE"
+      number: 1
+    }
+    value {
+      name: "ADMIN_SCOPE"
+      number: 2
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "IamRole"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "launch_stage"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    json_name: "launchStage"
+  }
+  field {
+    name: "permissions"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "permissions"
+  }
+  field {
+    name: "roles"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "roles"
+  }
+  field {
+    name: "is_standard_service_role"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isStandardServiceRole"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "IamProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

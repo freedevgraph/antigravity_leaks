@@ -1,0 +1,627 @@
+name: "learning/genai/api/interactions/proto/response_format.proto"
+package: "genai"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "learning/genai/api/genai_versioning.proto"
+dependency: "learning/genai/api/interactions/proto/content.proto"
+dependency: "learning/genai/api/parsing/genai_json_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "AudioResponseFormat"
+  field {
+    name: "mime_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.AudioResponseFormat.MimeType"
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "delivery"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.AudioResponseFormat.Delivery"
+    options {
+    }
+    json_name: "delivery"
+  }
+  field {
+    name: "sample_rate"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "sampleRate"
+  }
+  field {
+    name: "bit_rate"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "bitRate"
+  }
+  enum_type {
+    name: "MimeType"
+    value {
+      name: "TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TYPE_MP3"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "TYPE_OGG_OPUS"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "TYPE_L16"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "TYPE_WAV"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "TYPE_ALAW"
+      number: 5
+      options {
+      }
+    }
+    value {
+      name: "TYPE_MULAW"
+      number: 6
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "Delivery"
+    value {
+      name: "DELIVERY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "INLINE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "URI"
+      number: 2
+      options {
+      }
+    }
+  }
+  reserved_name: "type"
+}
+message_type {
+  name: "TextResponseFormat"
+  field {
+    name: "mime_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.TextResponseFormat.MimeType"
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "schema"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Struct"
+    options {
+    }
+    json_name: "schema"
+  }
+  enum_type {
+    name: "MimeType"
+    value {
+      name: "TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TYPE_APPLICATION_JSON"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "TYPE_TEXT_PLAIN"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "TYPE_APPLICATION_XML"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "TYPE_TEXT_X_ENUM"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "TYPE_APPLICATION_YAML"
+      number: 5
+      options {
+      }
+    }
+  }
+  reserved_name: "type"
+}
+message_type {
+  name: "ImageResponseFormat"
+  field {
+    name: "mime_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.ImageResponseFormat.MimeType"
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "delivery"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.ImageResponseFormat.Delivery"
+    options {
+    }
+    json_name: "delivery"
+  }
+  field {
+    name: "aspect_ratio"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.ImageResponseFormat.AspectRatio"
+    options {
+    }
+    json_name: "aspectRatio"
+  }
+  field {
+    name: "image_size"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.ImageResponseFormat.ImageSize"
+    options {
+    }
+    json_name: "imageSize"
+  }
+  field {
+    name: "gcs_uri"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "gcsUri"
+  }
+  field {
+    name: "background"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.ImageResponseFormat.Background"
+    options {
+    }
+    json_name: "background"
+  }
+  enum_type {
+    name: "MimeType"
+    value {
+      name: "TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TYPE_JPEG"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "TYPE_PNG"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "Delivery"
+    value {
+      name: "DELIVERY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "INLINE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "URI"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "AspectRatio"
+    value {
+      name: "ASPECT_RATIO_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ASPECT_RATIO_ONE_BY_ONE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_TWO_BY_THREE"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_THREE_BY_TWO"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_THREE_BY_FOUR"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_FOUR_BY_THREE"
+      number: 5
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_FOUR_BY_FIVE"
+      number: 6
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_FIVE_BY_FOUR"
+      number: 7
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_NINE_BY_SIXTEEN"
+      number: 8
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_SIXTEEN_BY_NINE"
+      number: 9
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_TWENTY_ONE_BY_NINE"
+      number: 10
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_ONE_BY_EIGHT"
+      number: 11
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_EIGHT_BY_ONE"
+      number: 12
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_ONE_BY_FOUR"
+      number: 13
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_FOUR_BY_ONE"
+      number: 14
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "ImageSize"
+    value {
+      name: "IMAGE_SIZE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "IMAGE_SIZE_FIVE_TWELVE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "IMAGE_SIZE_ONE_K"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "IMAGE_SIZE_TWO_K"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "IMAGE_SIZE_FOUR_K"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "IMAGE_SIZE_EIGHT_K"
+      number: 5
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "Background"
+    value {
+      name: "BACKGROUND_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "AUTO"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "TRANSPARENT"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "OPAQUE"
+      number: 3
+      options {
+      }
+    }
+    options {
+    }
+  }
+  reserved_name: "type"
+}
+message_type {
+  name: "VideoResponseFormat"
+  field {
+    name: "delivery"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.VideoResponseFormat.Delivery"
+    options {
+    }
+    json_name: "delivery"
+  }
+  field {
+    name: "gcs_uri"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "gcsUri"
+  }
+  field {
+    name: "aspect_ratio"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.VideoResponseFormat.AspectRatio"
+    options {
+    }
+    json_name: "aspectRatio"
+  }
+  field {
+    name: "duration"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "duration"
+  }
+  field {
+    name: "resolution"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.VideoResponseFormat.Resolution"
+    options {
+    }
+    json_name: "resolution"
+  }
+  enum_type {
+    name: "Delivery"
+    value {
+      name: "DELIVERY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "INLINE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "URI"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "AspectRatio"
+    value {
+      name: "ASPECT_RATIO_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ASPECT_RATIO_SIXTEEN_BY_NINE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "ASPECT_RATIO_NINE_BY_SIXTEEN"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "Resolution"
+    value {
+      name: "RESOLUTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "RESOLUTION_THREE_SIXTY_P"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "RESOLUTION_SEVEN_TWENTY_P"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "RESOLUTION_TEN_EIGHTY_P"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "RESOLUTION_FOUR_K"
+      number: 4
+      options {
+      }
+    }
+  }
+  reserved_name: "type"
+}
+message_type {
+  name: "ResponseFormat"
+  field {
+    name: "audio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioResponseFormat"
+    oneof_index: 0
+    json_name: "audio"
+  }
+  field {
+    name: "text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.TextResponseFormat"
+    oneof_index: 0
+    json_name: "text"
+  }
+  field {
+    name: "image"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ImageResponseFormat"
+    oneof_index: 0
+    json_name: "image"
+  }
+  field {
+    name: "video"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.VideoResponseFormat"
+    oneof_index: 0
+    json_name: "video"
+  }
+  field {
+    name: "struct_value"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Struct"
+    options {
+    }
+    oneof_index: 0
+    json_name: "structValue"
+  }
+  oneof_decl {
+    name: "type"
+    options {
+    }
+  }
+}
+message_type {
+  name: "ResponseFormatList"
+  field {
+    name: "response_formats"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.ResponseFormat"
+    json_name: "responseFormats"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.genai"
+  java_outer_classname: "ResponseFormatOuterClass"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

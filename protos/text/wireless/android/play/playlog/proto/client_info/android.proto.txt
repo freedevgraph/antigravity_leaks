@@ -1,0 +1,392 @@
+name: "wireless/android/play/playlog/proto/client_info/android.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/android/gmscore/proto/gmscore_build.proto"
+dependency: "java/com/google/android/gmscore/proto/gmscore_device.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "logs/proto/wireless/android/play/playlog/accessibility_state.proto"
+dependency: "logs/proto/wireless/android/play/playlog/webview_version_info.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "wireless/android/play/playlog/proto/client_info/android_device_type.proto"
+dependency: "wireless/android/play/playlog/proto/device_restriction_enum.proto"
+message_type {
+  name: "AndroidClientInfo"
+  field {
+    name: "android_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "androidId"
+  }
+  field {
+    name: "gms_device_id"
+    number: 39
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+      deprecated: true
+    }
+    json_name: "gmsDeviceId"
+  }
+  field {
+    name: "gms_device_id_zwieback"
+    number: 40
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "gmsDeviceIdZwieback"
+  }
+  field {
+    name: "logging_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "loggingId"
+  }
+  field {
+    name: "device_id"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "deviceId"
+  }
+  field {
+    name: "sdk_version"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "sdkVersion"
+  }
+  field {
+    name: "sdk_version_full"
+    number: 38
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "sdkVersionFull"
+  }
+  field {
+    name: "extension_version"
+    number: 34
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".wireless_android_play_playlog.AndroidClientInfo.ExtensionVersion"
+    options {
+    }
+    json_name: "extensionVersion"
+  }
+  field {
+    name: "model"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "model"
+  }
+  field {
+    name: "product"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "product"
+  }
+  field {
+    name: "hardware"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "hardware"
+  }
+  field {
+    name: "device"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "device"
+  }
+  field {
+    name: "os_build"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osBuild"
+  }
+  field {
+    name: "application_build"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "applicationBuild"
+  }
+  field {
+    name: "mcc_mnc"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mccMnc"
+  }
+  field {
+    name: "locale"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "locale"
+  }
+  field {
+    name: "country"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "country"
+  }
+  field {
+    name: "manufacturer"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "manufacturer"
+  }
+  field {
+    name: "brand"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "brand"
+  }
+  field {
+    name: "board"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "board"
+  }
+  field {
+    name: "radio_version"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "radioVersion"
+  }
+  field {
+    name: "fingerprint"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fingerprint"
+  }
+  field {
+    name: "gms_core_version_code"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "gmsCoreVersionCode"
+  }
+  field {
+    name: "gmscore_variant"
+    number: 32
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".com.google.android.gmscore.proto.GmsCoreBuildVariant"
+    options {
+    }
+    json_name: "gmscoreVariant"
+  }
+  field {
+    name: "gmscore_device_info"
+    number: 37
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".com.google.android.gmscore.proto.GmsCoreDeviceInfo"
+    options {
+    }
+    json_name: "gmscoreDeviceInfo"
+  }
+  field {
+    name: "is_sidewinder_device"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "isSidewinderDevice"
+  }
+  field {
+    name: "using_log_source_int"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "usingLogSourceInt"
+  }
+  field {
+    name: "device_restriction"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.DeviceRestriction.Id"
+    options {
+    }
+    json_name: "deviceRestriction"
+  }
+  field {
+    name: "android_device_type"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".wireless_android_play_playlog.AndroidDeviceType"
+    options {
+    }
+    json_name: "androidDeviceType"
+  }
+  field {
+    name: "accessibility_state"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".wireless_android_play_playlog.AccessibilityState"
+    options {
+    }
+    json_name: "accessibilityState"
+  }
+  field {
+    name: "type"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "ro_oem_key1"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "roOemKey1"
+  }
+  field {
+    name: "device_data_version_info"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deviceDataVersionInfo"
+  }
+  field {
+    name: "native_platform"
+    number: 31
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "nativePlatform"
+  }
+  field {
+    name: "sim_carrier_id"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "simCarrierId"
+  }
+  field {
+    name: "webview_version_info"
+    number: 35
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".wireless_android_play_playlog.WebViewVersionInfo"
+    options {
+    }
+    json_name: "webviewVersionInfo"
+  }
+  field {
+    name: "user_consent_state"
+    number: 36
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "userConsentState"
+  }
+  nested_type {
+    name: "ExtensionVersion"
+    field {
+      name: "extension"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "extension"
+    }
+    field {
+      name: "version"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "version"
+    }
+  }
+  extension_range {
+    start: 21
+    end: 22
+    options {
+    }
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "AndroidProto"
+  java_multiple_files: true
+  objc_class_prefix: "CADP"
+}

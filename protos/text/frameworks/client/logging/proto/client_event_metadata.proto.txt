@@ -1,0 +1,40 @@
+name: "frameworks/client/logging/proto/client_event_metadata.proto"
+package: "frameworks.client.logging.proto"
+dependency: "frameworks/client/logging/proto/client_info.proto"
+dependency: "frameworks/client/logging/proto/client_release.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ClientEventMetadata"
+  field {
+    name: "client_info"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".frameworks.client.logging.proto.ClientInfo"
+    json_name: "clientInfo"
+  }
+  field {
+    name: "release_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".frameworks.client.logging.proto.ClientRelease"
+    json_name: "releaseType"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 3
+    end: 6
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_package: "com.google.frameworks.client.logging.proto"
+  java_outer_classname: "ClientEventMetadataOuterClass"
+  objc_class_prefix: "CLI"
+}
+syntax: "editions"
+edition: EDITION_2026

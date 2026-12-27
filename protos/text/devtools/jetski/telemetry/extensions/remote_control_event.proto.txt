@@ -1,0 +1,231 @@
+name: "devtools/jetski/telemetry/extensions/remote_control_event.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "RemoteControlEvent"
+  field {
+    name: "event_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteControlEvent.EventType"
+    options {
+    }
+    json_name: "eventType"
+  }
+  field {
+    name: "instance_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "instanceId"
+  }
+  field {
+    name: "protocol_version"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "protocolVersion"
+  }
+  field {
+    name: "client_version"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientVersion"
+  }
+  field {
+    name: "duration_ms"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "durationMs"
+  }
+  field {
+    name: "disconnect_reason"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "disconnectReason"
+  }
+  field {
+    name: "reconnect_attempt"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "reconnectAttempt"
+  }
+  field {
+    name: "error_category"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "errorCategory"
+  }
+  field {
+    name: "rpc_path"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rpcPath"
+  }
+  field {
+    name: "route"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "route"
+  }
+  field {
+    name: "status"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "command_count"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "commandCount"
+  }
+  field {
+    name: "webrtc_connection_type"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "webrtcConnectionType"
+  }
+  field {
+    name: "webrtc_command_error_count"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "webrtcCommandErrorCount"
+  }
+  field {
+    name: "client_surface"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientSurface"
+  }
+  enum_type {
+    name: "EventType"
+    value {
+      name: "EVENT_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "EVENT_TYPE_SESSION_START"
+      number: 1
+    }
+    value {
+      name: "EVENT_TYPE_SESSION_END"
+      number: 2
+    }
+    value {
+      name: "EVENT_TYPE_RECONNECT_ATTEMPT"
+      number: 3
+    }
+    value {
+      name: "EVENT_TYPE_CONNECT_FAILED"
+      number: 4
+    }
+    value {
+      name: "EVENT_TYPE_PROXY_COMMAND"
+      number: 5
+    }
+    value {
+      name: "EVENT_TYPE_STREAM_PROXY_COMMAND"
+      number: 6
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_ATTEMPT"
+      number: 7
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_CONNECTED"
+      number: 8
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_FALLBACK"
+      number: 9
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_DISCONNECTED"
+      number: 10
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_HEARTBEAT"
+      number: 11
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_ATTACH_SUCCESS"
+      number: 12
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_ATTACH_FAILED"
+      number: 13
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_ATTACH_TIMEOUT"
+      number: 14
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_CONVERSATION_OPEN"
+      number: 15
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_TOO_OLD"
+      number: 16
+    }
+    value {
+      name: "EVENT_TYPE_METHOD_WITHOUT_RULE"
+      number: 17
+    }
+    value {
+      name: "EVENT_TYPE_IFRAME_FALLBACK"
+      number: 18
+    }
+    value {
+      name: "EVENT_TYPE_LINK_REDIRECT"
+      number: 19
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "RemoteControlEventOuterClass"
+}
+syntax: "editions"
+edition: EDITION_2026

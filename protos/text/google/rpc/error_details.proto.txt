@@ -1,0 +1,356 @@
+name: "google/rpc/error_details.proto"
+package: "google.rpc"
+dependency: "google/protobuf/duration.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ErrorInfo"
+  field {
+    name: "reason"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reason"
+  }
+  field {
+    name: "domain"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+  field {
+    name: "metadata"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.ErrorInfo.MetadataEntry"
+    json_name: "metadata"
+  }
+  nested_type {
+    name: "MetadataEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "RetryInfo"
+  field {
+    name: "retry_delay"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "retryDelay"
+  }
+}
+message_type {
+  name: "DebugInfo"
+  field {
+    name: "stack_entries"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "stackEntries"
+  }
+  field {
+    name: "detail"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "detail"
+  }
+}
+message_type {
+  name: "QuotaFailure"
+  field {
+    name: "violations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.QuotaFailure.Violation"
+    json_name: "violations"
+  }
+  nested_type {
+    name: "Violation"
+    field {
+      name: "subject"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "subject"
+    }
+    field {
+      name: "description"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "description"
+    }
+    field {
+      name: "api_service"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "apiService"
+    }
+    field {
+      name: "quota_metric"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "quotaMetric"
+    }
+    field {
+      name: "quota_id"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "quotaId"
+    }
+    field {
+      name: "quota_dimensions"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.rpc.QuotaFailure.Violation.QuotaDimensionsEntry"
+      json_name: "quotaDimensions"
+    }
+    field {
+      name: "quota_value"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "quotaValue"
+    }
+    field {
+      name: "future_quota_value"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      oneof_index: 0
+      json_name: "futureQuotaValue"
+      proto3_optional: true
+    }
+    nested_type {
+      name: "QuotaDimensionsEntry"
+      field {
+        name: "key"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "key"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "value"
+      }
+      options {
+        map_entry: true
+      }
+    }
+    oneof_decl {
+      name: "_future_quota_value"
+    }
+  }
+}
+message_type {
+  name: "PreconditionFailure"
+  field {
+    name: "violations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.PreconditionFailure.Violation"
+    json_name: "violations"
+  }
+  nested_type {
+    name: "Violation"
+    field {
+      name: "type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "type"
+    }
+    field {
+      name: "subject"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "subject"
+    }
+    field {
+      name: "description"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "description"
+    }
+  }
+}
+message_type {
+  name: "BadRequest"
+  field {
+    name: "field_violations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.BadRequest.FieldViolation"
+    json_name: "fieldViolations"
+  }
+  nested_type {
+    name: "FieldViolation"
+    field {
+      name: "field"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "field"
+    }
+    field {
+      name: "description"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "description"
+    }
+    field {
+      name: "reason"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "reason"
+    }
+    field {
+      name: "localized_message"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.rpc.LocalizedMessage"
+      json_name: "localizedMessage"
+    }
+  }
+}
+message_type {
+  name: "RequestInfo"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "requestId"
+  }
+  field {
+    name: "serving_data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "servingData"
+  }
+}
+message_type {
+  name: "ResourceInfo"
+  field {
+    name: "resource_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resourceType"
+  }
+  field {
+    name: "resource_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resourceName"
+  }
+  field {
+    name: "owner"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "owner"
+  }
+  field {
+    name: "description"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+}
+message_type {
+  name: "Help"
+  field {
+    name: "links"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.Help.Link"
+    json_name: "links"
+  }
+  nested_type {
+    name: "Link"
+    field {
+      name: "description"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "description"
+    }
+    field {
+      name: "url"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "url"
+    }
+  }
+}
+message_type {
+  name: "LocalizedMessage"
+  field {
+    name: "locale"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "locale"
+  }
+  field {
+    name: "message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "message"
+  }
+}
+options {
+  java_package: "com.google.rpc"
+  java_outer_classname: "ErrorDetailsProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/rpc/errdetails;errdetails"
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

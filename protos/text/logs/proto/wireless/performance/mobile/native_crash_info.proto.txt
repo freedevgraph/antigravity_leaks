@@ -1,0 +1,264 @@
+name: "logs/proto/wireless/performance/mobile/native_crash_info.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "devrel/primes/protos/primes_annotations.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/wireless/performance/mobile/annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "storage/googlesql/public/proto/type_annotation.proto"
+message_type {
+  name: "NativeCrashInfo"
+  field {
+    name: "signal_number"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "signalNumber"
+  }
+  field {
+    name: "signal_code"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "signalCode"
+  }
+  field {
+    name: "signal_address"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "signalAddress"
+  }
+  field {
+    name: "abi"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.Abi"
+    json_name: "abi"
+  }
+  field {
+    name: "stack_frames"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.StackFrame"
+    json_name: "stackFrames"
+  }
+  field {
+    name: "shared_objects"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.SharedObject"
+    json_name: "sharedObjects"
+  }
+  field {
+    name: "java_thread_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "javaThreadId"
+  }
+  field {
+    name: "java_thread_name"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "javaThreadName"
+  }
+  field {
+    name: "java_stack_trace_element"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.StackTraceElement"
+    json_name: "javaStackTraceElement"
+  }
+  field {
+    name: "abort_message"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "abortMessage"
+  }
+  field {
+    name: "crashed_native_thread_metadata"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.NativeThreadMetadata"
+    json_name: "crashedNativeThreadMetadata"
+  }
+  field {
+    name: "non_crashed_native_threads"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.NativeThread"
+    json_name: "nonCrashedNativeThreads"
+  }
+  nested_type {
+    name: "StackFrame"
+    field {
+      name: "normalized_instruction_pointer"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      json_name: "normalizedInstructionPointer"
+    }
+    field {
+      name: "symbol_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "symbolName"
+    }
+    field {
+      name: "so_index"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "soIndex"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "SharedObject"
+    field {
+      name: "so_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "soName"
+    }
+    field {
+      name: "build_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "buildId"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "StackTraceElement"
+    field {
+      name: "declaring_class"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "declaringClass"
+    }
+    field {
+      name: "method_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "methodName"
+    }
+    field {
+      name: "file_name"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "fileName"
+    }
+    field {
+      name: "line_number"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "lineNumber"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "NativeThreadMetadata"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    field {
+      name: "thread_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "threadId"
+    }
+  }
+  nested_type {
+    name: "NativeThread"
+    field {
+      name: "metadata"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.NativeThreadMetadata"
+      json_name: "metadata"
+    }
+    field {
+      name: "stack_frames"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".logs.proto.wireless.performance.mobile.NativeCrashInfo.StackFrame"
+      json_name: "stackFrames"
+    }
+  }
+  enum_type {
+    name: "Abi"
+    value {
+      name: "ABI_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "ABI_ARMEABI_V7A"
+      number: 1
+    }
+    value {
+      name: "ABI_ARM64_V8A"
+      number: 2
+    }
+    value {
+      name: "ABI_X86"
+      number: 3
+    }
+    value {
+      name: "ABI_X86_64"
+      number: 4
+    }
+    value {
+      name: "ABI_RISCV64"
+      number: 5
+    }
+  }
+  options {
+  }
+}
+options {
+  java_multiple_files: true
+}

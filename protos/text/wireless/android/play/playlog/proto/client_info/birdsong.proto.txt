@@ -1,0 +1,66 @@
+name: "wireless/android/play/playlog/proto/client_info/birdsong.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "BirdsongClientInfo"
+  field {
+    name: "client_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.BirdsongClientInfo.ClientType"
+    options {
+    }
+    json_name: "clientType"
+  }
+  field {
+    name: "build_label"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "buildLabel"
+  }
+  field {
+    name: "birdsong_build_label"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "birdsongBuildLabel"
+  }
+  enum_type {
+    name: "ClientType"
+    value {
+      name: "CLIENT_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "CHIRP"
+      number: 1
+    }
+    value {
+      name: "WAYMO"
+      number: 2
+    }
+    value {
+      name: "GV_ANDROID"
+      number: 3
+    }
+    value {
+      name: "GV_IOS"
+      number: 4
+    }
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "BirdsongProto"
+  java_multiple_files: true
+  objc_class_prefix: "CADP"
+}

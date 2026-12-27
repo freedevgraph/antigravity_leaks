@@ -1,0 +1,12 @@
+
+google/api/error.proto
+google.apigoogle/api/inclusion.protogoogle/api/policy.proto!net/proto2/proto/descriptor.proto"l
+CustomError<
+rules (2.google.api.CustomErrorRuleB	ÂöŒÜ€Rrules
+types (	B	ÂöŒÜ€Rtypes"g
+CustomErrorRule%
+selector (	B	ÂöŒÜ€Rselector-
+is_error_type (B	ÂöŒÜ€RisErrorType:Y
+custom_error.proto2.MessageOptionsÕŠì% (2.google.api.CustomErrorRuleRcustomErrorB|ŠÕÛÒ
+all
+com.google.apiBErrorFormatProtoPZAgoogle.golang.org/genproto/googleapis/api/annotations;annotationsø¢GAPIbproto3

@@ -1,0 +1,23 @@
+name: "google/api/source_info.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/any.proto"
+message_type {
+  name: "SourceInfo"
+  field {
+    name: "source_files"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "sourceFiles"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "SourceInfoProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

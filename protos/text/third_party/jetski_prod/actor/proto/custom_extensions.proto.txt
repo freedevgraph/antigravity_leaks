@@ -1,0 +1,30 @@
+name: "third_party/jetski_prod/actor/proto/custom_extensions.proto"
+package: "agency"
+message_type {
+  name: "CustomExtensions"
+  extension_range {
+    start: 100
+    end: 536870912
+  }
+  reserved_name: "type"
+  reserved_name: "event_type"
+}
+extension {
+  name: "testing_string_payload"
+  extendee: ".agency.CustomExtensions"
+  number: 101
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "testingStringPayload"
+}
+options {
+  java_package: "com.google.learning.agents.agency.protocol"
+  features {
+    field_presence: IMPLICIT
+    enum_type: OPEN
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2024
+option_dependency: "google/api/inclusion.proto"

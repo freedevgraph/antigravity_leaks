@@ -1,0 +1,358 @@
+candidate starts 318
+OK     147 net/proto2/bridge/proto/message_set.proto pkg=proto2.bridge msgs=1 svc=0 enum=0
+OK     163 third_party/oneharness/internal/tasks/schedule_signal.proto pkg=oneharness.internal.tasks.internal msgs=1 svc=0 enum=0
+OK     186 third_party/jetski/product_api_pb/v1/conversation_group.proto pkg=jetski.product.v1 msgs=1 svc=0 enum=0
+OK     194 google/protobuf/empty.proto pkg=google.protobuf msgs=1 svc=0 enum=0
+OK     198 learning/genai/beyond/files/proto/extended_file_metadata.proto pkg=beyond.files msgs=1 svc=0 enum=0
+OK     201 third_party/jetski/cortex_pb/options.proto pkg=exa.cortex_pb msgs=0 svc=0 enum=0
+OK     210 third_party/jetski/dev_pb/dev.proto pkg=exa.dev_pb msgs=2 svc=1 enum=0
+OK     232 third_party/oneharness/internal/tasks/command_signal.proto pkg=oneharness.internal.tasks.internal msgs=5 svc=0 enum=0
+OK     238 google/type/date.proto pkg=google.type msgs=1 svc=0 enum=0
+OK     239 google/protobuf/any.proto pkg=google.protobuf msgs=1 svc=0 enum=0
+OK     243 google/type/latlng.proto pkg=google.type msgs=1 svc=0 enum=0
+OK     250 google/protobuf/source_context.proto pkg=google.protobuf msgs=1 svc=0 enum=0
+OK     251 net/proto2/go/annotation/go_annotation.proto pkg=go_annotation msgs=0 svc=0 enum=0
+OK     251 devtools/cider/proto/annotations.proto pkg=cider.annotations msgs=0 svc=0 enum=0
+OK     254 google/protobuf/duration.proto pkg=google.protobuf msgs=1 svc=0 enum=0
+OK     258 google/protobuf/timestamp.proto pkg=google.protobuf msgs=1 svc=0 enum=0
+OK     258 privacy/context/external/proto/external_prequest_context.proto pkg=privacy.context.external msgs=1 svc=0 enum=0
+OK     261 google/api/api_rules.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     264 google/type/expr.proto pkg=google.type msgs=1 svc=0 enum=0
+OK     265 java/com/google/protobuf/contrib/j2cl/options/js_enum.proto pkg=protobuf.contrib.j2cl.options msgs=0 svc=0 enum=0
+OK     268 google/api/stack_type.proto pkg=google.api msgs=0 svc=0 enum=1
+OK     271 google/rpc/context/abuse_context.proto pkg=google.rpc.context msgs=1 svc=0 enum=0
+OK     274 google/api/type_override.proto pkg=google.api msgs=0 svc=0 enum=0
+OK     276 java/com/google/apps/jspb/jspb_disable_randomization.proto pkg=jspb msgs=0 svc=0 enum=0
+OK     288 google/protobuf/field_mask.proto pkg=google.protobuf msgs=1 svc=0 enum=0
+OK     288 logs/proto/cloud_iam/agent_metadata.proto pkg=logs.proto.cloud_iam msgs=1 svc=0 enum=0
+OK     291 google/api/annotations.proto pkg=google.api msgs=0 svc=0 enum=0
+OK     299 net/base/qos.proto pkg=net_base.qos msgs=1 svc=0 enum=1
+OK     304 google/rpc/status.proto pkg=google.rpc msgs=1 svc=0 enum=0
+OK     307 google/type/calendar_period.proto pkg=google.type msgs=0 svc=0 enum=1
+OK     308 google/api/experimental/provisioning.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     313 google/rpc/context/field_mask_context.proto pkg=google.rpc.context msgs=1 svc=0 enum=0
+OK     320 google/rpc/context/visibility_context.proto pkg=google.rpc.context msgs=1 svc=0 enum=0
+OK     324 google/rpc/error_extension.proto pkg=google.rpc msgs=0 svc=0 enum=0
+OK     335 google/api/source_info.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     338 devtools/cider/shared/proto/stats.proto pkg=editorservices.logging msgs=1 svc=0 enum=0
+OK     340 google/api/experimental/codegen.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     341 storage/datapol/annotations/proto/datapol_classification.proto pkg=datapol.classification msgs=1 svc=0 enum=0
+OK     353 google/api/rename.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     368 google/api/expr/explain.proto pkg=google.api.expr msgs=1 svc=0 enum=0
+OK     373 devtools/jetski/telemetry/extensions/error_trace_metadata.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK     374 storage/datapol/annotations/mapping/sensitivity_levels.proto pkg=datapol.mapping msgs=0 svc=0 enum=1
+OK     385 java/com/google/apps/jspb/jspb_generate_object_format.proto pkg=jspb msgs=0 svc=0 enum=0
+OK     388 wireless/android/telemetry/pitot/service/enum_extensions.proto pkg=android.telemetry.pitot msgs=0 svc=0 enum=0
+OK     392 google/api/inclusion.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     392 google/api/authz.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     394 google/api/indexed_resource.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     395 privacy/context/external/proto/external_privacy_context.proto pkg=privacy.context.external msgs=1 svc=0 enum=0
+OK     399 google/type/interval.proto pkg=google.type msgs=1 svc=0 enum=0
+OK     400 google/api/sharing.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     405 third_party/jetski_prod/actor/proto/custom_extensions.proto pkg=agency msgs=1 svc=0 enum=0
+OK     420 logs/proto/wireless/performance/mobile/interaction_context.proto pkg=logs.proto.wireless.performance.mobile msgs=1 svc=0 enum=0
+OK     424 google/api/product_mapping.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     431 google/api/expr/v1alpha1/explain.proto pkg=google.api.expr.v1alpha1 msgs=1 svc=0 enum=0
+OK     433 corp/access/uplink/config.proto pkg=uplink msgs=2 svc=0 enum=0
+OK     435 google/api/operation.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     447 google/rpc/code.proto pkg=google.rpc msgs=0 svc=0 enum=1
+OK     470 privacy/rollouts/proto/launchable.proto pkg=privacy.rollouts msgs=1 svc=0 enum=0
+OK     477 google/rpc/context/http_header_context.proto pkg=google.rpc.context msgs=1 svc=0 enum=0
+OK     479 google/api/census.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     486 third_party/dart/rpc_client/annotation.proto pkg=third_party.dart.rpc_client msgs=0 svc=0 enum=0
+OK     491 util/task/codes.proto pkg=util.error msgs=0 svc=0 enum=1
+OK     495 privacy/context/external/proto/external_sot_mappings.proto pkg=privacy.context.external msgs=1 svc=0 enum=0
+OK     499 google/corp/host/archboard/v1/whoami.proto pkg=google.corp.host.archboard.v1 msgs=2 svc=1 enum=0
+OK     500 storage/datapol/annotations/proto/retention_annotations.proto pkg=datapol msgs=1 svc=0 enum=1
+OK     503 google/rpc/context/condition_context.proto pkg=google.rpc.context msgs=3 svc=0 enum=0
+OK     507 google/rpc/context/origin_context.proto pkg=google.rpc.context msgs=1 svc=0 enum=0
+OK     525 google/protobuf/wrappers.proto pkg=google.protobuf msgs=9 svc=0 enum=0
+OK     531 google/rpc/context/project_context.proto pkg=google.rpc.context msgs=2 svc=0 enum=0
+OK     536 devtools/jetski/telemetry/extensions/battle_mode_metadata.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK     550 net/loadshedding/proto/request_qos.proto pkg=net.loadshedding msgs=1 svc=0 enum=0
+OK     564 google/api/error.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     568 third_party/jetski/jetbox_summaries_pb/jetbox_summaries.proto pkg=jetbox_summaries_pb msgs=1 svc=0 enum=0
+OK     570 frameworks/client/logging/proto/client_event_metadata.proto pkg=frameworks.client.logging.proto msgs=1 svc=0 enum=0
+OK     574 google/api/context.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     590 learning/genai/beyond/files/proto/file.proto pkg=beyond.files msgs=2 svc=0 enum=0
+OK     591 java/com/google/android/gmscore/proto/gmscore_device.proto pkg=com.google.android.gmscore.proto msgs=1 svc=0 enum=0
+OK     592 google/api/logging.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     595 privacy/data_governance/attributes/proto/processing_type.proto pkg=privacy.data_governance.attributes msgs=0 svc=0 enum=1
+OK     725 google/api/service_config_source.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     607 google/corp/host/archboard/v1/shared.proto pkg=google.corp.host.archboard.v1 msgs=2 svc=0 enum=0
+OK     616 tech/iam/proto/logging.proto pkg=tech.iam msgs=2 svc=0 enum=0
+OK     628 devtools/jetski/telemetry/extensions/observability_data.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK     645 google/api/filtering.proto pkg=google.api msgs=2 svc=0 enum=1
+OK     647 google/api/system_parameter.proto pkg=google.api msgs=3 svc=0 enum=0
+OK     667 google/ai/generativelanguage/v1main/input_intent_metadata.proto pkg=google.ai.generativelanguage.v1main msgs=2 svc=0 enum=0
+OK     669 google/api/field_info.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     671 google/api/field_behavior.proto pkg=google.api msgs=0 svc=0 enum=1
+OK     679 security/zatar/s2a/proto/s2a_context.proto pkg=s2a.proto msgs=1 svc=0 enum=0
+OK     684 google/api/build_data.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     716 devtools/jetski/telemetry/extensions/sandbox_proxy_summary.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK     718 storage/googlesql/public/proto/wire_format_annotation.proto pkg=googlesql msgs=1 svc=0 enum=1
+OK     732 wireless/android/play/playlog/proto/client_info/nearby.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK     735 google/api/expr/v1alpha1/eval.proto pkg=google.api.expr.v1alpha1 msgs=4 svc=0 enum=0
+OK     736 google/api/auditing.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     736 third_party/oneharness/internal/tasks/proto/schedule_task.proto pkg=oneharness.internal.tasks msgs=1 svc=0 enum=0
+OK     739 google/api/log.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     742 google/protobuf/struct.proto pkg=google.protobuf msgs=3 svc=0 enum=1
+OK     745 learning/genai/api/interactions/proto/execution_options.proto pkg=genai msgs=2 svc=0 enum=0
+OK     756 google/api/expr/eval.proto pkg=google.api.expr msgs=5 svc=0 enum=0
+OK     764 wireless/android/play/playlog/proto/client_info/sparklight.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK     772 privacy/pattributes/public/proto/rollout_config_attributes.proto pkg=pgraph.attributes msgs=2 svc=0 enum=0
+OK     773 google/api/aspect.proto pkg=google.api msgs=1 svc=0 enum=0
+OK     780 devtools/jetski/telemetry/extensions/input_completion.proto pkg=devtools.jetski.telemetry.extensions msgs=2 svc=0 enum=0
+OK     782 google/api/consumer.proto pkg=google.api msgs=2 svc=0 enum=0
+OK     784 devtools/jetski/telemetry/extensions/read_url_content.proto pkg=devtools.jetski.telemetry.proto msgs=1 svc=0 enum=0
+OK     790 security/zatar/s2a/proto/common.proto pkg=s2a.proto msgs=2 svc=0 enum=2
+OK     792 wireless/android/play/playlog/proto/client_info/kaios.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK     805 google/iam/v1/pam_binding_id.proto pkg=google.iam.v1 msgs=1 svc=0 enum=0
+OK     810 privacy/rollouts/proto/rollout_signal.proto pkg=privacy.rollouts msgs=3 svc=0 enum=0
+OK     825 wireless/android/play/playlog/proto/client_info/g1_desktop.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK     829 google/api/launch_stage.proto pkg=google.api msgs=0 svc=0 enum=1
+OK     860 google/rpc/context/check_context.proto pkg=google.rpc.context msgs=1 svc=0 enum=0
+OK     871 wireless/android/play/playlog/proto/client_info/play_ce.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK     878 wireless/android/play/playlog/proto/client_info/birdsong.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK     893 learning/gemini/agents/projects/memory/backend/storage.proto pkg=learning.gemini.memory msgs=2 svc=0 enum=1
+OK     899 devtools/jetski/telemetry/extensions/completions_metadata.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK     914 google/internal/cloud/code/v1internal/remote_context.proto pkg=google.internal.cloud.code.v1internal msgs=2 svc=0 enum=0
+OK     921 devtools/jetski/telemetry/extensions/trusted_cli_decision.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK     927 util/task/status.proto pkg=util msgs=1 svc=0 enum=0
+OK     949 gmscore/platform/proto/device_types.proto pkg=gms.platform msgs=0 svc=0 enum=2
+OK     965 google/gdm/evergreen/evergreen.proto pkg=evergreen.v2 msgs=5 svc=0 enum=0
+OK     966 devtools/jetski/telemetry/extensions/remote_agent_vm_event.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK     978 wireless/android/play/playlog/proto/client_info/pancetta.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK     980 privacy/data_governance/attributes/proto/experimental.proto pkg=privacy.data_governance.attributes msgs=1 svc=0 enum=0
+OK     988 learning/genai/api/interactions/proto/user_action_input.proto pkg=genai msgs=1 svc=0 enum=0
+OK     988 google/protobuf/api.proto pkg=google.protobuf msgs=3 svc=0 enum=0
+OK     990 wireless/android/play/playlog/proto/client_info/yeti.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK    1008 logs/proto/wireless/performance/mobile/process_stats.proto pkg=logs.proto.wireless.performance.mobile msgs=3 svc=0 enum=0
+OK    1016 learning/genai/api/interactions/proto/interaction_service.proto pkg=genai msgs=0 svc=1 enum=0
+OK    1020 google/cloud/aiplatform/v1beta1/task_router_channel_type.proto pkg=google.cloud.aiplatform.v1beta1 msgs=0 svc=0 enum=1
+OK    1036 google/api/analytics.proto pkg=google.api msgs=4 svc=0 enum=0
+OK    1048 google/api/label.proto pkg=google.api msgs=1 svc=0 enum=0
+OK    1050 logs/proto/wireless/performance/mobile/cpu_profiling.proto pkg=logs.proto.wireless.performance.mobile msgs=3 svc=0 enum=0
+OK    1051 google/api/expr/value.proto pkg=google.api.expr msgs=4 svc=0 enum=0
+OK    1054 google/api/billing.proto pkg=google.api msgs=2 svc=0 enum=0
+OK    1059 google/ai/generativelanguage/v1main/encrypted_message.proto pkg=google.ai.generativelanguage.v1main msgs=2 svc=0 enum=0
+OK    1066 google/api/media.proto pkg=google.api msgs=2 svc=0 enum=0
+OK    1069 learning/genai/tools/proto/artifact.proto pkg=genai.tools msgs=2 svc=0 enum=0
+OK    1086 google/api/visibility.proto pkg=google.api msgs=2 svc=0 enum=0
+OK    1125 learning/deepmind/goodall/proto/evergreen/gdm_labs_config.proto pkg=deepmind_goodall_proto_evergreen msgs=4 svc=0 enum=0
+OK    1150 google/api/expr/v1alpha1/value.proto pkg=google.api.expr.v1alpha1 msgs=4 svc=0 enum=0
+OK    1159 wireless/android/play/playlog/proto/client_info/desktop.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK    1160 frameworks/protobuf/protoui/protoui.proto pkg=frameworks.protobuf.protoui msgs=4 svc=0 enum=0
+OK    1180 google/ai/generativelanguage/v1main/file_output_config.proto pkg=google.ai.generativelanguage.v1main msgs=1 svc=0 enum=0
+OK    1187 java/com/google/apps/jspb/jspb.proto pkg=jspb msgs=0 svc=0 enum=1
+OK    1192 google/api/versioning.proto pkg=google.api msgs=2 svc=0 enum=0
+OK    1203 google/api/endpoint.proto pkg=google.api msgs=1 svc=0 enum=0
+OK    1227 learning/genai/skills/proto/skill.proto pkg=genai.skills msgs=2 svc=0 enum=0
+OK    1229 security/context/proto/policy/dataaccessscope_assertion.proto pkg=security.context msgs=1 svc=0 enum=0
+OK    1253 third_party/jetski/browser_pb/browser.proto pkg=exa.browser_pb msgs=2 svc=0 enum=3
+OK    1278 devtools/cog/proto/cog_workspace_state.proto pkg=devtools_cog msgs=3 svc=0 enum=0
+OK    1286 devtools/jetski/telemetry/extensions/feedback_metadata.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK    1293 google/api/monitored_resource.proto pkg=google.api msgs=3 svc=0 enum=0
+OK    1296 devtools/jetski/telemetry/extensions/cortex_trajectory.proto pkg=devtools.jetski.telemetry.extensions msgs=2 svc=0 enum=0
+OK    1322 google/api/backend.proto pkg=google.api msgs=2 svc=0 enum=0
+OK    1342 learning/genai/api/interactions/proto/safety_settings.proto pkg=genai msgs=1 svc=0 enum=1
+OK    1371 devtools/cider/lsp/extension.proto pkg=editorservices msgs=6 svc=0 enum=0
+OK    1406 google/api/monitoring.proto pkg=google.api msgs=1 svc=0 enum=0
+OK    1409 google/api/location.proto pkg=google.api msgs=1 svc=0 enum=0
+OK    1415 privacy/pattributes/public/proto/wipeout/wipeout_service.proto pkg=pattributes.wipeout msgs=1 svc=0 enum=0
+OK    1417 privacy/data_governance/attributes/proto/malout_access.proto pkg=privacy.data_governance.attributes msgs=1 svc=0 enum=0
+OK    1425 devrel/primes/protos/anonymization.proto pkg=devrel.primes.protos msgs=5 svc=0 enum=3
+OK    1454 logs/proto/wireless/performance/mobile/trace_context.proto pkg=logs.proto.wireless.performance.mobile msgs=2 svc=0 enum=0
+OK    1470 google/cloud/aiplatform/v1beta1/types.proto pkg=google.cloud.aiplatform.v1beta1 msgs=5 svc=0 enum=0
+OK    1474 learning/gemini/agents/projects/memory/backend/clients.proto pkg=learning.gemini.memory msgs=1 svc=0 enum=1
+OK    1523 google/api/experimental/experimental.proto pkg=google.api msgs=1 svc=0 enum=0
+OK    1528 google/api/control.proto pkg=google.api msgs=2 svc=0 enum=0
+OK    1553 logs/proto/wireless/performance/mobile/heap_profile_metric.proto pkg=logs.proto.wireless.performance.mobile msgs=1 svc=0 enum=0
+OK    1560 wireless/android/play/playlog/proto/client_info/battlestar.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK    1588 devtools/jetski/telemetry/extensions/stained_creds_command.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK    1606 security/context/proto/policy/dataaccessscope_condition.proto pkg=security.context msgs=1 svc=0 enum=0
+OK    1613 devtools/ai/flow/autocomplete/logging.proto pkg=devtools.ai.autocomplete msgs=2 svc=0 enum=2
+OK    1631 apiserving/proto/media.proto pkg=apiserving msgs=2 svc=0 enum=0
+OK    1693 google/api/http.proto pkg=google.api msgs=4 svc=0 enum=0
+OK    1702 google/cloud/aiplatform/master/types.proto pkg=google.cloud.aiplatform.master msgs=7 svc=0 enum=0
+OK    1712 devtools/jetski/telemetry/extensions/remote_control_event.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK    1739 privacy/data_governance/attributes/proto/third_party.proto pkg=privacy.data_governance.attributes msgs=1 svc=0 enum=0
+OK    1955 privacy/data_governance/attributes/proto/geo_location.proto pkg=privacy.data_governance.attributes.classification msgs=1 svc=0 enum=0
+OK    1899 google/protobuf/type.proto pkg=google.protobuf msgs=5 svc=0 enum=1
+OK    1944 devtools/jetski/telemetry/extensions/latency_profile.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK    1992 google/api/discovery.proto pkg=google.api msgs=2 svc=0 enum=0
+OK    2005 privacy/data_governance/attributes/proto/consumer_trust.proto pkg=privacy.data_governance.attributes msgs=1 svc=0 enum=0
+OK    2012 google/rpc/error_details.proto pkg=google.rpc msgs=10 svc=0 enum=0
+OK    2064 google/gca/aicode/v1main/quota_status.proto pkg=google.gca.aicode.v1main msgs=3 svc=0 enum=0
+OK    2114 google/longrunning/operations.proto pkg=google.longrunning msgs=8 svc=1 enum=0
+OK    2139 google/api/actionable_errors.proto pkg=google.api msgs=5 svc=0 enum=0
+OK    2140 google/api/usage.proto pkg=google.api msgs=5 svc=0 enum=0
+OK    2173 third_party/jetski/product_api_pb/v1/conversation_service.proto pkg=jetski.product.v1 msgs=8 svc=1 enum=0
+OK    2264 google/api/resource.proto pkg=google.api msgs=4 svc=0 enum=0
+OK    2265 google/gdm/evergreen/chunk.proto pkg=evergreen.v2 msgs=5 svc=0 enum=0
+OK    2272 logs/proto/wireless/performance/mobile/native_crash_info.proto pkg=logs.proto.wireless.performance.mobile msgs=1 svc=0 enum=0
+OK    2353 google/iam/v1/policy.proto pkg=google.iam.v1 msgs=7 svc=0 enum=0
+OK    2369 google/ai/generativelanguage/v1main/partner_debug_metadata.proto pkg=google.ai.generativelanguage.v1main msgs=3 svc=0 enum=0
+OK    2372 security/context/proto/policy/rpc_security_policy_admin.proto pkg=security.context msgs=3 svc=0 enum=0
+OK    2423 third_party/oneharness/internal/tasks/proto/task_actor.proto pkg=oneharness.internal.tasks msgs=8 svc=0 enum=0
+OK    2442 learning/deepmind/evergreen/model_access/proto/content.proto pkg=deepmind.evergreen.v1 msgs=5 svc=0 enum=0
+OK    2453 wireless/android/play/playlog/proto/client_info/windows.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK    2468 learning/deepmind/evergreen/model_access/proto/system_info.proto pkg=deepmind.evergreen.v1 msgs=5 svc=0 enum=1
+OK    2573 third_party/prometheus_model/metrics.proto pkg=io.prometheus.client msgs=12 svc=0 enum=1
+OK    2626 storage/datapol/annotations/proto/workspace_annotations.proto pkg=apps_annotations msgs=2 svc=0 enum=2
+OK    2660 google/cloud/aiplatform/master/openapi.proto pkg=google.cloud.aiplatform.master msgs=1 svc=0 enum=1
+OK    2702 third_party/gemini_coder/proto/service.proto pkg=gemini_coder msgs=22 svc=0 enum=0
+OK    2800 dataresidency/mapping/workspace/workspace_locations_enum.proto pkg=data_residency.mapping.workspace msgs=0 svc=0 enum=1
+OK    2838 privacy/rollouts/proto/rollout_config.proto pkg=ptoken.policy_rollouts msgs=7 svc=0 enum=0
+OK    2845 learning/genai/api/interactions/proto/interaction_batch.proto pkg=genai msgs=4 svc=0 enum=0
+OK    2879 google/api/expr/checked.proto pkg=google.api.expr msgs=4 svc=0 enum=0
+OK    2920 google/api/documentation.proto pkg=google.api msgs=10 svc=0 enum=1
+OK    2922 security/zatar/s2a/proto/s2a.proto pkg=s2a.proto msgs=10 svc=1 enum=0
+OK    2933 learning/genai/api/interactions/proto/security_annotations.proto pkg=genai msgs=5 svc=0 enum=0
+OK    2956 learning/gemini/agents/projects/memory/deployment/config.proto pkg=jetski_memory msgs=5 svc=0 enum=1
+OK    3094 google/rpc/context/attribute_context.proto pkg=google.rpc.context msgs=1 svc=0 enum=0
+OK    3102 third_party/jetski/cascade_plugins_pb/cascade_plugins.proto pkg=exa.cascade_plugins_pb msgs=13 svc=1 enum=0
+OK    3102 assistant/api/core_types/surface.proto pkg=assistant.api.core_types msgs=1 svc=0 enum=0
+OK    3108 google/iam/v1/rule.proto pkg=google.iam.v1 msgs=5 svc=0 enum=0
+OK    3136 logs/proto/wireless/performance/mobile/memory_metric.proto pkg=logs.proto.wireless.performance.mobile msgs=4 svc=0 enum=0
+OK    3145 google/api/expr/v1alpha1/checked.proto pkg=google.api.expr.v1alpha1 msgs=4 svc=0 enum=0
+OK    3211 google/api/metric.proto pkg=google.api msgs=3 svc=0 enum=0
+OK    3251 google/api/expr/syntax.proto pkg=google.api.expr msgs=4 svc=0 enum=0
+OK    3253 wireless/android/play/playlog/proto/client_info/android.proto pkg=wireless_android_play_playlog msgs=1 svc=0 enum=0
+OK    3326 identity/ubermint/proto/universe.proto pkg=ubermint msgs=1 svc=0 enum=1
+OK    3382 google/api/policy.proto pkg=google.api msgs=5 svc=0 enum=0
+OK    3408 third_party/jetski/config_pb/config.proto pkg=exa.config_pb msgs=9 svc=0 enum=1
+OK    3410 google/corp/host/archboard/v1/exchange.proto pkg=google.corp.host.archboard.v1 msgs=11 svc=1 enum=0
+OK    3417 google/api/legacy.proto pkg=google.api msgs=5 svc=0 enum=0
+OK    3444 google/api/iam.proto pkg=google.api msgs=5 svc=0 enum=0
+OK    3562 devtools/jetski/telemetry/extensions/remote_agent_event.proto pkg=devtools.jetski.telemetry.extensions msgs=1 svc=0 enum=0
+OK    3646 google/api/expr/v1alpha1/syntax.proto pkg=google.api.expr.v1alpha1 msgs=5 svc=0 enum=0
+OK    3738 google/api/tex.proto pkg=google.api msgs=12 svc=0 enum=2
+OK    3751 google/api/slo.proto pkg=google.api msgs=7 svc=0 enum=0
+OK    3785 third_party/jetski/prompt_pb/prompt.proto pkg=exa.prompt_pb msgs=6 svc=0 enum=0
+OK    3921 third_party/jetski/vcs_pb/vcs.proto pkg=exa.vcs_pb msgs=7 svc=0 enum=1
+OK    3974 google/cloud/aiplatform/master/io.proto pkg=google.cloud.aiplatform.master msgs=16 svc=0 enum=0
+OK    3995 google/cloud/aiplatform/v1beta1/io.proto pkg=google.cloud.aiplatform.v1beta1 msgs=16 svc=0 enum=0
+OK    4010 google/cloud/speech/v1p1beta1/resource.proto pkg=google.cloud.speech.v1p1beta1 msgs=4 svc=0 enum=0
+OK    4061 google/cloud/aiplatform/v1beta1/auth.proto pkg=google.cloud.aiplatform.v1beta1 msgs=1 svc=0 enum=3
+OK    4166 google/cloud/aiplatform/master/auth.proto pkg=google.cloud.aiplatform.master msgs=1 svc=0 enum=3
+OK    4167 learning/gemini/agents/projects/memory/fuse/proto/config.proto pkg=jetski_memory msgs=10 svc=0 enum=0
+OK    4185 devtools/search/lang/lang.proto pkg=devtools.search msgs=0 svc=0 enum=1
+OK    4219 third_party/jetski/project_pb/project.proto pkg=exa.project_pb msgs=16 svc=0 enum=2
+OK    4250 google/api/monitoring_migration.proto pkg=google.api msgs=1 svc=0 enum=0
+OK    4264 gdata/rosy/proto/data.proto pkg=gdata msgs=11 svc=0 enum=0
+OK    4268 google/cloud/aiplatform/v1beta1/explanation_metadata.proto pkg=google.cloud.aiplatform.v1beta1 msgs=1 svc=0 enum=0
+OK    4470 blobstore2/public/request_class.proto pkg=blobstore2 msgs=0 svc=0 enum=1
+OK    4484 google/api/auth.proto pkg=google.api msgs=14 svc=0 enum=0
+OK    4509 learning/genai/api/genai_versioning.proto pkg=gaos.api msgs=8 svc=0 enum=0
+OK    4562 google/api/quota.proto pkg=google.api msgs=6 svc=0 enum=0
+OK    4778 learning/genai/api/interactions/proto/response_format.proto pkg=genai msgs=6 svc=0 enum=0
+OK    4960 learning/genai/api/interactions/proto/remote_environment.proto pkg=genai msgs=4 svc=0 enum=0
+OK    5084 privacy/data_governance/attributes/proto/production_impact.proto pkg=privacy.data_governance.attributes msgs=1 svc=0 enum=0
+OK    5126 google/cloud/businessaicode/v1beta/telemetry_service.proto pkg=google.cloud.businessaicode.v1beta msgs=7 svc=1 enum=4
+OK     104 google/cloud/businessaicode/v1main/telemetry_service.proto pkg=google.cloud.businessaicode.v1main msgs=0 svc=0 enum=0
+OK    5127 logs/proto/wireless/performance/mobile/extension_metric.proto pkg=logs.proto.wireless.performance.mobile msgs=1 svc=0 enum=0
+OK    5432 learning/genai/api/interactions/proto/media_stream_steps.proto pkg=genai msgs=22 svc=0 enum=0
+OK    5461 logs/proto/wireless/performance/mobile/network_metric.proto pkg=logs.proto.wireless.performance.mobile msgs=7 svc=0 enum=5
+OK    5702 third_party/jetski/hooks_pb/hooks.proto pkg=exa.hooks_pb msgs=25 svc=0 enum=0
+OK    6075 assistant/api/core_types/device_type.proto pkg=assistant.api.core_types msgs=4 svc=0 enum=0
+OK    6092 google/ai/generativelanguage/v1main/tool_annotations.proto pkg=google.ai.generativelanguage.v1main msgs=6 svc=0 enum=0
+OK    6163 devtools/jetski/telemetry/telemetry.proto pkg=devtools.jetski.telemetry msgs=1 svc=0 enum=0
+OK    6269 google/api/service.proto pkg=google.api msgs=1 svc=0 enum=0
+OK    6752 third_party/jetski/remote_agent_proxy_pb/voice_trajectory.proto pkg=exa.remote_agent_proxy_pb msgs=11 svc=0 enum=8
+OK    6778 google/api/url_map.proto pkg=google.api msgs=12 svc=0 enum=0
+OK    6840 google/api/client.proto pkg=google.api msgs=16 svc=0 enum=3
+OK    6904 third_party/s2a_proto/s2a/proto/v2/s2a.proto pkg=s2a.proto.v2 msgs=13 svc=1 enum=1
+OK    7100 learning/genai/api/interactions/proto/external_events.proto pkg=genai msgs=5 svc=0 enum=0
+OK    7181 logs/proto/wireless/performance/mobile/battery_metric.proto pkg=logs.proto.wireless.performance.mobile msgs=12 svc=0 enum=0
+OK    7376 google/api/api_versioning.proto pkg=google.api msgs=28 svc=0 enum=5
+OK    7400 google/cloud/audit/audit_log.proto pkg=google.cloud.audit msgs=14 svc=0 enum=0
+OK    8551 google/internal/cloud/code/v1internal/prediction_service.proto pkg=google.internal.cloud.code.v1internal msgs=10 svc=1 enum=0
+OK    8656 google/cloud/businessaicode/v1main/prediction_service.proto pkg=google.cloud.businessaicode.v1main msgs=14 svc=1 enum=0
+OK    8789 google/cloud/businessaicode/v1beta/prediction_service.proto pkg=google.cloud.businessaicode.v1beta msgs=14 svc=1 enum=0
+OK     105 google/cloud/businessaicode/v1main/prediction_service.proto pkg=google.cloud.businessaicode.v1main msgs=0 svc=0 enum=0
+OK    9292 google/corp/host/archboard/v1/taxonomy.proto pkg=google.corp.host.archboard.v1 msgs=6 svc=1 enum=1
+OK   10392 devtools/cider/lsp/common.proto pkg=editorservices msgs=40 svc=0 enum=3
+OK   10598 third_party/gemini_coder/cider/proto/trajectory_steps.proto pkg=devtools.cider.agent.trajectory_steps msgs=15 svc=0 enum=0
+OK   11331 google/cloud/aiplatform/v1beta1/agent.proto pkg=google.cloud.aiplatform.v1beta1 msgs=17 svc=0 enum=2
+OK   12048 third_party/jetski/chat_pb/chat.proto pkg=exa.chat_pb msgs=37 svc=0 enum=3
+OK   12408 privacy/data_governance/attributes/proto/data_integrity.proto pkg=privacy.data_governance.attributes msgs=3 svc=0 enum=0
+OK   13010 google/api/httpbody.proto pkg=google.api msgs=1 svc=0 enum=0
+OK   13614 security/credentials/proto/principal.proto pkg=security.credentials msgs=31 svc=0 enum=0
+OK   13787 third_party/jetski/index_pb/index.proto pkg=exa.index_pb msgs=62 svc=2 enum=2
+OK   14456 google/ai/generativelanguage/v1main/verbalization_options.proto pkg=google.ai.generativelanguage.v1main msgs=3 svc=0 enum=0
+OK   16512 devtools/jetski/boq/api/proto/api.proto pkg=devtools_jetski_boq_api_proto msgs=39 svc=1 enum=1
+OK   17023 privacy/ptoken/public/core/ptoken_type.proto pkg=ptoken msgs=1 svc=0 enum=0
+OK   17321 google/cloud/businessaicode/v1beta/management_service.proto pkg=google.cloud.businessaicode.v1beta msgs=20 svc=1 enum=0
+OK     105 google/cloud/businessaicode/v1main/management_service.proto pkg=google.cloud.businessaicode.v1main msgs=0 svc=0 enum=0
+OK   17482 google/api/migration.proto pkg=google.api msgs=26 svc=0 enum=2
+OK   17665 net/proto2/proto/descriptor.proto pkg=proto2 msgs=23 svc=0 enum=2
+OK   18180 search/wga/proto/logged_enums.proto pkg=wga msgs=0 svc=0 enum=45
+OK   19045 google/cloud/aiplatform/v1beta1/task.proto pkg=google.cloud.aiplatform.v1beta1 msgs=31 svc=0 enum=1
+OK   20264 storage/datapol/annotations/proto/semantic_annotations.proto pkg=datapol msgs=6 svc=0 enum=2
+OK   20632 google/internal/cloud/code/v1internal/jetski_service.proto pkg=google.internal.cloud.code.v1internal msgs=62 svc=1 enum=8
+OK   20897 google/ai/generativelanguage/v1main/processing_options.proto pkg=google.ai.generativelanguage.v1main msgs=23 svc=0 enum=0
+OK   22425 privacy/data_governance/attributes/proto/annotations.proto pkg=privacy.data_governance.attributes msgs=1 svc=0 enum=0
+OK   24682 google/cloud/aiplatform/v1beta1/tool.proto pkg=google.cloud.aiplatform.v1beta1 msgs=32 svc=0 enum=1
+OK   25808 google/cloud/aiplatform/master/tool.proto pkg=google.cloud.aiplatform.master msgs=33 svc=0 enum=1
+OK   37613 google/cloud/aiplatform/master/content.proto pkg=google.cloud.aiplatform.master msgs=55 svc=0 enum=2
+OK   37990 privacy/data_governance/attributes/proto/classification.proto pkg=privacy.data_governance.attributes.classification msgs=1 svc=0 enum=6
+OK   39190 privacy/data_governance/attributes/proto/identifiers.proto pkg=privacy.data_governance.attributes.classification msgs=0 svc=0 enum=1
+OK   41228 third_party/jetski/seat_management_pb/seat_management.proto pkg=exa.seat_management_pb msgs=215 svc=1 enum=8
+OK  120106 google/ai/generativelanguage/v1main/generative_service.proto pkg=google.ai.generativelanguage.v1main msgs=148 svc=1 enum=10
+OK  233253 third_party/jetski/cortex_pb/cortex.proto pkg=exa.cortex_pb msgs=526 svc=0 enum=96
+OK  270989 third_party/jetski/language_server_pb/language_server.proto pkg=exa.language_server_pb msgs=1101 svc=1 enum=89
+OK     329 third_party/gloop/util/status/non_message_set_payload.proto pkg=util msgs=1 svc=0 enum=0
+OK     280 google/rpc/status.proto pkg=google.rpc msgs=1 svc=0 enum=0
+OK     223 google/protobuf/any.proto pkg=google.protobuf msgs=1 svc=0 enum=0
+OK     164 util/task/error_space_payload.proto pkg=util msgs=1 svc=0 enum=0
+OK     253 util/task/stack_trace.proto pkg=util msgs=2 svc=0 enum=0
+OK     857 util/task/status.proto pkg=util msgs=1 svc=0 enum=0
+OK     473 storage/datapol/annotations/proto/retention_annotations.proto pkg=datapol msgs=1 svc=0 enum=1
+OK   19509 storage/datapol/annotations/proto/semantic_annotations.proto pkg=datapol msgs=6 svc=0 enum=2
+OK     286 storage/datapol/annotations/proto/datapol_classification.proto pkg=datapol.classification msgs=1 svc=0 enum=0
+OK     833 third_party/protobuf/cpp_features.proto pkg=pb msgs=1 svc=0 enum=0
+OK     209 third_party/protobuf/cpp_file_options.proto pkg=pb.file msgs=1 svc=0 enum=0
+OK   14337 net/proto2/proto/descriptor.proto pkg=proto2 msgs=23 svc=0 enum=2
+OK     625 third_party/protobuf/internal_options.proto pkg=pb msgs=3 svc=0 enum=0
+
+validated 318 / candidate 318 attempts, unique 624
+
+--- jetski / language_server related ---
+186 third_party/jetski/product_api_pb/v1/conversation_group.proto msgs 1 svc []
+201 third_party/jetski/cortex_pb/options.proto msgs 0 svc []
+210 third_party/jetski/dev_pb/dev.proto msgs 2 svc ['DevService']
+373 devtools/jetski/telemetry/extensions/error_trace_metadata.proto msgs 1 svc []
+405 third_party/jetski_prod/actor/proto/custom_extensions.proto msgs 1 svc []
+536 devtools/jetski/telemetry/extensions/battle_mode_metadata.proto msgs 1 svc []
+568 third_party/jetski/jetbox_summaries_pb/jetbox_summaries.proto msgs 1 svc []
+628 devtools/jetski/telemetry/extensions/observability_data.proto msgs 1 svc []
+716 devtools/jetski/telemetry/extensions/sandbox_proxy_summary.proto msgs 1 svc []
+780 devtools/jetski/telemetry/extensions/input_completion.proto msgs 2 svc []
+784 devtools/jetski/telemetry/extensions/read_url_content.proto msgs 1 svc []
+899 devtools/jetski/telemetry/extensions/completions_metadata.proto msgs 1 svc []
+921 devtools/jetski/telemetry/extensions/trusted_cli_decision.proto msgs 1 svc []
+966 devtools/jetski/telemetry/extensions/remote_agent_vm_event.proto msgs 1 svc []
+1253 third_party/jetski/browser_pb/browser.proto msgs 2 svc []
+1286 devtools/jetski/telemetry/extensions/feedback_metadata.proto msgs 1 svc []
+1296 devtools/jetski/telemetry/extensions/cortex_trajectory.proto msgs 2 svc []
+1588 devtools/jetski/telemetry/extensions/stained_creds_command.proto msgs 1 svc []
+1712 devtools/jetski/telemetry/extensions/remote_control_event.proto msgs 1 svc []
+1944 devtools/jetski/telemetry/extensions/latency_profile.proto msgs 1 svc []
+2173 third_party/jetski/product_api_pb/v1/conversation_service.proto msgs 8 svc ['ConversationService']
+3102 third_party/jetski/cascade_plugins_pb/cascade_plugins.proto msgs 13 svc ['CascadePluginsService']
+3408 third_party/jetski/config_pb/config.proto msgs 9 svc []
+3562 devtools/jetski/telemetry/extensions/remote_agent_event.proto msgs 1 svc []
+3785 third_party/jetski/prompt_pb/prompt.proto msgs 6 svc []
+3921 third_party/jetski/vcs_pb/vcs.proto msgs 7 svc []
+4219 third_party/jetski/project_pb/project.proto msgs 16 svc []
+5702 third_party/jetski/hooks_pb/hooks.proto msgs 25 svc []
+6163 devtools/jetski/telemetry/telemetry.proto msgs 1 svc []
+6752 third_party/jetski/remote_agent_proxy_pb/voice_trajectory.proto msgs 11 svc []
+12048 third_party/jetski/chat_pb/chat.proto msgs 37 svc []
+13787 third_party/jetski/index_pb/index.proto msgs 62 svc ['IndexManagementService', 'IndexService']
+16512 devtools/jetski/boq/api/proto/api.proto msgs 39 svc ['ApiService']
+20632 google/internal/cloud/code/v1internal/jetski_service.proto msgs 62 svc ['JetskiService']
+41228 third_party/jetski/seat_management_pb/seat_management.proto msgs 215 svc ['SeatManagementService']
+233253 third_party/jetski/cortex_pb/cortex.proto msgs 526 svc []
+270989 third_party/jetski/language_server_pb/language_server.proto msgs 1101 svc ['LanguageServerService']

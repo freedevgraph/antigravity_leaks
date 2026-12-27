@@ -1,0 +1,126 @@
+name: "wireless/android/play/playlog/proto/client_info/desktop.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "DesktopClientInfo"
+  field {
+    name: "client_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "clientId"
+  }
+  field {
+    name: "logging_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "loggingId"
+  }
+  field {
+    name: "os"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "os"
+  }
+  field {
+    name: "os_major_version"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osMajorVersion"
+  }
+  field {
+    name: "os_full_version"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osFullVersion"
+  }
+  field {
+    name: "application_build"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "applicationBuild"
+  }
+  field {
+    name: "country"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "country"
+  }
+  field {
+    name: "application_build_cl"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "applicationBuildCl"
+  }
+  field {
+    name: "clearcut_version"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "clearcutVersion"
+  }
+  field {
+    name: "application_identifier"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "applicationIdentifier"
+  }
+  field {
+    name: "battlestar_windows_id"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "battlestarWindowsId"
+  }
+  field {
+    name: "pc_id"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "pcId"
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "DesktopProto"
+  java_multiple_files: true
+  cc_enable_arenas: true
+  objc_class_prefix: "CADP"
+}

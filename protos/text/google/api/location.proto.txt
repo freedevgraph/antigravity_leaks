@@ -1,0 +1,157 @@
+name: "google/api/location.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "SupportedLocation"
+  field {
+    name: "location_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "locationId"
+  }
+  field {
+    name: "regions"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "regions"
+  }
+  field {
+    name: "zones"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "zones"
+  }
+  field {
+    name: "geos"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "geos"
+  }
+  field {
+    name: "groups"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SupportedLocation.LocationGroup"
+    json_name: "groups"
+  }
+  field {
+    name: "location_policy_override"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SupportedLocation.LocationPolicy"
+    json_name: "locationPolicyOverride"
+  }
+  nested_type {
+    name: "LocationGroup"
+    field {
+      name: "group_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "groupId"
+    }
+    field {
+      name: "locations"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "locations"
+    }
+  }
+  nested_type {
+    name: "LocationProperties"
+    field {
+      name: "location_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "locationId"
+    }
+    field {
+      name: "display_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "displayName"
+    }
+    field {
+      name: "labels"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.SupportedLocation.LocationProperties.LabelsEntry"
+      json_name: "labels"
+    }
+    field {
+      name: "for_testing"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "forTesting"
+    }
+    nested_type {
+      name: "LabelsEntry"
+      field {
+        name: "key"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "key"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "value"
+      }
+      options {
+        map_entry: true
+      }
+    }
+  }
+  nested_type {
+    name: "LocationPolicy"
+    field {
+      name: "location_properties"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.SupportedLocation.LocationProperties"
+      json_name: "locationProperties"
+    }
+  }
+  options {
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "LocationProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

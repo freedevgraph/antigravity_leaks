@@ -1,0 +1,478 @@
+name: "google/cloud/aiplatform/v1beta1/explanation_metadata.proto"
+package: "google.cloud.aiplatform.v1beta1"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/protobuf/struct.proto"
+message_type {
+  name: "ExplanationMetadata"
+  field {
+    name: "inputs"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputsEntry"
+    options {
+    }
+    json_name: "inputs"
+  }
+  field {
+    name: "outputs"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.OutputsEntry"
+    options {
+    }
+    json_name: "outputs"
+  }
+  field {
+    name: "feature_attributions_schema_uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "featureAttributionsSchemaUri"
+  }
+  field {
+    name: "latent_space_source"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "latentSpaceSource"
+  }
+  nested_type {
+    name: "InputMetadata"
+    field {
+      name: "input_baselines"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Value"
+      options {
+      }
+      json_name: "inputBaselines"
+    }
+    field {
+      name: "input_tensor_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "inputTensorName"
+    }
+    field {
+      name: "encoding"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Encoding"
+      options {
+      }
+      json_name: "encoding"
+    }
+    field {
+      name: "modality"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "modality"
+    }
+    field {
+      name: "feature_value_domain"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.FeatureValueDomain"
+      options {
+      }
+      json_name: "featureValueDomain"
+    }
+    field {
+      name: "indices_tensor_name"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "indicesTensorName"
+    }
+    field {
+      name: "dense_shape_tensor_name"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "denseShapeTensorName"
+    }
+    field {
+      name: "index_feature_mapping"
+      number: 8
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "indexFeatureMapping"
+    }
+    field {
+      name: "encoded_tensor_name"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "encodedTensorName"
+    }
+    field {
+      name: "encoded_baselines"
+      number: 10
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Value"
+      options {
+      }
+      json_name: "encodedBaselines"
+    }
+    field {
+      name: "visualization"
+      number: 11
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization"
+      options {
+      }
+      json_name: "visualization"
+    }
+    field {
+      name: "group_name"
+      number: 12
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "groupName"
+    }
+    nested_type {
+      name: "FeatureValueDomain"
+      field {
+        name: "min_value"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_FLOAT
+        options {
+        }
+        json_name: "minValue"
+      }
+      field {
+        name: "max_value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_FLOAT
+        options {
+        }
+        json_name: "maxValue"
+      }
+      field {
+        name: "original_mean"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_FLOAT
+        options {
+        }
+        json_name: "originalMean"
+      }
+      field {
+        name: "original_stddev"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_FLOAT
+        options {
+        }
+        json_name: "originalStddev"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "Visualization"
+      field {
+        name: "type"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Type"
+        options {
+        }
+        json_name: "type"
+      }
+      field {
+        name: "polarity"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Polarity"
+        options {
+        }
+        json_name: "polarity"
+      }
+      field {
+        name: "color_map"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.ColorMap"
+        options {
+        }
+        json_name: "colorMap"
+      }
+      field {
+        name: "clip_percent_upperbound"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_FLOAT
+        options {
+        }
+        json_name: "clipPercentUpperbound"
+      }
+      field {
+        name: "clip_percent_lowerbound"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_FLOAT
+        options {
+        }
+        json_name: "clipPercentLowerbound"
+      }
+      field {
+        name: "overlay_type"
+        number: 6
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.OverlayType"
+        options {
+        }
+        json_name: "overlayType"
+      }
+      enum_type {
+        name: "Type"
+        value {
+          name: "TYPE_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "PIXELS"
+          number: 1
+        }
+        value {
+          name: "OUTLINES"
+          number: 2
+        }
+      }
+      enum_type {
+        name: "Polarity"
+        value {
+          name: "POLARITY_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "POSITIVE"
+          number: 1
+        }
+        value {
+          name: "NEGATIVE"
+          number: 2
+        }
+        value {
+          name: "BOTH"
+          number: 3
+        }
+      }
+      enum_type {
+        name: "ColorMap"
+        value {
+          name: "COLOR_MAP_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "PINK_GREEN"
+          number: 1
+        }
+        value {
+          name: "VIRIDIS"
+          number: 2
+        }
+        value {
+          name: "RED"
+          number: 3
+        }
+        value {
+          name: "GREEN"
+          number: 4
+        }
+        value {
+          name: "RED_GREEN"
+          number: 6
+        }
+        value {
+          name: "PINK_WHITE_GREEN"
+          number: 5
+        }
+      }
+      enum_type {
+        name: "OverlayType"
+        value {
+          name: "OVERLAY_TYPE_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "NONE"
+          number: 1
+        }
+        value {
+          name: "ORIGINAL"
+          number: 2
+        }
+        value {
+          name: "GRAYSCALE"
+          number: 3
+        }
+        value {
+          name: "MASK_BLACK"
+          number: 4
+        }
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "Encoding"
+      value {
+        name: "ENCODING_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "IDENTITY"
+        number: 1
+      }
+      value {
+        name: "BAG_OF_FEATURES"
+        number: 2
+      }
+      value {
+        name: "BAG_OF_FEATURES_SPARSE"
+        number: 3
+      }
+      value {
+        name: "INDICATOR"
+        number: 4
+      }
+      value {
+        name: "COMBINED_EMBEDDING"
+        number: 5
+      }
+      value {
+        name: "CONCAT_EMBEDDING"
+        number: 6
+      }
+      options {
+      }
+    }
+  }
+  nested_type {
+    name: "OutputMetadata"
+    field {
+      name: "index_display_name_mapping"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Value"
+      options {
+      }
+      oneof_index: 0
+      json_name: "indexDisplayNameMapping"
+    }
+    field {
+      name: "display_name_mapping_key"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "displayNameMappingKey"
+    }
+    field {
+      name: "output_tensor_name"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "outputTensorName"
+    }
+    oneof_decl {
+      name: "display_name_mapping"
+    }
+  }
+  nested_type {
+    name: "EmbeddingMetadata"
+  }
+  nested_type {
+    name: "InputsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "OutputsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.ExplanationMetadata.OutputMetadata"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.v1beta1"
+  java_outer_classname: "ExplanationMetadataProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.V1Beta1"
+  php_namespace: "Google\\Cloud\\AIPlatform\\V1beta1"
+  ruby_package: "Google::Cloud::AIPlatform::V1beta1"
+}
+syntax: "proto3"

@@ -1,0 +1,50 @@
+name: "net/loadshedding/proto/request_qos.proto"
+package: "net.loadshedding"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "RequestQoS"
+  field {
+    name: "criticality"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".net.loadshedding.RequestQoS.Criticality"
+    default_value: "CRITICAL"
+    json_name: "criticality"
+  }
+  enum_type {
+    name: "Criticality"
+    value {
+      name: "CRITICAL_PLUS"
+      number: 3
+    }
+    value {
+      name: "CRITICAL"
+      number: 2
+    }
+    value {
+      name: "SHEDDABLE_PLUS"
+      number: 1
+    }
+    value {
+      name: "SHEDDABLE"
+      number: 0
+    }
+  }
+}
+extension {
+  name: "mapped_criticality"
+  extendee: ".proto2.EnumValueOptions"
+  number: 102556457
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".net.loadshedding.RequestQoS.Criticality"
+  default_value: "CRITICAL"
+  json_name: "mappedCriticality"
+}
+options {
+  java_package: "com.google.net.loadshedding.proto1api"
+  java_outer_classname: "QoS"
+  objc_class_prefix: "LOADS"
+}

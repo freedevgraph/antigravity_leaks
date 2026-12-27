@@ -1,0 +1,141 @@
+name: "google/api/experimental/experimental.proto"
+package: "google.api"
+dependency: "google/api/experimental/advanced_service_config.proto"
+dependency: "google/api/experimental/authorization_config.proto"
+dependency: "google/api/experimental/codegen.proto"
+dependency: "google/api/experimental/mediation_config.proto"
+dependency: "google/api/experimental/provisioning.proto"
+dependency: "google/api/experimental/service_control_config.proto"
+dependency: "google/api/experimental/service_management_config.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Experimental"
+  field {
+    name: "codegen"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Codegen"
+    options {
+    }
+    json_name: "codegen"
+  }
+  field {
+    name: "advanced"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AdvancedServiceConfig"
+    options {
+    }
+    json_name: "advanced"
+  }
+  field {
+    name: "service_control"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ServiceControlConfig"
+    options {
+    }
+    json_name: "serviceControl"
+  }
+  field {
+    name: "service_management"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ServiceManagementConfig"
+    options {
+    }
+    json_name: "serviceManagement"
+  }
+  field {
+    name: "authorization"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AuthorizationConfig"
+    json_name: "authorization"
+  }
+  field {
+    name: "provisioning"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Provisioning"
+    options {
+    }
+    json_name: "provisioning"
+  }
+  field {
+    name: "mediation"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MediationConfig"
+    options {
+    }
+    json_name: "mediation"
+  }
+  field {
+    name: "cargo_container_prefixes"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cargoContainerPrefixes"
+  }
+  field {
+    name: "api_root_directories"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "apiRootDirectories"
+  }
+  field {
+    name: "boq_local_env"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "boqLocalEnv"
+  }
+  field {
+    name: "boq_testrealm_env"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "boqTestrealmEnv"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 11
+    end: 12
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ExperimentalProto"
+  java_multiple_files: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

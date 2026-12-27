@@ -1,0 +1,18 @@
+
+google/api/billing.proto
+google.apigoogle/api/inclusion.protogoogle/api/metric.protogoogle/api/policy.protogoogle/api/visibility.proto"Ú
+Billing:
+metrics (	B úÒä“GOOGLE_INTERNAL,PANTHEONRmetricsU
+rules (2.google.api.BillingStatusRuleB úÒä“GOOGLE_INTERNAL,PANTHEONRrulesR
+billing_service_name (	B úÒä“GOOGLE_INTERNAL,PANTHEONRbillingServiceNamey
+area_under_curve_params (2 .google.api.AreaUnderCurveParamsB úÒä“GOOGLE_INTERNAL,PANTHEONRareaUnderCurveParamsf
+consumer_destinations (2&.google.api.Billing.BillingDestinationB	ÂöŒÜ€RconsumerDestinationss
+BillingDestination8
+monitored_resource (	B	ÂöŒÜ€RmonitoredResource#
+metrics (	B	ÂöŒÜ€RmetricsJJJ"‰
+BillingStatusRule
+selector (	Rselector)
+allowed_statuses (	RallowedStatuses-
+flags (	BúÒä“GOOGLE_INTERNALRflagsB™ŠÕÛÒ%
+#proto_file:google/api/service.proto
+com.google.apiBBillingProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

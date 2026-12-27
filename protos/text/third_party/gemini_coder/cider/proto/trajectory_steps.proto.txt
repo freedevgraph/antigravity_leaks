@@ -1,0 +1,1558 @@
+name: "third_party/gemini_coder/cider/proto/trajectory_steps.proto"
+package: "devtools.cider.agent.trajectory_steps"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/golang/protobuf/v2/src/google/protobuf/go_features.proto"
+message_type {
+  name: "DummyStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.DummyStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.DummyStep.Reply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "a"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "a"
+    }
+    field {
+      name: "b"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "b"
+    }
+  }
+  nested_type {
+    name: "Reply"
+    field {
+      name: "a_plus_b"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "aPlusB"
+    }
+    field {
+      name: "image_data"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.DummyStep.Reply.Image"
+      json_name: "imageData"
+    }
+    nested_type {
+      name: "Image"
+      field {
+        name: "mime_type"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "mimeType"
+      }
+      field {
+        name: "data"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_BYTES
+        options {
+        }
+        json_name: "data"
+      }
+    }
+  }
+}
+message_type {
+  name: "BuildCleanerStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.BuildCleanerStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.BuildCleanerStep.Reply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "workspace_paths"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "workspacePaths"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Issue"
+    field {
+      name: "blaze_package"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "blazePackage"
+    }
+    field {
+      name: "action"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "action"
+    }
+    field {
+      name: "action_label"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "actionLabel"
+    }
+    field {
+      name: "status"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "status"
+    }
+    field {
+      name: "status_detail"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "statusDetail"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Reply"
+    field {
+      name: "updated_build_files"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "updatedBuildFiles"
+    }
+    field {
+      name: "issues"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.BuildCleanerStep.Issue"
+      json_name: "issues"
+    }
+    options {
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_name: "tool_status"
+}
+message_type {
+  name: "BuildFailure"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "target"
+  }
+  field {
+    name: "stderr"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "stderr"
+  }
+  options {
+  }
+}
+message_type {
+  name: "BuildReply"
+  field {
+    name: "invocation_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "invocationId"
+  }
+  field {
+    name: "succeeded"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "succeeded"
+  }
+  field {
+    name: "error_message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "errorMessage"
+  }
+  field {
+    name: "failure_details"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.BuildFailure"
+    json_name: "failureDetails"
+  }
+  options {
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "BuildTargetsStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.BuildTargetsStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.BuildReply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "targets"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "targets"
+    }
+    field {
+      name: "arguments"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "arguments"
+    }
+    field {
+      name: "wait_ms_before_async"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      options {
+      }
+      json_name: "waitMsBeforeAsync"
+    }
+    options {
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "TestReply"
+  field {
+    name: "invocation_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "invocationId"
+  }
+  field {
+    name: "succeeded"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "succeeded"
+  }
+  field {
+    name: "error_message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "errorMessage"
+  }
+  field {
+    name: "build_failure_details"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.BuildFailure"
+    json_name: "buildFailureDetails"
+  }
+  field {
+    name: "test_failure_details"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.TestFailure"
+    json_name: "testFailureDetails"
+  }
+  field {
+    name: "raw_lcov"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rawLcov"
+  }
+  options {
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+}
+message_type {
+  name: "TestFailure"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "target"
+  }
+  field {
+    name: "test_case"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "testCase"
+  }
+  field {
+    name: "failure_message"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "failureMessage"
+  }
+  options {
+  }
+}
+message_type {
+  name: "TestTargetsStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.TestTargetsStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.TestReply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "targets"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "targets"
+    }
+    field {
+      name: "arguments"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "arguments"
+    }
+    field {
+      name: "coverage_files"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "coverageFiles"
+    }
+    field {
+      name: "wait_ms_before_async"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      options {
+      }
+      json_name: "waitMsBeforeAsync"
+    }
+    options {
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "MomaStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.MomaStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.MomaStep.Reply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "query"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "query"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Result"
+    field {
+      name: "uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "uri"
+    }
+    field {
+      name: "title"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "title"
+    }
+    field {
+      name: "content"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "content"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Reply"
+    field {
+      name: "search_results"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.MomaStep.Result"
+      json_name: "searchResults"
+    }
+    options {
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_name: "tool_status"
+}
+message_type {
+  name: "LookupResult"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uri"
+  }
+  field {
+    name: "content"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "content"
+  }
+  field {
+    name: "binary_content"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "binaryContent"
+  }
+  field {
+    name: "error"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "error"
+  }
+  field {
+    name: "title"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "mime_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+}
+message_type {
+  name: "RetrieveContentStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.RetrieveContentStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.RetrieveContentStep.Reply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "uri"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "uri"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Reply"
+    field {
+      name: "results"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.LookupResult"
+      json_name: "results"
+    }
+    options {
+    }
+  }
+}
+message_type {
+  name: "CritiqueStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.CritiqueStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.CritiqueStep.Reply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "changelist"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "changelist"
+    }
+    field {
+      name: "include_code_changes"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "includeCodeChanges"
+    }
+    field {
+      name: "include_reviewer_comments"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "includeReviewerComments"
+    }
+    field {
+      name: "paths"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "paths"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Reply"
+    field {
+      name: "changelist_content"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "changelistContent"
+    }
+    field {
+      name: "comments"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.CritiqueStep.Comment"
+      json_name: "comments"
+    }
+    field {
+      name: "modified_paths"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "modifiedPaths"
+    }
+  }
+  nested_type {
+    name: "Comment"
+    field {
+      name: "depot_path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "depotPath"
+    }
+    field {
+      name: "type"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "type"
+    }
+    field {
+      name: "author"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "author"
+    }
+    field {
+      name: "content"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "content"
+    }
+    field {
+      name: "resolved"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "resolved"
+    }
+    field {
+      name: "approval"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.CritiqueStep.Approval"
+      json_name: "approval"
+    }
+    field {
+      name: "replies"
+      number: 7
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.CritiqueStep.CommentReply"
+      json_name: "replies"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Approval"
+    field {
+      name: "type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "type"
+    }
+    field {
+      name: "display_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "displayName"
+    }
+    field {
+      name: "approved"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "approved"
+    }
+  }
+  nested_type {
+    name: "CommentReply"
+    field {
+      name: "author"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "author"
+    }
+    field {
+      name: "content"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "content"
+    }
+    field {
+      name: "action"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "action"
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_name: "tool_status"
+}
+message_type {
+  name: "FindingsStep"
+  field {
+    name: "tool_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolName"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.FindingsStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "reply"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.FindingsStep.Reply"
+    json_name: "reply"
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "changelist"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "changelist"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Finding"
+    field {
+      name: "category"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "category"
+    }
+    field {
+      name: "subcategory"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "subcategory"
+    }
+    field {
+      name: "description"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "description"
+    }
+    field {
+      name: "actionable"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "actionable"
+    }
+    field {
+      name: "location"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.FindingsStep.Finding.Location"
+      json_name: "location"
+    }
+    nested_type {
+      name: "Location"
+      field {
+        name: "depot_path"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "depotPath"
+      }
+      field {
+        name: "line_number_start"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_INT32
+        options {
+        }
+        json_name: "lineNumberStart"
+      }
+      field {
+        name: "line_number_end"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_INT32
+        options {
+        }
+        json_name: "lineNumberEnd"
+      }
+      options {
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Reply"
+    field {
+      name: "findings"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.FindingsStep.Finding"
+      json_name: "findings"
+    }
+    options {
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_name: "tool_status"
+}
+message_type {
+  name: "ProposeAICommentsStep"
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.ProposeAICommentsStep.Args"
+    json_name: "args"
+  }
+  nested_type {
+    name: "AIComment"
+    field {
+      name: "file_path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "filePath"
+    }
+    field {
+      name: "side"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools.cider.agent.trajectory_steps.ProposeAICommentsStep.AIComment.Side"
+      options {
+      }
+      json_name: "side"
+    }
+    field {
+      name: "line_number"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "lineNumber"
+    }
+    field {
+      name: "comment"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "comment"
+    }
+    enum_type {
+      name: "Side"
+      value {
+        name: "SIDE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "SIDE_LEFT"
+        number: 1
+      }
+      value {
+        name: "SIDE_RIGHT"
+        number: 2
+      }
+    }
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "comments"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.ProposeAICommentsStep.AIComment"
+      json_name: "comments"
+    }
+  }
+}
+message_type {
+  name: "StartCodeReviewStep"
+  field {
+    name: "args"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.Args"
+    json_name: "args"
+  }
+  field {
+    name: "change_data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.ChangeData"
+    json_name: "changeData"
+  }
+  field {
+    name: "context_data"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.ContextData"
+    json_name: "contextData"
+  }
+  field {
+    name: "continue_review"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "continueReview"
+  }
+  nested_type {
+    name: "FileVersion"
+    field {
+      name: "critique_snapshot"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.CritiqueSnapshot"
+      oneof_index: 0
+      json_name: "critiqueSnapshot"
+    }
+    field {
+      name: "piper_cl_number"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      oneof_index: 0
+      json_name: "piperClNumber"
+    }
+    field {
+      name: "piper_file_revision"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      oneof_index: 0
+      json_name: "piperFileRevision"
+    }
+    oneof_decl {
+      name: "version"
+    }
+  }
+  nested_type {
+    name: "CritiqueSnapshot"
+    field {
+      name: "ocl_number"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "oclNumber"
+    }
+    field {
+      name: "snapshot_number"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "snapshotNumber"
+    }
+  }
+  nested_type {
+    name: "Args"
+    field {
+      name: "critique_snapshot"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.CritiqueSnapshot"
+      oneof_index: 0
+      json_name: "critiqueSnapshot"
+    }
+    field {
+      name: "user_prompt"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "userPrompt"
+    }
+    field {
+      name: "external_contexts"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.Args.ExternalContext"
+      json_name: "externalContexts"
+    }
+    field {
+      name: "file_paths"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "filePaths"
+    }
+    nested_type {
+      name: "ExternalContext"
+      field {
+        name: "g3doc_path"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "g3docPath"
+      }
+      oneof_decl {
+        name: "context_data"
+      }
+    }
+    oneof_decl {
+      name: "review_target"
+    }
+  }
+  nested_type {
+    name: "G3DocData"
+    field {
+      name: "g3doc_path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "g3docPath"
+    }
+    field {
+      name: "content"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "content"
+    }
+    field {
+      name: "file_version"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.FileVersion"
+      json_name: "fileVersion"
+    }
+  }
+  nested_type {
+    name: "FileContentData"
+    field {
+      name: "file_path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "filePath"
+    }
+    field {
+      name: "content"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "content"
+    }
+    field {
+      name: "file_version"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.FileVersion"
+      json_name: "fileVersion"
+    }
+  }
+  nested_type {
+    name: "ContextData"
+    field {
+      name: "g3doc"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.G3DocData"
+      oneof_index: 0
+      json_name: "g3doc"
+    }
+    field {
+      name: "file"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.FileContentData"
+      oneof_index: 0
+      json_name: "file"
+    }
+    oneof_decl {
+      name: "context_data"
+    }
+  }
+  nested_type {
+    name: "ChangedFileData"
+    field {
+      name: "operation"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.ChangedFileData.FileOperation"
+      options {
+      }
+      json_name: "operation"
+    }
+    field {
+      name: "old_file_path"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "oldFilePath"
+    }
+    field {
+      name: "new_file_path"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "newFilePath"
+    }
+    field {
+      name: "file_diff"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "fileDiff"
+    }
+    enum_type {
+      name: "FileOperation"
+      value {
+        name: "FILE_OPERATION_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "FILE_OPERATION_ADD"
+        number: 1
+      }
+      value {
+        name: "FILE_OPERATION_DELETE"
+        number: 2
+      }
+      value {
+        name: "FILE_OPERATION_MODIFY"
+        number: 3
+      }
+      value {
+        name: "FILE_OPERATION_RENAME"
+        number: 4
+      }
+      value {
+        name: "FILE_OPERATION_BRANCH"
+        number: 5
+      }
+    }
+  }
+  nested_type {
+    name: "BugData"
+    field {
+      name: "bug_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "bugId"
+    }
+    field {
+      name: "title"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "title"
+    }
+    field {
+      name: "description"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "description"
+    }
+  }
+  nested_type {
+    name: "Tag"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "value"
+    }
+  }
+  nested_type {
+    name: "ChangeData"
+    field {
+      name: "description"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "description"
+    }
+    field {
+      name: "files"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.ChangedFileData"
+      json_name: "files"
+    }
+    field {
+      name: "bugs"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.BugData"
+      json_name: "bugs"
+    }
+    field {
+      name: "tags"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".devtools.cider.agent.trajectory_steps.StartCodeReviewStep.Tag"
+      json_name: "tags"
+    }
+  }
+}
+options {
+  java_outer_classname: "CiderAgentSteps"
+  java_multiple_files: true
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

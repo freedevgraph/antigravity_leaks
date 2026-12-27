@@ -1,0 +1,36 @@
+name: "google/api/inclusion.proto"
+package: "google.api"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "ApiInclusion"
+  field {
+    name: "scopes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "scopes"
+  }
+  options {
+  }
+}
+extension {
+  name: "inclusion"
+  extendee: ".proto2.FileOptions"
+  number: 525000017
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ApiInclusion"
+  options {
+  }
+  json_name: "inclusion"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "InclusionProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/inclusion;inclusion"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

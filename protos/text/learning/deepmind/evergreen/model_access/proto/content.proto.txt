@@ -1,0 +1,299 @@
+name: "learning/deepmind/evergreen/model_access/proto/content.proto"
+package: "deepmind.evergreen.v1"
+dependency: "google/api/inclusion.proto"
+dependency: "google/gdm/evergreen/evergreen.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Content"
+  field {
+    name: "chunks"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.ContentChunk"
+    json_name: "chunks"
+  }
+}
+message_type {
+  name: "ContentChunk"
+  field {
+    name: "mimetype"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "mimetype"
+  }
+  field {
+    name: "data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    oneof_index: 0
+    json_name: "data"
+  }
+  field {
+    name: "blobref"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "blobref"
+  }
+  field {
+    name: "chunk_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "chunkId"
+  }
+  field {
+    name: "metadata"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.Metadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "substream_name"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "substreamName"
+  }
+  field {
+    name: "tokens"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.TokenizedChunk"
+    json_name: "tokens"
+  }
+  oneof_decl {
+    name: "content"
+  }
+}
+message_type {
+  name: "EvergreenProtoOptions"
+  field {
+    name: "is_control_chunk"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isControlChunk"
+  }
+}
+message_type {
+  name: "Metadata"
+  field {
+    name: "other"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "other"
+  }
+  field {
+    name: "role"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "file_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fileName"
+  }
+  field {
+    name: "file_size"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "fileSize"
+  }
+  field {
+    name: "proto_options"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.EvergreenProtoOptions"
+    json_name: "protoOptions"
+  }
+  field {
+    name: "group_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "groupId"
+  }
+  field {
+    name: "channel"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "channel"
+  }
+  field {
+    name: "environment"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "environment"
+  }
+  field {
+    name: "capture_time"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "captureTime"
+  }
+  field {
+    name: "tags"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "tags"
+  }
+  field {
+    name: "thought_signature"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "thoughtSignature"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "TokenizedChunk"
+  field {
+    name: "tokenizer"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "tokenizer"
+  }
+  field {
+    name: "token_ids"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "tokenIds"
+  }
+  field {
+    name: "soft_tokens_dtype"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "softTokensDtype"
+  }
+  field {
+    name: "soft_tokens"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "softTokens"
+  }
+  field {
+    name: "soft_tokens_length"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "softTokensLength"
+  }
+  field {
+    name: "soft_tokens_num_channels"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "softTokensNumChannels"
+  }
+  field {
+    name: "data"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_BYTES
+    json_name: "data"
+  }
+  field {
+    name: "token_name"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "tokenName"
+  }
+  field {
+    name: "logprob"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_FLOAT
+    json_name: "logprob"
+  }
+  field {
+    name: "top_k_tokens"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Array"
+    options {
+    }
+    json_name: "topKTokens"
+  }
+  field {
+    name: "top_k_scores"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Array"
+    options {
+    }
+    json_name: "topKScores"
+  }
+}
+extension {
+  name: "evergreen_proto_options"
+  extendee: ".proto2.MessageOptions"
+  number: 535801057
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".deepmind.evergreen.v1.EvergreenProtoOptions"
+  json_name: "evergreenProtoOptions"
+}
+options {
+  java_package: "com.google.learning.deepmind.evergreen.v1"
+  java_multiple_files: true
+}
+syntax: "proto3"

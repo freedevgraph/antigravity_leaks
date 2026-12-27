@@ -1,0 +1,90 @@
+name: "google/corp/host/archboard/v1/shared.proto"
+package: "google.corp.host.archboard.v1"
+dependency: "google/corp/host/archboard/v1/taxonomy.proto"
+message_type {
+  name: "Identity"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "human_display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "humanDisplayName"
+  }
+  field {
+    name: "status"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.Identity.Status"
+    json_name: "status"
+  }
+  field {
+    name: "features"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.FeatureList"
+    json_name: "features"
+  }
+  field {
+    name: "type_data"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.TypeData"
+    json_name: "typeData"
+  }
+  enum_type {
+    name: "Status"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "ACTIVE"
+      number: 1
+    }
+    value {
+      name: "RETIRED"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "HardwareIdentifier"
+  field {
+    name: "mac_address"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "macAddress"
+  }
+  field {
+    name: "gce_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "gceId"
+  }
+  field {
+    name: "ek_cert_fingerprint"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "ekCertFingerprint"
+  }
+  oneof_decl {
+    name: "type"
+  }
+}
+syntax: "proto3"

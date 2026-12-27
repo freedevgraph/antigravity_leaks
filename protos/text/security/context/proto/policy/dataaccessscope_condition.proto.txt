@@ -1,0 +1,85 @@
+name: "security/context/proto/policy/dataaccessscope_condition.proto"
+package: "security.context"
+dependency: "google/api/inclusion.proto"
+dependency: "identity/accesscontrol/proto/data_access_scopes.proto"
+dependency: "security/context/proto/policy/usage_restriction.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "DataAccessScopeCondition"
+  field {
+    name: "accepted_authorized_scopes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".identity_accesscontrol.DataAccessScope"
+    json_name: "acceptedAuthorizedScopes"
+  }
+  field {
+    name: "legacy_allow_missing_verdict"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".security.context.DataAccessScopeCondition.LegacyAllowMissingVerdictCondition"
+    options {
+    }
+    json_name: "legacyAllowMissingVerdict"
+  }
+  nested_type {
+    name: "LegacyAllowMissingVerdictCondition"
+    field {
+      name: "original_requesters"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".security.context.DataAccessScopeCondition.LegacyAllowMissingVerdictCondition.OriginalRequesters"
+      json_name: "originalRequesters"
+    }
+    field {
+      name: "loas_and_uptick"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "loasAndUptick"
+    }
+    field {
+      name: "all_impersonation"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "allImpersonation"
+    }
+    field {
+      name: "all_non_oauth"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "allNonOauth"
+    }
+    nested_type {
+      name: "OriginalRequesters"
+      field {
+        name: "prod_users"
+        number: 1
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "prodUsers"
+      }
+      field {
+        name: "prod_groups"
+        number: 2
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "prodGroups"
+      }
+    }
+  }
+}
+options {
+  java_package: "com.google.security.context.credentialcondition"
+  java_outer_classname: "DataAccessScopeConditionProto"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

@@ -1,0 +1,11 @@
+
+google/api/logging.proto
+google.apigoogle/api/inclusion.protogoogle/api/policy.proto"Î
+Loggingf
+producer_destinations (2&.google.api.Logging.LoggingDestinationB	ÂöŒÜ€RproducerDestinationsf
+consumer_destinations (2&.google.api.Logging.LoggingDestinationB	ÂöŒÜ€RconsumerDestinationss
+LoggingDestination8
+monitored_resource (	B	ÂöŒÜ€RmonitoredResource
+logs (	B	ÂöŒÜ€RlogsJB™ŠÕÛÒ%
+#proto_file:google/api/service.proto
+com.google.apiBLoggingProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

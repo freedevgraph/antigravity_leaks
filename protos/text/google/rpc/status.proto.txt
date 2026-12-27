@@ -1,0 +1,37 @@
+name: "google/rpc/status.proto"
+package: "google.rpc"
+dependency: "google/protobuf/any.proto"
+message_type {
+  name: "Status"
+  field {
+    name: "code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "code"
+  }
+  field {
+    name: "message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "message"
+  }
+  field {
+    name: "details"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "details"
+  }
+}
+options {
+  java_package: "com.google.rpc.proto1api"
+  java_outer_classname: "StatusProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/rpc/status;status"
+  cc_enable_arenas: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

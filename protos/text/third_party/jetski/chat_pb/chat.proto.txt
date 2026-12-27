@@ -1,0 +1,1874 @@
+name: "third_party/jetski/chat_pb/chat.proto"
+package: "exa.chat_pb"
+dependency: "google/protobuf/any.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "learning/genai/api/interactions/proto/content.proto"
+dependency: "learning/genai/api/interactions/proto/steps.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+dependency: "third_party/jetski/cortex_pb/model_native_tool_type.proto"
+dependency: "third_party/jetski/diff_action_pb/diff_action.proto"
+message_type {
+  name: "CodeBlockInfo"
+  field {
+    name: "raw_source"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rawSource"
+  }
+  field {
+    name: "start_line"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "startLine"
+  }
+  field {
+    name: "start_col"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "startCol"
+  }
+  field {
+    name: "end_line"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "endLine"
+  }
+  field {
+    name: "end_col"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "endCol"
+  }
+}
+message_type {
+  name: "ChatMetrics"
+  field {
+    name: "response_stream_latency_ms"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "responseStreamLatencyMs"
+  }
+  field {
+    name: "refresh_context_latency_ms"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "refreshContextLatencyMs"
+  }
+  field {
+    name: "should_get_local_context_for_chat_latency_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "shouldGetLocalContextForChatLatencyMs"
+  }
+  field {
+    name: "should_get_local_context_for_chat"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "shouldGetLocalContextForChat"
+  }
+  field {
+    name: "compute_change_events_latency_ms"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "computeChangeEventsLatencyMs"
+  }
+  field {
+    name: "context_to_chat_prompt_latency_ms"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "contextToChatPromptLatencyMs"
+  }
+  field {
+    name: "num_prompt_tokens"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "numPromptTokens"
+  }
+  field {
+    name: "num_system_prompt_tokens"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "numSystemPromptTokens"
+  }
+  field {
+    name: "num_input_tokens"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "numInputTokens"
+  }
+  field {
+    name: "start_timestamp"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "startTimestamp"
+  }
+  field {
+    name: "end_timestamp"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "endTimestamp"
+  }
+  field {
+    name: "active_document_absolute_path"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "activeDocumentAbsolutePath"
+  }
+  field {
+    name: "last_active_code_context_item"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CodeContextItem"
+    json_name: "lastActiveCodeContextItem"
+  }
+  field {
+    name: "num_indexed_files"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "numIndexedFiles"
+  }
+  field {
+    name: "num_indexed_code_context_items"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "numIndexedCodeContextItems"
+  }
+  field {
+    name: "model"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Model"
+    options {
+    }
+    json_name: "model"
+  }
+}
+message_type {
+  name: "IntentGeneric"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "text"
+  }
+  field {
+    name: "items"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.TextOrScopeItem"
+    json_name: "items"
+  }
+}
+message_type {
+  name: "IntentCodeBlockRefactor"
+  field {
+    name: "code_block_info"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.CodeBlockInfo"
+    json_name: "codeBlockInfo"
+  }
+  field {
+    name: "language"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Language"
+    options {
+    }
+    json_name: "language"
+  }
+  field {
+    name: "file_path_migrate_me_to_uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "filePathMigrateMeToUri"
+  }
+  field {
+    name: "uri"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uri"
+  }
+  field {
+    name: "refactor_description"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "refactorDescription"
+  }
+}
+message_type {
+  name: "IntentGenerateCode"
+  field {
+    name: "instruction"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "instruction"
+  }
+  field {
+    name: "language"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Language"
+    options {
+    }
+    json_name: "language"
+  }
+  field {
+    name: "file_path_migrate_me_to_uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "filePathMigrateMeToUri"
+  }
+  field {
+    name: "uri"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uri"
+  }
+  field {
+    name: "line_number"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "lineNumber"
+  }
+}
+message_type {
+  name: "IntentFastApply"
+  field {
+    name: "diff_outline"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "diffOutline"
+  }
+  field {
+    name: "language"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Language"
+    options {
+    }
+    json_name: "language"
+  }
+  field {
+    name: "old_code"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.CodeBlockInfo"
+    json_name: "oldCode"
+  }
+}
+message_type {
+  name: "ChatMessageIntent"
+  field {
+    name: "generic"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.IntentGeneric"
+    oneof_index: 0
+    json_name: "generic"
+  }
+  field {
+    name: "code_block_refactor"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.IntentCodeBlockRefactor"
+    oneof_index: 0
+    json_name: "codeBlockRefactor"
+  }
+  field {
+    name: "generate_code"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.IntentGenerateCode"
+    oneof_index: 0
+    json_name: "generateCode"
+  }
+  field {
+    name: "fast_apply"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.IntentFastApply"
+    oneof_index: 0
+    json_name: "fastApply"
+  }
+  field {
+    name: "num_tokens"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    options {
+    }
+    json_name: "numTokens"
+  }
+  oneof_decl {
+    name: "intent"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_range {
+    start: 10
+    end: 11
+  }
+  reserved_range {
+    start: 11
+    end: 12
+  }
+}
+message_type {
+  name: "ChatMessageActionSearch"
+}
+message_type {
+  name: "ChatMessageActionEdit"
+  field {
+    name: "file_path_migrate_me_to_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "filePathMigrateMeToUri"
+  }
+  field {
+    name: "uri"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uri"
+  }
+  field {
+    name: "diff"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.diff_action_pb.DiffBlock"
+    json_name: "diff"
+  }
+  field {
+    name: "language"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Language"
+    options {
+    }
+    json_name: "language"
+  }
+  field {
+    name: "text_pre"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "textPre"
+  }
+  field {
+    name: "text_post"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "textPost"
+  }
+}
+message_type {
+  name: "ChatMessageActionGeneric"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "text"
+  }
+  field {
+    name: "display_text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayText"
+  }
+}
+message_type {
+  name: "ChatMessageStatusContextRelevancy"
+  field {
+    name: "is_loading"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isLoading"
+  }
+  field {
+    name: "is_relevant"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isRelevant"
+  }
+  field {
+    name: "query_suggestions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "querySuggestions"
+  }
+}
+message_type {
+  name: "ChatMessageStatus"
+  field {
+    name: "context_relevancy"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageStatusContextRelevancy"
+    oneof_index: 0
+    json_name: "contextRelevancy"
+  }
+  oneof_decl {
+    name: "status"
+  }
+}
+message_type {
+  name: "ChatMessageError"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "text"
+  }
+}
+message_type {
+  name: "ChatMessageAction"
+  field {
+    name: "generic"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageActionGeneric"
+    oneof_index: 0
+    json_name: "generic"
+  }
+  field {
+    name: "edit"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageActionEdit"
+    oneof_index: 0
+    json_name: "edit"
+  }
+  field {
+    name: "search"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageActionSearch"
+    oneof_index: 0
+    json_name: "search"
+  }
+  field {
+    name: "num_tokens"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    options {
+    }
+    json_name: "numTokens"
+  }
+  field {
+    name: "context_items"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CodeContextItem"
+    json_name: "contextItems"
+  }
+  field {
+    name: "latest_intent"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.chat_pb.ChatIntentType"
+    options {
+    }
+    json_name: "latestIntent"
+  }
+  field {
+    name: "generation_stats"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMetrics"
+    json_name: "generationStats"
+  }
+  field {
+    name: "knowledge_base_items"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.KnowledgeBaseItemWithMetadata"
+    json_name: "knowledgeBaseItems"
+  }
+  oneof_decl {
+    name: "action"
+  }
+}
+message_type {
+  name: "ChatMessage"
+  field {
+    name: "message_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "messageId"
+  }
+  field {
+    name: "source"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ChatMessageSource"
+    options {
+    }
+    json_name: "source"
+  }
+  field {
+    name: "timestamp"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "timestamp"
+  }
+  field {
+    name: "conversation_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "conversationId"
+  }
+  field {
+    name: "intent"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageIntent"
+    oneof_index: 0
+    json_name: "intent"
+  }
+  field {
+    name: "action"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageAction"
+    oneof_index: 0
+    json_name: "action"
+  }
+  field {
+    name: "error"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageError"
+    oneof_index: 0
+    json_name: "error"
+  }
+  field {
+    name: "status"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessageStatus"
+    oneof_index: 0
+    json_name: "status"
+  }
+  field {
+    name: "in_progress"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "inProgress"
+  }
+  field {
+    name: "request"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.GetChatMessageRequest"
+    json_name: "request"
+  }
+  field {
+    name: "redact"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "redact"
+  }
+  oneof_decl {
+    name: "content"
+  }
+}
+message_type {
+  name: "Conversation"
+  field {
+    name: "messages"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessage"
+    json_name: "messages"
+  }
+}
+message_type {
+  name: "ChatMessagePrompt"
+  field {
+    name: "message_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "messageId"
+  }
+  field {
+    name: "source"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ChatMessageSource"
+    options {
+    }
+    json_name: "source"
+  }
+  field {
+    name: "steps"
+    number: 28
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.Step"
+    options {
+    }
+    json_name: "steps"
+  }
+  field {
+    name: "prompt"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "prompt"
+  }
+  field {
+    name: "prompt_struct"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Struct"
+    options {
+    }
+    json_name: "promptStruct"
+  }
+  field {
+    name: "num_tokens"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    options {
+    }
+    json_name: "numTokens"
+  }
+  field {
+    name: "safe_for_code_telemetry"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "safeForCodeTelemetry"
+  }
+  field {
+    name: "tool_calls"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.ChatToolCall"
+    json_name: "toolCalls"
+  }
+  field {
+    name: "tool_call_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolCallId"
+  }
+  field {
+    name: "prompt_cache_options"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.PromptCacheOptions"
+    json_name: "promptCacheOptions"
+  }
+  field {
+    name: "tool_result_is_error"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "toolResultIsError"
+  }
+  field {
+    name: "images"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.ImageData"
+    options {
+      deprecated: true
+    }
+    json_name: "images"
+  }
+  field {
+    name: "media"
+    number: 19
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Media"
+    json_name: "media"
+  }
+  field {
+    name: "thinking"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "thinking"
+  }
+  field {
+    name: "raw_thinking"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "rawThinking"
+    proto3_optional: true
+  }
+  field {
+    name: "signature"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "signature"
+  }
+  field {
+    name: "thinking_signature"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "thinkingSignature"
+  }
+  field {
+    name: "thinking_redacted"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "thinkingRedacted"
+  }
+  field {
+    name: "prompt_annotation_ranges"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.PromptAnnotationRange"
+    json_name: "promptAnnotationRanges"
+  }
+  field {
+    name: "step_idx"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "stepIdx"
+  }
+  field {
+    name: "merged_step_idxs"
+    number: 26
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "mergedStepIdxs"
+  }
+  field {
+    name: "provider_assigned_message_id"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "providerAssignedMessageId"
+  }
+  field {
+    name: "side_channels"
+    number: 22
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    options {
+    }
+    json_name: "sideChannels"
+  }
+  field {
+    name: "passback_context"
+    number: 24
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    options {
+    }
+    json_name: "passbackContext"
+  }
+  field {
+    name: "telemetry_redacted"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "telemetryRedacted"
+  }
+  field {
+    name: "mid_conversation_tool_declarations"
+    number: 29
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatToolDefinition"
+    json_name: "midConversationToolDeclarations"
+  }
+  field {
+    name: "mid_conversation_tool_removals"
+    number: 30
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "midConversationToolRemovals"
+  }
+  field {
+    name: "grounding_metadata"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.GroundingMetadata"
+    json_name: "groundingMetadata"
+  }
+  oneof_decl {
+    name: "_raw_thinking"
+  }
+  reserved_range {
+    start: 15
+    end: 16
+  }
+  reserved_range {
+    start: 16
+    end: 17
+  }
+  reserved_range {
+    start: 23
+    end: 24
+  }
+  reserved_name: "output_id"
+  reserved_name: "thinking_id"
+}
+message_type {
+  name: "ChatMessagePrompts"
+  field {
+    name: "prompts"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessagePrompt"
+    json_name: "prompts"
+  }
+}
+message_type {
+  name: "PromptCacheOptions"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.chat_pb.CacheControlType"
+    options {
+    }
+    json_name: "type"
+  }
+}
+message_type {
+  name: "ChatToolDefinition"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "json_schema_string"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "jsonSchemaString"
+  }
+  field {
+    name: "strict"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "strict"
+  }
+  field {
+    name: "attribution_field_names"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "attributionFieldNames"
+  }
+  field {
+    name: "server_name"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "serverName"
+  }
+  field {
+    name: "original_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "originalName"
+  }
+  field {
+    name: "model_native_tool_type"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.cortex_pb.ModelNativeToolType"
+    options {
+    }
+    json_name: "modelNativeToolType"
+  }
+  field {
+    name: "response_json_schema_string"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "responseJsonSchemaString"
+  }
+}
+message_type {
+  name: "ChatToolChoice"
+  field {
+    name: "option_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "optionName"
+  }
+  field {
+    name: "tool_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "toolName"
+  }
+  oneof_decl {
+    name: "choice"
+  }
+}
+message_type {
+  name: "ChatMentionsSearchRequest"
+  field {
+    name: "query"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "query"
+  }
+  field {
+    name: "allowed_types"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.CodeContextType"
+    json_name: "allowedTypes"
+  }
+  field {
+    name: "include_repo_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "includeRepoInfo"
+  }
+}
+message_type {
+  name: "ChatMentionsSearchResponse"
+  field {
+    name: "cci_items"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CodeContextItem"
+    json_name: "cciItems"
+  }
+  field {
+    name: "repo_infos"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.GitRepoInfo"
+    json_name: "repoInfos"
+  }
+}
+message_type {
+  name: "GetChatMessageRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "chat_messages"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessage"
+    json_name: "chatMessages"
+  }
+  field {
+    name: "active_document"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Document"
+    json_name: "activeDocument"
+  }
+  field {
+    name: "open_document_uris"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "openDocumentUris"
+  }
+  field {
+    name: "workspace_uris"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "workspaceUris"
+  }
+  field {
+    name: "active_selection"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "activeSelection"
+  }
+  field {
+    name: "context_inclusion_type"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ContextInclusionType"
+    options {
+    }
+    json_name: "contextInclusionType"
+  }
+  field {
+    name: "chat_model"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Model"
+    options {
+    }
+    json_name: "chatModel"
+  }
+  field {
+    name: "system_prompt_override"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "systemPromptOverride"
+  }
+  field {
+    name: "chat_model_name"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "chatModelName"
+  }
+  field {
+    name: "enterprise_chat_model_config"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.GetChatMessageRequest.EnterpriseExternalModelConfig"
+    json_name: "enterpriseChatModelConfig"
+  }
+  field {
+    name: "experiment_config"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.ExperimentConfig"
+    options {
+      deprecated: true
+    }
+    json_name: "experimentConfig"
+  }
+  field {
+    name: "open_document_paths_migrate_me_to_uris"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "openDocumentPathsMigrateMeToUris"
+  }
+  field {
+    name: "workspace_paths_migrate_me_to_uris"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "workspacePathsMigrateMeToUris"
+  }
+  nested_type {
+    name: "EnterpriseExternalModelConfig"
+    field {
+      name: "max_output_tokens"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "maxOutputTokens"
+    }
+    field {
+      name: "max_input_tokens"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "maxInputTokens"
+    }
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "prompt"
+}
+message_type {
+  name: "FormattedChatMessage"
+  field {
+    name: "role"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ChatMessageSource"
+    json_name: "role"
+  }
+  field {
+    name: "header"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "header"
+  }
+  field {
+    name: "content"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "content"
+  }
+  field {
+    name: "footer"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "footer"
+  }
+}
+message_type {
+  name: "IndexMap"
+  field {
+    name: "index_map"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.IndexMap.IndexMapEntry"
+    json_name: "indexMap"
+  }
+  nested_type {
+    name: "IndexList"
+    field {
+      name: "indices"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      json_name: "indices"
+    }
+  }
+  nested_type {
+    name: "IndexMapEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.chat_pb.IndexMap.IndexList"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ChatMessageRollout"
+  field {
+    name: "system_prompt"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "systemPrompt"
+  }
+  field {
+    name: "tools"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatToolDefinition"
+    json_name: "tools"
+  }
+  field {
+    name: "tool_choice"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatToolChoice"
+    json_name: "toolChoice"
+  }
+  field {
+    name: "input_chat_messages"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessagePrompt"
+    json_name: "inputChatMessages"
+  }
+  field {
+    name: "output_chat_messages"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessagePrompt"
+    json_name: "outputChatMessages"
+  }
+  field {
+    name: "trajectory_to_chat_message_index_map"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.IndexMap"
+    json_name: "trajectoryToChatMessageIndexMap"
+  }
+}
+message_type {
+  name: "XboxInferenceToolRequest"
+  field {
+    name: "model_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "modelName"
+  }
+  field {
+    name: "model_enum"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "modelEnum"
+  }
+  field {
+    name: "gemini_example"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.Example"
+    json_name: "geminiExample"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_name: "type"
+}
+message_type {
+  name: "Example"
+  field {
+    name: "messages"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.Message"
+    json_name: "messages"
+  }
+}
+message_type {
+  name: "Message"
+  field {
+    name: "role"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "chunks"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.Chunk"
+    json_name: "chunks"
+  }
+}
+message_type {
+  name: "Chunk"
+  field {
+    name: "text"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "text"
+  }
+  field {
+    name: "image"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.Image"
+    oneof_index: 0
+    json_name: "image"
+  }
+  field {
+    name: "trainable"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.chat_pb.Chunk.Trainable"
+    json_name: "trainable"
+  }
+  enum_type {
+    name: "Trainable"
+    value {
+      name: "UNKNOWN_TRAINABLE"
+      number: 0
+    }
+    value {
+      name: "FORMATTER_DEFINED"
+      number: 1
+    }
+    value {
+      name: "ALWAYS"
+      number: 2
+    }
+    value {
+      name: "NEVER"
+      number: 3
+    }
+  }
+  oneof_decl {
+    name: "value"
+  }
+}
+message_type {
+  name: "Image"
+  field {
+    name: "value"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.FileData"
+    json_name: "value"
+  }
+  field {
+    name: "height_px"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "heightPx"
+  }
+  field {
+    name: "width_px"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "widthPx"
+  }
+}
+message_type {
+  name: "FileData"
+  field {
+    name: "content"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "content"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "mimeType"
+  }
+}
+message_type {
+  name: "RpcRequest"
+  field {
+    name: "run_tool_request"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.RunToolRequest"
+    oneof_index: 0
+    json_name: "runToolRequest"
+  }
+  field {
+    name: "id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  oneof_decl {
+    name: "request"
+  }
+}
+message_type {
+  name: "RpcResponse"
+  field {
+    name: "run_tool_response"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.RunToolResponse"
+    oneof_index: 0
+    json_name: "runToolResponse"
+  }
+  field {
+    name: "request_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "requestId"
+  }
+  oneof_decl {
+    name: "response"
+  }
+}
+message_type {
+  name: "RunToolRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "operation_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "operationId"
+  }
+  field {
+    name: "parameters"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "parameters"
+  }
+}
+message_type {
+  name: "RunToolResponse"
+  field {
+    name: "response"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "response"
+  }
+  field {
+    name: "status"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.RunToolResponse.Status"
+    json_name: "status"
+  }
+  nested_type {
+    name: "Status"
+    field {
+      name: "code"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "code"
+    }
+    field {
+      name: "status_message"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "statusMessage"
+    }
+  }
+}
+enum_type {
+  name: "ChatFeedbackType"
+  value {
+    name: "FEEDBACK_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "FEEDBACK_TYPE_ACCEPT"
+    number: 1
+  }
+  value {
+    name: "FEEDBACK_TYPE_REJECT"
+    number: 2
+  }
+  value {
+    name: "FEEDBACK_TYPE_COPIED"
+    number: 3
+  }
+  value {
+    name: "FEEDBACK_TYPE_ACCEPT_DIFF"
+    number: 4
+  }
+  value {
+    name: "FEEDBACK_TYPE_REJECT_DIFF"
+    number: 5
+  }
+  value {
+    name: "FEEDBACK_TYPE_APPLY_DIFF"
+    number: 6
+  }
+  value {
+    name: "FEEDBACK_TYPE_INSERT_AT_CURSOR"
+    number: 7
+  }
+}
+enum_type {
+  name: "ChatIntentType"
+  value {
+    name: "CHAT_INTENT_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CHAT_INTENT_GENERIC"
+    number: 1
+  }
+  value {
+    name: "CHAT_INTENT_CODE_BLOCK_REFACTOR"
+    number: 6
+  }
+  value {
+    name: "CHAT_INTENT_GENERATE_CODE"
+    number: 9
+  }
+  value {
+    name: "CHAT_INTENT_FAST_APPLY"
+    number: 12
+  }
+  reserved_range {
+    start: 2
+    end: 2
+  }
+  reserved_range {
+    start: 3
+    end: 3
+  }
+  reserved_range {
+    start: 4
+    end: 4
+  }
+  reserved_range {
+    start: 5
+    end: 5
+  }
+  reserved_range {
+    start: 7
+    end: 7
+  }
+  reserved_range {
+    start: 8
+    end: 8
+  }
+  reserved_range {
+    start: 10
+    end: 10
+  }
+  reserved_range {
+    start: 11
+    end: 11
+  }
+}
+enum_type {
+  name: "CacheControlType"
+  value {
+    name: "CACHE_CONTROL_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CACHE_CONTROL_TYPE_EPHEMERAL"
+    number: 1
+  }
+}
+options {
+  java_package: "com.google.thirdparty.jetski.chat"
+  java_multiple_files: true
+}
+syntax: "proto3"

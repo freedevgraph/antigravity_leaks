@@ -1,0 +1,32 @@
+name: "util/task/stack_trace.proto"
+package: "util"
+dependency: "net/proto2/bridge/proto/message_set.proto"
+message_type {
+  name: "StackTrace"
+  field {
+    name: "addresses"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_UINT64
+  }
+}
+message_type {
+  name: "StackTraces"
+  field {
+    name: "traces"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".util.StackTrace"
+  }
+  extension {
+    name: "message_set_extension"
+    extendee: ".proto2.bridge.MessageSet"
+    number: 181005703
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".util.StackTraces"
+  }
+}
+syntax: "editions"
+edition: EDITION_2026

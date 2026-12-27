@@ -1,0 +1,247 @@
+name: "devtools/cider/lsp/extension.proto"
+package: "editorservices"
+dependency: "devtools/cider/lsp/common.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "java/com/google/apps/jspb/jspb.proto"
+message_type {
+  name: "WorldSnapshot"
+  field {
+    name: "source_snapshot"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "sourceSnapshot"
+  }
+  field {
+    name: "build_snapshot"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "buildSnapshot"
+  }
+  field {
+    name: "shelf_snapshot"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "shelfSnapshot"
+  }
+}
+message_type {
+  name: "Activity"
+  field {
+    name: "activity_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "activityType"
+  }
+  field {
+    name: "count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "count"
+  }
+  field {
+    name: "walltime_usec"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "walltimeUsec"
+  }
+  field {
+    name: "total_duration_usec"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "totalDurationUsec"
+  }
+  field {
+    name: "total_bytes"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "totalBytes"
+  }
+}
+message_type {
+  name: "Experiments"
+  field {
+    name: "experiments"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "experiments"
+  }
+}
+message_type {
+  name: "CiderLSPCommand"
+  field {
+    name: "citc_workspace_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "citcWorkspaceId"
+  }
+  field {
+    name: "workspace_path"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "workspacePath"
+  }
+  field {
+    name: "uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+  field {
+    name: "command"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "command"
+  }
+  field {
+    name: "arg"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "arg"
+  }
+}
+message_type {
+  name: "LiteralCommandArg"
+  field {
+    name: "json"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "json"
+  }
+}
+message_type {
+  name: "BlazeTarget"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "rule_kind"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "ruleKind"
+  }
+  field {
+    name: "generator_function"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "generatorFunction"
+  }
+  field {
+    name: "range"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  field {
+    name: "is_runnable"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isRunnable"
+  }
+  field {
+    name: "is_testable"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isTestable"
+  }
+  field {
+    name: "sources"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "sources"
+  }
+  field {
+    name: "deps"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "deps"
+  }
+  field {
+    name: "tags"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "tags"
+  }
+  field {
+    name: "test_size"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".editorservices.BlazeTarget.TestSize"
+    json_name: "testSize"
+  }
+  field {
+    name: "testonly"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "testonly"
+  }
+  field {
+    name: "data"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "data"
+  }
+  enum_type {
+    name: "TestSize"
+    value {
+      name: "UNKNOWN_TEST_SIZE"
+      number: 0
+    }
+    value {
+      name: "SMALL_TEST"
+      number: 1
+    }
+    value {
+      name: "MEDIUM_TEST"
+      number: 2
+    }
+    value {
+      name: "LARGE_TEST"
+      number: 3
+    }
+    value {
+      name: "ENORMOUS_TEST"
+      number: 4
+    }
+  }
+}
+options {
+  java_package: "com.google.devtools.cider.editorservices"
+  java_multiple_files: true
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

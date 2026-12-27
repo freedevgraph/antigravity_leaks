@@ -1,0 +1,243 @@
+name: "third_party/jetski/product_api_pb/v1/conversation_service.proto"
+package: "jetski.product.v1"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "third_party/jetski/product_api_pb/v1/content.proto"
+dependency: "third_party/jetski/product_api_pb/v1/conversation.proto"
+message_type {
+  name: "CreateConversationRequest"
+  field {
+    name: "project_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "projectId"
+  }
+  field {
+    name: "environment_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "environmentId"
+  }
+  field {
+    name: "title"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "tags"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "tags"
+  }
+  field {
+    name: "model"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "model"
+  }
+  field {
+    name: "prompt"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".jetski.product.v1.Content"
+    options {
+    }
+    json_name: "prompt"
+  }
+}
+message_type {
+  name: "CreateConversationResponse"
+  field {
+    name: "conversation"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski.product.v1.Conversation"
+    json_name: "conversation"
+  }
+}
+message_type {
+  name: "ListConversationsRequest"
+  field {
+    name: "page_size"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pageToken"
+  }
+  field {
+    name: "project_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "projectId"
+  }
+  field {
+    name: "parent_conversation_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "parentConversationId"
+    proto3_optional: true
+  }
+  field {
+    name: "tags"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "tags"
+  }
+  field {
+    name: "include_archived"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "includeArchived"
+  }
+  oneof_decl {
+    name: "_parent_conversation_id"
+  }
+}
+message_type {
+  name: "ListConversationsResponse"
+  field {
+    name: "conversations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".jetski.product.v1.Conversation"
+    json_name: "conversations"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+}
+message_type {
+  name: "GetConversationRequest"
+  field {
+    name: "conversation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "conversationId"
+  }
+}
+message_type {
+  name: "UpdateConversationRequest"
+  field {
+    name: "conversation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "conversationId"
+  }
+  field {
+    name: "annotations"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski.product.v1.ConversationAnnotations"
+    options {
+    }
+    json_name: "annotations"
+  }
+}
+message_type {
+  name: "DeleteConversationRequest"
+  field {
+    name: "conversation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "conversationId"
+  }
+}
+message_type {
+  name: "DeleteConversationResponse"
+}
+service {
+  name: "ConversationService"
+  method {
+    name: "CreateConversation"
+    input_type: ".jetski.product.v1.CreateConversationRequest"
+    output_type: ".jetski.product.v1.CreateConversationResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListConversations"
+    input_type: ".jetski.product.v1.ListConversationsRequest"
+    output_type: ".jetski.product.v1.ListConversationsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetConversation"
+    input_type: ".jetski.product.v1.GetConversationRequest"
+    output_type: ".jetski.product.v1.Conversation"
+    options {
+    }
+  }
+  method {
+    name: "UpdateConversation"
+    input_type: ".jetski.product.v1.UpdateConversationRequest"
+    output_type: ".jetski.product.v1.Conversation"
+    options {
+    }
+  }
+  method {
+    name: "DeleteConversation"
+    input_type: ".jetski.product.v1.DeleteConversationRequest"
+    output_type: ".jetski.product.v1.DeleteConversationResponse"
+    options {
+    }
+  }
+}
+syntax: "proto3"

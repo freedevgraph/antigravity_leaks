@@ -1,0 +1,49 @@
+name: "devtools/jetski/telemetry/extensions/observability_data.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "devtools/jetski/telemetry/extensions/common.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ObservabilityData"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "non_sensitive_data"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.ExtraMetadata"
+    json_name: "nonSensitiveData"
+  }
+  field {
+    name: "sensitive_data"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.ExtraMetadata"
+    options {
+      deprecated: true
+    }
+    json_name: "sensitiveData"
+  }
+  field {
+    name: "sensitive_user_data"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.SensitiveExtraMetadata"
+    json_name: "sensitiveUserData"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "ObservabilityDataOuterClass"
+}
+syntax: "editions"
+edition: EDITION_2026

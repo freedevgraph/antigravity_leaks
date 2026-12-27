@@ -1,0 +1,214 @@
+name: "apiserving/proto/media.proto"
+package: "apiserving"
+dependency: "blobstore2/public/request_class.proto"
+dependency: "gdata/rosy/proto/data.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "net/base/qos.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "MediaRequestInfo"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_REQUIRED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "notification_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".apiserving.MediaRequestInfo.NotificationType"
+    json_name: "notificationType"
+  }
+  field {
+    name: "current_bytes"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "currentBytes"
+  }
+  field {
+    name: "total_bytes"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "totalBytes"
+  }
+  field {
+    name: "total_bytes_is_estimated"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "totalBytesIsEstimated"
+  }
+  field {
+    name: "custom_data"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "customData"
+  }
+  field {
+    name: "diff_object_version"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "diffObjectVersion"
+  }
+  field {
+    name: "final_status"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "finalStatus"
+  }
+  field {
+    name: "request_received_params_serving_info"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "requestReceivedParamsServingInfo"
+  }
+  field {
+    name: "physical_headers"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "physicalHeaders"
+  }
+  enum_type {
+    name: "NotificationType"
+    value {
+      name: "START"
+      number: 1
+    }
+    value {
+      name: "PROGRESS"
+      number: 2
+    }
+    value {
+      name: "END"
+      number: 3
+    }
+    value {
+      name: "RESPONSE_SENT"
+      number: 4
+    }
+    value {
+      name: "ERROR"
+      number: 5
+    }
+  }
+}
+message_type {
+  name: "MediaResponseInfo"
+  field {
+    name: "dynamic_dropzone"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "dynamicDropzone"
+  }
+  field {
+    name: "custom_data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "customData"
+  }
+  field {
+    name: "dynamic_drop_target"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "dynamicDropTarget"
+  }
+  field {
+    name: "data_storage_transform"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "dataStorageTransform"
+  }
+  field {
+    name: "traffic_class_field"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".net_base.qos.TrafficClass"
+    json_name: "trafficClassField"
+  }
+  field {
+    name: "media_for_diff"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.Media"
+    json_name: "mediaForDiff"
+  }
+  field {
+    name: "verify_hash_from_header"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "verifyHashFromHeader"
+  }
+  field {
+    name: "request_class"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".blobstore2.RequestClass"
+    json_name: "requestClass"
+  }
+  field {
+    name: "scotty_customer_log"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "scottyCustomerLog"
+  }
+  field {
+    name: "scotty_agent_user_id"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "scottyAgentUserId"
+  }
+  field {
+    name: "original_object_blob_mint_index"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "originalObjectBlobMintIndex"
+  }
+  field {
+    name: "destination_blob_mint_index"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "destinationBlobMintIndex"
+  }
+}
+options {
+  java_package: "com.google.protos.apiserving.proto1api"
+}

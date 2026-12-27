@@ -1,0 +1,17 @@
+OS              windows
+Arch            amd64
+Compiler        1.28-20261211-RC00 ()
+GoRoot          third_party/go/gc
+Main root       third_party/jetski/cmd/language_server
+# main          4142
+# std           243
+# vendor        20
+-buildmode      pie
+-compiler       gc
+-tags           external,include_agyhub_bundle
+DefaultGODEBUG  cryptocustomrand=1,httpservecontentkeepheaders=1,randseednop=0,rsa1024min=0,x509negativeserial=1,x509usepolicies=0
+CGO_ENABLED     1
+GOARCH          amd64
+GOEXPERIMENT    boringcrypto,greenteagc,mapsplitgroup,nogolistexportnewformat,noruntimecgopurego,randomizedheapbase64
+GOOS            windows
+GOAMD64         v1

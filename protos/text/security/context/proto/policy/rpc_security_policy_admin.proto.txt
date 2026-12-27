@@ -1,0 +1,225 @@
+name: "security/context/proto/policy/rpc_security_policy_admin.proto"
+package: "security.context"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "AdminPolicy"
+  field {
+    name: "emergency_admins"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "emergencyAdmins"
+  }
+  field {
+    name: "disable_implicit_person_logging"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableImplicitPersonLogging"
+  }
+  field {
+    name: "enable_fail_closed_gin_logging"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableFailClosedGinLogging"
+  }
+  field {
+    name: "policy_validation_level"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".security.context.AdminPolicy.PolicyValidationLevel"
+    default_value: "DEFAULT_VALIDATION"
+    json_name: "policyValidationLevel"
+  }
+  field {
+    name: "enforcement"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".security.context.AdminPolicy.Enforcement"
+    default_value: "DEFAULT_ENFORCEMENT"
+    json_name: "enforcement"
+  }
+  field {
+    name: "baseline_controls"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".security.context.AdminPolicy.Container.BaselineControls"
+    json_name: "baselineControls"
+  }
+  field {
+    name: "allow_break_glass_access"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".security.context.AdminPolicy.BreakGlassConfigV1"
+    json_name: "allowBreakGlassAccess"
+  }
+  field {
+    name: "require_mpa"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".security.context.MultiPartyAuthorizationConfigV1"
+    oneof_index: 0
+    json_name: "requireMpa"
+  }
+  nested_type {
+    name: "Container"
+    enum_type {
+      name: "BaselineControls"
+      value {
+        name: "AUTOMATIC"
+        number: 0
+      }
+      value {
+        name: "INPUT_PRESENCE"
+        number: 1
+      }
+      value {
+        name: "BREAK_GLASS_ONLY"
+        number: 2
+      }
+    }
+  }
+  nested_type {
+    name: "BreakGlassConfigV1"
+    field {
+      name: "require_mpa"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".security.context.BreakGlassMpaConfigV1"
+      json_name: "requireMpa"
+    }
+    field {
+      name: "emergency_admins"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "emergencyAdmins"
+    }
+    field {
+      name: "require_omg"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "requireOmg"
+    }
+  }
+  enum_type {
+    name: "PolicyValidationLevel"
+    value {
+      name: "DEFAULT_VALIDATION"
+      number: 0
+    }
+    value {
+      name: "RELAXED_VALIDATION"
+      number: 1
+    }
+  }
+  enum_type {
+    name: "Enforcement"
+    value {
+      name: "DEFAULT_ENFORCEMENT"
+      number: 0
+    }
+    value {
+      name: "NO_ADMIN_ACCESS"
+      number: 1
+    }
+    value {
+      name: "DRY_RUN"
+      number: 2
+    }
+    reserved_range {
+      start: 3
+      end: 3
+    }
+  }
+  oneof_decl {
+    name: "non_unilateral_access_controls"
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "BreakGlassMpaConfigV1"
+  field {
+    name: "reviewers"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reviewers"
+  }
+  field {
+    name: "review_guidance"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reviewGuidance"
+  }
+}
+message_type {
+  name: "MultiPartyAuthorizationConfigV1"
+  field {
+    name: "reviewers"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reviewers"
+  }
+  field {
+    name: "review_guidance"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reviewGuidance"
+  }
+  field {
+    name: "preferred_reviewers"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "preferredReviewers"
+  }
+  field {
+    name: "preferred_reviewers_from_rotations"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "preferredReviewersFromRotations"
+  }
+  field {
+    name: "approval_cache_duration"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "approvalCacheDuration"
+  }
+}
+options {
+  java_package: "com.google.security.context"
+  java_multiple_files: true
+}

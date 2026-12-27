@@ -1,0 +1,45 @@
+name: "google/api/httpbody.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "HttpBody"
+  field {
+    name: "content_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "contentType"
+  }
+  field {
+    name: "data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "data"
+  }
+  field {
+    name: "extensions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    options {
+    }
+    json_name: "extensions"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "HttpBodyProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/httpbody;httpbody"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

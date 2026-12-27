@@ -1,0 +1,213 @@
+name: "google/api/discovery.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/launch_stage.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Discovery"
+  field {
+    name: "discovery_per_version"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Discovery"
+    json_name: "discoveryPerVersion"
+  }
+  field {
+    name: "version"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "version"
+  }
+  field {
+    name: "public_directory"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "publicDirectory"
+  }
+  field {
+    name: "public_discovery"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "publicDiscovery"
+  }
+  field {
+    name: "supported_schemas"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.api.Discovery.Schema"
+    json_name: "supportedSchemas"
+  }
+  field {
+    name: "schema_name_template"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "schemaNameTemplate"
+  }
+  field {
+    name: "exponential_backoff_default"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "exponentialBackoffDefault"
+  }
+  field {
+    name: "canonical_name"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "canonicalName"
+  }
+  field {
+    name: "api_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiName"
+  }
+  field {
+    name: "rules"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JsonSchemaRule"
+    json_name: "rules"
+  }
+  field {
+    name: "path_prefixes"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "pathPrefixes"
+  }
+  field {
+    name: "root_url"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "rootUrl"
+  }
+  field {
+    name: "batch_path"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "batchPath"
+  }
+  field {
+    name: "launch_stage"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    options {
+    }
+    json_name: "launchStage"
+  }
+  field {
+    name: "bundle"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bundle"
+  }
+  field {
+    name: "visibility_labels"
+    number: 17
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "visibilityLabels"
+  }
+  enum_type {
+    name: "Schema"
+    value {
+      name: "GOOGLE_API"
+      number: 0
+    }
+    value {
+      name: "GOOGLE_REST"
+      number: 1
+    }
+    value {
+      name: "GOOGLE_REST_SIMPLE_URI"
+      number: 2
+    }
+    value {
+      name: "SWAGGER1"
+      number: 3
+    }
+    value {
+      name: "SWAGGER2"
+      number: 4
+    }
+    value {
+      name: "OPENAPI3_0"
+      number: 5
+      options {
+      }
+    }
+    value {
+      name: "OPENAPI_INTERACTIONS"
+      number: 6
+      options {
+      }
+    }
+    value {
+      name: "OPENAPI_GAOS"
+      number: 7
+      options {
+      }
+    }
+    value {
+      name: "GOOGLE_REST_PATCHABLE_VERSION"
+      number: 100
+      options {
+      }
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "JsonSchemaRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "schema_name_template"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "schemaNameTemplate"
+  }
+  field {
+    name: "excluded"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "excluded"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "DiscoveryProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

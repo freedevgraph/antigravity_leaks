@@ -1,0 +1,1280 @@
+name: "google/corp/host/archboard/v1/taxonomy.proto"
+package: "google.corp.host.archboard.v1"
+dependency: "devtools/staticanalysis/pipeline/analyzers/proto_best_practices/proto/optouts.proto"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/resource.proto"
+dependency: "net/proto2/contrib/validator/annotations.proto"
+message_type {
+  name: "GetFeaturesRequest"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.Type"
+    json_name: "type"
+  }
+}
+message_type {
+  name: "GetFeaturesResponse"
+  field {
+    name: "features"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.FeatureList"
+    json_name: "features"
+  }
+}
+message_type {
+  name: "GetTypeDataRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "TypeData"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "features"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.FeatureList"
+    json_name: "features"
+  }
+  field {
+    name: "contact"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.Contact"
+    json_name: "contact"
+  }
+}
+message_type {
+  name: "FeatureList"
+  field {
+    name: "armada_correlation"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.ArmadaCorrelation"
+    json_name: "armadaCorrelation"
+  }
+  field {
+    name: "armada_archboard_id_extraction"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.ArmadaArchboardIdExtraction"
+    json_name: "armadaArchboardIdExtraction"
+  }
+  field {
+    name: "platform"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.Platform"
+    json_name: "platform"
+  }
+  field {
+    name: "dns"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.DnsIntegration"
+    json_name: "dns"
+  }
+  field {
+    name: "lifecycle"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.LifecycleManager"
+    json_name: "lifecycle"
+  }
+  field {
+    name: "server_security_level"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.ServerSecurityLevel"
+    json_name: "serverSecurityLevel"
+  }
+  field {
+    name: "internet_control_enforcement"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.InternetControlEnforcement"
+    json_name: "internetControlEnforcement"
+  }
+  field {
+    name: "primary_user_type"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.FeatureList.PrimaryUserType"
+    json_name: "primaryUserType"
+  }
+  enum_type {
+    name: "ArmadaCorrelation"
+    value {
+      name: "AR_UNMANAGED"
+      number: 0
+    }
+    value {
+      name: "AR_VALIDATED_MAC_ADDRESS"
+      number: 1
+    }
+    value {
+      name: "AR_GCE_ID"
+      number: 3
+    }
+    value {
+      name: "AR_NO_CORRELATION"
+      number: 2
+    }
+    value {
+      name: "AR_LOCAL_ARCHBOARD_ID"
+      number: 4
+    }
+    value {
+      name: "AR_VALIDATED_MAC_ADDRESS_MANY_RECORDS"
+      number: 5
+    }
+    value {
+      name: "AR_VALIDATED_EK_CERT_FINGERPRINT"
+      number: 6
+    }
+  }
+  enum_type {
+    name: "ArmadaArchboardIdExtraction"
+    value {
+      name: "ARMADA_ARCHBOARD_ID_EXTRACTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ARMADA_ARCHBOARD_ID_EXTRACTION_DISABLED"
+      number: 1
+    }
+    value {
+      name: "ARMADA_ARCHBOARD_ID_EXTRACTION_PREFERRED"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "Platform"
+    value {
+      name: "PF_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PF_VARIOUS"
+      number: 1
+    }
+    value {
+      name: "PF_GLINUX"
+      number: 2
+    }
+    value {
+      name: "PF_GWINDOWS"
+      number: 3
+    }
+    value {
+      name: "PF_GMAC"
+      number: 4
+    }
+  }
+  enum_type {
+    name: "DnsIntegration"
+    value {
+      name: "DNS_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DNS_NONE"
+      number: 1
+    }
+    value {
+      name: "DNS_CORP"
+      number: 2
+    }
+    value {
+      name: "DNS_CLOUD_CLIENT_MANAGED"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "LifecycleManager"
+    value {
+      name: "LM_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "LM_HARBORMASTER"
+      number: 1
+    }
+    value {
+      name: "LM_D2G_LIFECYCLE"
+      number: 2
+    }
+    value {
+      name: "LM_TERRAFORM"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "ServerSecurityLevel"
+    value {
+      name: "SERVER_SECURITY_LEVEL_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DISABLED"
+      number: 1
+    }
+    value {
+      name: "ENABLED"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "InternetControlEnforcement"
+    value {
+      name: "INTERNET_CONTROL_ENFORCEMENT_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "NONE"
+      number: 1
+    }
+    value {
+      name: "GCP"
+      number: 2
+    }
+    value {
+      name: "TABANE"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "PrimaryUserType"
+    value {
+      name: "PRIMARY_USER_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "USER_TYPE_SHARED_USER"
+      number: 1
+    }
+  }
+}
+message_type {
+  name: "Contact"
+  field {
+    name: "email"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "buganizer_component_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "buganizerComponentId"
+  }
+}
+enum_type {
+  name: "Type"
+  value {
+    name: "LEGACY"
+    number: 0
+  }
+  value {
+    name: "FLOTILLA_TESTING"
+    number: 1
+  }
+  value {
+    name: "FLOTILLA_TESTING_NO_ARMADA"
+    number: 9
+  }
+  value {
+    name: "VMWARE_SEESAW_VIP"
+    number: 2
+  }
+  value {
+    name: "VMWARE_SRM_PLACEHOLDER"
+    number: 4
+  }
+  value {
+    name: "CORPNET_NETWORK_DEVICE"
+    number: 3
+  }
+  value {
+    name: "WAYMO_LAB_DEVICE"
+    number: 5
+  }
+  value {
+    name: "VERILY_FIRMWARE_PLATFORM_LAB_DEVICE"
+    number: 6
+  }
+  value {
+    name: "FLUTTER_LAB_DEVICE"
+    number: 7
+  }
+  value {
+    name: "MANAGED_STORAGE_LOGICAL_INTERFACE"
+    number: 8
+  }
+  value {
+    name: "HARBORMASTER_PROBER"
+    number: 10
+  }
+  value {
+    name: "HARBORMASTER_UNCATEGORIZED"
+    number: 11
+  }
+  value {
+    name: "COCO_VM"
+    number: 12
+  }
+  value {
+    name: "COCO_VIP"
+    number: 13
+  }
+  value {
+    name: "KUNETI_VM"
+    number: 59
+  }
+  value {
+    name: "CORP_VIRT_WINDOWS_SERVER"
+    number: 14
+  }
+  value {
+    name: "ANDROID_CAMERA_LAB_DEVICE"
+    number: 15
+  }
+  value {
+    name: "ROUND_ROBIN"
+    number: 16
+  }
+  value {
+    name: "NEST_TPE_LAB_DEVICE"
+    number: 17
+  }
+  value {
+    name: "VMWARE_ADDITIONAL_NIC"
+    number: 18
+  }
+  value {
+    name: "CT_LINUX"
+    number: 19
+  }
+  value {
+    name: "CT_WINDOWS"
+    number: 20
+  }
+  value {
+    name: "CT_EXPRESS_LINUX"
+    number: 21
+  }
+  value {
+    name: "CT_LINUX_DETACHED"
+    number: 83
+  }
+  value {
+    name: "CT_CAPSULE"
+    number: 223
+  }
+  value {
+    name: "CT_QUICKSULE"
+    number: 224
+  }
+  value {
+    name: "ALKAA_MH_LAB_DEVICE"
+    number: 22
+  }
+  value {
+    name: "CORPSLB_SEESAW_VIP"
+    number: 23
+  }
+  value {
+    name: "CORPSLB_SEESAW_VLAN"
+    number: 24
+  }
+  value {
+    name: "X_PROXY_LAB_DEVICE"
+    number: 25
+  }
+  value {
+    name: "CORP_IPAM_RECORD"
+    number: 26
+  }
+  value {
+    name: "TURQUOISE_LAB_DEVICE"
+    number: 27
+  }
+  value {
+    name: "GCHIPS_LAB_DEVICE"
+    number: 28
+  }
+  value {
+    name: "GCHIPS_SERVER"
+    number: 179
+  }
+  value {
+    name: "PIXEL_SIMULATION_DEVICE"
+    number: 29
+  }
+  value {
+    name: "X_GIZA_LAB_DEVICE"
+    number: 30
+  }
+  value {
+    name: "VERILY_LABENG_CLIA_LAB_DEVICE"
+    number: 31
+  }
+  value {
+    name: "VERILY_LABENG_GENERAL_LAB_DEVICE"
+    number: 32
+  }
+  value {
+    name: "GTWSSD_LAB_DEVICE"
+    number: 33
+  }
+  value {
+    name: "TREBLE_LAB_DEVICE"
+    number: 34
+  }
+  value {
+    name: "PIXEL_WSD_LAB_DEVICE"
+    number: 35
+  }
+  value {
+    name: "GTW_PIXEL_LAB_DEVICE"
+    number: 36
+  }
+  value {
+    name: "PTS_LAB_DEVICE"
+    number: 37
+  }
+  value {
+    name: "BRAIN_ROBOTICS_LAB_DEVICE"
+    number: 38
+  }
+  value {
+    name: "GEN_GTI_LAB_DEVICE"
+    number: 39
+  }
+  value {
+    name: "ATC_LAB_DEVICE"
+    number: 40
+  }
+  value {
+    name: "NGP_SERVER"
+    number: 41
+  }
+  value {
+    name: "NGP_DEVICE_TRAY"
+    number: 42
+  }
+  value {
+    name: "NGP_DRAC"
+    number: 43
+  }
+  value {
+    name: "CORNERSTONE_LAB_DEVICE"
+    number: 44
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "D2G_GLINUX"
+    number: 45
+  }
+  value {
+    name: "D2G_GMAC"
+    number: 46
+  }
+  value {
+    name: "D2G_GWINDOWS"
+    number: 47
+  }
+  value {
+    name: "ATAP_WALNUT_LAB_DEVICE"
+    number: 48
+  }
+  value {
+    name: "GTW_TELEPHONY_LAB_DEVICE"
+    number: 49
+  }
+  value {
+    name: "ESDN_SWITCH_LEGACY"
+    number: 50
+  }
+  value {
+    name: "TERRAFORM"
+    number: 51
+  }
+  value {
+    name: "PIXEL_STT_WIFI_LAB_DEVICE"
+    number: 52
+  }
+  value {
+    name: "STREETVIEW_INGEST_LAB_DEVICE"
+    number: 53
+  }
+  value {
+    name: "WING_LAB_DEVICE"
+    number: 54
+  }
+  value {
+    name: "NOI_CEC"
+    number: 55
+  }
+  value {
+    name: "TNN_LAB_DEVICE"
+    number: 56
+  }
+  value {
+    name: "FITBIT_LAB_DEVICE"
+    number: 57
+  }
+  value {
+    name: "GENERIC_ART_LAB_DEVICE"
+    number: 58
+  }
+  value {
+    name: "OPTICS_MODULE_LAB_DEVICE"
+    number: 60
+  }
+  value {
+    name: "D2G_GLINUX_DESKTOP"
+    number: 61
+  }
+  value {
+    name: "ASYLO_LAB_DEVICE"
+    number: 62
+  }
+  value {
+    name: "MD_ODT_LAB_DEVICE"
+    number: 63
+  }
+  value {
+    name: "X_ALIFE_LAB_DEVICE"
+    number: 64
+  }
+  value {
+    name: "MAKERS_MUC_LAB_DEVICE"
+    number: 65
+  }
+  value {
+    name: "X_GECKO_TESTING_LAB_DEVICE"
+    number: 66
+  }
+  value {
+    name: "PIXEL_DOU_MARKETING_CLAIM_LAB_DEVICE"
+    number: 67
+  }
+  value {
+    name: "AR_CHIP_LAB_DEVICE"
+    number: 68
+  }
+  value {
+    name: "BANDAID_LAB_DEVICE"
+    number: 69
+  }
+  value {
+    name: "GCD_RACK_TESTING_LAB_DEVICE"
+    number: 70
+  }
+  value {
+    name: "TESTTOPBOX_LAB_DEVICE"
+    number: 71
+  }
+  value {
+    name: "MAD_MH_LAB_DEVICE"
+    number: 72
+  }
+  value {
+    name: "NORTH_LAB_DEVICE"
+    number: 73
+  }
+  value {
+    name: "CCP_ACME"
+    number: 74
+  }
+  value {
+    name: "QUANTUM_HARDWARE_LAB_DEVICE"
+    number: 75
+  }
+  value {
+    name: "NEST_CAMERA_FOUNDATION_LAB_DEVICE"
+    number: 76
+  }
+  value {
+    name: "CT_SBC"
+    number: 77
+  }
+  value {
+    name: "MSS_LAB_DEVICE"
+    number: 78
+  }
+  value {
+    name: "RH_MINICIRCUIT_LAB_DEVICE"
+    number: 79
+  }
+  value {
+    name: "DEEPMIND_LAB_DEVICE"
+    number: 80
+  }
+  value {
+    name: "CHROMEOS_CONNECTIVITY_DEV_LAB_DEVICE"
+    number: 81
+  }
+  value {
+    name: "CHROMEOS_DUT_LAB_DEVICE"
+    number: 91
+  }
+  value {
+    name: "CHROMEOS_ARC_ENG_DUT_LAB_DEVICE"
+    number: 84
+  }
+  value {
+    name: "PIXEL_STT_POWER_LAB_DEVICE"
+    number: 82
+  }
+  value {
+    name: "MATI_SRT_LAB_DEVICE"
+    number: 85
+  }
+  value {
+    name: "PIE_LAB_DEVICE"
+    number: 86
+  }
+  value {
+    name: "HEARABLES_MH_LAB_DEVICE"
+    number: 87
+  }
+  value {
+    name: "GTW_SENSOR_LAB_DEVICE"
+    number: 88
+  }
+  value {
+    name: "BRUSCHETTA_VM"
+    number: 89
+  }
+  value {
+    name: "ABSLAB_LAB_DEVICE"
+    number: 90
+  }
+  value {
+    name: "HWFA_ROUTER_LAB_DEVICE"
+    number: 92
+  }
+  value {
+    name: "STARLINE_LAB_DEVICE"
+    number: 93
+  }
+  value {
+    name: "GRN_LAB_DEVICE"
+    number: 94
+  }
+  value {
+    name: "INS_BASTION_LAB_DEVICE"
+    number: 95
+  }
+  value {
+    name: "MANDIANT_RESTRICTED_HOST"
+    number: 96
+  }
+  value {
+    name: "HOLODECK_LAB_DEVICE"
+    number: 97
+  }
+  value {
+    name: "HOLOBOOTH_LAB_DEVICE"
+    number: 98
+  }
+  value {
+    name: "CEREBRA_LAB_DEVICE"
+    number: 99
+  }
+  value {
+    name: "DC_ELECTRICAL_LAB_DEVICE"
+    number: 100
+  }
+  value {
+    name: "MAKERS_HAM_LAB_DEVICE"
+    number: 101
+  }
+  value {
+    name: "IRO_RESTRICTED_HOST"
+    number: 102
+  }
+  value {
+    name: "IQT_EM15_LAB_DEVICE"
+    number: 103
+  }
+  value {
+    name: "ANDROID_TV_LAB_DEVICE"
+    number: 104
+  }
+  value {
+    name: "MUC_TELEPHONY_LAB_DEVICE"
+    number: 105
+  }
+  value {
+    name: "ANDROID_WIRELESS_SECURITY_LAB_DEVICE"
+    number: 106
+  }
+  value {
+    name: "PWT_LAB_DEVICE"
+    number: 107
+  }
+  value {
+    name: "MANEKI_LAB_DEVICE"
+    number: 108
+  }
+  value {
+    name: "NEST_NYC_LAB_DEVICE"
+    number: 109
+  }
+  value {
+    name: "CORP_VIRT_LINUX_SERVER"
+    number: 110
+  }
+  value {
+    name: "CORP_VIRT_GANETI_LINUX_SERVER"
+    number: 111
+  }
+  value {
+    name: "GLINUX_WORKSTATION"
+    number: 112
+  }
+  value {
+    name: "PIXEL_WATCH_LAB_DEVICE"
+    number: 113
+  }
+  value {
+    name: "CHI_VIDEO_WALL_LAB_DEVICE"
+    number: 114
+  }
+  value {
+    name: "COMPARATIVE_EVAL_LAB_DEVICE"
+    number: 115
+  }
+  value {
+    name: "CORP_PHYSICAL_SERVER"
+    number: 116
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "TERRAFORM_SERVER"
+    number: 117
+  }
+  value {
+    name: "MOOHAN_LAB_DEVICE"
+    number: 118
+  }
+  value {
+    name: "MATTER_LAB_DEVICE"
+    number: 119
+  }
+  value {
+    name: "CTE_LAB_DEVICE"
+    number: 120
+  }
+  value {
+    name: "X_DESIGN_KITCHEN_LAB_DEVICE"
+    number: 121
+  }
+  value {
+    name: "SEA_MAKERSPACE_LAB_DEVICE"
+    number: 122
+  }
+  value {
+    name: "GSD_LAB_DEVICE"
+    number: 123
+  }
+  value {
+    name: "PSE_LAB_DEVICE"
+    number: 124
+  }
+  value {
+    name: "PIECRUST_REGRESSION_LAB_DEVICE"
+    number: 125
+  }
+  value {
+    name: "FLOTILLA_TESTING_NO_ARMADA_DNS_NONE"
+    number: 126
+  }
+  value {
+    name: "GCP_CRYPTODIRA_LAB_DEVICE"
+    number: 127
+  }
+  value {
+    name: "PIXEL_DJAR_LAB_DEVICE"
+    number: 128
+  }
+  value {
+    name: "ANDROID_KEYSTONE_LAB_DEVICE"
+    number: 129
+  }
+  value {
+    name: "TH_VALIDATION_LAB_DEVICE"
+    number: 130
+  }
+  value {
+    name: "STARLINE_CORP_ACCESS_LAB_DEVICE"
+    number: 131
+  }
+  value {
+    name: "AAOS_MH_LAB_DEVICE"
+    number: 132
+  }
+  value {
+    name: "ZRH_WOODSHOP_RASPBERRY_PI_LAB_DEVICE"
+    number: 133
+  }
+  value {
+    name: "TECHSTOP_LAB_DEVICE"
+    number: 134
+  }
+  value {
+    name: "GWINDOWS_LAPTOP"
+    number: 135
+  }
+  value {
+    name: "GMAC_LAPTOP"
+    number: 136
+  }
+  value {
+    name: "GMAC_ROAMING_DESKTOP"
+    number: 137
+  }
+  value {
+    name: "GLINUX_GEO_WORKSTATION"
+    number: 138
+  }
+  value {
+    name: "GLINUX_LAPTOP"
+    number: 139
+  }
+  value {
+    name: "GLINUX_LOANER_LAPTOP"
+    number: 140
+  }
+  value {
+    name: "CORP_PRINTER"
+    number: 141
+  }
+  value {
+    name: "GMAC_STATIC_IP_DESKTOP"
+    number: 142
+  }
+  value {
+    name: "GMAC_STATIC_IP_V6_DESKTOP"
+    number: 143
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "DEEPMIND_GLINUX_DESKTOP"
+    number: 144
+  }
+  value {
+    name: "DEEPMIND_GLINUX_LAPTOP"
+    number: 145
+  }
+  value {
+    name: "DEEPMIND_GMAC_ROAMING_DESKTOP"
+    number: 146
+  }
+  value {
+    name: "DEEPMIND_GMAC_STATIC_IP_DESKTOP"
+    number: 147
+  }
+  value {
+    name: "DEEPMIND_GMAC_LAPTOP"
+    number: 148
+  }
+  value {
+    name: "DEEPMIND_GWINDOWS_DESKTOP"
+    number: 149
+  }
+  value {
+    name: "DEEPMIND_GWINDOWS_LAPTOP"
+    number: 150
+  }
+  value {
+    name: "DEEPMIND_SECURITY_WORKSTATION"
+    number: 151
+  }
+  value {
+    name: "DEEPMIND_GLINUX_ROBOTICS_DESKTOP"
+    number: 152
+  }
+  value {
+    name: "WSE_POWER_AUTOMATION_LAB_DEVICE"
+    number: 153
+  }
+  value {
+    name: "GMAC_STATIC_IPV6_DESKTOP"
+    number: 154
+  }
+  value {
+    name: "PHYSICAL_SECURITY_GWINDOWS_DESKTOP"
+    number: 155
+  }
+  value {
+    name: "PHYSICAL_SECURITY_GWINDOWS_STATIC_IP_DESKTOP"
+    number: 156
+  }
+  value {
+    name: "PHYSICAL_SECURITY_SYSTEMS_GWINDOWS_DESKTOP"
+    number: 157
+  }
+  value {
+    name: "PHYSICAL_SECURITY_SYSTEMS_GWINDOWS_STATIC_IP_DESKTOP"
+    number: 158
+  }
+  value {
+    name: "GWINDOWS_LOANER_LAPTOP"
+    number: 159
+  }
+  value {
+    name: "GWINDOWS_DEMO_LAPTOP"
+    number: 160
+  }
+  value {
+    name: "GWINDOWS_DESKTOP"
+    number: 161
+  }
+  value {
+    name: "AR_LAB_DEVICE"
+    number: 162
+  }
+  value {
+    name: "AV_GENERIC_DEVICE"
+    number: 163
+  }
+  value {
+    name: "CTE_DATA_COLLECTION_LAB_DEVICE"
+    number: 164
+  }
+  value {
+    name: "TOUCHSTONE_LAB_DEVICE"
+    number: 165
+  }
+  value {
+    name: "EP_ENCODERS"
+    number: 166
+  }
+  value {
+    name: "SRP_CULTURE_GAMING_DEVICE"
+    number: 167
+  }
+  value {
+    name: "GTE_IOT_SERVER"
+    number: 168
+  }
+  value {
+    name: "GTE_IOT_WORKSTATION"
+    number: 169
+  }
+  value {
+    name: "GTE_IOT_OTHER_DEVICE"
+    number: 170
+  }
+  value {
+    name: "EFIM_ENDPOINT_DEVICE"
+    number: 171
+  }
+  value {
+    name: "BOGUS_HYDRA"
+    number: 172
+  }
+  value {
+    name: "ZIMBRU_TRANSFER_APPLIANCE_LAB_DEVICE"
+    number: 173
+  }
+  value {
+    name: "P11_LAB_DEVICE"
+    number: 174
+  }
+  value {
+    name: "BRUSCHETTA_CPL_TESTING"
+    number: 175
+  }
+  value {
+    name: "UBIQUITY_VM"
+    number: 176
+  }
+  value {
+    name: "EDAEMU_LAB_DEVICE"
+    number: 177
+  }
+  value {
+    name: "OPENTITAN_LAB_DEVICE"
+    number: 178
+  }
+  value {
+    name: "PMW_MD_LAB_DEVICE"
+    number: 180
+  }
+  value {
+    name: "ANDROID_DLC_LAB_DEVICE"
+    number: 181
+  }
+  value {
+    name: "FA_LAB_DEVICE"
+    number: 182
+  }
+  value {
+    name: "CORTEX_CLUSTER_LAB_DEVICE"
+    number: 183
+  }
+  value {
+    name: "STARGATE_LAB_DEVICE"
+    number: 184
+  }
+  value {
+    name: "CORP_PLATFORMS_LAB_DEVICE"
+    number: 185
+  }
+  value {
+    name: "ODML_INFRA_LAB_DEVICE"
+    number: 186
+  }
+  value {
+    name: "CHROMEOS_PL_KRK_LAB_DEVICE"
+    number: 187
+  }
+  value {
+    name: "TPKE_6R4_PTE_PIXEL_LAB_DEVICE"
+    number: 188
+  }
+  value {
+    name: "WAYMO_SECURITY_WORKSTATION"
+    number: 189
+  }
+  value {
+    name: "OMNILAB_LAB_DEVICE"
+    number: 190
+  }
+  value {
+    name: "CSRM_CCURE_DEVICE_MONITOR_LAB_DEVICE"
+    number: 191
+  }
+  value {
+    name: "DAS_AUTOMATION_LAB_DEVICE"
+    number: 192
+  }
+  value {
+    name: "RTC_ROOMS_LAB_DEVICE"
+    number: 193
+  }
+  value {
+    name: "PTE_AQTI_LAB_DEVICE"
+    number: 194
+  }
+  value {
+    name: "ISVT_LAB_DEVICE"
+    number: 195
+  }
+  value {
+    name: "GPU_PERF_SUPERPOD_CLUSTER_LAB_DEVICE"
+    number: 196
+  }
+  value {
+    name: "INTERHUB_LAB_DEVICE"
+    number: 197
+  }
+  value {
+    name: "TP1_PTE_WIFI_LAB_DEVICE"
+    number: 198
+  }
+  value {
+    name: "SIMNOVUS_NETWORK_EMULATOR_LAB_DEVICE"
+    number: 199
+  }
+  value {
+    name: "REWS_SHIPPING_OCR_LAB_DEVICE"
+    number: 200
+  }
+  value {
+    name: "ESC_LAB_DEVICE"
+    number: 201
+  }
+  value {
+    name: "LON_WEAR_LAB_DEVICE"
+    number: 202
+  }
+  value {
+    name: "PIXEL_GRAPHICS_LAB_DEVICE"
+    number: 203
+  }
+  value {
+    name: "KERNEL_SECURITY_LAB_DEVICE"
+    number: 204
+  }
+  value {
+    name: "OT_KUNETI_SERVER"
+    number: 205
+  }
+  value {
+    name: "MQTB_LAB_DEVICE"
+    number: 206
+  }
+  value {
+    name: "OT_KUNETI_SWITCH"
+    number: 208
+  }
+  value {
+    name: "PIXEL_EE_LAB_DEVICE"
+    number: 209
+  }
+  value {
+    name: "OT_KUNETI_IDRAC"
+    number: 210
+  }
+  value {
+    name: "OT_KUNETI_VM"
+    number: 211
+  }
+  value {
+    name: "OT_KUNETI_NAS"
+    number: 232
+  }
+  value {
+    name: "GWINDOWS_ROAM"
+    number: 212
+  }
+  value {
+    name: "ANDROID_AICORE_LAB_DEVICE"
+    number: 213
+  }
+  value {
+    name: "GDC_LAB_DEVICE"
+    number: 214
+  }
+  value {
+    name: "AL_ODML_SATELLITE_LAB_DEVICE"
+    number: 215
+  }
+  value {
+    name: "MSI_LAB_DEVICE"
+    number: 216
+  }
+  value {
+    name: "XR_SJC_LAB_DEVICE"
+    number: 217
+  }
+  value {
+    name: "GEO_HW_LAB_DEVICE"
+    number: 218
+  }
+  value {
+    name: "BETO_ROBOT_LAB_DEVICE"
+    number: 219
+  }
+  value {
+    name: "LT_INTERTECH_LAB_DEVICE"
+    number: 220
+  }
+  value {
+    name: "PIXEL_DTAR_WAW_LAB_DEVICE"
+    number: 221
+  }
+  value {
+    name: "TS_GSOC_LAB_DEVICE"
+    number: 222
+  }
+  value {
+    name: "XREP_LAB_DEVICE"
+    number: 225
+  }
+  value {
+    name: "CALIBRATION_SYSTEM_TEST_LAB_DEVICE"
+    number: 226
+  }
+  value {
+    name: "KP_LAB_BMS_WAW_LAB_DEVICE"
+    number: 227
+  }
+  value {
+    name: "EDT_BLR_RIC_LAB_DEVICE"
+    number: 228
+  }
+  value {
+    name: "PTE_MRE_JAPAN_LAB_DEVICE"
+    number: 229
+  }
+  value {
+    name: "DART_LAB_DEVICE"
+    number: 230
+  }
+  value {
+    name: "AV_GENERIC_DEVICE_NO_IPAM"
+    number: 231
+  }
+  value {
+    name: "YOUTUBE_PLAYBACK_LAB_DEVICE"
+    number: 233
+  }
+  value {
+    name: "TESTING"
+    number: 1000
+  }
+  value {
+    name: "TESTING_A"
+    number: 1001
+  }
+  value {
+    name: "TESTING_B"
+    number: 1002
+  }
+  value {
+    name: "TESTING_C"
+    number: 1003
+  }
+  reserved_range {
+    start: 207
+    end: 207
+  }
+}
+service {
+  name: "TaxonomyService"
+  method {
+    name: "GetTypeData"
+    input_type: ".google.corp.host.archboard.v1.GetTypeDataRequest"
+    output_type: ".google.corp.host.archboard.v1.TypeData"
+    options {
+    }
+  }
+}
+options {
+}
+syntax: "proto3"

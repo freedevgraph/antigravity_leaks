@@ -1,0 +1,618 @@
+name: "google/api/auth.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Authentication"
+  field {
+    name: "gaia_service"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "gaiaService"
+  }
+  field {
+    name: "environment"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "environment"
+  }
+  field {
+    name: "rules"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AuthenticationRule"
+    options {
+    }
+    json_name: "rules"
+  }
+  field {
+    name: "providers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AuthProvider"
+    options {
+    }
+    json_name: "providers"
+  }
+  field {
+    name: "peer_delegation_mode"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.PeerDelegationMode.Mode"
+    options {
+    }
+    json_name: "peerDelegationMode"
+  }
+  field {
+    name: "enable_mtls"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "enableMtls"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "AuthenticationRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "oauth"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.OAuthRequirements"
+    options {
+    }
+    json_name: "oauth"
+  }
+  field {
+    name: "end_user_creds"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.EndUserCredsRequirements"
+    options {
+      deprecated: true
+    }
+    json_name: "endUserCreds"
+  }
+  field {
+    name: "browser_first_party_auth"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BrowserFirstPartyAuthRequirements"
+    options {
+    }
+    json_name: "browserFirstPartyAuth"
+  }
+  field {
+    name: "basic_auth"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BasicAuthRequirements"
+    options {
+    }
+    json_name: "basicAuth"
+  }
+  field {
+    name: "allow_without_credential"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowWithoutCredential"
+  }
+  field {
+    name: "requirements"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AuthRequirement"
+    options {
+    }
+    json_name: "requirements"
+  }
+  field {
+    name: "use_rpc_security_policy"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.AuthenticationRule.RpcSecurityPolicyMode"
+    options {
+    }
+    json_name: "useRpcSecurityPolicy"
+  }
+  field {
+    name: "uber_mint"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UberMintRequirements"
+    options {
+    }
+    json_name: "uberMint"
+  }
+  field {
+    name: "loas"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.LoasRequirements"
+    options {
+    }
+    json_name: "loas"
+  }
+  field {
+    name: "uberproxy_auth"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UberProxyAuthRequirements"
+    options {
+    }
+    json_name: "uberproxyAuth"
+  }
+  field {
+    name: "allow_auth_server_fail_open"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowAuthServerFailOpen"
+  }
+  field {
+    name: "ubermint_platform_config"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UberMintPlatformConfig"
+    options {
+    }
+    json_name: "ubermintPlatformConfig"
+  }
+  field {
+    name: "allow_auth_key_in_bearer"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowAuthKeyInBearer"
+  }
+  enum_type {
+    name: "RpcSecurityPolicyMode"
+    value {
+      name: "DISABLED"
+      number: 0
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "DELEGATED"
+      number: 3
+    }
+    value {
+      name: "CLOUD_POLICY_ENFORCEMENT"
+      number: 4
+    }
+    value {
+      name: "LEGACY_DISABLED"
+      number: 5
+      options {
+        deprecated: true
+      }
+    }
+    reserved_range {
+      start: 1
+      end: 1
+    }
+    reserved_range {
+      start: 2
+      end: 2
+    }
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 9
+    end: 10
+  }
+}
+message_type {
+  name: "JwtLocation"
+  field {
+    name: "header"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "header"
+  }
+  field {
+    name: "query"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "query"
+  }
+  field {
+    name: "cookie"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "cookie"
+  }
+  field {
+    name: "value_prefix"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "valuePrefix"
+  }
+  oneof_decl {
+    name: "in"
+  }
+}
+message_type {
+  name: "AuthProvider"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "issuer"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "issuer"
+  }
+  field {
+    name: "jwks_uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "jwksUri"
+  }
+  field {
+    name: "audiences"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "audiences"
+  }
+  field {
+    name: "authorization_url"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "authorizationUrl"
+  }
+  field {
+    name: "jwt_locations"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JwtLocation"
+    options {
+    }
+    json_name: "jwtLocations"
+  }
+}
+message_type {
+  name: "BrowserFirstPartyAuthRequirements"
+  field {
+    name: "scope_codes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "scopeCodes"
+  }
+  field {
+    name: "allow_missing_active_session"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowMissingActiveSession"
+  }
+  field {
+    name: "ignore_invalid_credentials"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreInvalidCredentials"
+  }
+  options {
+  }
+}
+message_type {
+  name: "EndUserCredsRequirements"
+  field {
+    name: "scope_codes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "scopeCodes"
+  }
+  options {
+  }
+}
+message_type {
+  name: "OAuthRequirements"
+  field {
+    name: "canonical_scopes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "canonicalScopes"
+  }
+  field {
+    name: "allow_any_scope"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowAnyScope"
+  }
+}
+message_type {
+  name: "BasicAuthRequirements"
+  field {
+    name: "scope_codes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "scopeCodes"
+  }
+  field {
+    name: "enable_programmatic_client_token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableProgrammaticClientToken"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "AuthRequirement"
+  field {
+    name: "provider_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "providerId"
+  }
+  field {
+    name: "audiences"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "audiences"
+  }
+}
+message_type {
+  name: "UberMintRequirements"
+  field {
+    name: "mode"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.UberMintRequirements.UberMintMode"
+    json_name: "mode"
+  }
+  field {
+    name: "rollout_ratio"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    oneof_index: 0
+    json_name: "rolloutRatio"
+    proto3_optional: true
+  }
+  field {
+    name: "rollout_start_mode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.UberMintRequirements.UberMintMode"
+    json_name: "rolloutStartMode"
+  }
+  enum_type {
+    name: "UberMintMode"
+    value {
+      name: "DISABLED"
+      number: 0
+    }
+    value {
+      name: "ENABLED_LEGACY_MINT"
+      number: 1
+    }
+    value {
+      name: "ENABLED"
+      number: 2
+    }
+    value {
+      name: "ENABLED_ONLY_FOR_THIRD_PARTY"
+      number: 3
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_rollout_ratio"
+  }
+}
+message_type {
+  name: "LoasRequirements"
+  field {
+    name: "allow_service_account"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowServiceAccount"
+  }
+  options {
+  }
+}
+message_type {
+  name: "UberProxyAuthRequirements"
+  field {
+    name: "mode"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.UberProxyAuthRequirements.UberProxyAuthMode"
+    json_name: "mode"
+  }
+  field {
+    name: "uptick_dat_policy"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uptickDatPolicy"
+  }
+  field {
+    name: "infer_dat_realm_from_up_tick"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UberProxyAuthRequirements.InferDatRealmFromUpTick"
+    oneof_index: 0
+    json_name: "inferDatRealmFromUpTick"
+  }
+  nested_type {
+    name: "InferDatRealmFromUpTick"
+  }
+  enum_type {
+    name: "UberProxyAuthMode"
+    value {
+      name: "DISABLED"
+      number: 0
+    }
+    value {
+      name: "ENABLED"
+      number: 1
+    }
+    value {
+      name: "ENABLED_V2"
+      number: 2
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "uptick_dat_realmification"
+  }
+}
+message_type {
+  name: "PeerDelegationMode"
+  enum_type {
+    name: "Mode"
+    value {
+      name: "MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ENABLED"
+      number: 1
+    }
+    value {
+      name: "DISABLED"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "UberMintPlatformConfig"
+  field {
+    name: "address"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "address"
+  }
+  field {
+    name: "required_http_headers"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "requiredHttpHeaders"
+  }
+  field {
+    name: "optional_http_headers"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "optionalHttpHeaders"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "AuthProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

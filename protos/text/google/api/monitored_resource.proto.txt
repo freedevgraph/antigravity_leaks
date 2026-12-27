@@ -1,0 +1,171 @@
+name: "google/api/monitored_resource.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/label.proto"
+dependency: "google/api/launch_stage.proto"
+dependency: "google/api/monitoring_migration.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/struct.proto"
+message_type {
+  name: "MonitoredResourceDescriptor"
+  field {
+    name: "name"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "labels"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.LabelDescriptor"
+    json_name: "labels"
+  }
+  field {
+    name: "label_extractor"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "labelExtractor"
+  }
+  field {
+    name: "launch_stage"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    options {
+    }
+    json_name: "launchStage"
+  }
+  field {
+    name: "monitoring_migration"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoringMigration"
+    options {
+    }
+    json_name: "monitoringMigration"
+  }
+}
+message_type {
+  name: "MonitoredResource"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  field {
+    name: "labels"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoredResource.LabelsEntry"
+    json_name: "labels"
+  }
+  nested_type {
+    name: "LabelsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "MonitoredResourceMetadata"
+  field {
+    name: "system_labels"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "systemLabels"
+  }
+  field {
+    name: "user_labels"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoredResourceMetadata.UserLabelsEntry"
+    json_name: "userLabels"
+  }
+  nested_type {
+    name: "UserLabelsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "MonitoredResourceProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/monitoredres;monitoredres"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

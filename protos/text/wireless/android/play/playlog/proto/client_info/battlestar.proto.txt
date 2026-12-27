@@ -1,0 +1,166 @@
+name: "wireless/android/play/playlog/proto/client_info/battlestar.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "BattlestarClientInfo"
+  field {
+    name: "build_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "buildVersion"
+  }
+  field {
+    name: "build_type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "buildType"
+  }
+  field {
+    name: "omaha_channel"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "omahaChannel"
+  }
+  field {
+    name: "battlestar_client_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.BattlestarClientInfo.BattlestarClientType"
+    options {
+    }
+    json_name: "battlestarClientType"
+  }
+  field {
+    name: "battlestar_machine_tier"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.BattlestarClientInfo.BattlestarMachineTier"
+    options {
+    }
+    json_name: "battlestarMachineTier"
+  }
+  field {
+    name: "cpu_manufacturer"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.BattlestarClientInfo.CpuManufacturer"
+    options {
+    }
+    json_name: "cpuManufacturer"
+  }
+  field {
+    name: "system_physical_memory_bytes"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "systemPhysicalMemoryBytes"
+  }
+  enum_type {
+    name: "BattlestarClientType"
+    value {
+      name: "CLIENT_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "EMULATOR"
+      number: 1
+    }
+    value {
+      name: "PHENOTYPE"
+      number: 2
+    }
+    value {
+      name: "SERVICE"
+      number: 3
+    }
+    value {
+      name: "CLIENT"
+      number: 4
+    }
+    value {
+      name: "INSTALLER"
+      number: 5
+    }
+    value {
+      name: "HYPERVISOR"
+      number: 6
+    }
+    value {
+      name: "INSTALLER_PHENOTYPE"
+      number: 7
+    }
+  }
+  enum_type {
+    name: "BattlestarMachineTier"
+    value {
+      name: "TIER_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "UNSUPPORTED"
+      number: 1
+    }
+    value {
+      name: "SILVER"
+      number: 2
+    }
+    value {
+      name: "GOLD"
+      number: 3
+    }
+    value {
+      name: "DIAMOND"
+      number: 4
+    }
+  }
+  enum_type {
+    name: "CpuManufacturer"
+    value {
+      name: "MANUFACTURER_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "MANUFACTURER_INTEL"
+      number: 1
+    }
+    value {
+      name: "MANUFACTURER_AMD"
+      number: 2
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 9
+    end: 10
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "BattlestarProto"
+  java_multiple_files: true
+  objc_class_prefix: "CADP"
+}

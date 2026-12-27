@@ -1,0 +1,454 @@
+name: "storage/datapol/annotations/proto/workspace_annotations.proto"
+package: "apps_annotations"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "MessageDetails"
+  field {
+    name: "policy_target_entity_info"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".apps_annotations.PolicyTargetEntityInfo"
+    json_name: "policyTargetEntityInfo"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "PolicyTargetEntityInfo"
+  field {
+    name: "field_proto_paths"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".apps_annotations.PolicyTargetEntityInfo.TargetEntityInfo"
+    json_name: "fieldProtoPaths"
+  }
+  field {
+    name: "target_euc_ids"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".apps_annotations.PolicyTargetEntityInfo.EucEntityType"
+    json_name: "targetEucIds"
+  }
+  field {
+    name: "root_proto_path"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "rootProtoPath"
+  }
+  field {
+    name: "children"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".apps_annotations.PolicyTargetEntityInfo"
+    json_name: "children"
+  }
+  field {
+    name: "match_type"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".apps_annotations.PolicyTargetEntityInfo.MatchType"
+    json_name: "matchType"
+  }
+  nested_type {
+    name: "TargetEntityInfo"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "path"
+    }
+    field {
+      name: "type"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".apps_annotations.PolicyTargetEntityInfo.TargetEntityInfo.Type"
+      json_name: "type"
+    }
+    enum_type {
+      name: "Type"
+      value {
+        name: "TARGET_ENTITY_TYPE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "GAIA_ID"
+        number: 1
+      }
+      value {
+        name: "CUSTOMER_ID"
+        number: 2
+      }
+      value {
+        name: "TAKEOUT_ENTITY_ID"
+        number: 3
+      }
+      value {
+        name: "VAULT_MATTER_ID"
+        number: 4
+      }
+    }
+  }
+  enum_type {
+    name: "EucEntityType"
+    value {
+      name: "EUC_ENTITY_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "EUC_ENTITY_TYPE_GAIA_ID"
+      number: 1
+    }
+    value {
+      name: "EUC_ENTITY_TYPE_CUSTOMER_ID"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "MatchType"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "MATCH_ANY"
+      number: 1
+    }
+    value {
+      name: "MATCH_ALL"
+      number: 2
+    }
+    value {
+      name: "MATCH_ONE_OF"
+      number: 3
+    }
+  }
+}
+enum_type {
+  name: "SemanticType"
+  value {
+    name: "ST_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "ST_RESERVED_12001"
+    number: 12001
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12002"
+    number: 12002
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12003"
+    number: 12003
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12004"
+    number: 12004
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12005"
+    number: 12005
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12006"
+    number: 12006
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12007"
+    number: 12007
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12008"
+    number: 12008
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12009"
+    number: 12009
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12010"
+    number: 12010
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12011"
+    number: 12011
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12012"
+    number: 12012
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12013"
+    number: 12013
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12014"
+    number: 12014
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12015"
+    number: 12015
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12016"
+    number: 12016
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12017"
+    number: 12017
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12018"
+    number: 12018
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12019"
+    number: 12019
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12020"
+    number: 12020
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12021"
+    number: 12021
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12022"
+    number: 12022
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12023"
+    number: 12023
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12024"
+    number: 12024
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12025"
+    number: 12025
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12026"
+    number: 12026
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12027"
+    number: 12027
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12028"
+    number: 12028
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12029"
+    number: 12029
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12030"
+    number: 12030
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12031"
+    number: 12031
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12032"
+    number: 12032
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12033"
+    number: 12033
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12034"
+    number: 12034
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12035"
+    number: 12035
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12036"
+    number: 12036
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_RESERVED_12038"
+    number: 12038
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_PTOKEN"
+    number: 12037
+  }
+}
+enum_type {
+  name: "FilterScope"
+  value {
+    name: "FILTER_SCOPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "WORKSPACE_DATA_CLASS"
+    number: 1
+  }
+}
+extension {
+  name: "semantic_type"
+  extendee: ".proto2.FieldOptions"
+  number: 484328798
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".apps_annotations.SemanticType"
+  json_name: "semanticType"
+}
+extension {
+  name: "msg_type_name"
+  extendee: ".proto2.FieldOptions"
+  number: 535801098
+  label: LABEL_REPEATED
+  type: TYPE_STRING
+  json_name: "msgTypeName"
+}
+extension {
+  name: "enum_type_name"
+  extendee: ".proto2.FieldOptions"
+  number: 535801099
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "enumTypeName"
+}
+extension {
+  name: "msg_details"
+  extendee: ".proto2.MessageOptions"
+  number: 525000006
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".apps_annotations.MessageDetails"
+  json_name: "msgDetails"
+}
+options {
+  java_package: "com.google.apps.annotations.proto"
+  java_outer_classname: "WorkspaceAnnotations"
+}

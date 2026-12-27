@@ -1,0 +1,14 @@
+
+ google/api/product_mapping.proto
+google.apigoogle/api/inclusion.proto"F
+ProductMapping4
+rules (2.google.api.ProductMappingRuleRrules"g
+ProductMappingRule
+
+expression (	R
+expression
+
+product_id (	R	productId
+type (	RtypeB¢ä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBProductMappingProtoPZGgoogle.golang.org/genproto/googleapis/api/productmapping;productmapping¢GAPIbproto3

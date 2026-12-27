@@ -1,0 +1,485 @@
+name: "google/api/expr/v1alpha1/checked.proto"
+package: "google.api.expr.v1alpha1"
+dependency: "google/api/expr/v1alpha1/syntax.proto"
+dependency: "google/protobuf/empty.proto"
+dependency: "google/protobuf/struct.proto"
+message_type {
+  name: "CheckedExpr"
+  field {
+    name: "reference_map"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.CheckedExpr.ReferenceMapEntry"
+    json_name: "referenceMap"
+  }
+  field {
+    name: "type_map"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.CheckedExpr.TypeMapEntry"
+    json_name: "typeMap"
+  }
+  field {
+    name: "source_info"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.SourceInfo"
+    json_name: "sourceInfo"
+  }
+  field {
+    name: "expr_version"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "exprVersion"
+  }
+  field {
+    name: "expr"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr"
+    json_name: "expr"
+  }
+  nested_type {
+    name: "ReferenceMapEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Reference"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "TypeMapEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "Type"
+  field {
+    name: "dyn"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Empty"
+    oneof_index: 0
+    json_name: "dyn"
+  }
+  field {
+    name: "null"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.protobuf.NullValue"
+    oneof_index: 0
+    json_name: "null"
+  }
+  field {
+    name: "primitive"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.expr.v1alpha1.Type.PrimitiveType"
+    oneof_index: 0
+    json_name: "primitive"
+  }
+  field {
+    name: "wrapper"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.expr.v1alpha1.Type.PrimitiveType"
+    oneof_index: 0
+    json_name: "wrapper"
+  }
+  field {
+    name: "well_known"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.expr.v1alpha1.Type.WellKnownType"
+    oneof_index: 0
+    json_name: "wellKnown"
+  }
+  field {
+    name: "list_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Type.ListType"
+    oneof_index: 0
+    json_name: "listType"
+  }
+  field {
+    name: "map_type"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Type.MapType"
+    oneof_index: 0
+    json_name: "mapType"
+  }
+  field {
+    name: "function"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Type.FunctionType"
+    oneof_index: 0
+    json_name: "function"
+  }
+  field {
+    name: "message_type"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "messageType"
+  }
+  field {
+    name: "type_param"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "typeParam"
+  }
+  field {
+    name: "type"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Type"
+    oneof_index: 0
+    json_name: "type"
+  }
+  field {
+    name: "error"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Empty"
+    oneof_index: 0
+    json_name: "error"
+  }
+  field {
+    name: "abstract_type"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Type.AbstractType"
+    oneof_index: 0
+    json_name: "abstractType"
+  }
+  nested_type {
+    name: "ListType"
+    field {
+      name: "elem_type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "elemType"
+    }
+  }
+  nested_type {
+    name: "MapType"
+    field {
+      name: "key_type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "keyType"
+    }
+    field {
+      name: "value_type"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "valueType"
+    }
+  }
+  nested_type {
+    name: "FunctionType"
+    field {
+      name: "result_type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "resultType"
+    }
+    field {
+      name: "arg_types"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "argTypes"
+    }
+  }
+  nested_type {
+    name: "AbstractType"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "name"
+    }
+    field {
+      name: "parameter_types"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "parameterTypes"
+    }
+  }
+  enum_type {
+    name: "PrimitiveType"
+    value {
+      name: "PRIMITIVE_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BOOL"
+      number: 1
+    }
+    value {
+      name: "INT64"
+      number: 2
+    }
+    value {
+      name: "UINT64"
+      number: 3
+    }
+    value {
+      name: "DOUBLE"
+      number: 4
+    }
+    value {
+      name: "STRING"
+      number: 5
+    }
+    value {
+      name: "BYTES"
+      number: 6
+    }
+  }
+  enum_type {
+    name: "WellKnownType"
+    value {
+      name: "WELL_KNOWN_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ANY"
+      number: 1
+    }
+    value {
+      name: "TIMESTAMP"
+      number: 2
+    }
+    value {
+      name: "DURATION"
+      number: 3
+    }
+  }
+  oneof_decl {
+    name: "type_kind"
+  }
+}
+message_type {
+  name: "Decl"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "ident"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Decl.IdentDecl"
+    oneof_index: 0
+    json_name: "ident"
+  }
+  field {
+    name: "function"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Decl.FunctionDecl"
+    oneof_index: 0
+    json_name: "function"
+  }
+  nested_type {
+    name: "IdentDecl"
+    field {
+      name: "type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Type"
+      json_name: "type"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Constant"
+      json_name: "value"
+    }
+    field {
+      name: "doc"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "doc"
+    }
+  }
+  nested_type {
+    name: "FunctionDecl"
+    field {
+      name: "overloads"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Decl.FunctionDecl.Overload"
+      json_name: "overloads"
+    }
+    field {
+      name: "doc"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "doc"
+    }
+    nested_type {
+      name: "Overload"
+      field {
+        name: "overload_id"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "overloadId"
+      }
+      field {
+        name: "params"
+        number: 2
+        label: LABEL_REPEATED
+        type: TYPE_MESSAGE
+        type_name: ".google.api.expr.v1alpha1.Type"
+        json_name: "params"
+      }
+      field {
+        name: "type_params"
+        number: 3
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "typeParams"
+      }
+      field {
+        name: "result_type"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.api.expr.v1alpha1.Type"
+        json_name: "resultType"
+      }
+      field {
+        name: "is_instance_function"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_BOOL
+        json_name: "isInstanceFunction"
+      }
+      field {
+        name: "doc"
+        number: 6
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "doc"
+      }
+    }
+  }
+  oneof_decl {
+    name: "decl_kind"
+  }
+}
+message_type {
+  name: "Reference"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "overload_id"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "overloadId"
+  }
+  field {
+    name: "value"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Constant"
+    json_name: "value"
+  }
+}
+options {
+  java_package: "com.google.api.expr.v1alpha1"
+  java_outer_classname: "DeclProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/expr/v1alpha1;expr"
+}
+syntax: "proto3"

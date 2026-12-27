@@ -1,0 +1,2210 @@
+name: "google/api/migration.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/tex.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/wrappers.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Migration"
+  field {
+    name: "errors"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Migration.ErrorsEntry"
+    json_name: "errors"
+  }
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MigrationRule"
+    json_name: "rules"
+  }
+  field {
+    name: "prefer_distrib_discovery"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "preferDistribDiscovery"
+  }
+  field {
+    name: "disable_apiary_method_names_check"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableApiaryMethodNamesCheck"
+  }
+  field {
+    name: "proto_to_apiary_method_names"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Migration.ProtoToApiaryMethodNamesEntry"
+    json_name: "protoToApiaryMethodNames"
+  }
+  field {
+    name: "field_rules"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MigrationFieldRule"
+    json_name: "fieldRules"
+  }
+  field {
+    name: "message_rules"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MigrationMessageRule"
+    json_name: "messageRules"
+  }
+  field {
+    name: "enum_rules"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MigrationEnumRule"
+    json_name: "enumRules"
+  }
+  field {
+    name: "apiary_discovery_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiaryDiscoveryName"
+  }
+  field {
+    name: "batch_inner_requests_count_soft_limit"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "batchInnerRequestsCountSoftLimit"
+  }
+  field {
+    name: "return_403_for_batch_quota_errors"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "return403ForBatchQuotaErrors"
+  }
+  field {
+    name: "allow_batch_inner_path_without_leading_slash"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowBatchInnerPathWithoutLeadingSlash"
+  }
+  field {
+    name: "tex"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Tex"
+    json_name: "tex"
+  }
+  field {
+    name: "field_replacement_rules"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.FieldReplacementRule"
+    json_name: "fieldReplacementRules"
+  }
+  field {
+    name: "schemas"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Migration.SchemasEntry"
+    json_name: "schemas"
+  }
+  field {
+    name: "schema_properties_per_version"
+    number: 26
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JsonSchemaProperties"
+    json_name: "schemaPropertiesPerVersion"
+  }
+  field {
+    name: "use_apiary_style_discovery_url"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useApiaryStyleDiscoveryUrl"
+  }
+  field {
+    name: "usage_manager_config"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UsageManagerConfig"
+    json_name: "usageManagerConfig"
+  }
+  field {
+    name: "retry_for_unavailable_retriable_err"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "retryForUnavailableRetriableErr"
+  }
+  field {
+    name: "allow_backend_batch_request_without_content_id"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "allowBackendBatchRequestWithoutContentId"
+  }
+  field {
+    name: "enum_value_rules"
+    number: 19
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MigrationEnumValueRule"
+    json_name: "enumValueRules"
+  }
+  field {
+    name: "discovery_config"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DiscoveryConfig"
+    json_name: "discoveryConfig"
+  }
+  field {
+    name: "method_replacement_rules"
+    number: 21
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MethodReplacementRule"
+    json_name: "methodReplacementRules"
+  }
+  field {
+    name: "method_parameter_rules"
+    number: 22
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MethodParameterRule"
+    json_name: "methodParameterRules"
+  }
+  field {
+    name: "batch_redirect_config"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GfeRedirectConfig"
+    json_name: "batchRedirectConfig"
+  }
+  field {
+    name: "force_alternative_service_header"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "forceAlternativeServiceHeader"
+  }
+  field {
+    name: "allow_credential_project_fallback_for_malformed_api_key"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowCredentialProjectFallbackForMalformedApiKey"
+  }
+  field {
+    name: "error_fallback_config"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ErrorFallbackConfig"
+    json_name: "errorFallbackConfig"
+  }
+  field {
+    name: "quota_user_override"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaUserOverrideConfig"
+    json_name: "quotaUserOverride"
+  }
+  field {
+    name: "api_rules"
+    number: 30
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MigrationApiRule"
+    json_name: "apiRules"
+  }
+  field {
+    name: "use_apiary_batch_response_header_allowlist"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useApiaryBatchResponseHeaderAllowlist"
+  }
+  field {
+    name: "service_suspended_enforcement_id"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    oneof_index: 0
+    json_name: "serviceSuspendedEnforcementId"
+    proto3_optional: true
+  }
+  field {
+    name: "enable_domain_restriction"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 1
+    json_name: "enableDomainRestriction"
+    proto3_optional: true
+  }
+  nested_type {
+    name: "ErrorsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.ErrorDomain"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "ProtoToApiaryMethodNamesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "SchemasEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.JsonSchema"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_service_suspended_enforcement_id"
+  }
+  oneof_decl {
+    name: "_enable_domain_restriction"
+  }
+  reserved_range {
+    start: 32
+    end: 33
+  }
+}
+message_type {
+  name: "DiscoveryConfig"
+  field {
+    name: "use_proto_to_apiary_method_names"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useProtoToApiaryMethodNames"
+  }
+  field {
+    name: "propagate_lower_camel_enums_flags"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "propagateLowerCamelEnumsFlags"
+  }
+  field {
+    name: "warn_for_propagation_conflicts"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "warnForPropagationConflicts"
+  }
+  field {
+    name: "propagate_use_legacy_json_map_format_flags"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "propagateUseLegacyJsonMapFormatFlags"
+  }
+  field {
+    name: "derive_collection_from_discovery_per_version"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "deriveCollectionFromDiscoveryPerVersion"
+  }
+  field {
+    name: "derive_collection_from_multi_levels"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "deriveCollectionFromMultiLevels"
+  }
+  field {
+    name: "allow_schema_inline_messages"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowSchemaInlineMessages"
+  }
+  field {
+    name: "package_path"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "packagePath"
+  }
+  field {
+    name: "enable_top_level_methods"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableTopLevelMethods"
+  }
+  field {
+    name: "service_paths"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DiscoveryConfig.ServicePathsEntry"
+    json_name: "servicePaths"
+  }
+  field {
+    name: "skip_service_control_for_legacy_discovery_url"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "skipServiceControlForLegacyDiscoveryUrl"
+  }
+  field {
+    name: "icon_url_overrides"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DiscoveryConfig.IconUrlOverrides"
+    json_name: "iconUrlOverrides"
+  }
+  field {
+    name: "sort_required_query_params"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "sortRequiredQueryParams"
+  }
+  field {
+    name: "suppress_empty_parameter_order"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "suppressEmptyParameterOrder"
+  }
+  field {
+    name: "allow_batch_path_override"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowBatchPathOverride"
+  }
+  field {
+    name: "allow_discoverable_user_ip_system_parameter"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowDiscoverableUserIpSystemParameter"
+  }
+  nested_type {
+    name: "ServicePathsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "IconUrlOverrides"
+    field {
+      name: "x16"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "x16"
+    }
+    field {
+      name: "x32"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "x32"
+    }
+  }
+}
+message_type {
+  name: "UsageManagerConfig"
+  field {
+    name: "api_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiName"
+  }
+  field {
+    name: "rules"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UsageManagerConfigRule"
+    json_name: "rules"
+  }
+  options {
+  }
+}
+message_type {
+  name: "UsageManagerConfigRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "api_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersion"
+  }
+  field {
+    name: "quota_bucket_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "quotaBucketName"
+  }
+  field {
+    name: "address"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "address"
+  }
+  options {
+  }
+}
+message_type {
+  name: "MigrationRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "lower_camel_enums"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "lowerCamelEnums"
+  }
+  field {
+    name: "use_ints_for_enums"
+    number: 57
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useIntsForEnums"
+  }
+  field {
+    name: "use_v1_error_format"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useV1ErrorFormat"
+  }
+  field {
+    name: "use_v1_error_legacy_format"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "useV1ErrorLegacyFormat"
+  }
+  field {
+    name: "use_backend_canonical_error_reason"
+    number: 46
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useBackendCanonicalErrorReason"
+  }
+  field {
+    name: "use_web_safe_base64_for_byte_fields"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useWebSafeBase64ForByteFields"
+  }
+  field {
+    name: "ignore_unknown_fields"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "ignoreUnknownFields"
+  }
+  field {
+    name: "ignore_unknown_query_params"
+    number: 41
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreUnknownQueryParams"
+  }
+  field {
+    name: "suppress_empty_repeated_fields"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "suppressEmptyRepeatedFields"
+  }
+  field {
+    name: "skip_activation_check"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "skipActivationCheck"
+  }
+  field {
+    name: "allow_unregistered_requests"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowUnregisteredRequests"
+  }
+  field {
+    name: "return_204_for_empty_response"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "return204ForEmptyResponse"
+  }
+  field {
+    name: "clear_json_body_for_backend_204_response"
+    number: 52
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "clearJsonBodyForBackend204Response"
+  }
+  field {
+    name: "allow_int_to_string_conversion"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowIntToStringConversion"
+  }
+  field {
+    name: "allow_primitive_type_conversion"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowPrimitiveTypeConversion"
+  }
+  field {
+    name: "treat_invalid_boolean_string_as_false"
+    number: 60
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "treatInvalidBooleanStringAsFalse"
+  }
+  field {
+    name: "drop_json_primitive_type_data_to_message_field"
+    number: 62
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "dropJsonPrimitiveTypeDataToMessageField"
+  }
+  field {
+    name: "apiary_method_name"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiaryMethodName"
+  }
+  field {
+    name: "return_403_for_quota_errors"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "return403ForQuotaErrors"
+  }
+  field {
+    name: "allow_http_multipart_form_data"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowHttpMultipartFormData"
+  }
+  field {
+    name: "use_resource_project_override"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useResourceProjectOverride"
+  }
+  field {
+    name: "always_output_empty_repeated_fields"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "alwaysOutputEmptyRepeatedFields"
+  }
+  field {
+    name: "supported_alt_types"
+    number: 16
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.api.AltType"
+    json_name: "supportedAltTypes"
+  }
+  field {
+    name: "default_alt_type"
+    number: 43
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.AltType"
+    json_name: "defaultAltType"
+  }
+  field {
+    name: "impersonation"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Impersonation"
+    json_name: "impersonation"
+  }
+  field {
+    name: "apiary_rpc_error_filter"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiaryRpcErrorFilter"
+  }
+  field {
+    name: "hide_from_discovery"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideFromDiscovery"
+  }
+  field {
+    name: "hide_additional_bindings_from_discovery"
+    number: 64
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideAdditionalBindingsFromDiscovery"
+  }
+  field {
+    name: "use_apiary_fields_parameter_syntax"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useApiaryFieldsParameterSyntax"
+  }
+  field {
+    name: "ignore_fields_mask_for_httpbody_response"
+    number: 44
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreFieldsMaskForHttpbodyResponse"
+  }
+  field {
+    name: "use_apiary_method_name_for_gws_log"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useApiaryMethodNameForGwsLog"
+  }
+  field {
+    name: "use_apiary_method_name_for_reporting"
+    number: 50
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useApiaryMethodNameForReporting"
+  }
+  field {
+    name: "pass_through_access_token"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "passThroughAccessToken"
+  }
+  field {
+    name: "gaia_mint_options"
+    number: 23
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.api.GaiaMintOption"
+    json_name: "gaiaMintOptions"
+  }
+  field {
+    name: "ignore_access_token"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreAccessToken"
+  }
+  field {
+    name: "allow_auth_sub"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowAuthSub"
+  }
+  field {
+    name: "ignore_invalid_enums"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreInvalidEnums"
+  }
+  field {
+    name: "ignore_request_payload"
+    number: 48
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreRequestPayload"
+  }
+  field {
+    name: "ignore_request_payload_if_content_type_is_empty"
+    number: 49
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreRequestPayloadIfContentTypeIsEmpty"
+  }
+  field {
+    name: "ignore_non_message_json_payload"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreNonMessageJsonPayload"
+  }
+  field {
+    name: "ignore_null_value_map_entry"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreNullValueMapEntry"
+  }
+  field {
+    name: "use_legacy_json_map_format"
+    number: 45
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useLegacyJsonMapFormat"
+  }
+  field {
+    name: "suppress_empty_object_in_json_response"
+    number: 32
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "suppressEmptyObjectInJsonResponse"
+  }
+  field {
+    name: "allow_liberal_unsigned_parsing"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowLiberalUnsignedParsing"
+  }
+  field {
+    name: "gfe_redirect_config"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GfeRedirectConfig"
+    json_name: "gfeRedirectConfig"
+  }
+  field {
+    name: "enable_project_blacklist_redirection"
+    number: 35
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableProjectBlacklistRedirection"
+  }
+  field {
+    name: "enable_alternative_field_for_json_array_deserialization"
+    number: 36
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableAlternativeFieldForJsonArrayDeserialization"
+  }
+  field {
+    name: "enable_quota_user_override"
+    number: 37
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableQuotaUserOverride"
+  }
+  field {
+    name: "chemist_is_source_of_truth_in_dual_check_mode"
+    number: 38
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "chemistIsSourceOfTruthInDualCheckMode"
+  }
+  field {
+    name: "allow_first_party_auth_v1"
+    number: 39
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowFirstPartyAuthV1"
+  }
+  field {
+    name: "use_client_ip_as_quota_user"
+    number: 40
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useClientIpAsQuotaUser"
+  }
+  field {
+    name: "return_500_for_client_error"
+    number: 42
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "return500ForClientError"
+  }
+  field {
+    name: "do_not_require_wildcard_for_map_key_field"
+    number: 47
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "doNotRequireWildcardForMapKeyField"
+  }
+  field {
+    name: "respect_root_wildcard_in_field_mask"
+    number: 56
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "respectRootWildcardInFieldMask"
+  }
+  field {
+    name: "ignore_pseudo_anonymous_credential_projects"
+    number: 53
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignorePseudoAnonymousCredentialProjects"
+  }
+  field {
+    name: "ignore_anonymous_credential_projects"
+    number: 67
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreAnonymousCredentialProjects"
+  }
+  field {
+    name: "use_gdata_error_code_for_v1_legacy_error"
+    number: 54
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useGdataErrorCodeForV1LegacyError"
+  }
+  field {
+    name: "return_401_for_session_error"
+    number: 55
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "return401ForSessionError"
+  }
+  field {
+    name: "default_field_mask"
+    number: 58
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "defaultFieldMask"
+  }
+  field {
+    name: "ignore_field_mask"
+    number: 59
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreFieldMask"
+  }
+  field {
+    name: "return_empty_response_for_empty_field_mask"
+    number: 63
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "returnEmptyResponseForEmptyFieldMask"
+  }
+  field {
+    name: "concat_repeated_http_headers_in_context"
+    number: 61
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "concatRepeatedHttpHeadersInContext"
+  }
+  field {
+    name: "use_default_alt_if_inferred_alt_unsupported"
+    number: 65
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useDefaultAltIfInferredAltUnsupported"
+  }
+  field {
+    name: "json_fixup_config"
+    number: 66
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JsonFixupConfig"
+    json_name: "jsonFixupConfig"
+  }
+  field {
+    name: "use_location_from_gdata_error"
+    number: 68
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useLocationFromGdataError"
+  }
+  field {
+    name: "disable_implicit_list"
+    number: 69
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableImplicitList"
+  }
+  field {
+    name: "ignore_spatula"
+    number: 70
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreSpatula"
+  }
+  field {
+    name: "allow_scotty_download_use_http_head"
+    number: 71
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowScottyDownloadUseHttpHead"
+  }
+  field {
+    name: "always_present_empty_repeated_fields_for_legacy_map"
+    number: 72
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "alwaysPresentEmptyRepeatedFieldsForLegacyMap"
+  }
+  options {
+  }
+  reserved_range {
+    start: 27
+    end: 28
+  }
+  reserved_range {
+    start: 51
+    end: 52
+  }
+}
+message_type {
+  name: "MethodParameterRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "parameters"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MethodParameterRule.ParameterConfig"
+    json_name: "parameters"
+  }
+  nested_type {
+    name: "ParameterConfig"
+    field {
+      name: "param_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "paramName"
+    }
+    field {
+      name: "constraint_config"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.FieldConstraintConfig"
+      json_name: "constraintConfig"
+    }
+    field {
+      name: "is_required"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isRequired"
+    }
+    field {
+      name: "is_repeated"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isRepeated"
+    }
+    field {
+      name: "type"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.MethodParameterRule.ParameterConfig.ParameterType"
+      json_name: "type"
+    }
+    enum_type {
+      name: "ParameterType"
+      value {
+        name: "PARAMETER_TYPE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "STRING"
+        number: 1
+      }
+      value {
+        name: "BOOLEAN"
+        number: 2
+      }
+      value {
+        name: "INT32"
+        number: 3
+      }
+      value {
+        name: "INT64"
+        number: 4
+      }
+      value {
+        name: "UINT32"
+        number: 5
+      }
+      value {
+        name: "UINT64"
+        number: 6
+      }
+      value {
+        name: "FLOAT"
+        number: 7
+      }
+      value {
+        name: "DOUBLE"
+        number: 8
+      }
+      value {
+        name: "BYTES"
+        number: 9
+      }
+      value {
+        name: "DATETIME"
+        number: 10
+      }
+      value {
+        name: "DATE"
+        number: 11
+      }
+      value {
+        name: "ETAG"
+        number: 12
+      }
+    }
+  }
+}
+message_type {
+  name: "GfeRedirectConfig"
+  field {
+    name: "error_code_pattern"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "errorCodePattern"
+  }
+  field {
+    name: "enabled_on_request_flow"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enabledOnRequestFlow"
+  }
+  field {
+    name: "enabled_on_response_flow"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enabledOnResponseFlow"
+  }
+  field {
+    name: "enable_project_overrides"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableProjectOverrides"
+  }
+  field {
+    name: "error_filters"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GfeRedirectConfig.ErrorFilter"
+    json_name: "errorFilters"
+  }
+  field {
+    name: "enable_inner_batch_error_fallback"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableInnerBatchErrorFallback"
+  }
+  nested_type {
+    name: "ErrorFilter"
+    field {
+      name: "error_code_pattern"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "errorCodePattern"
+    }
+    field {
+      name: "subcodes"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.GfeRedirectConfig.ErrorFilter.SubcodeConfig"
+      json_name: "subcodes"
+    }
+    nested_type {
+      name: "SubcodeConfig"
+      field {
+        name: "subcode"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "subcode"
+      }
+      field {
+        name: "fraction_redirected"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.protobuf.DoubleValue"
+        json_name: "fractionRedirected"
+      }
+      reserved_range {
+        start: 2
+        end: 3
+      }
+    }
+  }
+}
+message_type {
+  name: "ErrorFallbackConfig"
+  field {
+    name: "forwarding_httpservice_address"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "forwardingHttpserviceAddress"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "JsonFixupConfig"
+  field {
+    name: "enable_json_fixup"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableJsonFixup"
+  }
+}
+message_type {
+  name: "Impersonation"
+  field {
+    name: "allow_first_party_auth"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowFirstPartyAuth"
+  }
+  field {
+    name: "allow_oauth"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowOauth"
+  }
+  field {
+    name: "allowed_oauth_client_ids"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedOauthClientIds"
+  }
+}
+message_type {
+  name: "QuotaUserOverrideConfig"
+  field {
+    name: "allowed_projects"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedProjects"
+  }
+  field {
+    name: "denied_projects"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "deniedProjects"
+  }
+  options {
+  }
+}
+message_type {
+  name: "MigrationFieldRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "always_output"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "alwaysOutput"
+  }
+  field {
+    name: "hide_from_discovery"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideFromDiscovery"
+  }
+  field {
+    name: "http_param"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "httpParam"
+  }
+  field {
+    name: "pattern"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "pattern"
+  }
+  field {
+    name: "default_value"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "defaultValue"
+  }
+  field {
+    name: "alternative_field_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "alternativeFieldName"
+  }
+  field {
+    name: "constraint_config"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.FieldConstraintConfig"
+    json_name: "constraintConfig"
+  }
+  field {
+    name: "requiring_methods"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "requiringMethods"
+  }
+  field {
+    name: "disable_inlining"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableInlining"
+  }
+  field {
+    name: "map_key"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "mapKey"
+  }
+  field {
+    name: "enable_discovery_field_mask_paths_query_param"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableDiscoveryFieldMaskPathsQueryParam"
+  }
+  options {
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+}
+message_type {
+  name: "MigrationMessageRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "hide_from_discovery"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideFromDiscovery"
+  }
+  field {
+    name: "discovery_hide_empty_schema"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "discoveryHideEmptySchema"
+  }
+  field {
+    name: "discovery_use_proto_for_outer_message_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "discoveryUseProtoForOuterMessageName"
+  }
+  field {
+    name: "discovery_message_config"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DiscoveryMessageConfig"
+    json_name: "discoveryMessageConfig"
+  }
+  field {
+    name: "schema_name_override"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "schemaNameOverride"
+  }
+  options {
+  }
+}
+message_type {
+  name: "MigrationApiRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "disable_api_package_version_consistency_check"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableApiPackageVersionConsistencyCheck"
+  }
+  options {
+  }
+}
+message_type {
+  name: "MigrationEnumValueRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "hide_from_discovery"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideFromDiscovery"
+  }
+  options {
+  }
+}
+message_type {
+  name: "MigrationEnumRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "lower_camel_enums"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "lowerCamelEnums"
+  }
+  field {
+    name: "proto_to_json_value_names"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MigrationEnumRule.ProtoToJsonValueNamesEntry"
+    json_name: "protoToJsonValueNames"
+  }
+  field {
+    name: "hide_from_discovery"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideFromDiscovery"
+  }
+  field {
+    name: "discovery_sort_enum_values"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "discoverySortEnumValues"
+  }
+  nested_type {
+    name: "ProtoToJsonValueNamesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ErrorDomain"
+  field {
+    name: "error_definitions"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ErrorDomain.ErrorDefinitionsEntry"
+    json_name: "errorDefinitions"
+  }
+  nested_type {
+    name: "ErrorDefinitionsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.ErrorDefinitions"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ErrorDefinitions"
+  field {
+    name: "definitions"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ErrorDefinition"
+    json_name: "definitions"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ErrorDefinition"
+  field {
+    name: "external_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "externalName"
+  }
+  field {
+    name: "error_message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "errorMessage"
+  }
+  field {
+    name: "extended_help"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "extendedHelp"
+  }
+  field {
+    name: "domain"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+  field {
+    name: "reason"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reason"
+  }
+  field {
+    name: "location"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "location"
+  }
+  field {
+    name: "predicate"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ErrorPredicate"
+    json_name: "predicate"
+  }
+  field {
+    name: "http_error_headers"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ErrorDefinition.HttpErrorHeadersEntry"
+    json_name: "httpErrorHeaders"
+  }
+  nested_type {
+    name: "HttpErrorHeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ErrorPredicate"
+  field {
+    name: "location"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "location"
+  }
+  field {
+    name: "method"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "method"
+  }
+  options {
+  }
+}
+message_type {
+  name: "FieldConstraintConfig"
+  field {
+    name: "default_value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "defaultValue"
+  }
+  field {
+    name: "pattern"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "pattern"
+  }
+  field {
+    name: "min_value"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Int64Value"
+    json_name: "minValue"
+  }
+  field {
+    name: "max_value"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Int64Value"
+    json_name: "maxValue"
+  }
+  field {
+    name: "description"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "description"
+  }
+  field {
+    name: "is_required"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.BoolValue"
+    json_name: "isRequired"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+}
+message_type {
+  name: "DiscoveryMessageConfig"
+  field {
+    name: "inline_message"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "inlineMessage"
+  }
+  field {
+    name: "shallow_inline_message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "shallowInlineMessage"
+  }
+  field {
+    name: "hide_empty_schema"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideEmptySchema"
+  }
+  field {
+    name: "use_proto_for_outer_message_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useProtoForOuterMessageName"
+  }
+}
+message_type {
+  name: "JsonSchema"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "id"
+  }
+  field {
+    name: "ref"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "$ref"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "description"
+  }
+  field {
+    name: "default"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "default"
+  }
+  field {
+    name: "required"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "required"
+  }
+  field {
+    name: "minimum"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "minimum"
+  }
+  field {
+    name: "maximum"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "maximum"
+  }
+  field {
+    name: "pattern"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "pattern"
+  }
+  field {
+    name: "type"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "type"
+  }
+  field {
+    name: "additional_property_restrictions"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JsonSchema"
+    oneof_index: 0
+    json_name: "additionalPropertyRestrictions"
+  }
+  field {
+    name: "additional_properties_allowed"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.BoolValue"
+    oneof_index: 0
+    json_name: "additionalPropertiesAllowed"
+  }
+  field {
+    name: "items"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JsonSchema"
+    json_name: "items"
+  }
+  field {
+    name: "properties"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JsonSchema.PropertiesEntry"
+    json_name: "properties"
+  }
+  field {
+    name: "format"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "format"
+  }
+  field {
+    name: "read_only"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.BoolValue"
+    json_name: "readOnly"
+  }
+  field {
+    name: "annotations"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JsonSchema.JsonSchemaAnnotations"
+    json_name: "annotations"
+  }
+  nested_type {
+    name: "PropertiesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.JsonSchema"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "JsonSchemaAnnotations"
+    field {
+      name: "required"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.StringValue"
+      json_name: "required"
+    }
+  }
+  oneof_decl {
+    name: "additional_properties_kind"
+  }
+}
+message_type {
+  name: "JsonSchemaProperties"
+  field {
+    name: "version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "version"
+  }
+  field {
+    name: "hide_from_schemas"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "hideFromSchemas"
+  }
+}
+message_type {
+  name: "FieldReplacementRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "schema"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "schema"
+  }
+  field {
+    name: "inline_schema"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "inlineSchema"
+  }
+}
+message_type {
+  name: "MethodReplacementRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "request_schema"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "requestSchema"
+  }
+  field {
+    name: "response_schema"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "responseSchema"
+  }
+  field {
+    name: "inline_request_schema"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "inlineRequestSchema"
+  }
+  field {
+    name: "inline_response_schema"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "inlineResponseSchema"
+  }
+  field {
+    name: "hide_request_body_from_discovery"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideRequestBodyFromDiscovery"
+  }
+  field {
+    name: "hide_response_body_from_discovery"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideResponseBodyFromDiscovery"
+  }
+  field {
+    name: "parameter_order"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "parameterOrder"
+  }
+  field {
+    name: "supports_subscription"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "supportsSubscription"
+  }
+  field {
+    name: "request_parameter_name"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "requestParameterName"
+  }
+}
+enum_type {
+  name: "AltType"
+  value {
+    name: "ALT_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "JSON"
+    number: 1
+  }
+  value {
+    name: "MEDIA"
+    number: 2
+  }
+  value {
+    name: "PROTO"
+    number: 3
+  }
+  value {
+    name: "JSPB"
+    number: 4
+  }
+  value {
+    name: "SSE"
+    number: 5
+  }
+}
+enum_type {
+  name: "GaiaMintOption"
+  value {
+    name: "GAIA_MINT_OPTION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "HOSTED_USER_INFO"
+    number: 1
+  }
+  value {
+    name: "GAIA_GROUPS"
+    number: 2
+  }
+}
+extension {
+  name: "message_migration"
+  extendee: ".proto2.MessageOptions"
+  number: 182434174
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.MigrationMessageRule"
+  json_name: "messageMigration"
+}
+extension {
+  name: "enum_migration"
+  extendee: ".proto2.EnumOptions"
+  number: 214180820
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.MigrationEnumRule"
+  json_name: "enumMigration"
+}
+extension {
+  name: "method_migration"
+  extendee: ".proto2.MethodOptions"
+  number: 124888596
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.MigrationRule"
+  json_name: "methodMigration"
+}
+extension {
+  name: "field_migration"
+  extendee: ".proto2.FieldOptions"
+  number: 158016499
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.MigrationFieldRule"
+  json_name: "fieldMigration"
+}
+extension {
+  name: "enum_value_migration"
+  extendee: ".proto2.EnumValueOptions"
+  number: 272764843
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.MigrationEnumValueRule"
+  json_name: "enumValueMigration"
+}
+extension {
+  name: "api_migration"
+  extendee: ".proto2.ServiceOptions"
+  number: 351442474
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.MigrationApiRule"
+  json_name: "apiMigration"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "MigrationProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

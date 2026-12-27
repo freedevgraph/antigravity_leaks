@@ -1,0 +1,47 @@
+name: "privacy/rollouts/proto/launchable.proto"
+package: "privacy.rollouts"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/ptoken/public/proto/policies/policy_id.proto"
+message_type {
+  name: "Launchable"
+  field {
+    name: "policy_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ptoken.PolicyId.Enum"
+    oneof_index: 0
+    json_name: "policyId"
+  }
+  field {
+    name: "launchable"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.rollouts.Launchable.Enum"
+    oneof_index: 0
+    json_name: "launchable"
+  }
+  enum_type {
+    name: "Enum"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "UNIT_TEST_LAUNCHABLE"
+      number: 1
+    }
+  }
+  oneof_decl {
+    name: "type"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_package: "com.google.privacy.rollouts.proto"
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

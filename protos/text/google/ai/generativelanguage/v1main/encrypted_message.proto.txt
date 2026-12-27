@@ -1,0 +1,75 @@
+name: "google/ai/generativelanguage/v1main/encrypted_message.proto"
+package: "google.ai.generativelanguage.v1main"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "BidiGenerateContentEncryptedClientMessage"
+  field {
+    name: "encrypted_message_data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "encryptedMessageData"
+  }
+  options {
+  }
+}
+message_type {
+  name: "BidiGenerateContentEncryptedServerMessage"
+  field {
+    name: "encrypted_message_data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "encryptedMessageData"
+  }
+  field {
+    name: "encryption_server_address"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "encryptionServerAddress"
+  }
+  field {
+    name: "conversation_ready"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.BidiGenerateContentEncryptedServerMessage.ConversationReadyState"
+    options {
+    }
+    json_name: "conversationReady"
+  }
+  enum_type {
+    name: "ConversationReadyState"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "NEW"
+      number: 1
+    }
+    value {
+      name: "RESUMED"
+      number: 2
+    }
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.ai.generativelanguage.v1main"
+  java_outer_classname: "EncryptedMessageProto"
+  java_multiple_files: true
+  objc_class_prefix: "GAIGL"
+}
+syntax: "proto3"

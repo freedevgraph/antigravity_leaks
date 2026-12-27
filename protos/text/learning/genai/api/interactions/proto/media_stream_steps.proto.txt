@@ -1,0 +1,626 @@
+name: "learning/genai/api/interactions/proto/media_stream_steps.proto"
+package: "genai"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "learning/genai/api/genai_versioning.proto"
+dependency: "learning/genai/api/interactions/proto/content.proto"
+dependency: "learning/genai/api/parsing/genai_json_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "MediaStreamStart"
+  field {
+    name: "audio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioStreamStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+}
+message_type {
+  name: "AudioStreamStart"
+  field {
+    name: "mime_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "stream_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "MediaStreamAppend"
+  field {
+    name: "audio"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioStreamAppend"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  field {
+    name: "video"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.VideoStreamAppend"
+    options {
+    }
+    oneof_index: 0
+    json_name: "video"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_name: "index"
+}
+message_type {
+  name: "AudioStreamAppend"
+  field {
+    name: "data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      features {
+      }
+    }
+    json_name: "data"
+  }
+  field {
+    name: "stream_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  field {
+    name: "speaker_attribution_hints"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioStreamAppend.SpeakerAttributionHint"
+    options {
+    }
+    json_name: "speakerAttributionHints"
+  }
+  nested_type {
+    name: "SpeakerAttributionHint"
+    field {
+      name: "label"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "label"
+    }
+    field {
+      name: "id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "id"
+    }
+    options {
+    }
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "MediaStreamStop"
+  field {
+    name: "audio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioStreamStop"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+}
+message_type {
+  name: "AudioStreamStop"
+  field {
+    name: "stream_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "OutputMediaStreamStart"
+  field {
+    name: "audio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputAudioStreamStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  field {
+    name: "video"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputVideoStreamStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "video"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+}
+message_type {
+  name: "OutputAudioStreamStart"
+  field {
+    name: "stream_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "OutputMediaStreamAppend"
+  field {
+    name: "audio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputAudioStreamAppend"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  field {
+    name: "video"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputVideoStreamAppend"
+    options {
+    }
+    oneof_index: 0
+    json_name: "video"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+}
+message_type {
+  name: "OutputAudioStreamAppend"
+  field {
+    name: "data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      features {
+      }
+    }
+    json_name: "data"
+  }
+  field {
+    name: "stream_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "OutputMediaStreamStop"
+  field {
+    name: "audio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputAudioStreamStop"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  field {
+    name: "video"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputVideoStreamStop"
+    options {
+    }
+    oneof_index: 0
+    json_name: "video"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+}
+message_type {
+  name: "OutputAudioStreamStop"
+  field {
+    name: "stream_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "OutputVideoStreamStart"
+  field {
+    name: "stream_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "OutputVideoStreamAppend"
+  field {
+    name: "data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      features {
+      }
+    }
+    json_name: "data"
+  }
+  field {
+    name: "stream_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "OutputVideoStreamStop"
+  field {
+    name: "stream_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "TranscriptEventStart"
+  field {
+    name: "transcript_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "transcriptId"
+  }
+  field {
+    name: "stream_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  field {
+    name: "source"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.TranscriptEventStart.Source"
+    options {
+    }
+    json_name: "source"
+  }
+  enum_type {
+    name: "Source"
+    value {
+      name: "SOURCE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "USER"
+      number: 1
+    }
+    value {
+      name: "MODEL"
+      number: 2
+    }
+    options {
+    }
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "TranscriptEventDelta"
+  field {
+    name: "transcript_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "transcriptId"
+  }
+  field {
+    name: "text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      features {
+        field_presence: EXPLICIT
+      }
+    }
+    json_name: "text"
+  }
+  field {
+    name: "transcription_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.TranscriptEventDelta.TranscriptionType"
+    options {
+    }
+    json_name: "transcriptionType"
+  }
+  enum_type {
+    name: "TranscriptionType"
+    value {
+      name: "TRANSCRIPTION_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FINAL"
+      number: 1
+    }
+    value {
+      name: "INTERIM"
+      number: 2
+    }
+    options {
+    }
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "TranscriptEventStop"
+  field {
+    name: "transcript_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "transcriptId"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "VideoStreamAppend"
+  field {
+    name: "data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      features {
+      }
+    }
+    json_name: "data"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "stream_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "streamId"
+  }
+  field {
+    name: "resolution"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.MediaResolution"
+    options {
+    }
+    json_name: "resolution"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "InputCommitEvent"
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "AudioActivityStart"
+  field {
+    name: "audio_offset"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "audioOffset"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+message_type {
+  name: "AudioActivityEnd"
+  field {
+    name: "audio_offset"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "audioOffset"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+options {
+  java_package: "com.google.genai"
+  features {
+    field_presence: IMPLICIT
+    enum_type: OPEN
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2024
+option_dependency: "third_party/protobuf/cpp_features.proto"

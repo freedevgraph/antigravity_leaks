@@ -1,0 +1,29 @@
+name: "google/api/experimental/provisioning.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/struct.proto"
+message_type {
+  name: "Provisioning"
+  field {
+    name: "provider"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "provider"
+  }
+  field {
+    name: "settings"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "settings"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ProvisioningProto"
+  java_multiple_files: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

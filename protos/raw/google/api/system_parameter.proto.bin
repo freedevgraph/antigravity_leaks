@@ -1,0 +1,17 @@
+
+!google/api/system_parameter.proto
+google.apigoogle/api/inclusion.protogoogle/api/policy.proto"T
+SystemParameters@
+rules (2.google.api.SystemParameterRuleB	ÂöŒÜ€Rrules"„
+SystemParameterRule%
+selector (	B	ÂöŒÜ€RselectorF
+
+parameters (2.google.api.SystemParameterB	ÂöŒÜ€R
+parameters"—
+SystemParameter
+name (	B	ÂöŒÜ€Rname*
+http_header (	B	ÂöŒÜ€R
+httpHeader9
+url_query_parameter (	B	ÂöŒÜ€RurlQueryParameterB¡ŠÕÛÒ%
+#proto_file:google/api/service.proto
+com.google.apiBSystemParameterProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

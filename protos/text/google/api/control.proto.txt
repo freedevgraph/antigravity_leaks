@@ -1,0 +1,178 @@
+name: "google/api/control.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "P4SAAuthPolicy"
+  field {
+    name: "owner_project_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "ownerProjectId"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_nonproduction_accounts"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 1
+    json_name: "allowNonproductionAccounts"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_access_on_success"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 2
+    json_name: "allowAccessOnSuccess"
+    proto3_optional: true
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_owner_project_id"
+  }
+  oneof_decl {
+    name: "_allow_nonproduction_accounts"
+  }
+  oneof_decl {
+    name: "_allow_access_on_success"
+  }
+}
+message_type {
+  name: "Control"
+  field {
+    name: "environment"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "environment"
+  }
+  field {
+    name: "failure_mode"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.Control.FailureMode"
+    options {
+    }
+    json_name: "failureMode"
+  }
+  field {
+    name: "method_policies"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MethodPolicy"
+    options {
+    }
+    json_name: "methodPolicies"
+  }
+  field {
+    name: "policy_callbacks"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Control.PolicyCallback"
+    options {
+    }
+    json_name: "policyCallbacks"
+  }
+  field {
+    name: "p4sa_auth_policy"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.P4SAAuthPolicy"
+    options {
+    }
+    json_name: "p4saAuthPolicy"
+  }
+  nested_type {
+    name: "PolicyCallback"
+    field {
+      name: "resource_type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "resourceType"
+    }
+    field {
+      name: "policy_callback_backend_address"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "policyCallbackBackendAddress"
+    }
+    field {
+      name: "policy_callback_address"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "policyCallbackAddress"
+    }
+    field {
+      name: "resource_patterns"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "resourcePatterns"
+    }
+    field {
+      name: "location_extractor"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      oneof_index: 0
+      json_name: "locationExtractor"
+      proto3_optional: true
+    }
+    field {
+      name: "selector"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "selector"
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_location_extractor"
+    }
+  }
+  enum_type {
+    name: "FailureMode"
+    value {
+      name: "DEFAULT_FAIL_OPEN"
+      number: 0
+    }
+    value {
+      name: "FAIL_CLOSED"
+      number: 1
+    }
+    options {
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ControlProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

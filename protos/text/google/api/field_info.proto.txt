@@ -1,0 +1,83 @@
+name: "google/api/field_info.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "FieldInfo"
+  field {
+    name: "format"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.FieldInfo.Format"
+    json_name: "format"
+  }
+  field {
+    name: "referenced_types"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.TypeReference"
+    json_name: "referencedTypes"
+  }
+  enum_type {
+    name: "Format"
+    value {
+      name: "FORMAT_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "UUID4"
+      number: 1
+    }
+    value {
+      name: "IPV4"
+      number: 2
+    }
+    value {
+      name: "IPV6"
+      number: 3
+    }
+    value {
+      name: "IPV4_OR_IPV6"
+      number: 4
+    }
+  }
+}
+message_type {
+  name: "TypeReference"
+  field {
+    name: "type_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "typeName"
+  }
+  field {
+    name: "api_versions"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "apiVersions"
+  }
+}
+extension {
+  name: "field_info"
+  extendee: ".proto2.FieldOptions"
+  number: 291403980
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.FieldInfo"
+  json_name: "fieldInfo"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "FieldInfoProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

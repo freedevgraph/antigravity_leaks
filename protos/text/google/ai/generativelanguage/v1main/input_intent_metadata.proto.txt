@@ -1,0 +1,44 @@
+name: "google/ai/generativelanguage/v1main/input_intent_metadata.proto"
+package: "google.ai.generativelanguage.v1main"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "HotwordDetectionMetadata"
+  field {
+    name: "server_asr_hotword_detected"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "serverAsrHotwordDetected"
+  }
+  options {
+  }
+}
+message_type {
+  name: "InputIntentMetadata"
+  field {
+    name: "hotword_detection_metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.HotwordDetectionMetadata"
+    options {
+    }
+    oneof_index: 0
+    json_name: "hotwordDetectionMetadata"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "metadata"
+  }
+}
+options {
+  java_package: "com.google.ai.generativelanguage.v1main"
+  java_outer_classname: "InputIntentMetadataProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

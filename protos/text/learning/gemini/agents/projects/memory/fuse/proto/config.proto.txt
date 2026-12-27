@@ -1,0 +1,663 @@
+name: "learning/gemini/agents/projects/memory/fuse/proto/config.proto"
+package: "jetski_memory"
+dependency: "devtools/library_club/cltool/zhu/proto_arg_spec.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "learning/gemini/agents/projects/memory/backend/clients.proto"
+message_type {
+  name: "FakeLatency"
+  field {
+    name: "mean_ms"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    default_value: "50"
+    json_name: "meanMs"
+  }
+  field {
+    name: "stddev_ms"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    default_value: "10"
+    json_name: "stddevMs"
+  }
+}
+message_type {
+  name: "FakeMemoryBackendConfig"
+  field {
+    name: "port"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "0"
+    json_name: "port"
+  }
+  field {
+    name: "read_latency"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.FakeLatency"
+    json_name: "readLatency"
+  }
+  field {
+    name: "write_latency"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.FakeLatency"
+    json_name: "writeLatency"
+  }
+  field {
+    name: "list_latency"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.FakeLatency"
+    json_name: "listLatency"
+  }
+  field {
+    name: "num_initial_memories"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "100"
+    json_name: "numInitialMemories"
+  }
+  field {
+    name: "size_mean_bytes"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "4096"
+    json_name: "sizeMeanBytes"
+  }
+  field {
+    name: "size_stddev_bytes"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "1024"
+    json_name: "sizeStddevBytes"
+  }
+  field {
+    name: "random_seed"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "randomSeed"
+  }
+  field {
+    name: "read_only"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "readOnly"
+  }
+}
+message_type {
+  name: "SmithBackendConfig"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "target"
+  }
+  field {
+    name: "memory_group"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "memoryGroup"
+  }
+}
+message_type {
+  name: "DumboBackendConfig"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "target"
+  }
+  field {
+    name: "resource_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resourceName"
+  }
+  field {
+    name: "ipc_proxy"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.IpcProxyConfig"
+    json_name: "ipcProxy"
+  }
+  field {
+    name: "read_only"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "readOnly"
+  }
+}
+message_type {
+  name: "SkillsBackendConfig"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "target"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "use_slope_gated"
+}
+message_type {
+  name: "HippoBackendConfig"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "target"
+  }
+}
+message_type {
+  name: "VmsBackendConfig"
+  field {
+    name: "volume_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "volumeId"
+  }
+  field {
+    name: "server_address"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serverAddress"
+  }
+  field {
+    name: "environment"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "environment"
+  }
+  field {
+    name: "read_only"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "readOnly"
+  }
+  field {
+    name: "dumbo"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.DumboBackendConfig"
+    json_name: "dumbo"
+  }
+  field {
+    name: "hippo"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.HippoBackendConfig"
+    json_name: "hippo"
+  }
+}
+message_type {
+  name: "IpcProxyConfig"
+  field {
+    name: "fd_req"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "4"
+    json_name: "fdReq"
+  }
+  field {
+    name: "fd_resp"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "3"
+    json_name: "fdResp"
+  }
+  field {
+    name: "timeout_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "5000"
+    json_name: "timeoutMs"
+  }
+  field {
+    name: "sock"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "sock"
+  }
+}
+message_type {
+  name: "MemoryMountConfig"
+  field {
+    name: "smith"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.SmithBackendConfig"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "smith"
+  }
+  field {
+    name: "dumbo"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.DumboBackendConfig"
+    oneof_index: 0
+    json_name: "dumbo"
+  }
+  field {
+    name: "fake"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.FakeMemoryBackendConfig"
+    oneof_index: 0
+    json_name: "fake"
+  }
+  field {
+    name: "skills"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.SkillsBackendConfig"
+    oneof_index: 0
+    json_name: "skills"
+  }
+  field {
+    name: "vms"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.VmsBackendConfig"
+    oneof_index: 0
+    json_name: "vms"
+  }
+  field {
+    name: "eager_cache_warming"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    options {
+      deprecated: true
+    }
+    json_name: "eagerCacheWarming"
+  }
+  field {
+    name: "poll_changes_period"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "pollChangesPeriod"
+  }
+  field {
+    name: "description"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "async_flush"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "asyncFlush"
+  }
+  field {
+    name: "disable_ambient_search"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "disableAmbientSearch"
+  }
+  field {
+    name: "disable_memory_rules"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "disableMemoryRules"
+  }
+  field {
+    name: "default_hidden_visibility"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "defaultHiddenVisibility"
+  }
+  field {
+    name: "allow_dream_writes"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowDreamWrites"
+  }
+  oneof_decl {
+    name: "backend_config"
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_name: "sojo"
+  reserved_name: "memory_bank"
+}
+message_type {
+  name: "FuseConfig"
+  field {
+    name: "config"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    default_value: "~/.gemini/config/memory.txtpb"
+    options {
+    }
+    json_name: "config"
+  }
+  field {
+    name: "client_id"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".learning.gemini.memory.ClientId"
+    default_value: "CLIENT_ID_JETSKI"
+    json_name: "clientId"
+  }
+  field {
+    name: "smith_backend_target"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "smithBackendTarget"
+  }
+  field {
+    name: "dumbo_backend_target"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "dumboBackendTarget"
+  }
+  field {
+    name: "fake_backend"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.FakeMemoryBackendConfig"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "fakeBackend"
+  }
+  field {
+    name: "root_dir"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    default_value: "~/memory"
+    options {
+    }
+    json_name: "rootDir"
+  }
+  field {
+    name: "memory_groups"
+    number: 20
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "memoryGroups"
+  }
+  field {
+    name: "mounts"
+    number: 27
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.FuseConfig.MountsEntry"
+    options {
+    }
+    json_name: "mounts"
+  }
+  field {
+    name: "daemon_socket_file"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "daemonSocketFile"
+  }
+  field {
+    name: "daemon_port"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "daemonPort"
+  }
+  field {
+    name: "log_dir"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "logDir"
+  }
+  field {
+    name: "num_threads"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "4"
+    options {
+    }
+    json_name: "numThreads"
+  }
+  field {
+    name: "async_flush"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    options {
+    }
+    json_name: "asyncFlush"
+  }
+  field {
+    name: "debounce_window"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+      deprecated: true
+    }
+    json_name: "debounceWindow"
+  }
+  field {
+    name: "poll_changes_period"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "pollChangesPeriod"
+  }
+  field {
+    name: "cache_max_mb"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "512"
+    options {
+    }
+    json_name: "cacheMaxMb"
+  }
+  field {
+    name: "sql_max_ram_mb"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "8192"
+    options {
+    }
+    json_name: "sqlMaxRamMb"
+  }
+  field {
+    name: "disable_skills"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableSkills"
+  }
+  field {
+    name: "disable_default_mount"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableDefaultMount"
+  }
+  nested_type {
+    name: "MountsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".jetski_memory.MemoryMountConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "backend_config"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_range {
+    start: 10
+    end: 11
+  }
+  reserved_range {
+    start: 11
+    end: 12
+  }
+  reserved_range {
+    start: 13
+    end: 14
+  }
+  reserved_range {
+    start: 16
+    end: 17
+  }
+  reserved_range {
+    start: 17
+    end: 18
+  }
+  reserved_range {
+    start: 22
+    end: 23
+  }
+  reserved_range {
+    start: 24
+    end: 25
+  }
+  reserved_range {
+    start: 25
+    end: 26
+  }
+  reserved_range {
+    start: 33
+    end: 34
+  }
+}
+options {
+  java_outer_classname: "ConfigOuterClass"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

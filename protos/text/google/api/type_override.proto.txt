@@ -1,0 +1,19 @@
+name: "google/api/type_override.proto"
+package: "google.api"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "field_type_override"
+  extendee: ".proto2.FieldOptions"
+  number: 535801625
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldTypeOverride"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "TypeOverrideProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

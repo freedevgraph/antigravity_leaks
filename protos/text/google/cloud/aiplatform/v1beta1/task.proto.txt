@@ -1,0 +1,2382 @@
+name: "google/cloud/aiplatform/v1beta1/task.proto"
+package: "google.cloud.aiplatform.v1beta1"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/cloud/aiplatform/v1beta1/environment.proto"
+dependency: "google/cloud/aiplatform/v1beta1/memory_write_mode.proto"
+dependency: "google/cloud/aiplatform/v1beta1/task_router_channel_type.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "google/rpc/status.proto"
+dependency: "learning/genai/api/interactions/proto/environment.proto"
+dependency: "learning/genai/api/interactions/proto/response_format.proto"
+dependency: "learning/genai/api/interactions/proto/steps.proto"
+dependency: "learning/genai/api/interactions/proto/tools.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Task"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "summary"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "summary"
+  }
+  field {
+    name: "assigned_agent"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "assignedAgent"
+  }
+  field {
+    name: "assigned_agent_identity"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "assignedAgentIdentity"
+  }
+  field {
+    name: "parent_task_id"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parentTaskId"
+  }
+  field {
+    name: "root_task_id"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rootTaskId"
+  }
+  field {
+    name: "spec"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec"
+    options {
+    }
+    json_name: "spec"
+  }
+  field {
+    name: "status"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Task.Status"
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "outcome"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskOutcome"
+    options {
+    }
+    json_name: "outcome"
+  }
+  field {
+    name: "create_time"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "createTime"
+  }
+  field {
+    name: "update_time"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "updateTime"
+  }
+  field {
+    name: "status_update_time"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "statusUpdateTime"
+  }
+  field {
+    name: "completion_expire_time"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "completionExpireTime"
+  }
+  field {
+    name: "labels"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Task.LabelsEntry"
+    options {
+    }
+    json_name: "labels"
+  }
+  field {
+    name: "status_detail"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Task.StatusDetail"
+    options {
+    }
+    json_name: "statusDetail"
+  }
+  field {
+    name: "schedule_state"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Task.ScheduleState"
+    options {
+    }
+    json_name: "scheduleState"
+  }
+  field {
+    name: "next_run_time"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "nextRunTime"
+  }
+  field {
+    name: "run_count"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "runCount"
+  }
+  field {
+    name: "goals"
+    number: 18
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Goal"
+    options {
+    }
+    json_name: "goals"
+  }
+  field {
+    name: "budget_consumption_detail"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.BudgetConsumptionDetail"
+    options {
+    }
+    json_name: "budgetConsumptionDetail"
+  }
+  field {
+    name: "participants"
+    number: 26
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Task.Participant"
+    options {
+    }
+    json_name: "participants"
+  }
+  field {
+    name: "origin_surface"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Task.Surface"
+    options {
+    }
+    json_name: "originSurface"
+  }
+  nested_type {
+    name: "StatusDetail"
+    field {
+      name: "reason"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.Task.StatusDetail.StatusReason"
+      options {
+      }
+      json_name: "reason"
+    }
+    field {
+      name: "detail"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "detail"
+    }
+    enum_type {
+      name: "StatusReason"
+      value {
+        name: "STATUS_REASON_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "QUOTA_EXHAUSTED"
+        number: 1
+      }
+      value {
+        name: "SPEND_CAP_REACHED"
+        number: 2
+      }
+      value {
+        name: "LICENSE_REQUIRED"
+        number: 3
+      }
+      value {
+        name: "ADMIN_SUSPENDED"
+        number: 4
+      }
+      value {
+        name: "PARENT_SUSPENDED"
+        number: 5
+      }
+      value {
+        name: "DEFERRED"
+        number: 6
+      }
+      value {
+        name: "CREDENTIALS_EXPIRED"
+        number: 7
+      }
+      value {
+        name: "BUDGET_EXHAUSTED"
+        number: 8
+      }
+      value {
+        name: "CONCURRENCY_LIMIT_REACHED"
+        number: 9
+      }
+      value {
+        name: "MAX_QUEUE_WAIT_EXCEEDED"
+        number: 10
+      }
+      value {
+        name: "RUNTIME_LOST"
+        number: 11
+      }
+      value {
+        name: "USER_SPEND_CAP_REACHED"
+        number: 12
+      }
+      value {
+        name: "PREPAY_WALLET_DENIED"
+        number: 13
+      }
+      value {
+        name: "POLICY_RESTRICTED"
+        number: 14
+      }
+      value {
+        name: "OVERAGE_NOT_ENABLED"
+        number: 15
+      }
+      value {
+        name: "TRIGGER_INVALIDATED"
+        number: 16
+      }
+      value {
+        name: "COMPLETION_TTL_EXPIRED"
+        number: 17
+      }
+    }
+  }
+  nested_type {
+    name: "Participant"
+    field {
+      name: "user_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "userId"
+    }
+    field {
+      name: "role"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.Task.Participant.Role"
+      options {
+      }
+      json_name: "role"
+    }
+    field {
+      name: "create_time"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      options {
+      }
+      json_name: "createTime"
+    }
+    enum_type {
+      name: "Role"
+      value {
+        name: "ROLE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "CREATOR"
+        number: 1
+      }
+      value {
+        name: "STEERER"
+        number: 2
+      }
+    }
+  }
+  nested_type {
+    name: "LabelsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "Status"
+    value {
+      name: "STATUS_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "IDLE"
+      number: 1
+    }
+    value {
+      name: "WORKING"
+      number: 2
+    }
+    value {
+      name: "REQUIRES_ACTION"
+      number: 3
+    }
+    value {
+      name: "COMPLETED"
+      number: 4
+    }
+    value {
+      name: "FAILED"
+      number: 5
+    }
+    value {
+      name: "CANCELLED"
+      number: 6
+    }
+    value {
+      name: "QUEUED"
+      number: 7
+    }
+    value {
+      name: "SUSPENDED"
+      number: 8
+    }
+    value {
+      name: "SUSPENDING"
+      number: 9
+    }
+  }
+  enum_type {
+    name: "ScheduleState"
+    value {
+      name: "SCHEDULE_STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SCHEDULE_ACTIVE"
+      number: 1
+    }
+    value {
+      name: "SCHEDULE_PAUSED"
+      number: 2
+    }
+    value {
+      name: "SCHEDULE_FINISHED"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "Surface"
+    value {
+      name: "SURFACE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "GEMINI_ENTERPRISE"
+      number: 1
+    }
+    value {
+      name: "WORKSPACE_STUDIO"
+      number: 2
+    }
+    value {
+      name: "WORKSPACE_EDITORS"
+      number: 3
+    }
+    value {
+      name: "GOOGLE_CHAT"
+      number: 4
+    }
+    value {
+      name: "SLACK"
+      number: 5
+    }
+    value {
+      name: "GOOGLE_DOCS_COMMENTS"
+      number: 6
+    }
+    value {
+      name: "GMAIL"
+      number: 7
+    }
+    value {
+      name: "GOOGLE_DRIVE_COMMENTS"
+      number: 8
+    }
+    value {
+      name: "GOOGLE_VOICE"
+      number: 9
+    }
+    value {
+      name: "GOOGLE_MEET"
+      number: 10
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "TaskSpec"
+  field {
+    name: "inputs"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.Step"
+    options {
+    }
+    json_name: "inputs"
+  }
+  field {
+    name: "system_instruction"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "systemInstruction"
+  }
+  field {
+    name: "expected_output"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ResponseFormat"
+    options {
+    }
+    json_name: "expectedOutput"
+  }
+  field {
+    name: "verifiers"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Verifier"
+    options {
+      deprecated: true
+    }
+    json_name: "verifiers"
+  }
+  field {
+    name: "scope"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ContextScope"
+    options {
+    }
+    json_name: "scope"
+  }
+  field {
+    name: "schedule"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskTrigger"
+    options {
+    }
+    json_name: "schedule"
+  }
+  field {
+    name: "priority"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Priority"
+    options {
+    }
+    json_name: "priority"
+  }
+  field {
+    name: "budget"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Budget"
+    options {
+    }
+    json_name: "budget"
+  }
+  field {
+    name: "browser_use"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.BrowserUse"
+    options {
+    }
+    json_name: "browserUse"
+  }
+  field {
+    name: "max_retries"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+      deprecated: true
+    }
+    json_name: "maxRetries"
+  }
+  field {
+    name: "delta_streaming"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "deltaStreaming"
+  }
+  field {
+    name: "interaction_mode"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.InteractionMode"
+    options {
+      deprecated: true
+    }
+    json_name: "interactionMode"
+  }
+  field {
+    name: "hitl_config"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.HitlConfig"
+    options {
+    }
+    json_name: "hitlConfig"
+  }
+  field {
+    name: "model_config"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.ModelConfig"
+    options {
+    }
+    json_name: "modelConfig"
+  }
+  field {
+    name: "live_config"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.LiveConfig"
+    options {
+    }
+    json_name: "liveConfig"
+  }
+  field {
+    name: "subtask_config"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.SubtaskConfig"
+    options {
+    }
+    json_name: "subtaskConfig"
+  }
+  field {
+    name: "ttl_config"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.TtlConfig"
+    options {
+    }
+    json_name: "ttlConfig"
+  }
+  nested_type {
+    name: "HitlConfig"
+    field {
+      name: "approval_mode"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.HitlConfig.ApprovalMode"
+      options {
+      }
+      json_name: "approvalMode"
+    }
+    field {
+      name: "auto_approve_allowed_tools"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "autoApproveAllowedTools"
+    }
+    enum_type {
+      name: "ApprovalMode"
+      value {
+        name: "APPROVAL_MODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "APPROVAL_MODE_ASK"
+        number: 1
+      }
+      value {
+        name: "APPROVAL_MODE_AUTO"
+        number: 2
+      }
+      value {
+        name: "APPROVAL_MODE_ALWAYS_APPROVE"
+        number: 3
+      }
+    }
+  }
+  nested_type {
+    name: "ModelConfig"
+    field {
+      name: "model"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "model"
+    }
+    field {
+      name: "temperature"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      options {
+      }
+      json_name: "temperature"
+    }
+    field {
+      name: "effort_level"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "effortLevel"
+    }
+    field {
+      name: "max_output_tokens"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "maxOutputTokens"
+    }
+    field {
+      name: "model_selection_mode"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.ModelConfig.ModelSelectionMode"
+      options {
+      }
+      json_name: "modelSelectionMode"
+    }
+    enum_type {
+      name: "ModelSelectionMode"
+      value {
+        name: "MODEL_SELECTION_MODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "AUTO"
+        number: 1
+      }
+      value {
+        name: "USER_SELECTED"
+        number: 2
+      }
+      value {
+        name: "GEMINI_FLASH_NEXT"
+        number: 3
+      }
+      value {
+        name: "GEMINI_PRO_NEXT"
+        number: 4
+      }
+    }
+  }
+  nested_type {
+    name: "LiveConfig"
+    field {
+      name: "model_config"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.ModelConfig"
+      options {
+      }
+      json_name: "modelConfig"
+    }
+    field {
+      name: "system_instruction"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "systemInstruction"
+    }
+    field {
+      name: "voice_name"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "voiceName"
+    }
+    field {
+      name: "verbosity"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.LiveConfig.Verbosity"
+      options {
+      }
+      json_name: "verbosity"
+    }
+    field {
+      name: "video_input"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "videoInput"
+    }
+    field {
+      name: "narration_detail"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.LiveConfig.NarrationDetail"
+      options {
+      }
+      json_name: "narrationDetail"
+    }
+    field {
+      name: "system_instruction_merge_mode"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.LiveConfig.SystemInstructionMergeMode"
+      options {
+      }
+      json_name: "systemInstructionMergeMode"
+    }
+    field {
+      name: "client_tools"
+      number: 8
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".genai.Tool"
+      options {
+      }
+      json_name: "clientTools"
+    }
+    field {
+      name: "vad_config"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.LiveConfig.VadConfig"
+      options {
+      }
+      json_name: "vadConfig"
+    }
+    nested_type {
+      name: "VadConfig"
+      field {
+        name: "start_of_speech_sensitivity"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.LiveConfig.VadConfig.VadSensitivity"
+        options {
+        }
+        json_name: "startOfSpeechSensitivity"
+      }
+      field {
+        name: "end_of_speech_sensitivity"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.cloud.aiplatform.v1beta1.TaskSpec.LiveConfig.VadConfig.VadSensitivity"
+        options {
+        }
+        json_name: "endOfSpeechSensitivity"
+      }
+      field {
+        name: "prefix_padding_ms"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_INT32
+        options {
+        }
+        json_name: "prefixPaddingMs"
+      }
+      field {
+        name: "silence_duration_ms"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_INT32
+        options {
+        }
+        json_name: "silenceDurationMs"
+      }
+      enum_type {
+        name: "VadSensitivity"
+        value {
+          name: "VAD_SENSITIVITY_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "HIGH"
+          number: 1
+        }
+        value {
+          name: "LOW"
+          number: 2
+        }
+        options {
+        }
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "Verbosity"
+      value {
+        name: "VERBOSITY_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "VERBOSE"
+        number: 10
+      }
+      value {
+        name: "DEBUG"
+        number: 20
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "NarrationDetail"
+      value {
+        name: "NARRATION_DETAIL_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "NONE"
+        number: 10
+      }
+      value {
+        name: "MINIMAL"
+        number: 20
+      }
+      value {
+        name: "STANDARD"
+        number: 30
+      }
+      value {
+        name: "DETAILED"
+        number: 40
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "SystemInstructionMergeMode"
+      value {
+        name: "SYSTEM_INSTRUCTION_MERGE_MODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "MERGE"
+        number: 1
+      }
+      value {
+        name: "OVERWRITE"
+        number: 2
+      }
+      options {
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "SubtaskConfig"
+    field {
+      name: "max_depth"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      oneof_index: 0
+      json_name: "maxDepth"
+      proto3_optional: true
+    }
+    field {
+      name: "allow_browser_use"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 1
+      json_name: "allowBrowserUse"
+      proto3_optional: true
+    }
+    oneof_decl {
+      name: "_max_depth"
+    }
+    oneof_decl {
+      name: "_allow_browser_use"
+    }
+  }
+  nested_type {
+    name: "TtlConfig"
+    field {
+      name: "completion_ttl"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "completionTtl"
+    }
+  }
+  enum_type {
+    name: "InteractionMode"
+    value {
+      name: "INTERACTION_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "LIVE"
+      number: 1
+    }
+    options {
+      deprecated: true
+    }
+  }
+  options {
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "Verifier"
+  field {
+    name: "auto_verification"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AutoVerification"
+    oneof_index: 0
+    json_name: "autoVerification"
+  }
+  field {
+    name: "nl_criteria"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.NlCriteria"
+    oneof_index: 0
+    json_name: "nlCriteria"
+  }
+  field {
+    name: "command_check"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.CommandCheck"
+    options {
+    }
+    oneof_index: 0
+    json_name: "commandCheck"
+  }
+  field {
+    name: "human_check"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.HumanVerification"
+    options {
+    }
+    oneof_index: 0
+    json_name: "humanCheck"
+  }
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "required"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "required"
+  }
+  field {
+    name: "state"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Verifier.State"
+    options {
+    }
+    json_name: "state"
+  }
+  enum_type {
+    name: "State"
+    value {
+      name: "STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PENDING"
+      number: 1
+    }
+    value {
+      name: "RUNNING"
+      number: 2
+    }
+    value {
+      name: "PASSED"
+      number: 3
+    }
+    value {
+      name: "FAILED"
+      number: 4
+    }
+    value {
+      name: "REMOVED"
+      number: 5
+    }
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "kind"
+  }
+}
+message_type {
+  name: "NlCriteria"
+  field {
+    name: "criteria"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "criteria"
+  }
+  options {
+  }
+}
+message_type {
+  name: "CommandCheck"
+  field {
+    name: "command"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "command"
+  }
+  field {
+    name: "expected_output"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "expectedOutput"
+  }
+  options {
+  }
+}
+message_type {
+  name: "HumanVerification"
+  field {
+    name: "question"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "question"
+  }
+  options {
+  }
+}
+message_type {
+  name: "AutoVerification"
+  options {
+  }
+}
+message_type {
+  name: "Goal"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "spec"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "spec"
+  }
+  field {
+    name: "state"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Goal.State"
+    options {
+    }
+    json_name: "state"
+  }
+  field {
+    name: "verifiers"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Verifier"
+    options {
+    }
+    json_name: "verifiers"
+  }
+  enum_type {
+    name: "State"
+    value {
+      name: "STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ACTIVE"
+      number: 1
+    }
+    value {
+      name: "SUCCEEDED"
+      number: 2
+    }
+    value {
+      name: "FAILED"
+      number: 3
+    }
+    value {
+      name: "DROPPED"
+      number: 4
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ContextScope"
+  field {
+    name: "environment"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.EnvironmentConfig"
+    options {
+    }
+    oneof_index: 0
+    json_name: "environment"
+  }
+  field {
+    name: "local_environment"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.LocalEnvironmentConfig"
+    options {
+    }
+    oneof_index: 0
+    json_name: "localEnvironment"
+  }
+  field {
+    name: "standalone_environment"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.StandaloneEnvironmentConfig"
+    options {
+    }
+    oneof_index: 0
+    json_name: "standaloneEnvironment"
+  }
+  field {
+    name: "no_environment"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.NoEnvironmentConfig"
+    options {
+    }
+    oneof_index: 0
+    json_name: "noEnvironment"
+  }
+  field {
+    name: "hybrid_environment"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.HybridEnvironment"
+    options {
+    }
+    oneof_index: 0
+    json_name: "hybridEnvironment"
+  }
+  field {
+    name: "allowed_tools"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ToolRefs"
+    oneof_index: 1
+    json_name: "allowedTools"
+  }
+  field {
+    name: "excluded_tools"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ToolRefs"
+    oneof_index: 1
+    json_name: "excludedTools"
+  }
+  field {
+    name: "tools"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.Tool"
+    options {
+    }
+    json_name: "tools"
+  }
+  field {
+    name: "memory_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskMemoryConfig"
+    options {
+    }
+    json_name: "memoryConfig"
+  }
+  field {
+    name: "unauthorized_tools"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ToolRefs"
+    options {
+    }
+    json_name: "unauthorizedTools"
+  }
+  field {
+    name: "data_connector_config"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.DataConnectorConfig"
+    options {
+    }
+    json_name: "dataConnectorConfig"
+  }
+  field {
+    name: "external_mount"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ExternalMount"
+    options {
+    }
+    json_name: "externalMount"
+  }
+  field {
+    name: "external_browser"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ExternalBrowser"
+    options {
+    }
+    json_name: "externalBrowser"
+  }
+  field {
+    name: "skill_overrides"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.SkillOverrideConfig"
+    options {
+    }
+    json_name: "skillOverrides"
+  }
+  field {
+    name: "skill_configs"
+    number: 17
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ContextScope.SkillConfigsEntry"
+    options {
+    }
+    json_name: "skillConfigs"
+  }
+  field {
+    name: "collaborative_project"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.CollaborativeProjectConfig"
+    options {
+    }
+    json_name: "collaborativeProject"
+  }
+  nested_type {
+    name: "SkillConfig"
+    field {
+      name: "values"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.ContextScope.SkillConfig.ValuesEntry"
+      options {
+      }
+      json_name: "values"
+    }
+    nested_type {
+      name: "ValuesEntry"
+      field {
+        name: "key"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "key"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "value"
+      }
+      options {
+        map_entry: true
+      }
+    }
+  }
+  nested_type {
+    name: "SkillConfigsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.ContextScope.SkillConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "environment_config"
+  }
+  oneof_decl {
+    name: "tool_scope"
+  }
+}
+message_type {
+  name: "ExternalMount"
+  field {
+    name: "source_path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sourcePath"
+  }
+  field {
+    name: "mount_path"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mountPath"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ExternalBrowser"
+  options {
+  }
+}
+message_type {
+  name: "HybridEnvironment"
+  field {
+    name: "environments"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Environment"
+    options {
+    }
+    json_name: "environments"
+  }
+  options {
+  }
+}
+message_type {
+  name: "SkillOverrideConfig"
+  field {
+    name: "target_skill_ids"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "targetSkillIds"
+  }
+  field {
+    name: "override_skill_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "overrideSkillId"
+  }
+  options {
+  }
+}
+message_type {
+  name: "CollaborativeProjectConfig"
+  field {
+    name: "collaborative_project"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "collaborativeProject"
+  }
+  options {
+  }
+}
+message_type {
+  name: "StandaloneEnvironmentConfig"
+  field {
+    name: "environment"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "environment"
+  }
+  options {
+  }
+}
+message_type {
+  name: "NoEnvironmentConfig"
+  options {
+  }
+}
+message_type {
+  name: "DataConnectorConfig"
+  field {
+    name: "engine_resource_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "engineResourceName"
+  }
+  field {
+    name: "data_connectors"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.DataConnectorConfig.DataConnectorsEntry"
+    options {
+    }
+    json_name: "dataConnectors"
+  }
+  nested_type {
+    name: "DataConnectorsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ToolRefs"
+  field {
+    name: "tool_names"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "toolNames"
+  }
+  field {
+    name: "methods"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "methods"
+  }
+  field {
+    name: "resources"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ResourceRef"
+    options {
+    }
+    json_name: "resources"
+  }
+  field {
+    name: "cli_tool_scope"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ToolRefs.CliToolScope"
+    options {
+    }
+    json_name: "cliToolScope"
+  }
+  nested_type {
+    name: "CliToolScope"
+    field {
+      name: "cli_tools"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "cliTools"
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ResourceRef"
+  field {
+    name: "resource"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "resource"
+  }
+  field {
+    name: "self_created"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 0
+    json_name: "selfCreated"
+  }
+  field {
+    name: "resource_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "resourceType"
+  }
+  field {
+    name: "recipients"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "recipients"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "target"
+  }
+}
+message_type {
+  name: "TaskMemoryConfig"
+  field {
+    name: "knowledge_catalog_config"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.KnowledgeCatalogConfig"
+    options {
+    }
+    json_name: "knowledgeCatalogConfig"
+  }
+  field {
+    name: "disable_memory"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "disableMemory"
+  }
+  field {
+    name: "write_mode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.MemoryWriteMode"
+    options {
+    }
+    json_name: "writeMode"
+  }
+  options {
+  }
+}
+message_type {
+  name: "KnowledgeCatalogConfig"
+  field {
+    name: "knowledge_catalog_enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "knowledgeCatalogEnabled"
+  }
+  field {
+    name: "enabled_connectors"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "enabledConnectors"
+  }
+  field {
+    name: "project_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "projectId"
+  }
+  options {
+  }
+}
+message_type {
+  name: "TaskTrigger"
+  field {
+    name: "one_off"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.OneOffSchedule"
+    oneof_index: 0
+    json_name: "oneOff"
+  }
+  field {
+    name: "recurring"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.RecurringSchedule"
+    oneof_index: 0
+    json_name: "recurring"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "trigger"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "RecurringSchedule"
+  field {
+    name: "cron"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.CronSchedule"
+    oneof_index: 0
+    json_name: "cron"
+  }
+  field {
+    name: "event_source"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.EventSchedule"
+    oneof_index: 0
+    json_name: "eventSource"
+  }
+  field {
+    name: "start_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "startTime"
+  }
+  field {
+    name: "end_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "endTime"
+  }
+  field {
+    name: "max_run_count"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    oneof_index: 1
+    json_name: "maxRunCount"
+    proto3_optional: true
+  }
+  field {
+    name: "overlap_policy"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.RecurringSchedule.OverlapPolicy"
+    options {
+    }
+    json_name: "overlapPolicy"
+  }
+  enum_type {
+    name: "OverlapPolicy"
+    value {
+      name: "OVERLAP_POLICY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SKIP"
+      number: 1
+    }
+    value {
+      name: "ALLOW_CONCURRENT"
+      number: 2
+    }
+    value {
+      name: "QUEUE"
+      number: 3
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "schedule"
+  }
+  oneof_decl {
+    name: "_max_run_count"
+  }
+}
+message_type {
+  name: "CronSchedule"
+  field {
+    name: "expression"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "expression"
+  }
+  field {
+    name: "time_zone"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "timeZone"
+  }
+  options {
+  }
+}
+message_type {
+  name: "EventSchedule"
+  field {
+    name: "channel_monitors"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ChannelMonitor"
+    options {
+    }
+    json_name: "channelMonitors"
+  }
+  field {
+    name: "event_source"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "eventSource"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ChannelMonitor"
+  field {
+    name: "channel_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.ChannelType"
+    options {
+    }
+    json_name: "channelType"
+  }
+  field {
+    name: "scope_key"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "scopeKey"
+  }
+  field {
+    name: "filter"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "filter"
+  }
+  field {
+    name: "child_thread_binding_policy"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.ChannelMonitor.ChildThreadBindingPolicy"
+    options {
+    }
+    json_name: "childThreadBindingPolicy"
+  }
+  enum_type {
+    name: "ChildThreadBindingPolicy"
+    value {
+      name: "CHILD_THREAD_BINDING_POLICY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "UNBOUND"
+      number: 1
+    }
+    value {
+      name: "BIND_TO_EVENT_THREAD"
+      number: 2
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "OneOffSchedule"
+  field {
+    name: "run_at"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    oneof_index: 0
+    json_name: "runAt"
+  }
+  field {
+    name: "delay"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    oneof_index: 0
+    json_name: "delay"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "when"
+  }
+}
+message_type {
+  name: "Budget"
+  field {
+    name: "max_total_tokens"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "maxTotalTokens"
+  }
+  field {
+    name: "max_tool_calls"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "maxToolCalls"
+  }
+  field {
+    name: "max_wallclock"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "maxWallclock"
+  }
+  options {
+  }
+}
+message_type {
+  name: "BudgetConsumptionDetail"
+  field {
+    name: "token_consumption"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.BudgetConsumptionDetail.Consumption"
+    options {
+    }
+    json_name: "tokenConsumption"
+  }
+  field {
+    name: "tool_call_consumption"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.BudgetConsumptionDetail.Consumption"
+    options {
+    }
+    json_name: "toolCallConsumption"
+  }
+  field {
+    name: "attributions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.BudgetConsumptionDetail.Attribution"
+    options {
+    }
+    json_name: "attributions"
+  }
+  nested_type {
+    name: "Consumption"
+    field {
+      name: "limit"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "limit"
+    }
+    field {
+      name: "spent"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "spent"
+    }
+  }
+  nested_type {
+    name: "Attribution"
+    field {
+      name: "root"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.BudgetConsumptionDetail.Attribution.Root"
+      options {
+      }
+      oneof_index: 0
+      json_name: "root"
+    }
+    field {
+      name: "sub_task"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.BudgetConsumptionDetail.Attribution.SubTask"
+      options {
+      }
+      oneof_index: 0
+      json_name: "subTask"
+    }
+    field {
+      name: "spent"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.BudgetConsumptionDetail.Attribution.Spend"
+      options {
+      }
+      json_name: "spent"
+    }
+    nested_type {
+      name: "Root"
+    }
+    nested_type {
+      name: "SubTask"
+      field {
+        name: "task"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "task"
+      }
+    }
+    nested_type {
+      name: "Spend"
+      field {
+        name: "token_count"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        options {
+        }
+        json_name: "tokenCount"
+      }
+      field {
+        name: "tool_call_count"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        options {
+        }
+        json_name: "toolCallCount"
+      }
+    }
+    oneof_decl {
+      name: "consumer"
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "BrowserUse"
+  options {
+  }
+}
+message_type {
+  name: "TaskOutcome"
+  field {
+    name: "result"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskOutcome.Result"
+    json_name: "result"
+  }
+  field {
+    name: "verifier_results"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.TaskOutcome.VerifierResult"
+    json_name: "verifierResults"
+  }
+  field {
+    name: "status"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.Status"
+    json_name: "status"
+  }
+  nested_type {
+    name: "VerifierResult"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    field {
+      name: "passed"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "passed"
+    }
+    field {
+      name: "detail"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "detail"
+    }
+  }
+  enum_type {
+    name: "Result"
+    value {
+      name: "RESULT_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SUCCEEDED"
+      number: 1
+    }
+    value {
+      name: "FAILED"
+      number: 2
+    }
+    value {
+      name: "CANCELLED"
+      number: 3
+    }
+    value {
+      name: "UNVERIFIED"
+      number: 4
+    }
+  }
+  options {
+  }
+}
+enum_type {
+  name: "Priority"
+  value {
+    name: "PRIORITY_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PRIORITY_REALTIME"
+    number: 1
+  }
+  value {
+    name: "PRIORITY_DEFERRED"
+    number: 2
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.v1beta1"
+  java_outer_classname: "TaskProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.V1Beta1"
+  php_namespace: "Google\\Cloud\\AIPlatform\\V1beta1"
+  ruby_package: "Google::Cloud::AIPlatform::V1beta1"
+}
+syntax: "proto3"

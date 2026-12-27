@@ -1,0 +1,446 @@
+name: "devtools/jetski/telemetry/telemetry.proto"
+package: "devtools.jetski.telemetry"
+dependency: "devtools/jetski/telemetry/extensions/analytics_event_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/battle_mode_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/command_usage_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/completions_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/cortex_execution_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/cortex_generator_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/cortex_metrics.proto"
+dependency: "devtools/jetski/telemetry/extensions/cortex_trajectory.proto"
+dependency: "devtools/jetski/telemetry/extensions/cortex_trajectory_step.proto"
+dependency: "devtools/jetski/telemetry/extensions/error_trace_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/feedback_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/hook_execution.proto"
+dependency: "devtools/jetski/telemetry/extensions/input_completion.proto"
+dependency: "devtools/jetski/telemetry/extensions/latency_profile.proto"
+dependency: "devtools/jetski/telemetry/extensions/monitor_signal.proto"
+dependency: "devtools/jetski/telemetry/extensions/observability_data.proto"
+dependency: "devtools/jetski/telemetry/extensions/read_url_content.proto"
+dependency: "devtools/jetski/telemetry/extensions/remote_agent_event.proto"
+dependency: "devtools/jetski/telemetry/extensions/remote_agent_vm_event.proto"
+dependency: "devtools/jetski/telemetry/extensions/remote_client_telemetry.proto"
+dependency: "devtools/jetski/telemetry/extensions/remote_control_event.proto"
+dependency: "devtools/jetski/telemetry/extensions/rpc_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/sandbox_proxy_summary.proto"
+dependency: "devtools/jetski/telemetry/extensions/stained_creds_command.proto"
+dependency: "devtools/jetski/telemetry/extensions/state_initialization_data.proto"
+dependency: "devtools/jetski/telemetry/extensions/trajectory_segment_analytics_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/trajectory_segment_events_metadata.proto"
+dependency: "devtools/jetski/telemetry/extensions/trusted_cli_decision.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "JetskiTelemetryExtension"
+  field {
+    name: "ide_name"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ideName"
+  }
+  field {
+    name: "ide_version"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ideVersion"
+  }
+  field {
+    name: "outer_app_version"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "outerAppVersion"
+  }
+  field {
+    name: "os"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "os"
+  }
+  field {
+    name: "arch"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "arch"
+  }
+  field {
+    name: "user_tier_id"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userTierId"
+  }
+  field {
+    name: "user_tags"
+    number: 23
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userTags"
+  }
+  field {
+    name: "is_redacted"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isRedacted"
+  }
+  field {
+    name: "region_code"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "regionCode"
+  }
+  field {
+    name: "product_name"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "productName"
+  }
+  field {
+    name: "host_identifier"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "hostIdentifier"
+  }
+  field {
+    name: "enabled_labs_features"
+    number: 35
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "enabledLabsFeatures"
+  }
+  field {
+    name: "experiment_config"
+    number: 36
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.ExperimentConfig"
+    json_name: "experimentConfig"
+  }
+  field {
+    name: "cortex_execution_metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.CortexExecutionMetadata"
+    oneof_index: 0
+    json_name: "cortexExecutionMetadata"
+  }
+  field {
+    name: "cortex_generator_metadata"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.CortexGeneratorMetadata"
+    oneof_index: 0
+    json_name: "cortexGeneratorMetadata"
+  }
+  field {
+    name: "command_usage_metadata"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.CommandUsageMetadata"
+    oneof_index: 0
+    json_name: "commandUsageMetadata"
+  }
+  field {
+    name: "completions_metadata"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.CompletionsMetadata"
+    oneof_index: 0
+    json_name: "completionsMetadata"
+  }
+  field {
+    name: "analytics_event_metadata"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.AnalyticsEventMetadata"
+    oneof_index: 0
+    json_name: "analyticsEventMetadata"
+  }
+  field {
+    name: "feedback_metadata"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.FeedbackMetadata"
+    oneof_index: 0
+    json_name: "feedbackMetadata"
+  }
+  field {
+    name: "read_url_content_metadata"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.proto.ReadUrlContentMetadata"
+    oneof_index: 0
+    json_name: "readUrlContentMetadata"
+  }
+  field {
+    name: "trajectory_segment_analytics_metadata"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.TrajectorySegmentAnalyticsMetadata"
+    oneof_index: 0
+    json_name: "trajectorySegmentAnalyticsMetadata"
+  }
+  field {
+    name: "trajectory_segment_events_metadata"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.TrajectorySegmentEventsMetadata"
+    oneof_index: 0
+    json_name: "trajectorySegmentEventsMetadata"
+  }
+  field {
+    name: "cortex_trajectory"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.CortexTrajectory"
+    oneof_index: 0
+    json_name: "cortexTrajectory"
+  }
+  field {
+    name: "cortex_trajectory_step"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.CortexTrajectoryStep"
+    oneof_index: 0
+    json_name: "cortexTrajectoryStep"
+  }
+  field {
+    name: "state_initialization_data"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.StateInitializationData"
+    oneof_index: 0
+    json_name: "stateInitializationData"
+  }
+  field {
+    name: "cortex_metrics"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.CortexMetrics"
+    oneof_index: 0
+    json_name: "cortexMetrics"
+  }
+  field {
+    name: "error_trace_metadata"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.ErrorTraceMetadata"
+    oneof_index: 0
+    json_name: "errorTraceMetadata"
+  }
+  field {
+    name: "observability_data"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.ObservabilityData"
+    oneof_index: 0
+    json_name: "observabilityData"
+  }
+  field {
+    name: "battle_mode_metadata"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.BattleModeMetadata"
+    oneof_index: 0
+    json_name: "battleModeMetadata"
+  }
+  field {
+    name: "rpc_metadata"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.RpcMetadata"
+    oneof_index: 0
+    json_name: "rpcMetadata"
+  }
+  field {
+    name: "monitor_signal"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.MonitorSignal"
+    oneof_index: 0
+    json_name: "monitorSignal"
+  }
+  field {
+    name: "input_completion"
+    number: 32
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.InputCompletion"
+    oneof_index: 0
+    json_name: "inputCompletion"
+  }
+  field {
+    name: "input_completion_feedback"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.InputCompletionFeedback"
+    oneof_index: 0
+    json_name: "inputCompletionFeedback"
+  }
+  field {
+    name: "remote_control_event"
+    number: 37
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteControlEvent"
+    oneof_index: 0
+    json_name: "remoteControlEvent"
+  }
+  field {
+    name: "hook_execution"
+    number: 38
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.HookExecution"
+    oneof_index: 0
+    json_name: "hookExecution"
+  }
+  field {
+    name: "remote_agent_event"
+    number: 39
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentEvent"
+    oneof_index: 0
+    json_name: "remoteAgentEvent"
+  }
+  field {
+    name: "remote_agent_vm_event"
+    number: 40
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentVmEvent"
+    oneof_index: 0
+    json_name: "remoteAgentVmEvent"
+  }
+  field {
+    name: "trusted_cli_decision"
+    number: 41
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.TrustedCliDecisionEvent"
+    oneof_index: 0
+    json_name: "trustedCliDecision"
+  }
+  field {
+    name: "latency_profile"
+    number: 42
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.LatencyProfile"
+    oneof_index: 0
+    json_name: "latencyProfile"
+  }
+  field {
+    name: "sandbox_proxy_summary"
+    number: 43
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.SandboxProxySummaryEvent"
+    oneof_index: 0
+    json_name: "sandboxProxySummary"
+  }
+  field {
+    name: "stained_creds_command"
+    number: 44
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.StainedCredsCommandEvent"
+    oneof_index: 0
+    json_name: "stainedCredsCommand"
+  }
+  field {
+    name: "remote_client_telemetry"
+    number: 45
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteClientTelemetry"
+    oneof_index: 0
+    json_name: "remoteClientTelemetry"
+  }
+  field {
+    name: "hashed_gaia_id"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "hashedGaiaId"
+  }
+  options {
+    features {
+    }
+  }
+  oneof_decl {
+    name: "payload"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 21
+    end: 22
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "Telemetry"
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/java/protobuf/java_features.proto"
+option_dependency: "third_party/protobuf/cpp_features.proto"

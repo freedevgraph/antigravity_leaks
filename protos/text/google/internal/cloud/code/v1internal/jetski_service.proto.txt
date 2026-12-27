@@ -1,0 +1,2379 @@
+name: "google/internal/cloud/code/v1internal/jetski_service.proto"
+package: "google.internal.cloud.code.v1internal"
+dependency: "apps/framework/data/service_annotations.proto"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/client.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/field_info.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/internal/cloud/code/v1internal/model_configs.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/api_server_pb/api_server.proto"
+message_type {
+  name: "ProvisionConversationBundleDirRequest"
+}
+message_type {
+  name: "ProvisionConversationBundleDirResponse"
+  field {
+    name: "bundle_dir"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bundleDir"
+  }
+}
+message_type {
+  name: "GetBundleWriteMintRequest"
+}
+message_type {
+  name: "GetBundleWriteMintResponse"
+  field {
+    name: "bundle_dir"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bundleDir"
+  }
+  field {
+    name: "bundle_write_mint"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "bundleWriteMint"
+  }
+  field {
+    name: "mint_expiry_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "mintExpiryTime"
+  }
+}
+message_type {
+  name: "SetUserSettingsRequest"
+  field {
+    name: "user_settings"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.UserSettings"
+    options {
+    }
+    json_name: "userSettings"
+  }
+}
+message_type {
+  name: "SetUserSettingsResponse"
+  field {
+    name: "user_settings"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.UserSettings"
+    json_name: "userSettings"
+  }
+}
+message_type {
+  name: "UserSettings"
+  field {
+    name: "telemetry_enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "telemetryEnabled"
+  }
+  field {
+    name: "user_data_collection_force_disabled"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "userDataCollectionForceDisabled"
+  }
+  field {
+    name: "marketing_emails_enabled"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "marketingEmailsEnabled"
+  }
+  field {
+    name: "consumer_terms_accepted"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 0
+    json_name: "consumerTermsAccepted"
+    proto3_optional: true
+  }
+  field {
+    name: "gcp_terms_accepted"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 1
+    json_name: "gcpTermsAccepted"
+    proto3_optional: true
+  }
+  field {
+    name: "user_data_collection_force_disabled_reason"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userDataCollectionForceDisabledReason"
+  }
+  oneof_decl {
+    name: "_consumer_terms_accepted"
+  }
+  oneof_decl {
+    name: "_gcp_terms_accepted"
+  }
+}
+message_type {
+  name: "FetchUserInfoRequest"
+  field {
+    name: "project"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "project"
+  }
+}
+message_type {
+  name: "FetchUserInfoResponse"
+  field {
+    name: "user_settings"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.UserSettings"
+    json_name: "userSettings"
+  }
+  field {
+    name: "user_tags"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userTags"
+  }
+  field {
+    name: "region_code"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "regionCode"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "GetAgentPluginRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "ListAgentPluginsRequest"
+  field {
+    name: "filter"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "filter"
+  }
+  field {
+    name: "page_size"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pageToken"
+  }
+}
+message_type {
+  name: "ListAgentPluginsResponse"
+  field {
+    name: "agent_plugins"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPlugin"
+    json_name: "agentPlugins"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+}
+message_type {
+  name: "ListBuildWithGooglePluginsRequest"
+  field {
+    name: "filter"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "filter"
+  }
+  field {
+    name: "page_size"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pageToken"
+  }
+}
+message_type {
+  name: "ListBuildWithGooglePluginsResponse"
+  field {
+    name: "build_with_google_plugins"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.BuildWithGooglePlugin"
+    json_name: "buildWithGooglePlugins"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+}
+message_type {
+  name: "ListCascadeNuxesRequest"
+  field {
+    name: "filter"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "filter"
+  }
+  field {
+    name: "page_size"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pageToken"
+  }
+}
+message_type {
+  name: "ListCascadeNuxesResponse"
+  field {
+    name: "cascade_nuxes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.CascadeNux"
+    json_name: "cascadeNuxes"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+}
+message_type {
+  name: "ListWebDocsOptionsRequest"
+  field {
+    name: "page_size"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pageToken"
+  }
+}
+message_type {
+  name: "ListWebDocsOptionsResponse"
+  field {
+    name: "web_docs_options"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.WebDocsOption"
+    json_name: "webDocsOptions"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+}
+message_type {
+  name: "RewriteUriRequest"
+  field {
+    name: "original_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "originalUri"
+  }
+}
+message_type {
+  name: "RewriteUriResponse"
+  field {
+    name: "redirect_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "redirectUri"
+  }
+}
+message_type {
+  name: "WebDocsOption"
+  field {
+    name: "label"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "label"
+  }
+  field {
+    name: "docs_uri"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "docsUri"
+  }
+  field {
+    name: "docs_search_domain"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "docsSearchDomain"
+  }
+  field {
+    name: "synonyms"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "synonyms"
+  }
+  field {
+    name: "is_featured"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isFeatured"
+  }
+  oneof_decl {
+    name: "value"
+  }
+}
+message_type {
+  name: "WebSearchRedirect"
+  field {
+    name: "search_domain"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "searchDomain"
+  }
+  field {
+    name: "redirect_paths"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "redirectPaths"
+  }
+  field {
+    name: "llms_full_txt_uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "llmsFullTxtUri"
+  }
+  field {
+    name: "llms_txt_uri"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "llmsTxtUri"
+  }
+}
+message_type {
+  name: "AgentPlugin"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "uid"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uid"
+  }
+  field {
+    name: "link"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "link"
+  }
+  field {
+    name: "description"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "local"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginLocalConfig"
+    oneof_index: 0
+    json_name: "local"
+  }
+  field {
+    name: "remote"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginRemoteConfig"
+    oneof_index: 0
+    json_name: "remote"
+  }
+  field {
+    name: "installation_count"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "installationCount"
+  }
+  field {
+    name: "trust_level"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trustLevel"
+  }
+  field {
+    name: "readme"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "readme"
+  }
+  field {
+    name: "oauth_config"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginOAuthConfig"
+    oneof_index: 1
+    json_name: "oauthConfig"
+  }
+  field {
+    name: "allowed_origins"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "allowedOrigins"
+  }
+  field {
+    name: "logo_uri"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "logoUri"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "configuration"
+  }
+  oneof_decl {
+    name: "auth"
+  }
+}
+message_type {
+  name: "AgentPluginOAuthConfig"
+  field {
+    name: "client_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientId"
+  }
+  field {
+    name: "scopes"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "scopes"
+  }
+  field {
+    name: "authorize_url"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "authorizeUrl"
+  }
+  field {
+    name: "token_url"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "tokenUrl"
+  }
+  field {
+    name: "redirect_uri"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "redirectUri"
+  }
+  field {
+    name: "client_secret"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientSecret"
+  }
+  field {
+    name: "revoke_url"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "revokeUrl"
+  }
+  field {
+    name: "install_url"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "installUrl"
+  }
+  field {
+    name: "auth_params"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginOAuthConfig.AuthParamsEntry"
+    options {
+    }
+    json_name: "authParams"
+  }
+  nested_type {
+    name: "AuthParamsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "GStaticSource"
+  field {
+    name: "link"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "link"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "sha256"
+}
+message_type {
+  name: "Google3Source"
+  field {
+    name: "depot_path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "depotPath"
+  }
+}
+message_type {
+  name: "BuildWithGooglePlugin"
+  field {
+    name: "plugin"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPlugin"
+    json_name: "plugin"
+  }
+  field {
+    name: "gstatic"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.GStaticSource"
+    oneof_index: 0
+    json_name: "gstatic"
+  }
+  field {
+    name: "google3"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.Google3Source"
+    oneof_index: 0
+    json_name: "google3"
+  }
+  field {
+    name: "version_shas"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.BuildWithGooglePlugin.VersionShasEntry"
+    options {
+    }
+    json_name: "versionShas"
+  }
+  field {
+    name: "visibility"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.BuildWithGooglePlugin.Visibility"
+    options {
+    }
+    json_name: "visibility"
+  }
+  field {
+    name: "catalog_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "catalogId"
+  }
+  nested_type {
+    name: "VersionShasEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "Visibility"
+    value {
+      name: "VISIBILITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PUBLIC"
+      number: 1
+    }
+    value {
+      name: "GOOGLE_INTERNAL"
+      number: 2
+    }
+  }
+  oneof_decl {
+    name: "source"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "sha256"
+}
+message_type {
+  name: "AgentPluginLocalConfig"
+  field {
+    name: "commands"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginLocalConfig.CommandsEntry"
+    options {
+    }
+    json_name: "commands"
+  }
+  nested_type {
+    name: "CommandsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.internal.cloud.code.v1internal.AgentPluginCommand"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "AgentPluginRemoteConfig"
+  field {
+    name: "remote_template"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginRemoteConfigTemplate"
+    json_name: "remoteTemplate"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_name: "commands"
+}
+message_type {
+  name: "AgentPluginRemoteConfigTemplate"
+  field {
+    name: "server_url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "serverUrl"
+  }
+  field {
+    name: "headers"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginRemoteConfigTemplate.HeadersEntry"
+    options {
+    }
+    json_name: "headers"
+  }
+  field {
+    name: "auth_provider_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "authProviderType"
+  }
+  nested_type {
+    name: "HeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "AgentPluginCommand"
+  field {
+    name: "command_template"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginCommandTemplate"
+    json_name: "commandTemplate"
+  }
+  field {
+    name: "variables"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginCommandVariable"
+    json_name: "variables"
+  }
+}
+message_type {
+  name: "AgentPluginCommandTemplate"
+  field {
+    name: "command"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "command"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "args"
+  }
+  field {
+    name: "env"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.AgentPluginCommandTemplate.EnvEntry"
+    options {
+    }
+    json_name: "env"
+  }
+  nested_type {
+    name: "EnvEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "AgentPluginCommandVariable"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "link"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "link"
+  }
+}
+message_type {
+  name: "CascadeNux"
+  field {
+    name: "uid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "uid"
+  }
+  field {
+    name: "location"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.CascadeNuxLocation"
+    options {
+    }
+    json_name: "location"
+  }
+  field {
+    name: "trigger"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.CascadeNuxTrigger"
+    json_name: "trigger"
+  }
+  field {
+    name: "analytics_event"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "analyticsEvent"
+  }
+  field {
+    name: "learn_more_uri"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "learnMoreUri"
+  }
+  field {
+    name: "priority"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "priority"
+  }
+  field {
+    name: "icon"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.CascadeNuxIcon"
+    json_name: "icon"
+  }
+  field {
+    name: "requires_idle_cascade"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "requiresIdleCascade"
+  }
+  field {
+    name: "title"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "body"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "body"
+    proto3_optional: true
+  }
+  field {
+    name: "image_url"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 1
+    json_name: "imageUrl"
+    proto3_optional: true
+  }
+  field {
+    name: "video_url"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 2
+    json_name: "videoUrl"
+    proto3_optional: true
+  }
+  field {
+    name: "filter"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.NuxFilter"
+    oneof_index: 3
+    json_name: "filter"
+    proto3_optional: true
+  }
+  field {
+    name: "available_interactions"
+    number: 17
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.NUXInteractionType"
+    json_name: "availableInteractions"
+  }
+  field {
+    name: "learn_more_button_text"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 4
+    json_name: "learnMoreButtonText"
+    proto3_optional: true
+  }
+  field {
+    name: "primary_cta_text"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 5
+    json_name: "primaryCtaText"
+    proto3_optional: true
+  }
+  field {
+    name: "file_url"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 6
+    json_name: "fileUrl"
+    proto3_optional: true
+  }
+  field {
+    name: "file_content"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 7
+    json_name: "fileContent"
+    proto3_optional: true
+  }
+  field {
+    name: "g1_redirect_url"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 8
+    json_name: "g1RedirectUrl"
+    proto3_optional: true
+  }
+  field {
+    name: "session"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.NuxSession"
+    json_name: "session"
+  }
+  oneof_decl {
+    name: "_body"
+  }
+  oneof_decl {
+    name: "_image_url"
+  }
+  oneof_decl {
+    name: "_video_url"
+  }
+  oneof_decl {
+    name: "_filter"
+  }
+  oneof_decl {
+    name: "_learn_more_button_text"
+  }
+  oneof_decl {
+    name: "_primary_cta_text"
+  }
+  oneof_decl {
+    name: "_file_url"
+  }
+  oneof_decl {
+    name: "_file_content"
+  }
+  oneof_decl {
+    name: "_g1_redirect_url"
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_name: "main_text"
+  reserved_name: "on_hover_explanation"
+}
+message_type {
+  name: "NuxVersionFilter"
+  field {
+    name: "min_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "minVersion"
+    proto3_optional: true
+  }
+  field {
+    name: "max_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 1
+    json_name: "maxVersion"
+    proto3_optional: true
+  }
+  field {
+    name: "exact_versions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "exactVersions"
+  }
+  oneof_decl {
+    name: "_min_version"
+  }
+  oneof_decl {
+    name: "_max_version"
+  }
+}
+message_type {
+  name: "NuxFilter"
+  field {
+    name: "clients"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.NuxClient"
+    json_name: "clients"
+  }
+  field {
+    name: "version_filter"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.NuxVersionFilter"
+    oneof_index: 0
+    json_name: "versionFilter"
+    proto3_optional: true
+  }
+  field {
+    name: "subclients"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "subclients"
+  }
+  field {
+    name: "user_tiers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userTiers"
+  }
+  field {
+    name: "required_experiment_flags"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requiredExperimentFlags"
+  }
+  field {
+    name: "expiration_date"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 1
+    json_name: "expirationDate"
+    proto3_optional: true
+  }
+  field {
+    name: "required_g1_intervention_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 2
+    json_name: "requiredG1InterventionId"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_version_filter"
+  }
+  oneof_decl {
+    name: "_expiration_date"
+  }
+  oneof_decl {
+    name: "_required_g1_intervention_id"
+  }
+}
+message_type {
+  name: "Interaction"
+  field {
+    name: "nux_interaction"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.NUXInteraction"
+    oneof_index: 0
+    json_name: "nuxInteraction"
+  }
+  field {
+    name: "g1_referral_interaction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.G1ReferralInteraction"
+    oneof_index: 0
+    json_name: "g1ReferralInteraction"
+  }
+  oneof_decl {
+    name: "interaction_data"
+  }
+}
+message_type {
+  name: "NUXInteraction"
+  field {
+    name: "nux_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "nuxId"
+  }
+  field {
+    name: "interaction_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.NUXInteractionType"
+    options {
+    }
+    json_name: "interactionType"
+  }
+}
+message_type {
+  name: "G1ReferralInteraction"
+  field {
+    name: "surface"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.G1ReferralSurface"
+    options {
+    }
+    json_name: "surface"
+  }
+  field {
+    name: "interaction_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.G1ReferralInteractionType"
+    options {
+    }
+    json_name: "interactionType"
+  }
+}
+message_type {
+  name: "RegisterInteractionRequest"
+  field {
+    name: "interaction"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.Interaction"
+    options {
+    }
+    json_name: "interaction"
+  }
+}
+message_type {
+  name: "RegisterInteractionResponse"
+  field {
+    name: "message"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "message"
+  }
+}
+message_type {
+  name: "TabChatRequest"
+  field {
+    name: "project"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "project"
+  }
+  field {
+    name: "request"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.api_server_pb.GetChatMessageRequest"
+    options {
+    }
+    json_name: "request"
+  }
+}
+message_type {
+  name: "TabChatResponse"
+  field {
+    name: "response"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.api_server_pb.GetChatMessageResponse"
+    json_name: "response"
+  }
+}
+message_type {
+  name: "CheckUrlDenylistRequest"
+  field {
+    name: "url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "url"
+  }
+}
+message_type {
+  name: "CheckUrlDenylistResponse"
+  field {
+    name: "is_denied"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isDenied"
+  }
+}
+message_type {
+  name: "CheckUrlAntivirusRequest"
+  field {
+    name: "url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "url"
+  }
+}
+message_type {
+  name: "CheckUrlAntivirusResponse"
+  field {
+    name: "is_clean"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isClean"
+  }
+  field {
+    name: "reason"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reason"
+  }
+}
+message_type {
+  name: "GetHealthRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "Health"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  options {
+  }
+}
+message_type {
+  name: "RecordTrajectoryAnalyticsRequest"
+  field {
+    name: "trajectory"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "trajectory"
+  }
+  field {
+    name: "start_step_index"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "startStepIndex"
+  }
+  field {
+    name: "start_generator_metadata_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "startGeneratorMetadataIndex"
+  }
+  field {
+    name: "metadata"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "mendel_experiment_ids"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "mendelExperimentIds"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "RecordTrajectoryAnalyticsResponse"
+}
+message_type {
+  name: "WriteTrajectoryACLsRequest"
+  field {
+    name: "trajectory_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trajectoryId"
+  }
+  field {
+    name: "attributed_owner"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "attributedOwner"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_attributed_owner"
+  }
+}
+message_type {
+  name: "WriteTrajectoryACLsResponse"
+}
+message_type {
+  name: "FetchFromTrawlerCacheRequest"
+  field {
+    name: "url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "url"
+  }
+  field {
+    name: "live_fetch"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "liveFetch"
+  }
+}
+message_type {
+  name: "FetchFromTrawlerCacheResponse"
+  field {
+    name: "content"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "content"
+  }
+}
+message_type {
+  name: "BattleModeOverridesRequest"
+  field {
+    name: "model_ids"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelIds"
+  }
+  field {
+    name: "auto_triggered"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "autoTriggered"
+  }
+  field {
+    name: "trigger_tag"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "triggerTag"
+  }
+}
+message_type {
+  name: "BattleModeOverridesResponse"
+  field {
+    name: "should_override"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "shouldOverride"
+  }
+  field {
+    name: "override_model_ids"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "overrideModelIds"
+  }
+  field {
+    name: "override_model_details"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.ModelDetails"
+    json_name: "overrideModelDetails"
+  }
+  field {
+    name: "override_trajectory_ids"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "overrideTrajectoryIds"
+  }
+}
+message_type {
+  name: "BattleModeAutoTriggerRequest"
+  field {
+    name: "last_auto_trigger_request_time"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "lastAutoTriggerRequestTime"
+  }
+  field {
+    name: "model_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelId"
+  }
+  field {
+    name: "prompt"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "prompt"
+  }
+}
+message_type {
+  name: "BattleModeAutoTriggerResponse"
+  field {
+    name: "target_battle_n"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "targetBattleN"
+  }
+  field {
+    name: "trigger_tag"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "triggerTag"
+  }
+  field {
+    name: "banner_text"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "bannerText"
+  }
+}
+message_type {
+  name: "UploadPerformanceProfileRequest"
+  field {
+    name: "performance_profile"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.PerformanceProfile"
+    options {
+    }
+    json_name: "performanceProfile"
+  }
+}
+message_type {
+  name: "UploadPerformanceProfileResponse"
+}
+message_type {
+  name: "PerformanceProfile"
+  field {
+    name: "profile_bytes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "profileBytes"
+  }
+  field {
+    name: "profile_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.PerformanceProfile.Type"
+    options {
+    }
+    json_name: "profileType"
+  }
+  field {
+    name: "capture_reason"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.PerformanceProfile.CaptureReason"
+    options {
+    }
+    json_name: "captureReason"
+  }
+  field {
+    name: "client_version"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "clientVersion"
+    proto3_optional: true
+  }
+  field {
+    name: "uptime_seconds"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    oneof_index: 1
+    json_name: "uptimeSeconds"
+    proto3_optional: true
+  }
+  enum_type {
+    name: "Type"
+    value {
+      name: "TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CPU"
+      number: 1
+    }
+    value {
+      name: "HEAP"
+      number: 2
+    }
+    value {
+      name: "THREADS"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "CaptureReason"
+    value {
+      name: "CAPTURE_REASON_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CAPTURE_REASON_PERIODIC"
+      number: 1
+    }
+    value {
+      name: "CAPTURE_REASON_HIGH_MEMORY"
+      number: 2
+    }
+  }
+  oneof_decl {
+    name: "_client_version"
+  }
+  oneof_decl {
+    name: "_uptime_seconds"
+  }
+}
+enum_type {
+  name: "CascadeNuxLocation"
+  value {
+    name: "CASCADE_NUX_LOCATION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_CASCADE_INPUT"
+    number: 1
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_MODEL_SELECTOR"
+    number: 2
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_RULES_TAB"
+    number: 4
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_REVERT_STEP"
+    number: 6
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_PLAN_MODE"
+    number: 7
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_WRITE_CHAT_MODE"
+    number: 8
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_TOOLBAR"
+    number: 9
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_MANAGER_BOTTOM_LEFT"
+    number: 10
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_ARTIFACT_VIEW_BOTTOM_LEFT"
+    number: 11
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_CHAT_PANEL_BANNER"
+    number: 12
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_ALWAYS_MOUNTED"
+    number: 13
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_UI_PLUGINS"
+    number: 14
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_TERMINAL_TAB"
+    number: 15
+  }
+  value {
+    name: "CASCADE_NUX_LOCATION_SERVICE_ANNOUNCEMENT_BANNER"
+    number: 16
+  }
+  reserved_range {
+    start: 3
+    end: 3
+  }
+  reserved_range {
+    start: 5
+    end: 5
+  }
+}
+enum_type {
+  name: "NuxSession"
+  value {
+    name: "NUX_SESSION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "NUX_SESSION_FIRST_RUN"
+    number: 1
+  }
+  value {
+    name: "NUX_SESSION_RETURNING"
+    number: 2
+  }
+}
+enum_type {
+  name: "CascadeNuxIcon"
+  value {
+    name: "CASCADE_NUX_ICON_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CASCADE_NUX_ICON_WEB_SEARCH"
+    number: 1
+  }
+  value {
+    name: "CASCADE_NUX_ICON_WINDSURF_BROWSER"
+    number: 2
+  }
+}
+enum_type {
+  name: "CascadeNuxTrigger"
+  value {
+    name: "CASCADE_NUX_TRIGGER_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_PRODUCED_CODE_DIFF"
+    number: 1
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_OPEN_BROWSER_URL"
+    number: 3
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_WEB_SEARCH"
+    number: 4
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_POSTONBOARDING_COMPLETE"
+    number: 5
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_ARTIFACT_CREATED"
+    number: 6
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_ARTIFACT_OPENED"
+    number: 7
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_FILE_OPENED"
+    number: 8
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_CONVERSATION_AVAILABLE"
+    number: 10
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_PROJECT_CREATED"
+    number: 11
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_PROJECT_ENVIRONMENT_SELECTION"
+    number: 12
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_CREATE_FIRST_PROJECT_DIALOG"
+    number: 13
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_MANAGER_PLUGINS_DASHBOARD_OPENED"
+    number: 14
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_REMOTE_CONTROL_ELIGIBLE"
+    number: 15
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_PERMISSIONS_V2_ENABLED"
+    number: 16
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_REMOTE_AGENTS_ELIGIBLE"
+    number: 17
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_REMOTE_CONTROL_PAGE_AVAILABLE"
+    number: 18
+  }
+  value {
+    name: "CASCADE_NUX_TRIGGER_SIDEBAR_INBOX_MODE_DEFAULT"
+    number: 19
+  }
+  reserved_range {
+    start: 2
+    end: 2
+  }
+  reserved_range {
+    start: 9
+    end: 9
+  }
+}
+enum_type {
+  name: "NuxClient"
+  value {
+    name: "NUX_CLIENT_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "NUX_CLIENT_JETSKI"
+    number: 1
+  }
+  value {
+    name: "NUX_CLIENT_ANTIGRAVITY"
+    number: 2
+  }
+}
+enum_type {
+  name: "NUXInteractionType"
+  value {
+    name: "NUX_INTERACTION_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "NUX_INTERACTION_TYPE_DISMISSED"
+    number: 1
+  }
+  value {
+    name: "NUX_INTERACTION_TYPE_ACCEPTED"
+    number: 2
+  }
+  value {
+    name: "NUX_INTERACTION_TYPE_IMPRESSION"
+    number: 3
+  }
+}
+enum_type {
+  name: "G1ReferralSurface"
+  value {
+    name: "G1_REFERRAL_SURFACE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "G1_REFERRAL_SURFACE_SETTINGS_INVITE_BUTTON"
+    number: 1
+  }
+}
+enum_type {
+  name: "G1ReferralInteractionType"
+  value {
+    name: "G1_REFERRAL_INTERACTION_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "G1_REFERRAL_INTERACTION_TYPE_IMPRESSION"
+    number: 1
+  }
+  value {
+    name: "G1_REFERRAL_INTERACTION_TYPE_ACCEPTED"
+    number: 2
+  }
+}
+service {
+  name: "JetskiService"
+  method {
+    name: "ListAgentPlugins"
+    input_type: ".google.internal.cloud.code.v1internal.ListAgentPluginsRequest"
+    output_type: ".google.internal.cloud.code.v1internal.ListAgentPluginsResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListBuildWithGooglePlugins"
+    input_type: ".google.internal.cloud.code.v1internal.ListBuildWithGooglePluginsRequest"
+    output_type: ".google.internal.cloud.code.v1internal.ListBuildWithGooglePluginsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetAgentPlugin"
+    input_type: ".google.internal.cloud.code.v1internal.GetAgentPluginRequest"
+    output_type: ".google.internal.cloud.code.v1internal.AgentPlugin"
+    options {
+    }
+  }
+  method {
+    name: "ListCascadeNuxes"
+    input_type: ".google.internal.cloud.code.v1internal.ListCascadeNuxesRequest"
+    output_type: ".google.internal.cloud.code.v1internal.ListCascadeNuxesResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListWebDocsOptions"
+    input_type: ".google.internal.cloud.code.v1internal.ListWebDocsOptionsRequest"
+    output_type: ".google.internal.cloud.code.v1internal.ListWebDocsOptionsResponse"
+    options {
+    }
+  }
+  method {
+    name: "RewriteUri"
+    input_type: ".google.internal.cloud.code.v1internal.RewriteUriRequest"
+    output_type: ".google.internal.cloud.code.v1internal.RewriteUriResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchUserInfo"
+    input_type: ".google.internal.cloud.code.v1internal.FetchUserInfoRequest"
+    output_type: ".google.internal.cloud.code.v1internal.FetchUserInfoResponse"
+    options {
+    }
+  }
+  method {
+    name: "SetUserSettings"
+    input_type: ".google.internal.cloud.code.v1internal.SetUserSettingsRequest"
+    output_type: ".google.internal.cloud.code.v1internal.SetUserSettingsResponse"
+    options {
+    }
+  }
+  method {
+    name: "TabChat"
+    input_type: ".google.internal.cloud.code.v1internal.TabChatRequest"
+    output_type: ".google.internal.cloud.code.v1internal.TabChatResponse"
+    options {
+    }
+    server_streaming: true
+  }
+  method {
+    name: "CheckUrlDenylist"
+    input_type: ".google.internal.cloud.code.v1internal.CheckUrlDenylistRequest"
+    output_type: ".google.internal.cloud.code.v1internal.CheckUrlDenylistResponse"
+    options {
+    }
+  }
+  method {
+    name: "CheckUrlAntivirus"
+    input_type: ".google.internal.cloud.code.v1internal.CheckUrlAntivirusRequest"
+    output_type: ".google.internal.cloud.code.v1internal.CheckUrlAntivirusResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetHealth"
+    input_type: ".google.internal.cloud.code.v1internal.GetHealthRequest"
+    output_type: ".google.internal.cloud.code.v1internal.Health"
+    options {
+    }
+  }
+  method {
+    name: "RecordTrajectoryAnalytics"
+    input_type: ".google.internal.cloud.code.v1internal.RecordTrajectoryAnalyticsRequest"
+    output_type: ".google.internal.cloud.code.v1internal.RecordTrajectoryAnalyticsResponse"
+    options {
+    }
+  }
+  method {
+    name: "WriteTrajectoryACLs"
+    input_type: ".google.internal.cloud.code.v1internal.WriteTrajectoryACLsRequest"
+    output_type: ".google.internal.cloud.code.v1internal.WriteTrajectoryACLsResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchFromTrawlerCache"
+    input_type: ".google.internal.cloud.code.v1internal.FetchFromTrawlerCacheRequest"
+    output_type: ".google.internal.cloud.code.v1internal.FetchFromTrawlerCacheResponse"
+    options {
+    }
+  }
+  method {
+    name: "RegisterInteraction"
+    input_type: ".google.internal.cloud.code.v1internal.RegisterInteractionRequest"
+    output_type: ".google.internal.cloud.code.v1internal.RegisterInteractionResponse"
+    options {
+    }
+  }
+  method {
+    name: "BattleModeOverrides"
+    input_type: ".google.internal.cloud.code.v1internal.BattleModeOverridesRequest"
+    output_type: ".google.internal.cloud.code.v1internal.BattleModeOverridesResponse"
+    options {
+    }
+  }
+  method {
+    name: "BattleModeAutoTrigger"
+    input_type: ".google.internal.cloud.code.v1internal.BattleModeAutoTriggerRequest"
+    output_type: ".google.internal.cloud.code.v1internal.BattleModeAutoTriggerResponse"
+    options {
+    }
+  }
+  method {
+    name: "UploadPerformanceProfile"
+    input_type: ".google.internal.cloud.code.v1internal.UploadPerformanceProfileRequest"
+    output_type: ".google.internal.cloud.code.v1internal.UploadPerformanceProfileResponse"
+    options {
+    }
+  }
+  method {
+    name: "ProvisionConversationBundleDir"
+    input_type: ".google.internal.cloud.code.v1internal.ProvisionConversationBundleDirRequest"
+    output_type: ".google.internal.cloud.code.v1internal.ProvisionConversationBundleDirResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetBundleWriteMint"
+    input_type: ".google.internal.cloud.code.v1internal.GetBundleWriteMintRequest"
+    output_type: ".google.internal.cloud.code.v1internal.GetBundleWriteMintResponse"
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.internal.cloud.code.v1internal"
+  java_outer_classname: "JetskiServiceProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

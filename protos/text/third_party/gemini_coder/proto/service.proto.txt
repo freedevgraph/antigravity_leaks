@@ -1,0 +1,367 @@
+name: "third_party/gemini_coder/proto/service.proto"
+package: "gemini_coder"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/gemini_coder/proto/trajectory.proto"
+dependency: "third_party/jetski/cortex_pb/cortex.proto"
+dependency: "third_party/jetski/reactive_component_pb/reactive_component.proto"
+message_type {
+  name: "ToAgent"
+  field {
+    name: "init"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.InitRequest"
+    oneof_index: 0
+    json_name: "init"
+  }
+  field {
+    name: "add_steps"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.AddStepsRequest"
+    oneof_index: 0
+    json_name: "addSteps"
+  }
+  field {
+    name: "execute"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ExecuteRequest"
+    oneof_index: 0
+    json_name: "execute"
+  }
+  field {
+    name: "cancel_execution"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.CancelExecutionRequest"
+    oneof_index: 0
+    json_name: "cancelExecution"
+  }
+  field {
+    name: "cancel_steps"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.CancelStepsRequest"
+    oneof_index: 0
+    json_name: "cancelSteps"
+  }
+  field {
+    name: "revert"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.RevertRequest"
+    oneof_index: 0
+    json_name: "revert"
+  }
+  field {
+    name: "client_response"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ClientResponse"
+    oneof_index: 0
+    json_name: "clientResponse"
+  }
+  oneof_decl {
+    name: "kind"
+  }
+}
+message_type {
+  name: "FromAgent"
+  field {
+    name: "init"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.InitResponse"
+    oneof_index: 0
+    json_name: "init"
+  }
+  field {
+    name: "add_steps"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.AddStepsResponse"
+    oneof_index: 0
+    json_name: "addSteps"
+  }
+  field {
+    name: "execute"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ExecuteResponse"
+    oneof_index: 0
+    json_name: "execute"
+  }
+  field {
+    name: "cancel_execution"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.CancelExecutionResponse"
+    oneof_index: 0
+    json_name: "cancelExecution"
+  }
+  field {
+    name: "cancel_steps"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.CancelStepsResponse"
+    oneof_index: 0
+    json_name: "cancelSteps"
+  }
+  field {
+    name: "revert"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.RevertResponse"
+    oneof_index: 0
+    json_name: "revert"
+  }
+  field {
+    name: "client_request"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ClientRequest"
+    oneof_index: 0
+    json_name: "clientRequest"
+  }
+  field {
+    name: "reactive_state_update"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ReactiveStateUpdate"
+    oneof_index: 0
+    json_name: "reactiveStateUpdate"
+  }
+  oneof_decl {
+    name: "kind"
+  }
+}
+message_type {
+  name: "InitRequest"
+  field {
+    name: "key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ConversationKey"
+    json_name: "key"
+  }
+  field {
+    name: "create_if_missing"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "createIfMissing"
+  }
+}
+message_type {
+  name: "InitResponse"
+}
+message_type {
+  name: "ConversationKey"
+  field {
+    name: "conversation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "conversationId"
+  }
+}
+message_type {
+  name: "AddStepsRequest"
+  field {
+    name: "steps"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.Step"
+    json_name: "steps"
+  }
+}
+message_type {
+  name: "AddStepsResponse"
+  field {
+    name: "executing"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "executing"
+  }
+}
+message_type {
+  name: "ExecuteRequest"
+  field {
+    name: "cascade_config"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cortex_pb.CascadeConfig"
+    json_name: "cascadeConfig"
+  }
+}
+message_type {
+  name: "ExecuteResponse"
+}
+message_type {
+  name: "CancelExecutionRequest"
+}
+message_type {
+  name: "CancelExecutionResponse"
+}
+message_type {
+  name: "CancelStepsRequest"
+  field {
+    name: "indices"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_UINT32
+    json_name: "indices"
+  }
+}
+message_type {
+  name: "CancelStepsResponse"
+}
+message_type {
+  name: "RevertRequest"
+  field {
+    name: "index"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "index"
+  }
+  field {
+    name: "cascade_config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cortex_pb.CascadeConfig"
+    json_name: "cascadeConfig"
+  }
+}
+message_type {
+  name: "RevertResponse"
+  field {
+    name: "index"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "index"
+  }
+  field {
+    name: "error"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "error"
+  }
+}
+message_type {
+  name: "ClientRequest"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "id"
+  }
+  field {
+    name: "user_interaction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.UserInteractionRequest"
+    oneof_index: 0
+    json_name: "userInteraction"
+  }
+  field {
+    name: "execute_command"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ExecuteCommandRequest"
+    oneof_index: 0
+    json_name: "executeCommand"
+  }
+  oneof_decl {
+    name: "kind"
+  }
+}
+message_type {
+  name: "ClientResponse"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "id"
+  }
+  field {
+    name: "user_interaction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.UserInteractionResponse"
+    oneof_index: 0
+    json_name: "userInteraction"
+  }
+  field {
+    name: "execute_command"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.ExecuteCommandResponse"
+    oneof_index: 0
+    json_name: "executeCommand"
+  }
+  oneof_decl {
+    name: "kind"
+  }
+}
+message_type {
+  name: "UserInteractionRequest"
+}
+message_type {
+  name: "UserInteractionResponse"
+}
+message_type {
+  name: "ExecuteCommandRequest"
+}
+message_type {
+  name: "ExecuteCommandResponse"
+}
+message_type {
+  name: "ReactiveStateUpdate"
+  field {
+    name: "diff"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.reactive_component_pb.MessageDiff"
+    json_name: "diff"
+  }
+}
+options {
+  java_package: "com.google.geminicoder"
+  java_multiple_files: true
+}
+syntax: "proto3"

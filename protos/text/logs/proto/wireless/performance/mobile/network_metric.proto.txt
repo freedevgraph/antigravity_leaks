@@ -1,0 +1,658 @@
+name: "logs/proto/wireless/performance/mobile/network_metric.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "analytics/config/protoverifier/proto/rules.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/wireless/performance/mobile/annotations.proto"
+dependency: "logs/proto/wireless/performance/mobile/extension_metric.proto"
+dependency: "logs/proto/wireless/performance/mobile/process_stats.proto"
+dependency: "logs/proto/wireless/performance/mobile/sampling.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "storage/googlesql/public/proto/type_annotation.proto"
+message_type {
+  name: "NetworkUsageMetric"
+  field {
+    name: "network_event_usage"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.NetworkEventUsage"
+    json_name: "networkEventUsage"
+  }
+  field {
+    name: "process_stats"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.AndroidProcessStats"
+    options {
+      deprecated: true
+    }
+    json_name: "processStats"
+  }
+  field {
+    name: "server_network_event_usage"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.ServerNetworkEventUsage"
+    json_name: "serverNetworkEventUsage"
+  }
+}
+message_type {
+  name: "NetworkEventUsage"
+  field {
+    name: "content_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "contentType"
+  }
+  field {
+    name: "request_path"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestPath"
+  }
+  field {
+    name: "constant_rpc_path"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "constantRpcPath"
+  }
+  field {
+    name: "time_to_response_data_finish_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "timeToResponseDataFinishMs"
+  }
+  field {
+    name: "time_to_response_header_ms"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "timeToResponseHeaderMs"
+  }
+  field {
+    name: "http_status_code"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "httpStatusCode"
+  }
+  field {
+    name: "response_size_bytes"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "responseSizeBytes"
+  }
+  field {
+    name: "request_size_bytes"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "requestSizeBytes"
+  }
+  field {
+    name: "request_negotiated_protocol"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.RequestNegotiatedProtocol"
+    json_name: "requestNegotiatedProtocol"
+  }
+  field {
+    name: "sub_request"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.SubRequestData"
+    json_name: "subRequest"
+  }
+  field {
+    name: "process_stats"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.AndroidProcessStats"
+    json_name: "processStats"
+  }
+  field {
+    name: "networking_stack"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.NetworkEventUsage.NetworkingStack"
+    json_name: "networkingStack"
+  }
+  field {
+    name: "network_connection_info"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.NetworkConnectionInfo"
+    json_name: "networkConnectionInfo"
+  }
+  field {
+    name: "server_distance"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.PeerDistance"
+    json_name: "serverDistance"
+  }
+  field {
+    name: "metric_extension"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.MetricExtension"
+    json_name: "metricExtension"
+  }
+  field {
+    name: "start_time_ms"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "startTimeMs"
+  }
+  field {
+    name: "request_status"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.RequestStatus"
+    json_name: "requestStatus"
+  }
+  field {
+    name: "request_failed_reason"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.RequestFailedReason"
+    json_name: "requestFailedReason"
+  }
+  field {
+    name: "quic_detailed_error_code"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "quicDetailedErrorCode"
+  }
+  field {
+    name: "retry_count"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "retryCount"
+  }
+  field {
+    name: "rpc_path"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rpcPath"
+  }
+  field {
+    name: "hashed_rpc_path"
+    number: 21
+    label: LABEL_REPEATED
+    type: TYPE_FIXED64
+    options {
+      packed: true
+    }
+    json_name: "hashedRpcPath"
+  }
+  field {
+    name: "http_method"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.HttpMethod"
+    json_name: "httpMethod"
+  }
+  field {
+    name: "domain_path"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "domainPath"
+  }
+  field {
+    name: "rpc_stats"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.RpcStats"
+    json_name: "rpcStats"
+  }
+  field {
+    name: "cache_stats"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.CacheStats"
+    json_name: "cacheStats"
+  }
+  field {
+    name: "event_sample_rate_permille"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    oneof_index: 0
+    json_name: "eventSampleRatePermille"
+  }
+  field {
+    name: "event_sampling_rate"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.SamplingParameters.Rate"
+    oneof_index: 0
+    json_name: "eventSamplingRate"
+  }
+  enum_type {
+    name: "NetworkingStack"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "CRONET"
+      number: 1
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "sampling_rate"
+  }
+  reserved_range {
+    start: 23
+    end: 24
+  }
+}
+message_type {
+  name: "ServerNetworkEventUsage"
+  field {
+    name: "rpc_path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rpcPath"
+  }
+  field {
+    name: "constant_rpc_path"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "constantRpcPath"
+  }
+  field {
+    name: "hashed_rpc_path"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_FIXED64
+    options {
+      packed: true
+    }
+    json_name: "hashedRpcPath"
+  }
+  field {
+    name: "status_code"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "statusCode"
+  }
+  field {
+    name: "request_size_bytes"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "requestSizeBytes"
+  }
+  field {
+    name: "response_size_bytes"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "responseSizeBytes"
+  }
+  field {
+    name: "latency_ms"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "latencyMs"
+  }
+}
+message_type {
+  name: "SubRequestData"
+  field {
+    name: "request_path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestPath"
+  }
+}
+message_type {
+  name: "NetworkConnectionInfo"
+  field {
+    name: "network_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.NetworkConnectionInfo.NetworkType"
+    default_value: "NONE"
+    json_name: "networkType"
+  }
+  enum_type {
+    name: "NetworkType"
+    value {
+      name: "NONE"
+      number: -1
+    }
+    value {
+      name: "MOBILE"
+      number: 0
+    }
+    value {
+      name: "WIFI"
+      number: 1
+    }
+    value {
+      name: "MOBILE_MMS"
+      number: 2
+    }
+    value {
+      name: "MOBILE_SUPL"
+      number: 3
+    }
+    value {
+      name: "MOBILE_DUN"
+      number: 4
+    }
+    value {
+      name: "MOBILE_HIPRI"
+      number: 5
+    }
+    value {
+      name: "WIMAX"
+      number: 6
+    }
+    value {
+      name: "BLUETOOTH"
+      number: 7
+    }
+    value {
+      name: "DUMMY"
+      number: 8
+    }
+    value {
+      name: "ETHERNET"
+      number: 9
+    }
+    value {
+      name: "MOBILE_FOTA"
+      number: 10
+    }
+    value {
+      name: "MOBILE_IMS"
+      number: 11
+    }
+    value {
+      name: "MOBILE_CBS"
+      number: 12
+    }
+    value {
+      name: "WIFI_P2P"
+      number: 13
+    }
+    value {
+      name: "MOBILE_IA"
+      number: 14
+    }
+    value {
+      name: "MOBILE_EMERGENCY"
+      number: 15
+    }
+    value {
+      name: "PROXY"
+      number: 16
+    }
+    value {
+      name: "VPN"
+      number: 17
+    }
+  }
+}
+message_type {
+  name: "RpcStats"
+  field {
+    name: "rpc_status_code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "rpcStatusCode"
+  }
+}
+message_type {
+  name: "CacheStats"
+  field {
+    name: "lookup_count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "lookupCount"
+  }
+  field {
+    name: "hit_count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "hitCount"
+  }
+}
+enum_type {
+  name: "PeerDistance"
+  value {
+    name: "PEER_DISTANCE_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "PEER_DISTANCE_IN_PROCESS"
+    number: 1
+  }
+  value {
+    name: "PEER_DISTANCE_INTER_PROCESS"
+    number: 2
+  }
+}
+enum_type {
+  name: "RequestNegotiatedProtocol"
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_HTTP11"
+    number: 1
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_SPDY2"
+    number: 2
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_SPDY3"
+    number: 3
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_SPDY31"
+    number: 4
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_SPDY4"
+    number: 5
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_QUIC1_SPDY3"
+    number: 6
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_HTTP2_QUIC43"
+    number: 7
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_HTTP09"
+    number: 8
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_HTTP10"
+    number: 9
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_HTTP2_QUIC"
+    number: 10
+  }
+  value {
+    name: "REQUEST_NEGOTIATED_PROTOCOL_H3"
+    number: 11
+  }
+}
+enum_type {
+  name: "RequestStatus"
+  value {
+    name: "REQUEST_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SUCCEEDED"
+    number: 1
+  }
+  value {
+    name: "FAILED"
+    number: 2
+  }
+  value {
+    name: "CANCELED"
+    number: 3
+  }
+}
+enum_type {
+  name: "RequestFailedReason"
+  value {
+    name: "REQUEST_FAILED_REASON_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "LISTENER_EXCEPTION_THROWN"
+    number: 1
+  }
+  value {
+    name: "HOSTNAME_NOT_RESOLVED"
+    number: 2
+  }
+  value {
+    name: "INTERNET_DISCONNECTED"
+    number: 3
+  }
+  value {
+    name: "NETWORK_CHANGED"
+    number: 4
+  }
+  value {
+    name: "TIMED_OUT"
+    number: 5
+  }
+  value {
+    name: "CONNECTION_CLOSED"
+    number: 6
+  }
+  value {
+    name: "CONNECTION_TIMED_OUT"
+    number: 7
+  }
+  value {
+    name: "CONNECTION_REFUSED"
+    number: 8
+  }
+  value {
+    name: "CONNECTION_RESET"
+    number: 9
+  }
+  value {
+    name: "ADDRESS_UNREACHABLE"
+    number: 10
+  }
+  value {
+    name: "QUIC_PROTOCOL_FAILED"
+    number: 11
+  }
+  value {
+    name: "OTHER"
+    number: 12
+  }
+}
+enum_type {
+  name: "HttpMethod"
+  value {
+    name: "UNKNOWN_METHOD"
+    number: 0
+  }
+  value {
+    name: "GET"
+    number: 1
+  }
+  value {
+    name: "PUT"
+    number: 2
+  }
+  value {
+    name: "DELETE"
+    number: 3
+  }
+  value {
+    name: "POST"
+    number: 4
+  }
+  value {
+    name: "OPTIONS"
+    number: 5
+  }
+  value {
+    name: "HEAD"
+    number: 6
+  }
+  value {
+    name: "PATCH"
+    number: 7
+  }
+}
+options {
+  java_package: "logs.proto.wireless.performance.mobile"
+  objc_class_prefix: "PRMS"
+}

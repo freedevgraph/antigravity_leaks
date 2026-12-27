@@ -1,0 +1,98 @@
+name: "privacy/data_governance/attributes/proto/third_party.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+message_type {
+  name: "ThirdParty"
+  field {
+    name: "data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.ThirdParty.Data"
+    json_name: "data"
+  }
+  nested_type {
+    name: "Data"
+    field {
+      name: "data_category"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.ThirdParty.Data.ThirdPartyDataCategory"
+      options {
+      }
+      json_name: "dataCategory"
+    }
+    field {
+      name: "license_info"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.ThirdParty.Data.LicenseInfo"
+      json_name: "licenseInfo"
+    }
+    field {
+      name: "allowed_for_commercial_use"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "allowedForCommercialUse"
+    }
+    field {
+      name: "allowed_for_ml"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "allowedForMl"
+    }
+    nested_type {
+      name: "LicenseInfo"
+      field {
+        name: "expire_date_time"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "expireDateTime"
+      }
+    }
+    enum_type {
+      name: "ThirdPartyDataCategory"
+      value {
+        name: "DATA_CATEGORY_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "DATA_CATEGORY_OPEN_SOURCE_LICENSE"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "DATA_CATEGORY_PUBLIC_CUSTOM_LICENSE"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "DATA_CATEGORY_PRIVATE_CONTRACT"
+        number: 3
+        options {
+        }
+      }
+    }
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

@@ -1,0 +1,641 @@
+name: "google/api/quota.proto"
+package: "google.api"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/launch_stage.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Quota"
+  field {
+    name: "groups"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaGroup"
+    options {
+    }
+    json_name: "groups"
+  }
+  field {
+    name: "rules"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaRule"
+    options {
+    }
+    json_name: "rules"
+  }
+  field {
+    name: "limits"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaLimit"
+    options {
+    }
+    json_name: "limits"
+  }
+  field {
+    name: "metric_rules"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetricRule"
+    options {
+    }
+    json_name: "metricRules"
+  }
+  field {
+    name: "supported_regions"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "supportedRegions"
+  }
+  field {
+    name: "supported_locations"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "supportedLocations"
+  }
+}
+message_type {
+  name: "MetricRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "metric_costs"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetricRule.MetricCostsEntry"
+    options {
+    }
+    json_name: "metricCosts"
+  }
+  field {
+    name: "dynamic_metric_costs"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetricRule.DynamicMetricCostsEntry"
+    options {
+    }
+    json_name: "dynamicMetricCosts"
+  }
+  field {
+    name: "agentic_metric_costs"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetricRule.AgenticMetricCostsEntry"
+    options {
+    }
+    json_name: "agenticMetricCosts"
+  }
+  field {
+    name: "nonagentic_metric_costs"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetricRule.NonagenticMetricCostsEntry"
+    options {
+    }
+    json_name: "nonagenticMetricCosts"
+  }
+  field {
+    name: "enable_quota_user_override_without_ip_fallback"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "enableQuotaUserOverrideWithoutIpFallback"
+  }
+  nested_type {
+    name: "MetricCostsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "DynamicMetricCostsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.MetricRule.DynamicCostType"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "AgenticMetricCostsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "NonagenticMetricCostsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "DynamicCostType"
+    value {
+      name: "DYNAMIC_COST_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "REQUEST_BODY_BYTES"
+      number: 1
+    }
+    value {
+      name: "REQUEST_BODY_AND_HEADER_BYTES"
+      number: 2
+    }
+    value {
+      name: "RESPONSE_BODY_BYTES"
+      number: 3
+    }
+    value {
+      name: "RESPONSE_BODY_AND_HEADER_BYTES"
+      number: 4
+    }
+  }
+}
+message_type {
+  name: "QuotaRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "groups"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaGroupMapping"
+    json_name: "groups"
+  }
+  field {
+    name: "disable_quota"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "disableQuota"
+  }
+}
+message_type {
+  name: "QuotaGroupMapping"
+  field {
+    name: "group"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "group"
+  }
+  field {
+    name: "cost"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "cost"
+  }
+}
+message_type {
+  name: "QuotaGroup"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "limits"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaLimit"
+    json_name: "limits"
+  }
+  field {
+    name: "billable"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "billable"
+  }
+}
+message_type {
+  name: "QuotaLimit"
+  field {
+    name: "name"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "limit_by"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.QuotaLimit.LimitType"
+    options {
+    }
+    json_name: "limitBy"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "default_limit"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "defaultLimit"
+  }
+  field {
+    name: "max_limit"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "maxLimit"
+  }
+  field {
+    name: "free_tier"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "freeTier"
+  }
+  field {
+    name: "duration"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "duration"
+  }
+  field {
+    name: "metric"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "metric"
+  }
+  field {
+    name: "unit"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "unit"
+  }
+  field {
+    name: "values"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaLimit.ValuesEntry"
+    options {
+    }
+    json_name: "values"
+  }
+  field {
+    name: "is_precise"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isPrecise"
+  }
+  field {
+    name: "display_name"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "is_fixed"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isFixed"
+  }
+  field {
+    name: "visibility_restriction"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "visibilityRestriction"
+  }
+  field {
+    name: "enable_per_cell_rate_limiting"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "enablePerCellRateLimiting"
+  }
+  field {
+    name: "supported_regions"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "supportedRegions"
+  }
+  field {
+    name: "supported_locations"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "supportedLocations"
+  }
+  field {
+    name: "launch_stage"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    options {
+    }
+    json_name: "launchStage"
+  }
+  field {
+    name: "is_concurrent"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isConcurrent"
+  }
+  field {
+    name: "max_project_cardinality"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "maxProjectCardinality"
+  }
+  field {
+    name: "max_org_cardinality"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    oneof_index: 0
+    json_name: "maxOrgCardinality"
+    proto3_optional: true
+  }
+  field {
+    name: "quota_type"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.QuotaLimit.QuotaType"
+    options {
+    }
+    json_name: "quotaType"
+  }
+  field {
+    name: "traffic_source"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.QuotaLimit.TrafficSource"
+    options {
+    }
+    json_name: "trafficSource"
+  }
+  field {
+    name: "value_visibility_restrictions"
+    number: 24
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.QuotaLimit.ValueVisibilityRestrictionsEntry"
+    options {
+    }
+    json_name: "valueVisibilityRestrictions"
+  }
+  nested_type {
+    name: "ValuesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "ValueVisibilityRestrictionsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "LimitType"
+    value {
+      name: "CLIENT_PROJECT"
+      number: 0
+    }
+    value {
+      name: "USER"
+      number: 1
+    }
+  }
+  enum_type {
+    name: "QuotaType"
+    value {
+      name: "QUOTA_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PRECISE_ALLOCATION"
+      number: 1
+    }
+    value {
+      name: "IMPRECISE_ORIGINAL_RATE"
+      number: 2
+    }
+    value {
+      name: "IMPRECISE_CONCURRENT"
+      number: 3
+    }
+    value {
+      name: "IMPRECISE_FLEX_RATE_FIXED"
+      number: 4
+    }
+    value {
+      name: "IMPRECISE_FLEX_RATE_FLOATING"
+      number: 5
+    }
+  }
+  enum_type {
+    name: "TrafficSource"
+    value {
+      name: "TRAFFIC_SOURCE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TRAFFIC_SOURCE_NONAGENTIC"
+      number: 1
+    }
+    value {
+      name: "TRAFFIC_SOURCE_AGENTIC"
+      number: 2
+    }
+  }
+  oneof_decl {
+    name: "_max_org_cardinality"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "QuotaProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

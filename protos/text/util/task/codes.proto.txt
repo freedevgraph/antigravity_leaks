@@ -1,0 +1,89 @@
+name: "util/task/codes.proto"
+package: "util.error"
+enum_type {
+  name: "Code"
+  value {
+    name: "OK"
+    number: 0
+  }
+  value {
+    name: "CANCELLED"
+    number: 1
+  }
+  value {
+    name: "UNKNOWN"
+    number: 2
+  }
+  value {
+    name: "INVALID_ARGUMENT"
+    number: 3
+  }
+  value {
+    name: "DEADLINE_EXCEEDED"
+    number: 4
+  }
+  value {
+    name: "NOT_FOUND"
+    number: 5
+  }
+  value {
+    name: "ALREADY_EXISTS"
+    number: 6
+  }
+  value {
+    name: "PERMISSION_DENIED"
+    number: 7
+  }
+  value {
+    name: "UNAUTHENTICATED"
+    number: 16
+  }
+  value {
+    name: "RESOURCE_EXHAUSTED"
+    number: 8
+  }
+  value {
+    name: "FAILED_PRECONDITION"
+    number: 9
+  }
+  value {
+    name: "ABORTED"
+    number: 10
+  }
+  value {
+    name: "OUT_OF_RANGE"
+    number: 11
+  }
+  value {
+    name: "UNIMPLEMENTED"
+    number: 12
+  }
+  value {
+    name: "INTERNAL"
+    number: 13
+  }
+  value {
+    name: "UNAVAILABLE"
+    number: 14
+  }
+  value {
+    name: "DATA_LOSS"
+    number: 15
+  }
+  value {
+    name: "DO_NOT_USE_RESERVED_FOR_FUTURE_EXPANSION_USE_DEFAULT_IN_SWITCH_INSTEAD_"
+    number: 20
+  }
+  options {
+    features {
+      enum_type: CLOSED
+    }
+  }
+}
+options {
+  java_package: "com.google.net.util.error"
+  cc_enable_arenas: true
+  objc_class_prefix: "GERR"
+}
+syntax: "editions"
+edition: EDITION_2023

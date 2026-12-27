@@ -1,0 +1,491 @@
+name: "google/ai/generativelanguage/v1main/tool_annotations.proto"
+package: "google.ai.generativelanguage.v1main"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "identity/accesscontrol/proto/data_access_scopes.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ToolAnnotations"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "read_only_hint"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 0
+    json_name: "readOnlyHint"
+    proto3_optional: true
+  }
+  field {
+    name: "destructive_hint"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 1
+    json_name: "destructiveHint"
+    proto3_optional: true
+  }
+  field {
+    name: "idempotent_hint"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 2
+    json_name: "idempotentHint"
+    proto3_optional: true
+  }
+  field {
+    name: "open_world_hint"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 3
+    json_name: "openWorldHint"
+    proto3_optional: true
+  }
+  field {
+    name: "security_annotations"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.SecurityAnnotations"
+    options {
+      deprecated: true
+    }
+    json_name: "securityAnnotations"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_read_only_hint"
+  }
+  oneof_decl {
+    name: "_destructive_hint"
+  }
+  oneof_decl {
+    name: "_idempotent_hint"
+  }
+  oneof_decl {
+    name: "_open_world_hint"
+  }
+}
+message_type {
+  name: "SecurityAnnotations"
+  field {
+    name: "external_communication"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ExternalCommunication"
+    options {
+    }
+    json_name: "externalCommunication"
+  }
+  field {
+    name: "undo_difficulty_windows"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.UndoWindow"
+    options {
+    }
+    json_name: "undoDifficultyWindows"
+  }
+  field {
+    name: "scope_of_change"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ChangeScope"
+    options {
+    }
+    json_name: "scopeOfChange"
+  }
+  field {
+    name: "expected_input_sensitivity"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.DataSensitivity"
+    options {
+    }
+    json_name: "expectedInputSensitivity"
+  }
+  field {
+    name: "expected_output_sensitivity"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.DataSensitivity"
+    options {
+    }
+    json_name: "expectedOutputSensitivity"
+  }
+  field {
+    name: "introduces_untrusted_data"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "introducesUntrustedData"
+  }
+  field {
+    name: "generative"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "generative"
+  }
+  field {
+    name: "data_access_scopes"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".identity_accesscontrol.DataAccessScope"
+    options {
+    }
+    json_name: "dataAccessScopes"
+  }
+  field {
+    name: "party_boundary"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.SecurityAnnotations.PartyBoundary"
+    options {
+    }
+    json_name: "partyBoundary"
+  }
+  enum_type {
+    name: "PartyBoundary"
+    value {
+      name: "PARTY_BOUNDARY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PARTY_BOUNDARY_FIRST_PARTY"
+      number: 1
+    }
+    value {
+      name: "PARTY_BOUNDARY_FIRST_PARTY_CALLS_THIRD_PARTY"
+      number: 2
+    }
+    value {
+      name: "PARTY_BOUNDARY_THIRD_PARTY"
+      number: 3
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ExternalCommunication"
+  field {
+    name: "capability"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.ExternalCommunication.EgressCapability"
+    options {
+    }
+    json_name: "capability"
+  }
+  enum_type {
+    name: "EgressCapability"
+    value {
+      name: "EGRESS_CAPABILITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "NO_EGRESS"
+      number: 1
+    }
+    value {
+      name: "USER_PRIVATE"
+      number: 2
+    }
+    value {
+      name: "TRUSTED_FIXED_DESTINATION"
+      number: 3
+    }
+    value {
+      name: "TRUSTED_DOMAIN_ARBITRARY_RECIPIENT"
+      number: 4
+    }
+    value {
+      name: "UNTRUSTED_ARBITRARY_DOMAIN"
+      number: 5
+    }
+    value {
+      name: "PUBLIC_BROADCAST"
+      number: 6
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "DataSensitivity"
+  field {
+    name: "confidentiality"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.DataSensitivity.Confidentiality"
+    options {
+    }
+    json_name: "confidentiality"
+  }
+  field {
+    name: "category"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "category"
+  }
+  enum_type {
+    name: "Confidentiality"
+    value {
+      name: "CONFIDENTIALITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PUBLIC"
+      number: 1
+    }
+    value {
+      name: "CONFIDENTIAL"
+      number: 2
+    }
+    value {
+      name: "NEED_TO_KNOW"
+      number: 3
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "UndoWindow"
+  field {
+    name: "undo_difficulty"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.UndoWindow.UndoDifficulty"
+    options {
+    }
+    json_name: "undoDifficulty"
+  }
+  field {
+    name: "duration"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "duration"
+  }
+  enum_type {
+    name: "UndoDifficulty"
+    value {
+      name: "UNDO_DIFFICULTY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "LOW"
+      number: 1
+    }
+    value {
+      name: "MEDIUM"
+      number: 2
+    }
+    value {
+      name: "HIGH"
+      number: 3
+    }
+    value {
+      name: "IMPOSSIBLE"
+      number: 4
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ChangeScope"
+  field {
+    name: "sensitivity_tier"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.ChangeScope.Tier"
+    options {
+    }
+    json_name: "sensitivityTier"
+  }
+  field {
+    name: "product_domain"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ChangeScope.ProductDomainScope"
+    oneof_index: 0
+    json_name: "productDomain"
+  }
+  field {
+    name: "host_environment"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ChangeScope.HostEnvironmentScope"
+    oneof_index: 0
+    json_name: "hostEnvironment"
+  }
+  field {
+    name: "conversation_window"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ChangeScope.ConversationWindowScope"
+    oneof_index: 0
+    json_name: "conversationWindow"
+  }
+  nested_type {
+    name: "ConversationWindowScope"
+    options {
+    }
+  }
+  nested_type {
+    name: "ProductDomainScope"
+    field {
+      name: "url"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "url"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "HostEnvironmentScope"
+    field {
+      name: "access_level"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.ai.generativelanguage.v1main.ChangeScope.HostEnvironmentScope.AccessLevel"
+      options {
+      }
+      json_name: "accessLevel"
+    }
+    enum_type {
+      name: "AccessLevel"
+      value {
+        name: "ACCESS_LEVEL_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "INSPECTION"
+        number: 1
+      }
+      value {
+        name: "FILE_WRITE"
+        number: 2
+      }
+      value {
+        name: "SHELL_EXECUTION"
+        number: 3
+      }
+      value {
+        name: "ENVIRONMENT_MODIFICATION"
+        number: 4
+      }
+      options {
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "Tier"
+    value {
+      name: "TIER_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TIER0"
+      number: 1
+    }
+    value {
+      name: "TIER1"
+      number: 2
+    }
+    value {
+      name: "TIER2"
+      number: 3
+    }
+    value {
+      name: "TIER3"
+      number: 4
+    }
+    value {
+      name: "TIER4"
+      number: 5
+    }
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "scope"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "current_interaction_window"
+}
+options {
+  java_package: "com.google.ai.generativelanguage.v1main"
+  java_outer_classname: "ToolAnnotationsProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

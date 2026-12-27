@@ -1,0 +1,16 @@
+
+google/api/log.proto
+google.apigoogle/api/inclusion.protogoogle/api/label.protogoogle/api/policy.proto"¾
+LogDescriptor
+name (	B	ÂöŒÜ€Rname3
+labels (2.google.api.LabelDescriptorRlabels+
+description (	B	ÂöŒÜ€Rdescription,
+display_name (	B	ÂöŒÜ€RdisplayNameB¨ŠÕÛÒ·
+,package:google/api/serviceconsumermanagement
+$package:google/api/servicemanagement
+package:google/api/serviceusage
+&package:google/cloud/servicenetworking
+-package:google/internal/api/servicemanagement
+(package:google/internal/cloud/apigateway
+?package:java/com/google/developers/console/testing/fakebackends
+com.google.apiBLogProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

@@ -1,0 +1,112 @@
+name: "devtools/jetski/telemetry/extensions/read_url_content.proto"
+package: "devtools.jetski.telemetry.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ReadUrlContentMetadata"
+  field {
+    name: "url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "url"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "markdown_content"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "markdownContent"
+  }
+  field {
+    name: "timestamp"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "timestamp"
+  }
+  field {
+    name: "is_cached"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isCached"
+  }
+  field {
+    name: "latency_ms"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "latencyMs"
+  }
+  field {
+    name: "total_num_words"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "totalNumWords"
+  }
+  field {
+    name: "trawler_fetch"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "trawlerFetch"
+  }
+  field {
+    name: "trawler_cache_error"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trawlerCacheError"
+  }
+  field {
+    name: "trawler_live_error"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trawlerLiveError"
+  }
+  options {
+    features {
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "ReadUrlContent"
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/java/protobuf/java_features.proto"

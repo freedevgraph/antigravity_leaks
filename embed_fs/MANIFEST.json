@@ -1,0 +1,1622 @@
+[
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/helpers/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/helpers/errors.tmpl",
+  "is_dir": false,
+  "size": 315,
+  "sha256": "5d37ed29f71d8da88f2eea9a1ebf5db8cbee22be4bde63506f1887f7da0ff0ea",
+  "embed_hash16": "a237ed29f71d8da88f2eea9a1ebf5db8",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/run_command.tmpl",
+  "is_dir": false,
+  "size": 4966,
+  "sha256": "ec20c317cc5ac0090b010726da9837922111012aa1a6707a1c31520ff548de5b",
+  "embed_hash16": "7870454b057dc561f80948a2e8f6c0ec",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/send_command_input.tmpl",
+  "is_dir": false,
+  "size": 1169,
+  "sha256": "cb5061e890d4263acd232a227a35a32a0d731646316e08a0e8e33783018ad742",
+  "embed_hash16": "415f7b2ca6414e53baa9fb147e09c0fb",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/default_status_output_string.tmpl",
+  "is_dir": false,
+  "size": 1848,
+  "sha256": "0cda6db312d7a9c22b7ccf5f5264a3068288e5303cb89247c924ceca11e9eaad",
+  "embed_hash16": "b4f16eec53584d4c2df5f3ac44d612c6",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/artifacts.tmpl",
+  "is_dir": false,
+  "size": 6720,
+  "sha256": "22c117600914ee9b07cdefb558bc00c5baecd663c45fde96c529a508304fdce8",
+  "embed_hash16": "f52c906ccdfae9cafe2ee8d42f3a3bbe",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/communication_style.tmpl",
+  "is_dir": false,
+  "size": 2443,
+  "sha256": "8f2b92552fcf3a12fbc3801c75e9d170df1c48cb66abfdb0aa502eb7f1548720",
+  "embed_hash16": "deb61dad80c9622ed8bb39b8572b5083",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/conversation_transcript.tmpl",
+  "is_dir": false,
+  "size": 571,
+  "sha256": "170a19257a0012e19aeefd707ffcbad9146125e2d698bcb882a142f624bdc6de",
+  "embed_hash16": "e80a19257a0012e19aeefd707ffcbad9",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/ephemeral_message.tmpl",
+  "is_dir": false,
+  "size": 271,
+  "sha256": "d4ced5dc63c1faad5adf01169cb1e52fd986d39fa2649f1e8a854b016eaa0ec4",
+  "embed_hash16": "2bced5dc63c1faad5adf01169cb1e52f",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/function_call.tmpl",
+  "is_dir": false,
+  "size": 605,
+  "sha256": "959cde80246a35b7042b42ddc2cfa55616aa7d60bf9bb8d6d2b3b7b26810ce58",
+  "embed_hash16": "6a9cde80246a35b7042b42ddc2cfa556",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/guidelines.tmpl",
+  "is_dir": false,
+  "size": 2079,
+  "sha256": "f4ede326caaa79f7454af6dac251cf0436ab8375c1b06eade975bcaf85a7c439",
+  "embed_hash16": "6567476e5170d9576573060290f25f7a",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/identity.tmpl",
+  "is_dir": false,
+  "size": 1133,
+  "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b",
+  "embed_hash16": "b5744dae292b5097dd852ae0bc4c9098",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/persistent_context.tmpl",
+  "is_dir": false,
+  "size": 3695,
+  "sha256": "9d707bc641421bf7bfeef7c9b81b40d61a8c6dee3ffc93c049f0c73b04b39ff5",
+  "embed_hash16": "f682fd95f3bfc70f00f1fc29e14b6769",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/skills.tmpl",
+  "is_dir": false,
+  "size": 968,
+  "sha256": "1af287308b28acf33b8acb08580610618989c477fd06487eeb7c69e959dfedd0",
+  "embed_hash16": "e5f287308b28acf33b8acb0858061061",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/slash_commands.tmpl",
+  "is_dir": false,
+  "size": 483,
+  "sha256": "8b58388d0643bdda093cb60bf6f58873634e58bcd9c2ea11d2629485b546fa5c",
+  "embed_hash16": "7458388d0643bdda093cb60bf6f58873",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/test_funcmap.tmpl",
+  "is_dir": false,
+  "size": 140,
+  "sha256": "07623bcaa7fb48a5a9ca99db3fc87b7080b845a280cc61227977bccceae2559c",
+  "embed_hash16": "f8623bcaa7fb48a5a9ca99db3fc87b70",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "template_provider_templates",
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/async_termination_rule.tmpl",
+  "is_dir": false,
+  "size": 764,
+  "sha256": "1314701504f2b452dee278583104b7e588ca094e05ae49d7f5af26314f1c1722",
+  "embed_hash16": "ec14701504f2b452dee278583104b7e5",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "composite_prompts",
+  "name": "composite_prompts/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "composite_prompts",
+  "name": "composite_prompts/voice/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "composite_prompts",
+  "name": "composite_prompts/voice/tools/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "composite_prompts",
+  "name": "composite_prompts/voice/tools/call_thinker_agent.tmpl",
+  "is_dir": false,
+  "size": 1357,
+  "sha256": "acad11e34a865dbca0d447e0b75e165a51e172e7b918c3fd12ee05cd7656cca3",
+  "embed_hash16": "3111d02629e81cf53d9b4332cd8ad2a5",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "composite_prompts",
+  "name": "composite_prompts/voice/tools/cancel_thinker_agent.tmpl",
+  "is_dir": false,
+  "size": 540,
+  "sha256": "a2d7299c46598b2988fb4fb624a5ee7ea2a1655ab7b5896952b9a60bbee7afda",
+  "embed_hash16": "5dd7299c46598b2988fb4fb624a5ee7e",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "composite_prompts",
+  "name": "composite_prompts/voice/tools/hang_up.tmpl",
+  "is_dir": false,
+  "size": 341,
+  "sha256": "f7648d5ccb7bd1d1d2b452a556def0c36e2998bbbe20d3971076faa530a7efdd",
+  "embed_hash16": "08648d5ccb7bd1d1d2b452a556def0c3",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/connection_to_voice.tmpl",
+  "is_dir": false,
+  "size": 625,
+  "sha256": "529073a14f4b6f152ae47e5075eaa2b979aaa2125c4f26df79e2cd180877902f",
+  "embed_hash16": "ad9073a14f4b6f152ae47e5075eaa2b9",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/idle_to_voice.tmpl",
+  "is_dir": false,
+  "size": 435,
+  "sha256": "a5973b92c0b7785e7f55e7f95d933041bf44d320bbfec795836e2429e8c29697",
+  "embed_hash16": "5a973b92c0b7785e7f55e7f95d933041",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/jetski_answer_to_voice.tmpl",
+  "is_dir": false,
+  "size": 12,
+  "sha256": "706045f33caa38333bc2bbabad5520e06eddae889db5c7a67936f2b452a55265",
+  "embed_hash16": "8f6045f33caa38333bc2bbabad5520e0",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/jetski_cancel_to_voice.tmpl",
+  "is_dir": false,
+  "size": 172,
+  "sha256": "977c831d833d013cdef1b6c2bd7969c4cd924cf7ca229c8749a89913a5710ed3",
+  "embed_hash16": "687c831d833d013cdef1b6c2bd7969c4",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/jetski_needs_input_to_voice.tmpl",
+  "is_dir": false,
+  "size": 1386,
+  "sha256": "f882fafae2d8748a339c3adf925a006358e02facf6efc944c076673a5f5edf8b",
+  "embed_hash16": "a6e84dd9deeacae1350c7c19378b030e",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/jetski_progress_updates_to_voice.tmpl",
+  "is_dir": false,
+  "size": 543,
+  "sha256": "c02e3d3f03b109590a6773c450d9a198219f84f854a35c6a1586b314348f6238",
+  "embed_hash16": "3f2e3d3f03b109590a6773c450d9a198",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/user_typed_to_voice.tmpl",
+  "is_dir": false,
+  "size": 498,
+  "sha256": "2d7d366f9fb347112ec8015b40af7e8073ed7f4f719eb71381db14e217acfb8f",
+  "embed_hash16": "d27d366f9fb347112ec8015b40af7e80",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/voice_handoff_to_jetski.tmpl",
+  "is_dir": false,
+  "size": 2042,
+  "sha256": "77a13e7848d3dcbecebd78ed8b2c4eceedfd8722f6cf03d9f9eaad2515b88095",
+  "embed_hash16": "c8d585cc644d5619f8c44d8e0852455b",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "mixed_tape_prompts",
+  "name": "mixed_tape_prompts/voice/voice_system_instruction.tmpl",
+  "is_dir": false,
+  "size": 4563,
+  "sha256": "827e90ffb4d22ade5be6f693316924846caeca84cc834d543a521f0b388c145c",
+  "embed_hash16": "9e63cbddf3920e03296bc32016acdbb6",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/keep.txt",
+  "is_dir": false,
+  "size": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "embed_hash16": "1cb0c44298fc1c149afbf4c8996fb924",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/conversations/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/mcp-app-development/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/migrate-agent-settings/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/SKILL.md",
+  "is_dir": false,
+  "size": 5598,
+  "sha256": "1d1811ded3584ec955e925ea8b1347a3434ba6b153e182d3a159aae15fe728ad",
+  "embed_hash16": "673a723b20c9a353d59ccaac4a10aad1",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/docs/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/docs/hooks.md",
+  "is_dir": false,
+  "size": 18974,
+  "sha256": "e68155616f4a6dd70ff4195a59689dcca9e7dc0daf26638c66cc4c7e3ea46e94",
+  "embed_hash16": "036fd1730c3bf453f7edfbfb98d5246e",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/docs/json_configs.md",
+  "is_dir": false,
+  "size": 5704,
+  "sha256": "dc0c0a47794f48d1f22db99c01eed662b97cd162994ae1863141ee9aaaf0ad39",
+  "embed_hash16": "32983222f4658a2b79e2ecb2f20689b6",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/docs/mcp_servers.md",
+  "is_dir": false,
+  "size": 3378,
+  "sha256": "7e34d5924e3574a60b75e8972d121de6923a3e7b9248c3c95434f26823fe18cf",
+  "embed_hash16": "f59219ba7197addb312f280b8bd1676a",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/docs/plugins.md",
+  "is_dir": false,
+  "size": 4714,
+  "sha256": "6dc3064ac51957d0c3ade9aa9fb62f546f0ae64334a7653fab993598b69903a4",
+  "embed_hash16": "131376b9e8c75dc5c0a13b9c7a3da927",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/docs/rules.md",
+  "is_dir": false,
+  "size": 1849,
+  "sha256": "3e34f2c4f7f3675c2cc84b874ff783442a079bf421c06b612bcee1c6d1608132",
+  "embed_hash16": "5873b429220fa5c289f69a251443d8f9",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/agy-customizations/docs/skills.md",
+  "is_dir": false,
+  "size": 2650,
+  "sha256": "c4eba3bc9a8775928704d1b7feede20871b25f8d427c6cd6757b7edd54b3ae60",
+  "embed_hash16": "9a1f26d9e84e79fc633639cdfdcc15b6",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/SKILL.md",
+  "is_dir": false,
+  "size": 8863,
+  "sha256": "6d1180a356d8783cf94a7779276706400f3d69c0a453208ae4d5f6f5e0d7413b",
+  "embed_hash16": "2b9f95edeb521d390076a68223bf7034",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/references/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/references/app.md",
+  "is_dir": false,
+  "size": 5523,
+  "sha256": "e9d65f5e42ae8feb1a7d8d26b7adf137e75f3157b6ad19b2ac2344c6f29c3d0e",
+  "embed_hash16": "2ffe77c6ecbf1defa0c2931f53fc85e2",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/references/cli.md",
+  "is_dir": false,
+  "size": 2633,
+  "sha256": "a5d13012fa6ca02c40bbba7e7cc4e17ac518ed859a6e7b82801f580db7f00ec2",
+  "embed_hash16": "0b9e61aa7ffeea7ee91816860bcad54a",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/references/ide.md",
+  "is_dir": false,
+  "size": 3980,
+  "sha256": "83636b7ddecc2522d324853d0a5766f99442e5047fa773d7b0216d0c9d7b82b4",
+  "embed_hash16": "3c30ea3aa5fc11e321e60dcb00230edd",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/references/plans-and-billing.md",
+  "is_dir": false,
+  "size": 13525,
+  "sha256": "d40934a33faeb8c7620dc3bd8a33e3fed9fa9c5d58446906ac1a70d9f00e6026",
+  "embed_hash16": "1684d25274e3dab55a094c400dedb4ed",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/antigravity_guide/references/sdk.md",
+  "is_dir": false,
+  "size": 3427,
+  "sha256": "0557c2c64f08e58f8b8fb324d023c33ddb5790d18686bdd85e30d2ad12073e02",
+  "embed_hash16": "41bfa4662ce0f99725ad836e6f13ef41",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/conversations/SKILL.md",
+  "is_dir": false,
+  "size": 7559,
+  "sha256": "a2c580b26b4d2aa35d33bf1d42da7d33d804c20f5ace2496e8c6fbfd31828178",
+  "embed_hash16": "6fa0a868f4b72e43f479014f057c8d0e",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/mcp-app-development/SKILL.md",
+  "is_dir": false,
+  "size": 15120,
+  "sha256": "7d9a41d3d7088b6c177b92373d8f7207b0f0c782cb8ee30b2b1b3a90965f40a7",
+  "embed_hash16": "c330ef1a58139eda3ed7dcf925e99c5f",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/external/skills/migrate-agent-settings/SKILL.md",
+  "is_dir": false,
+  "size": 10447,
+  "sha256": "8fe7bd2a9fded989fb07d2ab5a6bd3df086d25eb983a215770790791cbe894da",
+  "embed_hash16": "50779e68555ea850fc0e8d371425780e",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/keep.txt",
+  "is_dir": false,
+  "size": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "embed_hash16": "1cb0c44298fc1c149afbf4c8996fb924",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/README.md",
+  "is_dir": false,
+  "size": 15,
+  "sha256": "c68343f0d00d128571ef601acd6e9b0704847e10fb5962512868874c5eddcb7d",
+  "embed_hash16": "398343f0d00d128571ef601acd6e9b07",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/assets/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/plugin.json",
+  "is_dir": false,
+  "size": 131,
+  "sha256": "376e9002b623b8040310496fd65942a256ffdfd41dbac902146d7485c21510d7",
+  "embed_hash16": "c86e9002b623b8040310496fd65942a2",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/assets/logo.svg",
+  "is_dir": false,
+  "size": 9427,
+  "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a",
+  "embed_hash16": "7ac80220fdcf60ecac8a6691be8a445c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/README.md",
+  "is_dir": false,
+  "size": 25714,
+  "sha256": "4aa9ebf2f2463fde9812b8ee67aad9851a0e27f2b028e5a3a00babe9fd3db2d5",
+  "embed_hash16": "e245363e3c7225cbfa4dd259c5187892",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/app.js",
+  "is_dir": false,
+  "size": 162255,
+  "sha256": "3f05fc9e8419d3e979c589cfdddbf6c80783852c40f9feb8cb334ec5ecb5037d",
+  "embed_hash16": "3a0b9913a4e59a18f70081e053b5972f",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/board_cache.mjs",
+  "is_dir": false,
+  "size": 35598,
+  "sha256": "d37f15926bc5801af333913f88def587f68e574bd969df3c809fef139d757615",
+  "embed_hash16": "8cfec4bc98ffcf081806ecc2a7c47ae0",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/channels.mjs",
+  "is_dir": false,
+  "size": 10421,
+  "sha256": "30d0a8f646ef69fa3e07a16197e95dae9f90bd4002fc2be09ef3f78ab16bfc02",
+  "embed_hash16": "142a19eee5ca1761f6c935d8c5338cbe",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/gif.js",
+  "is_dir": false,
+  "size": 17527,
+  "sha256": "ee8000859d39fffd31d97a2b34c309855140b3358cf0860fcee1f9a2f722e26f",
+  "embed_hash16": "72f0f8340aee1828b8b115c6c88eeffb",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/hive.css",
+  "is_dir": false,
+  "size": 45076,
+  "sha256": "8631a0609bd289cc79a67f6d89d06eb8ee82b479ffa4fe9f6400f2594eb54d2a",
+  "embed_hash16": "872424e7cf4a1d30507e05c50c6d860f",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/hive.js",
+  "is_dir": false,
+  "size": 114471,
+  "sha256": "37a072948e777f34a00cf7573f249654286f0ab432c2fd250be48204d89b4a4d",
+  "embed_hash16": "ad673d7a7166aa682a7670e14c7b13ed",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/index.html",
+  "is_dir": false,
+  "size": 17578,
+  "sha256": "1b91d4a62ce50203c4a2199fbf4c1dfe131e663cc69a9d8b2f81bdf2d5a9399e",
+  "embed_hash16": "e90b3ebf13efee8c9eb662dc0b684a3c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/main.mjs",
+  "is_dir": false,
+  "size": 78848,
+  "sha256": "28dc9f7837cd51300a5453621a890e78e0b5b9bb7fc6efab47ada62ea63e956d",
+  "embed_hash16": "a1f6e5c86ae03e7463f463d0ebbb4c5e",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js",
+  "is_dir": false,
+  "size": 6593,
+  "sha256": "1a31f8c2f623a0f05eccccc588d9fabb0a6bc088ca77caf3806ce1854c41c4a7",
+  "embed_hash16": "ce87580f418642e45cd6dce24cad3569",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/package.json",
+  "is_dir": false,
+  "size": 117,
+  "sha256": "3fd619df42459ea6537017d4d0a67a8d1e5ebc889c2bcc82fd151dc893559d34",
+  "embed_hash16": "c0d619df42459ea6537017d4d0a67a8d",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/sidecar.json",
+  "is_dir": false,
+  "size": 686,
+  "sha256": "025741e4fcff65af30ef0be5fd823a77387d636827e9582e7ff715242a8c2ca4",
+  "embed_hash16": "fd5741e4fcff65af30ef0be5fd823a77",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/plugins/swarm/sidecars/swarm_board/styles.css",
+  "is_dir": false,
+  "size": 44366,
+  "sha256": "4b1686c2e3ca8a2bb0aa39911a7f531de1856d1539556f95813276f024f248b9",
+  "embed_hash16": "79ab6cd1e67b6369e17552cb5db686f7",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/automation/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/document_deliverables/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/generative_ui/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/memory/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/migrate-workflows/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm_coordination/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm_sizing/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/permissioned-github/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/plugin/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/run-workflow/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/swarm_monitor/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/swarm_narrator/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/swarm_pane/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/theme/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/ui-plugin-navigation/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/automation/SKILL.md",
+  "is_dir": false,
+  "size": 32835,
+  "sha256": "a4eec8a7e5020c147b84827c9cdc428ad72b6ad8cca7eb597411b3dbf6cb776f",
+  "embed_hash16": "f963cd0f8ad66857795313cf1233f31a",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/automation/references/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/automation/references/verifying_delivery.md",
+  "is_dir": false,
+  "size": 14027,
+  "sha256": "ff22169d0f19ac54ce36c69afcbed4df08a8a219edea836c99cbf545a6681a7f",
+  "embed_hash16": "ce87fd2dac85e31107eb9549546275b7",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/document_deliverables/SKILL.md",
+  "is_dir": false,
+  "size": 575,
+  "sha256": "60b64caf64cb65410d8ab7fa9a4f7db942dde2cc6f96443f8fa558864c43be3e",
+  "embed_hash16": "9fb64caf64cb65410d8ab7fa9a4f7db9",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/generative_ui/SKILL.md",
+  "is_dir": false,
+  "size": 7999,
+  "sha256": "850e8f6cfff62c36d4f5bfa34a2c6b463fca123dcea6f1910224692a2c2ab837",
+  "embed_hash16": "c6efd59f61907e80f69397795ebabd82",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/memory/SKILL.md",
+  "is_dir": false,
+  "size": 427,
+  "sha256": "daacef5cd55251120dddd26a115ca9feff53632cb692c52e34009a8e00810ee0",
+  "embed_hash16": "25acef5cd55251120dddd26a115ca9fe",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/migrate-workflows/SKILL.md",
+  "is_dir": false,
+  "size": 6039,
+  "sha256": "ee8b18d875bba52c024c609f8cbdaf5bbf60396e0f826944c38ce191590cb787",
+  "embed_hash16": "87832be6a704eed6e125d89ee49f6af0",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm/SKILL.md",
+  "is_dir": false,
+  "size": 20946,
+  "sha256": "7d958ec8aea222825d0accb324f528d7c45cb426d3f73c4797c666cf45c0c237",
+  "embed_hash16": "a1feae10737e47dc926df36b2238c18c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm/logo.svg",
+  "is_dir": false,
+  "size": 9427,
+  "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a",
+  "embed_hash16": "7ac80220fdcf60ecac8a6691be8a445c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm_coordination/SKILL.md",
+  "is_dir": false,
+  "size": 21145,
+  "sha256": "6f9391fd6fbb04dfba57ce3b3ec29fb7dcf45f31be9613f3bcf660025bbeb409",
+  "embed_hash16": "7b0302442febf43b85a9a37a5c50b554",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm_coordination/logo.svg",
+  "is_dir": false,
+  "size": 9427,
+  "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a",
+  "embed_hash16": "7ac80220fdcf60ecac8a6691be8a445c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm_sizing/SKILL.md",
+  "is_dir": false,
+  "size": 21405,
+  "sha256": "ee665e3eeb4ae9609061e43c920fee0c9f5f7f3ea040e072f9227af9a918befa",
+  "embed_hash16": "5d56d4611a22b60e4d34a9dbf2a709a0",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/native_swarm_sizing/logo.svg",
+  "is_dir": false,
+  "size": 9427,
+  "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a",
+  "embed_hash16": "7ac80220fdcf60ecac8a6691be8a445c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/permissioned-github/SKILL.md",
+  "is_dir": false,
+  "size": 8293,
+  "sha256": "5779716732c7a75681aa980c76355ae8b675f881e742b74f93e4be14b4abfc9d",
+  "embed_hash16": "c8e3cf83930e3410912f0d4067f26cc4",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/plugin/SKILL.md",
+  "is_dir": false,
+  "size": 22372,
+  "sha256": "494220012c9c91a1768e347b4add97b8b82db50da0c39445255d7a56969219e4",
+  "embed_hash16": "c24eabd0eae07d85a57745b88fb2d4b1",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/run-workflow/SKILL.md",
+  "is_dir": false,
+  "size": 14140,
+  "sha256": "6f475d976cd995110f8ffe6eab6e2c69c39f6f9a5d59dee13840f2be630cbc6d",
+  "embed_hash16": "9783ced2b700ff74012fc96e3e320fbf",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/swarm_monitor/SKILL.md",
+  "is_dir": false,
+  "size": 5897,
+  "sha256": "462cd202225cb08e7ee8f3891940de91c44a61021869ed388f46767dda2cdf87",
+  "embed_hash16": "c9fd87939724f1850234685c8f5acb9e",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/swarm_narrator/SKILL.md",
+  "is_dir": false,
+  "size": 11674,
+  "sha256": "beb1c6b476ca499a2f12eba18c5e15572dea9bbe84b425d0456eddc50498c8a6",
+  "embed_hash16": "23515743b809b11e4153ae4c4929b9af",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/swarm_pane/SKILL.md",
+  "is_dir": false,
+  "size": 2066,
+  "sha256": "64d9281a62c2568a54dffb5b446a93e580250611faeeb8fb0482f461e504e361",
+  "embed_hash16": "4e8dfc3289c977f3c95a99ec0714879b",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/theme/SKILL.md",
+  "is_dir": false,
+  "size": 7489,
+  "sha256": "e90138998692296fdd5e44d607ba4a76adf87f29650b8c10f0a0596bb9aa2c77",
+  "embed_hash16": "6d70df75ed583fe0cfe1b6438f19a6b1",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "assets",
+  "name": "assets/shared/skills/ui-plugin-navigation/SKILL.md",
+  "is_dir": false,
+  "size": 3753,
+  "sha256": "b7ca882ae6c76c3f99566a54e4466dd50efcbbae901863f3f18767b63dccdfcf",
+  "embed_hash16": "709b6326cc0ba044c16c763bbdfeb0ac",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft-04/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft-06/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft-07/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft-04/schema",
+  "is_dir": false,
+  "size": 3251,
+  "sha256": "5e4a46b433800681b8da4911df61cd72212d5bce2839e1c772e2b99a89fbbf09",
+  "embed_hash16": "be0e8265fc6470adb4ae05aebf6e615b",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft-06/schema",
+  "is_dir": false,
+  "size": 3195,
+  "sha256": "bf7460259b94e8291eaeec1b077f98caff3d16df17ee2a99208f74f1412c4932",
+  "embed_hash16": "cc2d05add5fd0279cfea8c20650dba44",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft-07/schema",
+  "is_dir": false,
+  "size": 3656,
+  "sha256": "943da3dc9a29dbfbd325aec2ca01cfd6304a1cd53fde2c9775bcca6523f6410e",
+  "embed_hash16": "65cdfaa7a6a2172c67b76f623ed96ce1",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/meta/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/schema",
+  "is_dir": false,
+  "size": 1529,
+  "sha256": "9591bb2cf00ab32193870cb6a2ca4c32ae89e254af154f4e971c61a6ee82da03",
+  "embed_hash16": "0bd3a76e15eb1fa8a920a9c89db6ed3c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/meta/applicator",
+  "is_dir": false,
+  "size": 1511,
+  "sha256": "c18c9d8880297184560f6d82a2fc035211630474d1b2547feaccf221b9786211",
+  "embed_hash16": "04d759de0918ad628dfed10496541f93",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/meta/content",
+  "is_dir": false,
+  "size": 464,
+  "sha256": "03d8e25955252927e34016e03f51297475ace9de4551839d1b54c9f5736ff6d6",
+  "embed_hash16": "fcd8e25955252927e34016e03f512974",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/meta/core",
+  "is_dir": false,
+  "size": 1146,
+  "sha256": "a3dfd7891bc6ec4a0147289bc99de4cec2a84ff542b2edfac6de95f402907503",
+  "embed_hash16": "902ae858f06665c3288cfa8555d1de22",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/meta/format",
+  "is_dir": false,
+  "size": 363,
+  "sha256": "708bad3c6cee27e8c0d5cbf26e41eef6f1c56fec5f91b0eaa471ef2fc521d463",
+  "embed_hash16": "8f8bad3c6cee27e8c0d5cbf26e41eef6",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/meta/meta-data",
+  "is_dir": false,
+  "size": 689,
+  "sha256": "a72a0fbc2272d9effcc71a159f9c92f0ef4417c0f1677f515767de77b5238a0a",
+  "embed_hash16": "582a0fbc2272d9effcc71a159f9c92f0",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019-09/meta/validation",
+  "is_dir": false,
+  "size": 2107,
+  "sha256": "e1a3128accd99efc4cc198545479eae1548ce303a96810c1a0a28f022f0489a2",
+  "embed_hash16": "031019fb367a4204a12f8c080ca38f1a",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/meta/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/schema",
+  "is_dir": false,
+  "size": 1529,
+  "sha256": "9591bb2cf00ab32193870cb6a2ca4c32ae89e254af154f4e971c61a6ee82da03",
+  "embed_hash16": "0bd3a76e15eb1fa8a920a9c89db6ed3c",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/meta/applicator",
+  "is_dir": false,
+  "size": 1511,
+  "sha256": "c18c9d8880297184560f6d82a2fc035211630474d1b2547feaccf221b9786211",
+  "embed_hash16": "04d759de0918ad628dfed10496541f93",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/meta/content",
+  "is_dir": false,
+  "size": 464,
+  "sha256": "03d8e25955252927e34016e03f51297475ace9de4551839d1b54c9f5736ff6d6",
+  "embed_hash16": "fcd8e25955252927e34016e03f512974",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/meta/core",
+  "is_dir": false,
+  "size": 1146,
+  "sha256": "a3dfd7891bc6ec4a0147289bc99de4cec2a84ff542b2edfac6de95f402907503",
+  "embed_hash16": "902ae858f06665c3288cfa8555d1de22",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/meta/format",
+  "is_dir": false,
+  "size": 363,
+  "sha256": "708bad3c6cee27e8c0d5cbf26e41eef6f1c56fec5f91b0eaa471ef2fc521d463",
+  "embed_hash16": "8f8bad3c6cee27e8c0d5cbf26e41eef6",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/meta/meta-data",
+  "is_dir": false,
+  "size": 689,
+  "sha256": "a72a0fbc2272d9effcc71a159f9c92f0ef4417c0f1677f515767de77b5238a0a",
+  "embed_hash16": "582a0fbc2272d9effcc71a159f9c92f0",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2019_09/meta/validation",
+  "is_dir": false,
+  "size": 2107,
+  "sha256": "e1a3128accd99efc4cc198545479eae1548ce303a96810c1a0a28f022f0489a2",
+  "embed_hash16": "031019fb367a4204a12f8c080ca38f1a",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/schema",
+  "is_dir": false,
+  "size": 2076,
+  "sha256": "0080fa14a942b09f436c55257d1e379c5cb2551f732e678fa06e8009fb7c2582",
+  "embed_hash16": "02c169b9e98965575559986db500e758",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/applicator",
+  "is_dir": false,
+  "size": 1427,
+  "sha256": "3b4baccc121371207bcb2d3137b9b93a251b2029df85ecda0ca625ecd1ab9b30",
+  "embed_hash16": "b6992b369bf80e6f71652b4403db0899",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/content",
+  "is_dir": false,
+  "size": 479,
+  "sha256": "3be161f2e963fbb8f09a756cc3b02adbe5375fe71020b959213e2b58e92f5886",
+  "embed_hash16": "c4e161f2e963fbb8f09a756cc3b02adb",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/core",
+  "is_dir": false,
+  "size": 1302,
+  "sha256": "ea945e11e766783c05ef2bda8958ef2b64746430b6b7475c1915babbd6c01264",
+  "embed_hash16": "78b182778f81902eff95d1f35996d6af",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/format-annotation",
+  "is_dir": false,
+  "size": 419,
+  "sha256": "59cb0d1d59c430d5d691f4712dc2b4d09ba6dafcb90f7ce14b8f11b07340a6c6",
+  "embed_hash16": "a6cb0d1d59c430d5d691f4712dc2b4d0",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/format-assertion",
+  "is_dir": false,
+  "size": 416,
+  "sha256": "4c45dfbf72b09ec8b0cd6c8086c259bd4b1d68b86138d886e8191fc0189270b8",
+  "embed_hash16": "b345dfbf72b09ec8b0cd6c8086c259bd",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/meta-data",
+  "is_dir": false,
+  "size": 722,
+  "sha256": "e070588fd8fac3a0b4bed1dbe1f576ccdb2e32ade3b46bd590150d0b15506859",
+  "embed_hash16": "1f70588fd8fac3a0b4bed1dbe1f576cc",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/unevaluated",
+  "is_dir": false,
+  "size": 472,
+  "sha256": "cd2e94b6154c7ab9ee90f8bfa8d8addf9f6ae75a58fc090099605401303653cb",
+  "embed_hash16": "322e94b6154c7ab9ee90f8bfa8d8addf",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020-12/meta/validation",
+  "is_dir": false,
+  "size": 2202,
+  "sha256": "000831f2fffd6927b25f9d601e6f0cc6bc8d51ed6c967d63c1449d1f76f8568a",
+  "embed_hash16": "105231d72b7bfebb8ce6f95eef2cec1e",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/",
+  "is_dir": true,
+  "size": 0,
+  "sha256": null,
+  "embed_hash16": "00000000000000000000000000000000",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/schema",
+  "is_dir": false,
+  "size": 2076,
+  "sha256": "0080fa14a942b09f436c55257d1e379c5cb2551f732e678fa06e8009fb7c2582",
+  "embed_hash16": "02c169b9e98965575559986db500e758",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/applicator",
+  "is_dir": false,
+  "size": 1427,
+  "sha256": "3b4baccc121371207bcb2d3137b9b93a251b2029df85ecda0ca625ecd1ab9b30",
+  "embed_hash16": "b6992b369bf80e6f71652b4403db0899",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/content",
+  "is_dir": false,
+  "size": 479,
+  "sha256": "3be161f2e963fbb8f09a756cc3b02adbe5375fe71020b959213e2b58e92f5886",
+  "embed_hash16": "c4e161f2e963fbb8f09a756cc3b02adb",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/core",
+  "is_dir": false,
+  "size": 1302,
+  "sha256": "ea945e11e766783c05ef2bda8958ef2b64746430b6b7475c1915babbd6c01264",
+  "embed_hash16": "78b182778f81902eff95d1f35996d6af",
+  "hash_verified_small": false
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/format-annotation",
+  "is_dir": false,
+  "size": 419,
+  "sha256": "59cb0d1d59c430d5d691f4712dc2b4d09ba6dafcb90f7ce14b8f11b07340a6c6",
+  "embed_hash16": "a6cb0d1d59c430d5d691f4712dc2b4d0",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/format-assertion",
+  "is_dir": false,
+  "size": 416,
+  "sha256": "4c45dfbf72b09ec8b0cd6c8086c259bd4b1d68b86138d886e8191fc0189270b8",
+  "embed_hash16": "b345dfbf72b09ec8b0cd6c8086c259bd",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/meta-data",
+  "is_dir": false,
+  "size": 722,
+  "sha256": "e070588fd8fac3a0b4bed1dbe1f576ccdb2e32ade3b46bd590150d0b15506859",
+  "embed_hash16": "1f70588fd8fac3a0b4bed1dbe1f576cc",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/unevaluated",
+  "is_dir": false,
+  "size": 472,
+  "sha256": "cd2e94b6154c7ab9ee90f8bfa8d8addf9f6ae75a58fc090099605401303653cb",
+  "embed_hash16": "322e94b6154c7ab9ee90f8bfa8d8addf",
+  "hash_verified_small": true
+ },
+ {
+  "fs": "metaschemas",
+  "name": "metaschemas/draft/2020_12/meta/validation",
+  "is_dir": false,
+  "size": 2202,
+  "sha256": "000831f2fffd6927b25f9d601e6f0cc6bc8d51ed6c967d63c1449d1f76f8568a",
+  "embed_hash16": "105231d72b7bfebb8ce6f95eef2cec1e",
+  "hash_verified_small": false
+ }
+]

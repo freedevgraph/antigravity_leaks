@@ -1,0 +1,20 @@
+
+corp/access/uplink/config.protouplink"›
+
+Credential
+provider (	Rprovider6
+option (2.uplink.Credential.OptionEntryRoption9
+OptionEntry
+key (	Rkey
+value (	Rvalue:8"Ó
+UplinkProxyConfig
+port (Rport
+reload_secs (R
+reloadSecs
+dev_mode (RdevMode
+policy_path (	R
+policyPath
+acl_path (	RaclPath2
+
+credential (2.uplink.CredentialR
+credentialB’ beditionspê

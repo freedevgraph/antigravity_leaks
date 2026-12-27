@@ -1,0 +1,520 @@
+name: "learning/genai/api/genai_versioning.proto"
+package: "gaos.api"
+dependency: "google/api/http.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "VersioningMap"
+  field {
+    name: "restriction"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gaos.api.VersioningMap.RestrictionEntry"
+    json_name: "restriction"
+  }
+  nested_type {
+    name: "RestrictionEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "VisibilityMap"
+  field {
+    name: "restriction"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gaos.api.VisibilityMap.RestrictionEntry"
+    json_name: "restriction"
+  }
+  nested_type {
+    name: "RestrictionEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "HttpRuleMap"
+  field {
+    name: "platform_https"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gaos.api.HttpRuleMap.PlatformHttpsEntry"
+    json_name: "platformHttps"
+  }
+  nested_type {
+    name: "PlatformHttpsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.HttpRule"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "MethodPolicyMap"
+  field {
+    name: "platform_policies"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gaos.api.MethodPolicyMap.PlatformPoliciesEntry"
+    json_name: "platformPolicies"
+  }
+  nested_type {
+    name: "PlatformPoliciesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.MethodPolicy"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ResourceReferenceMap"
+  field {
+    name: "platform_resource_references"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gaos.api.ResourceReferenceMap.PlatformResourceReferencesEntry"
+    json_name: "platformResourceReferences"
+  }
+  nested_type {
+    name: "PlatformResourceReferencesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.ResourceReference"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ResourceDescriptorMap"
+  field {
+    name: "platform_resources"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gaos.api.ResourceDescriptorMap.PlatformResourcesEntry"
+    json_name: "platformResources"
+  }
+  nested_type {
+    name: "PlatformResourcesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.ResourceDescriptor"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ResponseMapping"
+  field {
+    name: "media_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "mediaType"
+  }
+  field {
+    name: "schema_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "schemaName"
+  }
+  field {
+    name: "vendor_extensions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gaos.api.VendorExtension"
+    json_name: "vendorExtensions"
+  }
+}
+message_type {
+  name: "VendorExtension"
+  field {
+    name: "key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "key"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "value"
+  }
+}
+extension {
+  name: "versioning_map"
+  extendee: ".proto2.ServiceOptions"
+  number: 525000157
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VersioningMap"
+  json_name: "versioningMap"
+}
+extension {
+  name: "platforms"
+  extendee: ".proto2.ServiceOptions"
+  number: 525000158
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "platforms"
+}
+extension {
+  name: "visibility_exclusion"
+  extendee: ".proto2.ServiceOptions"
+  number: 525000159
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "visibilityExclusion"
+}
+extension {
+  name: "method_versioning_map"
+  extendee: ".proto2.MethodOptions"
+  number: 525000158
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VersioningMap"
+  json_name: "methodVersioningMap"
+}
+extension {
+  name: "method_platforms"
+  extendee: ".proto2.MethodOptions"
+  number: 525000159
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "methodPlatforms"
+}
+extension {
+  name: "method_visibility_map"
+  extendee: ".proto2.MethodOptions"
+  number: 525000160
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VisibilityMap"
+  json_name: "methodVisibilityMap"
+}
+extension {
+  name: "method_http_map"
+  extendee: ".proto2.MethodOptions"
+  number: 525000161
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.HttpRuleMap"
+  json_name: "methodHttpMap"
+}
+extension {
+  name: "method_policy_map"
+  extendee: ".proto2.MethodOptions"
+  number: 525000162
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.MethodPolicyMap"
+  json_name: "methodPolicyMap"
+}
+extension {
+  name: "response_mappings"
+  extendee: ".proto2.MethodOptions"
+  number: 525000165
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.ResponseMapping"
+  json_name: "responseMappings"
+}
+extension {
+  name: "request_schema"
+  extendee: ".proto2.MethodOptions"
+  number: 525000166
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "requestSchema"
+}
+extension {
+  name: "is_internal"
+  extendee: ".proto2.MethodOptions"
+  number: 525000167
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "isInternal"
+}
+extension {
+  name: "method_visibility_exclusion"
+  extendee: ".proto2.MethodOptions"
+  number: 525000169
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "methodVisibilityExclusion"
+}
+extension {
+  name: "message_versioning_map"
+  extendee: ".proto2.MessageOptions"
+  number: 535801958
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VersioningMap"
+  json_name: "messageVersioningMap"
+}
+extension {
+  name: "message_platforms"
+  extendee: ".proto2.MessageOptions"
+  number: 535801959
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "messagePlatforms"
+}
+extension {
+  name: "message_visibility_map"
+  extendee: ".proto2.MessageOptions"
+  number: 535801960
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VisibilityMap"
+  json_name: "messageVisibilityMap"
+}
+extension {
+  name: "message_resource_map"
+  extendee: ".proto2.MessageOptions"
+  number: 535801961
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.ResourceDescriptorMap"
+  json_name: "messageResourceMap"
+}
+extension {
+  name: "schema_name_override"
+  extendee: ".proto2.MessageOptions"
+  number: 535801967
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "schemaNameOverride"
+}
+extension {
+  name: "message_visibility_exclusion"
+  extendee: ".proto2.MessageOptions"
+  number: 535900004
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "messageVisibilityExclusion"
+}
+extension {
+  name: "field_versioning_map"
+  extendee: ".proto2.FieldOptions"
+  number: 525000211
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VersioningMap"
+  json_name: "fieldVersioningMap"
+}
+extension {
+  name: "field_platforms"
+  extendee: ".proto2.FieldOptions"
+  number: 525000212
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldPlatforms"
+}
+extension {
+  name: "field_visibility_map"
+  extendee: ".proto2.FieldOptions"
+  number: 525000213
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VisibilityMap"
+  json_name: "fieldVisibilityMap"
+}
+extension {
+  name: "field_resource_reference_map"
+  extendee: ".proto2.FieldOptions"
+  number: 525000214
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.ResourceReferenceMap"
+  json_name: "fieldResourceReferenceMap"
+}
+extension {
+  name: "field_visibility_exclusion"
+  extendee: ".proto2.FieldOptions"
+  number: 525000226
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldVisibilityExclusion"
+}
+extension {
+  name: "field_schema_name_override"
+  extendee: ".proto2.FieldOptions"
+  number: 525000236
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldSchemaNameOverride"
+}
+extension {
+  name: "enum_versioning_map"
+  extendee: ".proto2.EnumOptions"
+  number: 525000153
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VersioningMap"
+  json_name: "enumVersioningMap"
+}
+extension {
+  name: "enum_platforms"
+  extendee: ".proto2.EnumOptions"
+  number: 525000154
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "enumPlatforms"
+}
+extension {
+  name: "enum_visibility_map"
+  extendee: ".proto2.EnumOptions"
+  number: 525000155
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VisibilityMap"
+  json_name: "enumVisibilityMap"
+}
+extension {
+  name: "enum_visibility_exclusion"
+  extendee: ".proto2.EnumOptions"
+  number: 525000156
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "enumVisibilityExclusion"
+}
+extension {
+  name: "value_versioning_map"
+  extendee: ".proto2.EnumValueOptions"
+  number: 535802946
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VersioningMap"
+  json_name: "valueVersioningMap"
+}
+extension {
+  name: "value_platforms"
+  extendee: ".proto2.EnumValueOptions"
+  number: 535802947
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "valuePlatforms"
+}
+extension {
+  name: "value_visibility_map"
+  extendee: ".proto2.EnumValueOptions"
+  number: 535802948
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".gaos.api.VisibilityMap"
+  json_name: "valueVisibilityMap"
+}
+extension {
+  name: "value_visibility_exclusion"
+  extendee: ".proto2.EnumValueOptions"
+  number: 535802984
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "valueVisibilityExclusion"
+}
+options {
+  java_package: "com.gaos.api"
+  java_outer_classname: "GenaiVersioningProto"
+  java_multiple_files: true
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

@@ -1,0 +1,463 @@
+name: "google/cloud/aiplatform/master/io.proto"
+package: "google.cloud.aiplatform.master"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/cloud/aiplatform/master/api_auth.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "AvroSource"
+  field {
+    name: "gcs_source"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GcsSource"
+    options {
+    }
+    json_name: "gcsSource"
+  }
+}
+message_type {
+  name: "CsvSource"
+  field {
+    name: "gcs_source"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GcsSource"
+    options {
+    }
+    json_name: "gcsSource"
+  }
+}
+message_type {
+  name: "GcsSource"
+  field {
+    name: "uris"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uris"
+  }
+}
+message_type {
+  name: "GcsDestination"
+  field {
+    name: "output_uri_prefix"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "outputUriPrefix"
+  }
+}
+message_type {
+  name: "BigQuerySource"
+  field {
+    name: "input_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "inputUri"
+  }
+}
+message_type {
+  name: "BigQueryDestination"
+  field {
+    name: "output_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "outputUri"
+  }
+}
+message_type {
+  name: "VertexMultimodalDatasetSource"
+  field {
+    name: "dataset_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "datasetName"
+  }
+}
+message_type {
+  name: "VertexMultimodalDatasetDestination"
+  field {
+    name: "bigquery_destination"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.BigQueryDestination"
+    options {
+    }
+    json_name: "bigqueryDestination"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+}
+message_type {
+  name: "CsvDestination"
+  field {
+    name: "gcs_destination"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GcsDestination"
+    options {
+    }
+    json_name: "gcsDestination"
+  }
+}
+message_type {
+  name: "TFRecordDestination"
+  field {
+    name: "gcs_destination"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GcsDestination"
+    options {
+    }
+    json_name: "gcsDestination"
+  }
+}
+message_type {
+  name: "ContainerRegistryDestination"
+  field {
+    name: "output_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "outputUri"
+  }
+  options {
+  }
+}
+message_type {
+  name: "GoogleDriveSource"
+  field {
+    name: "resource_ids"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GoogleDriveSource.ResourceId"
+    options {
+    }
+    json_name: "resourceIds"
+  }
+  nested_type {
+    name: "ResourceId"
+    field {
+      name: "resource_type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.master.GoogleDriveSource.ResourceId.ResourceType"
+      options {
+      }
+      json_name: "resourceType"
+    }
+    field {
+      name: "resource_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "resourceId"
+    }
+    enum_type {
+      name: "ResourceType"
+      value {
+        name: "RESOURCE_TYPE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "RESOURCE_TYPE_FILE"
+        number: 1
+      }
+      value {
+        name: "RESOURCE_TYPE_FOLDER"
+        number: 2
+      }
+    }
+  }
+}
+message_type {
+  name: "DirectUploadSource"
+}
+message_type {
+  name: "SlackSource"
+  field {
+    name: "channels"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.SlackSource.SlackChannels"
+    options {
+    }
+    json_name: "channels"
+  }
+  nested_type {
+    name: "SlackChannels"
+    field {
+      name: "channels"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.SlackSource.SlackChannels.SlackChannel"
+      options {
+      }
+      json_name: "channels"
+    }
+    field {
+      name: "api_key_config"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.ApiAuth.ApiKeyConfig"
+      options {
+      }
+      json_name: "apiKeyConfig"
+    }
+    nested_type {
+      name: "SlackChannel"
+      field {
+        name: "channel_id"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "channelId"
+      }
+      field {
+        name: "start_time"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.protobuf.Timestamp"
+        options {
+        }
+        json_name: "startTime"
+      }
+      field {
+        name: "end_time"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.protobuf.Timestamp"
+        options {
+        }
+        json_name: "endTime"
+      }
+    }
+    reserved_range {
+      start: 2
+      end: 3
+    }
+  }
+}
+message_type {
+  name: "JiraSource"
+  field {
+    name: "jira_queries"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.JiraSource.JiraQueries"
+    options {
+    }
+    json_name: "jiraQueries"
+  }
+  nested_type {
+    name: "JiraQueries"
+    field {
+      name: "projects"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "projects"
+    }
+    field {
+      name: "custom_queries"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "customQueries"
+    }
+    field {
+      name: "email"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "email"
+    }
+    field {
+      name: "server_uri"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "serverUri"
+    }
+    field {
+      name: "api_key_config"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.ApiAuth.ApiKeyConfig"
+      options {
+      }
+      json_name: "apiKeyConfig"
+    }
+    reserved_range {
+      start: 1
+      end: 2
+    }
+    reserved_range {
+      start: 2
+      end: 3
+    }
+  }
+}
+message_type {
+  name: "SharePointSources"
+  field {
+    name: "share_point_sources"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.SharePointSources.SharePointSource"
+    options {
+    }
+    json_name: "sharePointSources"
+  }
+  nested_type {
+    name: "SharePointSource"
+    field {
+      name: "client_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "clientId"
+    }
+    field {
+      name: "client_secret"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.ApiAuth.ApiKeyConfig"
+      json_name: "clientSecret"
+    }
+    field {
+      name: "tenant_id"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "tenantId"
+    }
+    field {
+      name: "sharepoint_site_name"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "sharepointSiteName"
+    }
+    field {
+      name: "sharepoint_folder_path"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "sharepointFolderPath"
+    }
+    field {
+      name: "sharepoint_folder_id"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "sharepointFolderId"
+    }
+    field {
+      name: "drive_name"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 1
+      json_name: "driveName"
+    }
+    field {
+      name: "drive_id"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 1
+      json_name: "driveId"
+    }
+    field {
+      name: "file_id"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "fileId"
+    }
+    oneof_decl {
+      name: "folder_source"
+    }
+    oneof_decl {
+      name: "drive_source"
+    }
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.master"
+  java_outer_classname: "IoProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.Master"
+  php_namespace: "Google\\Cloud\\AIPlatform\\Master"
+  ruby_package: "Google::Cloud::AIPlatform::Master"
+}
+syntax: "proto3"

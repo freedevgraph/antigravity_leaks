@@ -1,0 +1,31 @@
+name: "google/rpc/context/visibility_context.proto"
+package: "google.rpc.context"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/timestamp.proto"
+message_type {
+  name: "VisibilityContext"
+  field {
+    name: "labels"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "labels"
+  }
+  field {
+    name: "read_time"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "readTime"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.rpc.context"
+  java_outer_classname: "VisibilityContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

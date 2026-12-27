@@ -1,0 +1,24 @@
+name: "google/rpc/context/abuse_context.proto"
+package: "google.rpc.context"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/any.proto"
+message_type {
+  name: "AbuseContext"
+  field {
+    name: "abuse_data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "abuseData"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.rpc.context"
+  java_outer_classname: "AbuseContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

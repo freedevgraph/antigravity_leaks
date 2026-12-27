@@ -1,0 +1,67 @@
+name: "google/api/context.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+message_type {
+  name: "Context"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ContextRule"
+    options {
+    }
+    json_name: "rules"
+  }
+}
+message_type {
+  name: "ContextRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "requested"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requested"
+  }
+  field {
+    name: "provided"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "provided"
+  }
+  field {
+    name: "allowed_request_extensions"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedRequestExtensions"
+  }
+  field {
+    name: "allowed_response_extensions"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedResponseExtensions"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ContextProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

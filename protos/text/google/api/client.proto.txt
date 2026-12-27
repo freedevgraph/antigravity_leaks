@@ -1,0 +1,954 @@
+name: "google/api/client.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/launch_stage.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "CommonLanguageSettings"
+  field {
+    name: "reference_docs_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "referenceDocsUri"
+  }
+  field {
+    name: "destinations"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.api.ClientLibraryDestination"
+    options {
+      deprecated: true
+    }
+    json_name: "destinations"
+  }
+  field {
+    name: "selective_gapic_generation"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SelectiveGapicGeneration"
+    options {
+    }
+    json_name: "selectiveGapicGeneration"
+  }
+}
+message_type {
+  name: "ClientLibrarySettings"
+  field {
+    name: "version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "version"
+  }
+  field {
+    name: "launch_stage"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    options {
+    }
+    json_name: "launchStage"
+  }
+  field {
+    name: "rest_numeric_enums"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "restNumericEnums"
+  }
+  field {
+    name: "bundle"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bundle"
+  }
+  field {
+    name: "java_settings"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JavaSettings"
+    options {
+    }
+    json_name: "javaSettings"
+  }
+  field {
+    name: "cpp_settings"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CppSettings"
+    options {
+    }
+    json_name: "cppSettings"
+  }
+  field {
+    name: "php_settings"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.PhpSettings"
+    options {
+    }
+    json_name: "phpSettings"
+  }
+  field {
+    name: "python_settings"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.PythonSettings"
+    options {
+    }
+    json_name: "pythonSettings"
+  }
+  field {
+    name: "node_settings"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.NodeSettings"
+    options {
+    }
+    json_name: "nodeSettings"
+  }
+  field {
+    name: "dotnet_settings"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DotnetSettings"
+    options {
+    }
+    json_name: "dotnetSettings"
+  }
+  field {
+    name: "ruby_settings"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.RubySettings"
+    options {
+    }
+    json_name: "rubySettings"
+  }
+  field {
+    name: "go_settings"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GoSettings"
+    options {
+    }
+    json_name: "goSettings"
+  }
+  reserved_range {
+    start: 5
+    end: 21
+  }
+}
+message_type {
+  name: "Publishing"
+  field {
+    name: "publishing_delay"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+      deprecated: true
+    }
+    json_name: "publishingDelay"
+  }
+  field {
+    name: "method_settings"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MethodSettings"
+    options {
+    }
+    json_name: "methodSettings"
+  }
+  field {
+    name: "bug_assignee_email"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bugAssigneeEmail"
+  }
+  field {
+    name: "new_issue_uri"
+    number: 101
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "newIssueUri"
+  }
+  field {
+    name: "documentation_uri"
+    number: 102
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "documentationUri"
+  }
+  field {
+    name: "api_short_name"
+    number: 103
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "apiShortName"
+  }
+  field {
+    name: "github_label"
+    number: 104
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "githubLabel"
+  }
+  field {
+    name: "codeowner_github_teams"
+    number: 105
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "codeownerGithubTeams"
+  }
+  field {
+    name: "doc_tag_prefix"
+    number: 106
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "docTagPrefix"
+  }
+  field {
+    name: "organization"
+    number: 107
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ClientLibraryOrganization"
+    options {
+    }
+    json_name: "organization"
+  }
+  field {
+    name: "library_settings"
+    number: 109
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ClientLibrarySettings"
+    options {
+    }
+    json_name: "librarySettings"
+  }
+  field {
+    name: "proto_reference_documentation_uri"
+    number: 110
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "protoReferenceDocumentationUri"
+  }
+  field {
+    name: "rest_reference_documentation_uri"
+    number: 111
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "restReferenceDocumentationUri"
+  }
+  reserved_range {
+    start: 3
+    end: 11
+  }
+  reserved_range {
+    start: 12
+    end: 101
+  }
+  reserved_range {
+    start: 108
+    end: 109
+  }
+}
+message_type {
+  name: "JavaSettings"
+  field {
+    name: "library_package"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "libraryPackage"
+  }
+  field {
+    name: "service_class_names"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.JavaSettings.ServiceClassNamesEntry"
+    options {
+    }
+    json_name: "serviceClassNames"
+  }
+  field {
+    name: "common"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+  nested_type {
+    name: "ServiceClassNamesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "CppSettings"
+  field {
+    name: "common"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+}
+message_type {
+  name: "PhpSettings"
+  field {
+    name: "common"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+  field {
+    name: "library_package"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "libraryPackage"
+  }
+}
+message_type {
+  name: "PythonSettings"
+  field {
+    name: "common"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+  field {
+    name: "experimental_features"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.PythonSettings.ExperimentalFeatures"
+    options {
+    }
+    json_name: "experimentalFeatures"
+  }
+  nested_type {
+    name: "ExperimentalFeatures"
+    field {
+      name: "rest_async_io_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "restAsyncIoEnabled"
+    }
+    field {
+      name: "protobuf_pythonic_types_enabled"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "protobufPythonicTypesEnabled"
+    }
+    field {
+      name: "unversioned_package_disabled"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "unversionedPackageDisabled"
+    }
+  }
+}
+message_type {
+  name: "NodeSettings"
+  field {
+    name: "common"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+}
+message_type {
+  name: "DotnetSettings"
+  field {
+    name: "common"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+  field {
+    name: "renamed_services"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DotnetSettings.RenamedServicesEntry"
+    options {
+    }
+    json_name: "renamedServices"
+  }
+  field {
+    name: "renamed_resources"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DotnetSettings.RenamedResourcesEntry"
+    options {
+    }
+    json_name: "renamedResources"
+  }
+  field {
+    name: "ignored_resources"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ignoredResources"
+  }
+  field {
+    name: "forced_namespace_aliases"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "forcedNamespaceAliases"
+  }
+  field {
+    name: "handwritten_signatures"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "handwrittenSignatures"
+  }
+  nested_type {
+    name: "RenamedServicesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "RenamedResourcesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "RubySettings"
+  field {
+    name: "common"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+}
+message_type {
+  name: "GoSettings"
+  field {
+    name: "common"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CommonLanguageSettings"
+    options {
+    }
+    json_name: "common"
+  }
+  field {
+    name: "renamed_services"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GoSettings.RenamedServicesEntry"
+    options {
+    }
+    json_name: "renamedServices"
+  }
+  nested_type {
+    name: "RenamedServicesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "MethodSettings"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "long_running"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MethodSettings.LongRunning"
+    options {
+    }
+    json_name: "longRunning"
+  }
+  field {
+    name: "auto_populated_fields"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "autoPopulatedFields"
+  }
+  field {
+    name: "batching"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BatchingConfigProto"
+    json_name: "batching"
+  }
+  nested_type {
+    name: "LongRunning"
+    field {
+      name: "initial_poll_delay"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "initialPollDelay"
+    }
+    field {
+      name: "poll_delay_multiplier"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      options {
+      }
+      json_name: "pollDelayMultiplier"
+    }
+    field {
+      name: "max_poll_delay"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "maxPollDelay"
+    }
+    field {
+      name: "total_poll_timeout"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "totalPollTimeout"
+    }
+  }
+}
+message_type {
+  name: "SelectiveGapicGeneration"
+  field {
+    name: "methods"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "methods"
+  }
+  field {
+    name: "generate_omitted_as_internal"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "generateOmittedAsInternal"
+  }
+  field {
+    name: "as_deny_list"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "asDenyList"
+  }
+}
+message_type {
+  name: "BatchingConfigProto"
+  field {
+    name: "thresholds"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BatchingSettingsProto"
+    json_name: "thresholds"
+  }
+  field {
+    name: "batch_descriptor"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BatchingDescriptorProto"
+    json_name: "batchDescriptor"
+  }
+}
+message_type {
+  name: "BatchingSettingsProto"
+  field {
+    name: "element_count_threshold"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "elementCountThreshold"
+  }
+  field {
+    name: "request_byte_threshold"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "requestByteThreshold"
+  }
+  field {
+    name: "delay_threshold"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "delayThreshold"
+  }
+  field {
+    name: "element_count_limit"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "elementCountLimit"
+  }
+  field {
+    name: "request_byte_limit"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "requestByteLimit"
+  }
+  field {
+    name: "flow_control_element_limit"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "flowControlElementLimit"
+  }
+  field {
+    name: "flow_control_byte_limit"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "flowControlByteLimit"
+  }
+  field {
+    name: "flow_control_limit_exceeded_behavior"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.FlowControlLimitExceededBehaviorProto"
+    json_name: "flowControlLimitExceededBehavior"
+  }
+}
+message_type {
+  name: "BatchingDescriptorProto"
+  field {
+    name: "batched_field"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "batchedField"
+  }
+  field {
+    name: "discriminator_fields"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "discriminatorFields"
+  }
+  field {
+    name: "subresponse_field"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "subresponseField"
+  }
+}
+enum_type {
+  name: "ClientLibraryOrganization"
+  value {
+    name: "CLIENT_LIBRARY_ORGANIZATION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CLOUD"
+    number: 1
+  }
+  value {
+    name: "ADS"
+    number: 2
+  }
+  value {
+    name: "PHOTOS"
+    number: 3
+  }
+  value {
+    name: "STREET_VIEW"
+    number: 4
+  }
+  value {
+    name: "SHOPPING"
+    number: 5
+  }
+  value {
+    name: "GEO"
+    number: 6
+  }
+  value {
+    name: "GENERATIVE_AI"
+    number: 7
+  }
+  value {
+    name: "HEALTH"
+    number: 8
+  }
+}
+enum_type {
+  name: "ClientLibraryDestination"
+  value {
+    name: "CLIENT_LIBRARY_DESTINATION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "GITHUB"
+    number: 10
+  }
+  value {
+    name: "PACKAGE_MANAGER"
+    number: 20
+  }
+  options {
+    deprecated: true
+  }
+  reserved_range {
+    start: 1
+    end: 9
+  }
+  reserved_range {
+    start: 11
+    end: 19
+  }
+}
+enum_type {
+  name: "FlowControlLimitExceededBehaviorProto"
+  value {
+    name: "UNSET_BEHAVIOR"
+    number: 0
+  }
+  value {
+    name: "THROW_EXCEPTION"
+    number: 1
+  }
+  value {
+    name: "BLOCK"
+    number: 2
+  }
+  value {
+    name: "IGNORE"
+    number: 3
+  }
+}
+extension {
+  name: "default_host"
+  extendee: ".proto2.ServiceOptions"
+  number: 1049
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "defaultHost"
+}
+extension {
+  name: "oauth_scopes"
+  extendee: ".proto2.ServiceOptions"
+  number: 1050
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "oauthScopes"
+}
+extension {
+  name: "api_version"
+  extendee: ".proto2.ServiceOptions"
+  number: 525000001
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  options {
+  }
+  json_name: "apiVersion"
+}
+extension {
+  name: "method_signature"
+  extendee: ".proto2.MethodOptions"
+  number: 1051
+  label: LABEL_REPEATED
+  type: TYPE_STRING
+  json_name: "methodSignature"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ClientProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

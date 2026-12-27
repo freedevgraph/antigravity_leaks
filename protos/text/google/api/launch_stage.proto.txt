@@ -1,0 +1,45 @@
+name: "google/api/launch_stage.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+enum_type {
+  name: "LaunchStage"
+  value {
+    name: "LAUNCH_STAGE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "UNIMPLEMENTED"
+    number: 6
+  }
+  value {
+    name: "PRELAUNCH"
+    number: 7
+  }
+  value {
+    name: "EARLY_ACCESS"
+    number: 1
+  }
+  value {
+    name: "ALPHA"
+    number: 2
+  }
+  value {
+    name: "BETA"
+    number: 3
+  }
+  value {
+    name: "GA"
+    number: 4
+  }
+  value {
+    name: "DEPRECATED"
+    number: 5
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "LaunchStageProto"
+  java_multiple_files: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

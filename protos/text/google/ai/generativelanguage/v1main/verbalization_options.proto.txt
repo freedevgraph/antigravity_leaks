@@ -1,0 +1,1513 @@
+name: "google/ai/generativelanguage/v1main/verbalization_options.proto"
+package: "google.ai.generativelanguage.v1main"
+dependency: "google/ai/generativelanguage/v1main/resolution.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "VerbalizationOptions"
+  field {
+    name: "verbalization_schema"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema"
+    options {
+    }
+    json_name: "verbalizationSchema"
+  }
+  field {
+    name: "token_management_options"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.TokenManagementOptions"
+    options {
+    }
+    json_name: "tokenManagementOptions"
+  }
+  field {
+    name: "recipe_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "recipeId"
+    proto3_optional: true
+  }
+  field {
+    name: "image_media_resolution"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.MediaResolution"
+    options {
+    }
+    json_name: "imageMediaResolution"
+  }
+  field {
+    name: "video_frame_media_resolution"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.MediaResolution"
+    options {
+    }
+    json_name: "videoFrameMediaResolution"
+  }
+  field {
+    name: "verbalization_mode"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationOptions.VerbalizationMode"
+    options {
+    }
+    json_name: "verbalizationMode"
+  }
+  field {
+    name: "merge_strategy"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationOptions.MergeStrategy"
+    options {
+    }
+    json_name: "mergeStrategy"
+  }
+  field {
+    name: "image_encoder_type"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationOptions.ImageEncoderType"
+    options {
+    }
+    json_name: "imageEncoderType"
+  }
+  field {
+    name: "audio_encoder_type"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationOptions.AudioEncoderType"
+    options {
+    }
+    json_name: "audioEncoderType"
+  }
+  enum_type {
+    name: "VerbalizationMode"
+    value {
+      name: "VERBALIZATION_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CONTENT_ONLY"
+      number: 1
+    }
+    value {
+      name: "REFERENCE_ONLY"
+      number: 2
+    }
+    value {
+      name: "CONTENT_AND_REFERENCE"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "MergeStrategy"
+    value {
+      name: "MERGE_STRATEGY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "MERGE"
+      number: 1
+    }
+    value {
+      name: "EXPLICIT_OPTIONS"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "ImageEncoderType"
+    value {
+      name: "IMAGE_ENCODER_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "COCAPLUS"
+      number: 1
+    }
+    value {
+      name: "GEMVIS_V1P1"
+      number: 2
+    }
+    value {
+      name: "GEMVIS_V1P2"
+      number: 3
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "AudioEncoderType"
+    value {
+      name: "AUDIO_ENCODER_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "HARD_TOKENS"
+      number: 1
+    }
+    value {
+      name: "V9P4"
+      number: 2
+    }
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_recipe_id"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+message_type {
+  name: "VerbalizationSchema"
+  field {
+    name: "table_output_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.TableOutputType"
+    options {
+    }
+    oneof_index: 1
+    json_name: "tableOutputType"
+    proto3_optional: true
+  }
+  field {
+    name: "separator"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 2
+    json_name: "separator"
+    proto3_optional: true
+  }
+  field {
+    name: "page_index_format"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 3
+    json_name: "pageIndexFormat"
+    proto3_optional: true
+  }
+  field {
+    name: "page_end_format"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 4
+    json_name: "pageEndFormat"
+    proto3_optional: true
+  }
+  field {
+    name: "spreadsheet_output_format"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.SpreadsheetOutputFormat"
+    options {
+    }
+    oneof_index: 5
+    json_name: "spreadsheetOutputFormat"
+    proto3_optional: true
+  }
+  field {
+    name: "truncation_marker"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 6
+    json_name: "truncationMarker"
+    proto3_optional: true
+  }
+  field {
+    name: "timezone"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 7
+    json_name: "timezone"
+    proto3_optional: true
+  }
+  field {
+    name: "citation_chunking_options"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.CitationChunkingOptions"
+    options {
+    }
+    json_name: "citationChunkingOptions"
+  }
+  field {
+    name: "pan_and_scan_schema"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.PanAndScanSchema"
+    options {
+    }
+    json_name: "panAndScanSchema"
+  }
+  field {
+    name: "image_verbalization_options"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions"
+    options {
+    }
+    json_name: "imageVerbalizationOptions"
+  }
+  field {
+    name: "audio_verbalization_options"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions"
+    options {
+    }
+    json_name: "audioVerbalizationOptions"
+  }
+  field {
+    name: "video_verbalization_options"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions"
+    options {
+    }
+    oneof_index: 0
+    json_name: "videoVerbalizationOptions"
+  }
+  field {
+    name: "video_component_options"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.VideoComponentVerbalizationOptions"
+    options {
+    }
+    oneof_index: 0
+    json_name: "videoComponentOptions"
+  }
+  field {
+    name: "modality_interleaving_options"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.ModalityInterleavingOptions"
+    options {
+    }
+    json_name: "modalityInterleavingOptions"
+  }
+  field {
+    name: "email_options"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.EmailOptions"
+    options {
+    }
+    json_name: "emailOptions"
+  }
+  field {
+    name: "chat_options"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.ChatOptions"
+    options {
+    }
+    json_name: "chatOptions"
+  }
+  field {
+    name: "image_facts_schema"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.ImageFactsSchema"
+    options {
+    }
+    json_name: "imageFactsSchema"
+  }
+  field {
+    name: "pdf_schema"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.PdfSchema"
+    options {
+    }
+    json_name: "pdfSchema"
+  }
+  field {
+    name: "high_fidelity_document_options"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.HighFidelityDocumentOptions"
+    options {
+    }
+    json_name: "highFidelityDocumentOptions"
+  }
+  field {
+    name: "meeting_options"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MeetingOptions"
+    options {
+    }
+    json_name: "meetingOptions"
+  }
+  field {
+    name: "include_metadata"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "includeMetadata"
+  }
+  nested_type {
+    name: "CitationChunkingOptions"
+    field {
+      name: "citation_chunking_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "citationChunkingEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "citation_chunk_preferred_num_tokens"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+        deprecated: true
+      }
+      oneof_index: 1
+      json_name: "citationChunkPreferredNumTokens"
+      proto3_optional: true
+    }
+    field {
+      name: "citation_chunk_max_num_tokens"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+        deprecated: true
+      }
+      oneof_index: 2
+      json_name: "citationChunkMaxNumTokens"
+      proto3_optional: true
+    }
+    field {
+      name: "citation_chunk_min_num_tokens"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+        deprecated: true
+      }
+      oneof_index: 3
+      json_name: "citationChunkMinNumTokens"
+      proto3_optional: true
+    }
+    field {
+      name: "citation_chunk_max_num_chunks"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+        deprecated: true
+      }
+      oneof_index: 4
+      json_name: "citationChunkMaxNumChunks"
+      proto3_optional: true
+    }
+    field {
+      name: "citation_max_num_chunks_tokens_threshold"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+        deprecated: true
+      }
+      oneof_index: 5
+      json_name: "citationMaxNumChunksTokensThreshold"
+      proto3_optional: true
+    }
+    field {
+      name: "table_top_caption"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+        deprecated: true
+      }
+      oneof_index: 6
+      json_name: "tableTopCaption"
+      proto3_optional: true
+    }
+    field {
+      name: "citation_granularity_options"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.CitationChunkingOptions.CitationGranularityOptions"
+      options {
+      }
+      oneof_index: 7
+      json_name: "citationGranularityOptions"
+      proto3_optional: true
+    }
+    field {
+      name: "transcript_options"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.CitationChunkingOptions.CitationTranscriptOptions"
+      options {
+      }
+      json_name: "transcriptOptions"
+    }
+    nested_type {
+      name: "CitationGranularityOptions"
+      field {
+        name: "only_file_level_citations"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_BOOL
+        options {
+        }
+        oneof_index: 0
+        json_name: "onlyFileLevelCitations"
+        proto3_optional: true
+      }
+      oneof_decl {
+        name: "_only_file_level_citations"
+      }
+    }
+    nested_type {
+      name: "CitationTranscriptOptions"
+      field {
+        name: "citation_label_granularity"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.CitationChunkingOptions.CitationTranscriptOptions.CitationLabelGranularity"
+        options {
+        }
+        json_name: "citationLabelGranularity"
+      }
+      enum_type {
+        name: "CitationLabelGranularity"
+        value {
+          name: "CITATION_LABEL_GRANULARITY_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "SECTION"
+          number: 1
+        }
+      }
+      options {
+      }
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_citation_chunking_enabled"
+    }
+    oneof_decl {
+      name: "_citation_chunk_preferred_num_tokens"
+    }
+    oneof_decl {
+      name: "_citation_chunk_max_num_tokens"
+    }
+    oneof_decl {
+      name: "_citation_chunk_min_num_tokens"
+    }
+    oneof_decl {
+      name: "_citation_chunk_max_num_chunks"
+    }
+    oneof_decl {
+      name: "_citation_max_num_chunks_tokens_threshold"
+    }
+    oneof_decl {
+      name: "_table_top_caption"
+    }
+    oneof_decl {
+      name: "_citation_granularity_options"
+    }
+  }
+  nested_type {
+    name: "PanAndScanSchema"
+    field {
+      name: "original_image_text"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "originalImageText"
+      proto3_optional: true
+    }
+    field {
+      name: "cropped_image_text"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 1
+      json_name: "croppedImageText"
+      proto3_optional: true
+    }
+    field {
+      name: "coordinate_format"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.PanAndScanSchema.CoordinateFormat"
+      options {
+      }
+      oneof_index: 2
+      json_name: "coordinateFormat"
+      proto3_optional: true
+    }
+    enum_type {
+      name: "CoordinateFormat"
+      value {
+        name: "UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "COORDINATE_FORMAT_DEFAULT"
+        number: 1
+      }
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_original_image_text"
+    }
+    oneof_decl {
+      name: "_cropped_image_text"
+    }
+    oneof_decl {
+      name: "_coordinate_format"
+    }
+  }
+  nested_type {
+    name: "MMVerbalizationOptions"
+    field {
+      name: "bytes_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "bytesEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "selected_tokens_enabled"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 1
+      json_name: "selectedTokensEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "image_facts_enabled"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 2
+      json_name: "imageFactsEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "image_latents_enabled"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 3
+      json_name: "imageLatentsEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "audio_transcription_enabled"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 4
+      json_name: "audioTranscriptionEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "timestamp_precision_format"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions.TimestampPrecisionFormat"
+      options {
+        deprecated: true
+      }
+      oneof_index: 5
+      json_name: "timestampPrecisionFormat"
+      proto3_optional: true
+    }
+    field {
+      name: "audio_timestamping_options"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions.AudioTimestampingOptions"
+      options {
+        deprecated: true
+      }
+      oneof_index: 6
+      json_name: "audioTimestampingOptions"
+      proto3_optional: true
+    }
+    nested_type {
+      name: "AudioTimestampingOptions"
+      field {
+        name: "mode"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions.AudioTimestampingMode"
+        json_name: "mode"
+      }
+      field {
+        name: "at_most_every_millis"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_INT32
+        json_name: "atMostEveryMillis"
+      }
+    }
+    enum_type {
+      name: "TimestampPrecisionFormat"
+      value {
+        name: "TIMESTAMP_FORMAT_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "DEFAULT"
+        number: 1
+      }
+      value {
+        name: "WITH_MILLIS"
+        number: 2
+      }
+    }
+    enum_type {
+      name: "AudioTimestampingMode"
+      value {
+        name: "AUDIO_TIMESTAMPING_MODE_DEFAULT"
+        number: 0
+      }
+      value {
+        name: "AT_MOST_EVERY_MILLIS"
+        number: 1
+      }
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_bytes_enabled"
+    }
+    oneof_decl {
+      name: "_selected_tokens_enabled"
+    }
+    oneof_decl {
+      name: "_image_facts_enabled"
+    }
+    oneof_decl {
+      name: "_image_latents_enabled"
+    }
+    oneof_decl {
+      name: "_audio_transcription_enabled"
+    }
+    oneof_decl {
+      name: "_timestamp_precision_format"
+    }
+    oneof_decl {
+      name: "_audio_timestamping_options"
+    }
+  }
+  nested_type {
+    name: "VideoComponentVerbalizationOptions"
+    field {
+      name: "frame_options"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions"
+      options {
+      }
+      json_name: "frameOptions"
+    }
+    field {
+      name: "audio_options"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MMVerbalizationOptions"
+      options {
+      }
+      json_name: "audioOptions"
+    }
+    field {
+      name: "start_offset"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "startOffset"
+    }
+    field {
+      name: "end_offset"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "endOffset"
+    }
+    field {
+      name: "fps"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      options {
+      }
+      oneof_index: 0
+      json_name: "fps"
+      proto3_optional: true
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_fps"
+    }
+  }
+  nested_type {
+    name: "ModalityInterleavingOptions"
+    field {
+      name: "no_frames_interleaving"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "noFramesInterleaving"
+    }
+    field {
+      name: "no_audio_interleaving"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "noAudioInterleaving"
+    }
+    field {
+      name: "interleave_transcript"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "interleaveTranscript"
+    }
+    field {
+      name: "timestamp_precision"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.ModalityInterleavingOptions.TimestampPrecision"
+      options {
+      }
+      json_name: "timestampPrecision"
+    }
+    field {
+      name: "audio_timestamp_at_most_every_millis"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "audioTimestampAtMostEveryMillis"
+    }
+    enum_type {
+      name: "TimestampPrecision"
+      value {
+        name: "TIMESTAMP_PRECISION_DEFAULT"
+        number: 0
+      }
+      value {
+        name: "TIMESTAMP_PRECISION_MILLIS"
+        number: 1
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "EmailQuotedTextDetectionOptions"
+    field {
+      name: "quoted_text_detection_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "quotedTextDetectionEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "email_text_cleaner_enabled"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 1
+      json_name: "emailTextCleanerEnabled"
+      proto3_optional: true
+    }
+    field {
+      name: "quotes_from_the_first_message_kept"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 2
+      json_name: "quotesFromTheFirstMessageKept"
+      proto3_optional: true
+    }
+    field {
+      name: "fail_open"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 3
+      json_name: "failOpen"
+      proto3_optional: true
+    }
+    field {
+      name: "signatures_removed"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 4
+      json_name: "signaturesRemoved"
+      proto3_optional: true
+    }
+    field {
+      name: "group_footers_removed"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 5
+      json_name: "groupFootersRemoved"
+      proto3_optional: true
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_quoted_text_detection_enabled"
+    }
+    oneof_decl {
+      name: "_email_text_cleaner_enabled"
+    }
+    oneof_decl {
+      name: "_quotes_from_the_first_message_kept"
+    }
+    oneof_decl {
+      name: "_fail_open"
+    }
+    oneof_decl {
+      name: "_signatures_removed"
+    }
+    oneof_decl {
+      name: "_group_footers_removed"
+    }
+  }
+  nested_type {
+    name: "EmailOptions"
+    field {
+      name: "output_format"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.EmailOptions.EmailOutputFormat"
+      options {
+      }
+      json_name: "outputFormat"
+    }
+    field {
+      name: "quoted_text_detection_options"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.EmailQuotedTextDetectionOptions"
+      options {
+      }
+      json_name: "quotedTextDetectionOptions"
+    }
+    field {
+      name: "attachment_mime_types"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "attachmentMimeTypes"
+    }
+    enum_type {
+      name: "EmailOutputFormat"
+      value {
+        name: "EMAIL_OUTPUT_FORMAT_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "FORMATTED_TEXT"
+        number: 1
+      }
+      value {
+        name: "JSON"
+        number: 2
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "ChatOptions"
+    field {
+      name: "verbalize_unread_message_count"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "verbalizeUnreadMessageCount"
+      proto3_optional: true
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_verbalize_unread_message_count"
+    }
+  }
+  nested_type {
+    name: "ImageFactsSchema"
+    field {
+      name: "piece_separator"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "pieceSeparator"
+      proto3_optional: true
+    }
+    field {
+      name: "entities_separator"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 1
+      json_name: "entitiesSeparator"
+      proto3_optional: true
+    }
+    field {
+      name: "hcc_separator"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 2
+      json_name: "hccSeparator"
+      proto3_optional: true
+    }
+    field {
+      name: "pieces"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.ImageFactsSchema.ImageFactsPiece"
+      options {
+      }
+      json_name: "pieces"
+    }
+    field {
+      name: "image_facts_after_image"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 3
+      json_name: "imageFactsAfterImage"
+      proto3_optional: true
+    }
+    nested_type {
+      name: "ImageFactsPiece"
+      field {
+        name: "plain_text"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "plainText"
+      }
+      field {
+        name: "ocr_text_format"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "ocrTextFormat"
+      }
+      field {
+        name: "whole_image_entities_format"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "wholeImageEntitiesFormat"
+      }
+      field {
+        name: "image_region_entities_format"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "imageRegionEntitiesFormat"
+      }
+      field {
+        name: "entities_format"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "entitiesFormat"
+      }
+      field {
+        name: "people_entities_format"
+        number: 6
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "peopleEntitiesFormat"
+      }
+      field {
+        name: "high_confidence_results_format"
+        number: 7
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "highConfidenceResultsFormat"
+      }
+      field {
+        name: "lens_scene_description_format"
+        number: 8
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "lensSceneDescriptionFormat"
+      }
+      options {
+      }
+      oneof_decl {
+        name: "piece"
+      }
+    }
+    options {
+    }
+    oneof_decl {
+      name: "_piece_separator"
+    }
+    oneof_decl {
+      name: "_entities_separator"
+    }
+    oneof_decl {
+      name: "_hcc_separator"
+    }
+    oneof_decl {
+      name: "_image_facts_after_image"
+    }
+  }
+  nested_type {
+    name: "PdfSchema"
+    field {
+      name: "verbalize_page_number"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "verbalizePageNumber"
+      proto3_optional: true
+    }
+    field {
+      name: "verbalize_pdf_delimiters"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 1
+      json_name: "verbalizePdfDelimiters"
+      proto3_optional: true
+    }
+    field {
+      name: "verbalize_text_delimiters"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 2
+      json_name: "verbalizeTextDelimiters"
+      proto3_optional: true
+    }
+    oneof_decl {
+      name: "_verbalize_page_number"
+    }
+    oneof_decl {
+      name: "_verbalize_pdf_delimiters"
+    }
+    oneof_decl {
+      name: "_verbalize_text_delimiters"
+    }
+  }
+  nested_type {
+    name: "HighFidelityDocumentOptions"
+    field {
+      name: "comment_placement"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.HighFidelityDocumentOptions.CommentPlacement"
+      options {
+      }
+      json_name: "commentPlacement"
+    }
+    enum_type {
+      name: "CommentPlacement"
+      value {
+        name: "COMMENT_PLACEMENT_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "END_OF_CHAPTER"
+        number: 1
+      }
+      value {
+        name: "END_OF_PARAGRAPH"
+        number: 2
+      }
+      value {
+        name: "INLINE"
+        number: 3
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "MeetingOptions"
+    field {
+      name: "general_verbalization_mode"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MeetingOptions.GeneralVerbalizationMode"
+      options {
+      }
+      json_name: "generalVerbalizationMode"
+    }
+    field {
+      name: "transcript_options"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MeetingOptions.MeetingTranscriptOptions"
+      options {
+      }
+      json_name: "transcriptOptions"
+    }
+    field {
+      name: "calendar_options"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MeetingOptions.MeetingCalendarOptions"
+      options {
+      }
+      json_name: "calendarOptions"
+    }
+    nested_type {
+      name: "MeetingTranscriptOptions"
+      field {
+        name: "timestamp_granularity"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.ai.generativelanguage.v1main.VerbalizationSchema.MeetingOptions.MeetingTranscriptOptions.TimestampGranularity"
+        options {
+        }
+        json_name: "timestampGranularity"
+      }
+      enum_type {
+        name: "TimestampGranularity"
+        value {
+          name: "TIMESTAMP_GRANULARITY_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "SECTION"
+          number: 1
+        }
+        value {
+          name: "PARAGRAPH"
+          number: 2
+        }
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "MeetingCalendarOptions"
+      field {
+        name: "max_invitee_count"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT32
+        options {
+        }
+        json_name: "maxInviteeCount"
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "GeneralVerbalizationMode"
+      value {
+        name: "GENERAL_VERBALIZATION_MODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "FULL"
+        number: 1
+      }
+      value {
+        name: "WITH_METADATA"
+        number: 2
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "TableOutputType"
+    value {
+      name: "TABLE_OUTPUT_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TABLE_OUTPUT_TYPE_CSV"
+      number: 1
+    }
+    value {
+      name: "TABLE_OUTPUT_TYPE_MARKDOWN"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "SpreadsheetOutputFormat"
+    value {
+      name: "SPREADSHEET_OUTPUT_FORMAT_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SPREADSHEET_OUTPUT_FORMAT_WORKBOOK"
+      number: 1
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "video_options"
+  }
+  oneof_decl {
+    name: "_table_output_type"
+  }
+  oneof_decl {
+    name: "_separator"
+  }
+  oneof_decl {
+    name: "_page_index_format"
+  }
+  oneof_decl {
+    name: "_page_end_format"
+  }
+  oneof_decl {
+    name: "_spreadsheet_output_format"
+  }
+  oneof_decl {
+    name: "_truncation_marker"
+  }
+  oneof_decl {
+    name: "_timezone"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 10
+    end: 11
+  }
+  reserved_range {
+    start: 12
+    end: 13
+  }
+  reserved_range {
+    start: 13
+    end: 14
+  }
+  reserved_range {
+    start: 14
+    end: 15
+  }
+}
+message_type {
+  name: "TokenManagementOptions"
+  field {
+    name: "max_num_tokens"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    oneof_index: 0
+    json_name: "maxNumTokens"
+    proto3_optional: true
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_max_num_tokens"
+  }
+}
+options {
+  java_package: "com.google.ai.generativelanguage.v1main"
+  java_outer_classname: "VerbalizationOptionsProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

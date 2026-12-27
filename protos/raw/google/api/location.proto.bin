@@ -1,0 +1,34 @@
+
+google/api/location.proto
+google.apigoogle/api/inclusion.protogoogle/api/visibility.proto<storage/datapol/annotations/proto/semantic_annotations.proto"¥
+SupportedLocation
+location_id (	R
+locationId
+regions (	Rregions
+zones (	Rzones
+geos	 (	B  ð˜çRgeosC
+groups (2+.google.api.SupportedLocation.LocationGroupRgroupsf
+location_policy_override (2,.google.api.SupportedLocation.LocationPolicyRlocationPolicyOverrideH
+LocationGroup
+group_id (	RgroupId
+	locations (	R	locationsŠ
+LocationProperties
+location_id (	R
+locationId!
+display_name (	RdisplayNameT
+labels (2<.google.api.SupportedLocation.LocationProperties.LabelsEntryRlabels
+for_testing (R
+forTesting9
+LabelsEntry
+key (	Rkey
+value (	Rvalue:8s
+LocationPolicya
+location_properties (20.google.api.SupportedLocation.LocationPropertiesRlocationProperties:úÒä“GOOGLE_INTERNALJJJB°ŠÕÛÒ·
+,package:google/api/serviceconsumermanagement
+$package:google/api/servicemanagement
+package:google/api/serviceusage
+&package:google/cloud/servicenetworking
+-package:google/internal/api/servicemanagement
+(package:google/internal/cloud/apigateway
+?package:java/com/google/developers/console/testing/fakebackends
+com.google.apiBLocationProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfigø¢GAPIbproto3

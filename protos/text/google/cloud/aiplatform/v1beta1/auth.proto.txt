@@ -1,0 +1,331 @@
+name: "google/cloud/aiplatform/v1beta1/auth.proto"
+package: "google.cloud.aiplatform.v1beta1"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/contrib/validator/annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "AuthConfig"
+  field {
+    name: "api_key_config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AuthConfig.ApiKeyConfig"
+    oneof_index: 0
+    json_name: "apiKeyConfig"
+  }
+  field {
+    name: "http_basic_auth_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AuthConfig.HttpBasicAuthConfig"
+    oneof_index: 0
+    json_name: "httpBasicAuthConfig"
+  }
+  field {
+    name: "google_service_account_config"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AuthConfig.GoogleServiceAccountConfig"
+    oneof_index: 0
+    json_name: "googleServiceAccountConfig"
+  }
+  field {
+    name: "oauth_config"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AuthConfig.OauthConfig"
+    oneof_index: 0
+    json_name: "oauthConfig"
+  }
+  field {
+    name: "oidc_config"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AuthConfig.OidcConfig"
+    oneof_index: 0
+    json_name: "oidcConfig"
+  }
+  field {
+    name: "client_certificate_config"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AuthConfig.ClientCertificateConfig"
+    options {
+    }
+    oneof_index: 0
+    json_name: "clientCertificateConfig"
+  }
+  field {
+    name: "auth_type"
+    number: 101
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.AuthType"
+    json_name: "authType"
+  }
+  nested_type {
+    name: "ApiKeyConfig"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    field {
+      name: "api_key_secret"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "apiKeySecret"
+    }
+    field {
+      name: "api_key_string"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "apiKeyString"
+    }
+    field {
+      name: "http_element_location"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.HttpElementLocation"
+      options {
+      }
+      json_name: "httpElementLocation"
+    }
+  }
+  nested_type {
+    name: "HttpBasicAuthConfig"
+    field {
+      name: "credential_secret"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "credentialSecret"
+    }
+  }
+  nested_type {
+    name: "GoogleServiceAccountConfig"
+    field {
+      name: "service_account"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "serviceAccount"
+    }
+  }
+  nested_type {
+    name: "OauthConfig"
+    field {
+      name: "access_token"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "accessToken"
+    }
+    field {
+      name: "service_account"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "serviceAccount"
+    }
+    oneof_decl {
+      name: "oauth_config"
+    }
+  }
+  nested_type {
+    name: "OidcConfig"
+    field {
+      name: "id_token"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "idToken"
+    }
+    field {
+      name: "service_account"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "serviceAccount"
+    }
+    oneof_decl {
+      name: "oidc_config"
+    }
+  }
+  nested_type {
+    name: "ClientCertificateConfig"
+    field {
+      name: "ssl_certificate"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "sslCertificate"
+    }
+    field {
+      name: "private_key"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "privateKey"
+    }
+    field {
+      name: "passphrase"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "passphrase"
+    }
+    options {
+    }
+  }
+  oneof_decl {
+    name: "auth_config"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+enum_type {
+  name: "HttpMethod"
+  value {
+    name: "HTTP_METHOD_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "HTTP_METHOD_DELETE"
+    number: 1
+  }
+  value {
+    name: "HTTP_METHOD_GET"
+    number: 2
+  }
+  value {
+    name: "HTTP_METHOD_PATCH"
+    number: 3
+  }
+  value {
+    name: "HTTP_METHOD_POST"
+    number: 4
+  }
+  value {
+    name: "HTTP_METHOD_PUT"
+    number: 5
+  }
+}
+enum_type {
+  name: "HttpElementLocation"
+  value {
+    name: "HTTP_IN_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "HTTP_IN_QUERY"
+    number: 1
+  }
+  value {
+    name: "HTTP_IN_HEADER"
+    number: 2
+  }
+  value {
+    name: "HTTP_IN_PATH"
+    number: 3
+  }
+  value {
+    name: "HTTP_IN_BODY"
+    number: 4
+  }
+  value {
+    name: "HTTP_IN_COOKIE"
+    number: 5
+  }
+}
+enum_type {
+  name: "AuthType"
+  value {
+    name: "AUTH_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "NO_AUTH"
+    number: 1
+  }
+  value {
+    name: "API_KEY_AUTH"
+    number: 2
+  }
+  value {
+    name: "HTTP_BASIC_AUTH"
+    number: 3
+  }
+  value {
+    name: "GOOGLE_SERVICE_ACCOUNT_AUTH"
+    number: 4
+  }
+  value {
+    name: "OAUTH"
+    number: 6
+  }
+  value {
+    name: "CLIENT_CERTIFICATE_AUTH"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "OIDC_AUTH"
+    number: 8
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.v1beta1"
+  java_outer_classname: "AuthProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.V1Beta1"
+  php_namespace: "Google\\Cloud\\AIPlatform\\V1beta1"
+  ruby_package: "Google::Cloud::AIPlatform::V1beta1"
+}
+syntax: "proto3"

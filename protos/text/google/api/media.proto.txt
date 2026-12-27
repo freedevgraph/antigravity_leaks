@@ -1,0 +1,151 @@
+name: "google/api/media.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "MediaUpload"
+  field {
+    name: "enabled"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enabled"
+  }
+  field {
+    name: "upload_service"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uploadService"
+  }
+  field {
+    name: "dropzone"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "dropzone"
+  }
+  field {
+    name: "mime_types"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "mimeTypes"
+  }
+  field {
+    name: "max_size"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "maxSize"
+  }
+  field {
+    name: "start_notification"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "startNotification"
+  }
+  field {
+    name: "progress_notification"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "progressNotification"
+  }
+  field {
+    name: "complete_notification"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "completeNotification"
+  }
+  field {
+    name: "support_resumable"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "supportResumable"
+  }
+  field {
+    name: "set_session_crd"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "setSessionCrd"
+  }
+  field {
+    name: "allow_unprefixed_path"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowUnprefixedPath"
+  }
+}
+message_type {
+  name: "MediaDownload"
+  field {
+    name: "enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enabled"
+  }
+  field {
+    name: "download_service"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "downloadService"
+  }
+  field {
+    name: "dropzone"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "dropzone"
+  }
+  field {
+    name: "complete_notification"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "completeNotification"
+  }
+  field {
+    name: "use_direct_download"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useDirectDownload"
+  }
+  field {
+    name: "max_direct_download_size"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "maxDirectDownloadSize"
+  }
+  field {
+    name: "serve_partial_content_on_full_range_request"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "servePartialContentOnFullRangeRequest"
+  }
+  field {
+    name: "allow_unprefixed_path"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowUnprefixedPath"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "MediaProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

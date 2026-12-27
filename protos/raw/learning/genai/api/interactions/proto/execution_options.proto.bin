@@ -1,0 +1,11 @@
+
+=learning/genai/api/interactions/proto/execution_options.protogenaigoogle/api/inclusion.protogoogle/api/visibility.protogoogle/protobuf/timestamp.proto<storage/datapol/annotations/proto/semantic_annotations.proto"š
+ExecutionOptionsm
+async_execution_options (2.genai.AsyncExecutionOptionsBúÒä“GOOGLE_INTERNALRasyncExecutionOptions:úÒä“GOOGLE_INTERNAL"Ã
+AsyncExecutionOptions\
+expiration_time (2.google.protobuf.TimestampBúÒä“GOOGLE_INTERNALRexpirationTime3
+priority (BúÒä“GOOGLE_INTERNALRpriority:úÒä“GOOGLE_INTERNALB˜Òï€latestŠÕÛÒi
+$package:google/ai/generativelanguage
+ package:google/firebase/vertexai
+package:google/cloud/aiplatform
+com.google.genai(’ beditionspé

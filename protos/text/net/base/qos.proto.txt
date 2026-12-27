@@ -1,0 +1,69 @@
+name: "net/base/qos.proto"
+package: "net_base.qos"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "TrafficClassValue"
+  field {
+    name: "value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".net_base.qos.TrafficClass"
+    json_name: "value"
+  }
+}
+enum_type {
+  name: "TrafficClass"
+  value {
+    name: "BE1"
+    number: 0
+  }
+  value {
+    name: "AF1"
+    number: 1
+  }
+  value {
+    name: "AF2"
+    number: 2
+  }
+  value {
+    name: "AF3"
+    number: 3
+  }
+  value {
+    name: "AF4"
+    number: 4
+  }
+  value {
+    name: "NC1"
+    number: 5
+  }
+  value {
+    name: "NC0"
+    number: 6
+  }
+  value {
+    name: "BE0"
+    number: 7
+  }
+  value {
+    name: "LLQ"
+    number: 8
+  }
+  value {
+    name: "LLQ1"
+    number: 9
+  }
+  value {
+    name: "LLQ2"
+    number: 10
+  }
+  value {
+    name: "LLQ3"
+    number: 11
+  }
+}
+options {
+  java_package: "com.google.net.base"
+  cc_enable_arenas: true
+}

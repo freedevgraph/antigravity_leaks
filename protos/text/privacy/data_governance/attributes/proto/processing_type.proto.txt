@@ -1,0 +1,30 @@
+name: "privacy/data_governance/attributes/proto/processing_type.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+enum_type {
+  name: "ProcessingType"
+  value {
+    name: "PROCESSING_TYPE_UNSPECIFIED"
+    number: 0
+    options {
+    }
+  }
+  value {
+    name: "PROCESSING_TYPE_COPY"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "PROCESSING_TYPE_ML_INFERENCE"
+    number: 2
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

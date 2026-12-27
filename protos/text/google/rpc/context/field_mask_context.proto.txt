@@ -1,0 +1,29 @@
+name: "google/rpc/context/field_mask_context.proto"
+package: "google.rpc.context"
+dependency: "google/protobuf/field_mask.proto"
+message_type {
+  name: "FieldMaskContext"
+  field {
+    name: "request_mask"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "requestMask"
+  }
+  field {
+    name: "response_mask"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "responseMask"
+  }
+}
+options {
+  java_package: "com.google.rpc.context"
+  java_outer_classname: "FieldMaskContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

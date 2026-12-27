@@ -1,0 +1,126 @@
+name: "google/api/expr/eval.proto"
+package: "google.api.expr"
+dependency: "google/api/expr/value.proto"
+dependency: "google/protobuf/any.proto"
+message_type {
+  name: "EvalState"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.ExprValue"
+    json_name: "values"
+  }
+  field {
+    name: "results"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.EvalState.Result"
+    json_name: "results"
+  }
+  nested_type {
+    name: "Result"
+    field {
+      name: "expr"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "expr"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "value"
+    }
+  }
+}
+message_type {
+  name: "ExprValue"
+  field {
+    name: "value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.Value"
+    oneof_index: 0
+    json_name: "value"
+  }
+  field {
+    name: "error"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.ErrorSet"
+    oneof_index: 0
+    json_name: "error"
+  }
+  field {
+    name: "unknown"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.UnknownSet"
+    oneof_index: 0
+    json_name: "unknown"
+  }
+  oneof_decl {
+    name: "kind"
+  }
+}
+message_type {
+  name: "ErrorSet"
+  field {
+    name: "errors"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.Status"
+    json_name: "errors"
+  }
+}
+message_type {
+  name: "Status"
+  field {
+    name: "code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "code"
+  }
+  field {
+    name: "message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "message"
+  }
+  field {
+    name: "details"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "details"
+  }
+}
+message_type {
+  name: "UnknownSet"
+  field {
+    name: "exprs"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_INT64
+    json_name: "exprs"
+  }
+}
+options {
+  java_package: "com.google.api.expr"
+  java_outer_classname: "EvalProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/expr;expr"
+}
+syntax: "proto3"

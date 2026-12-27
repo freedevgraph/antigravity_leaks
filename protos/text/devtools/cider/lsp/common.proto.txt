@@ -1,0 +1,1702 @@
+name: "devtools/cider/lsp/common.proto"
+package: "editorservices"
+dependency: "devtools/cider/proto/annotations.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "java/com/google/apps/jspb/jspb.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Position"
+  field {
+    name: "line"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "line"
+  }
+  field {
+    name: "character"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "character"
+  }
+}
+message_type {
+  name: "Range"
+  field {
+    name: "start"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Position"
+    json_name: "start"
+  }
+  field {
+    name: "end"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Position"
+    json_name: "end"
+  }
+}
+message_type {
+  name: "Location"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+  field {
+    name: "range"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  field {
+    name: "tags"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".editorservices.LocationTag"
+    json_name: "tags"
+  }
+  field {
+    name: "provider"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "provider"
+  }
+  field {
+    name: "depot_path"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "depotPath"
+  }
+}
+message_type {
+  name: "LocationLink"
+  field {
+    name: "origin_selection_range"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "originSelectionRange"
+  }
+  field {
+    name: "target_uri"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "targetUri"
+  }
+  field {
+    name: "target_range"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "targetRange"
+  }
+  field {
+    name: "target_selection_range"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "targetSelectionRange"
+  }
+  field {
+    name: "tags"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".editorservices.LocationTag"
+    json_name: "tags"
+  }
+  field {
+    name: "provider"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "provider"
+  }
+}
+message_type {
+  name: "DiagnosticRelatedInformation"
+  field {
+    name: "location"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Location"
+    json_name: "location"
+  }
+  field {
+    name: "message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "message"
+  }
+}
+message_type {
+  name: "Diagnostic"
+  field {
+    name: "range"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  field {
+    name: "severity"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".editorservices.Diagnostic.DiagnosticSeverity"
+    json_name: "severity"
+  }
+  field {
+    name: "code"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "code"
+  }
+  field {
+    name: "code_description"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Diagnostic.CodeDescription"
+    json_name: "codeDescription"
+  }
+  field {
+    name: "source"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "source"
+  }
+  field {
+    name: "message"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "message"
+  }
+  field {
+    name: "tags"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".editorservices.Diagnostic.DiagnosticTag"
+    json_name: "tags"
+  }
+  field {
+    name: "related_information"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.DiagnosticRelatedInformation"
+    json_name: "relatedInformation"
+  }
+  field {
+    name: "fixits"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Fixit"
+    json_name: "fixits"
+  }
+  nested_type {
+    name: "CodeDescription"
+    field {
+      name: "href"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "href"
+    }
+  }
+  enum_type {
+    name: "DiagnosticSeverity"
+    value {
+      name: "UNKNOWN_SEVERITY"
+      number: 0
+    }
+    value {
+      name: "ERROR"
+      number: 1
+    }
+    value {
+      name: "WARNING"
+      number: 2
+    }
+    value {
+      name: "INFORMATION"
+      number: 3
+    }
+    value {
+      name: "HINT"
+      number: 4
+    }
+  }
+  enum_type {
+    name: "DiagnosticTag"
+    value {
+      name: "UNKNOWN_TAG"
+      number: 0
+    }
+    value {
+      name: "UNNECESSARY"
+      number: 1
+    }
+    value {
+      name: "DEPRECATED"
+      number: 2
+    }
+    value {
+      name: "TYPO"
+      number: 1001
+    }
+  }
+}
+message_type {
+  name: "Command"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "command"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "command"
+  }
+  field {
+    name: "arguments"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "arguments"
+  }
+  field {
+    name: "json_args"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "jsonArgs"
+  }
+}
+message_type {
+  name: "TextEdit"
+  field {
+    name: "range"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  field {
+    name: "new_text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "newText"
+  }
+  field {
+    name: "annotation_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "annotationId"
+  }
+}
+message_type {
+  name: "TextEditList"
+  field {
+    name: "edits"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextEdit"
+    json_name: "edits"
+  }
+}
+message_type {
+  name: "TextDocumentEdit"
+  field {
+    name: "text_document"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextDocumentIdentifier"
+    json_name: "textDocument"
+  }
+  field {
+    name: "edits"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextEdit"
+    json_name: "edits"
+  }
+}
+message_type {
+  name: "CreateFile"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+  field {
+    name: "options"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.CreateFile.CreateFileOptions"
+    json_name: "options"
+  }
+  field {
+    name: "annotation_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "annotationId"
+  }
+  nested_type {
+    name: "CreateFileOptions"
+    field {
+      name: "overwrite"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "overwrite"
+    }
+    field {
+      name: "ignore_if_exists"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "ignoreIfExists"
+    }
+  }
+}
+message_type {
+  name: "RenameFile"
+  field {
+    name: "old_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "oldUri"
+  }
+  field {
+    name: "new_uri"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "newUri"
+  }
+  field {
+    name: "options"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.RenameFile.RenameFileOptions"
+    json_name: "options"
+  }
+  field {
+    name: "annotation_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "annotationId"
+  }
+  nested_type {
+    name: "RenameFileOptions"
+    field {
+      name: "overwrite"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "overwrite"
+    }
+    field {
+      name: "ignore_if_exists"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "ignoreIfExists"
+    }
+  }
+}
+message_type {
+  name: "DeleteFile"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+  field {
+    name: "options"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.DeleteFile.DeleteFileOptions"
+    json_name: "options"
+  }
+  field {
+    name: "annotation_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "annotationId"
+  }
+  nested_type {
+    name: "DeleteFileOptions"
+    field {
+      name: "recursive"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "recursive"
+    }
+    field {
+      name: "ignore_if_not_exists"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "ignoreIfNotExists"
+    }
+  }
+}
+message_type {
+  name: "WorkspaceEdit"
+  field {
+    name: "changes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.WorkspaceEdit.ChangesEntry"
+    options {
+    }
+    json_name: "changes"
+  }
+  field {
+    name: "document_changes"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.WorkspaceEdit.DocumentChange"
+    json_name: "documentChanges"
+  }
+  field {
+    name: "change_annotations"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.WorkspaceEdit.ChangeAnnotationsEntry"
+    json_name: "changeAnnotations"
+  }
+  field {
+    name: "id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "provider"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "provider"
+  }
+  field {
+    name: "show_preview"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "showPreview"
+  }
+  nested_type {
+    name: "ChangesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".editorservices.TextEditList"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "DocumentChange"
+    field {
+      name: "text_document_edit"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".editorservices.TextDocumentEdit"
+      oneof_index: 0
+      json_name: "textDocumentEdit"
+    }
+    field {
+      name: "create_file"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".editorservices.CreateFile"
+      oneof_index: 0
+      json_name: "createFile"
+    }
+    field {
+      name: "rename_file"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".editorservices.RenameFile"
+      oneof_index: 0
+      json_name: "renameFile"
+    }
+    field {
+      name: "delete_file"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".editorservices.DeleteFile"
+      oneof_index: 0
+      json_name: "deleteFile"
+    }
+    oneof_decl {
+      name: "change"
+    }
+  }
+  nested_type {
+    name: "ChangeAnnotationsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".editorservices.ChangeAnnotation"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ChangeAnnotation"
+  field {
+    name: "label"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "label"
+  }
+  field {
+    name: "needs_confirmation"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "needsConfirmation"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+}
+message_type {
+  name: "TextDocumentIdentifier"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+}
+message_type {
+  name: "TextDocumentPositionParams"
+  field {
+    name: "text_document"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextDocumentIdentifier"
+    json_name: "textDocument"
+  }
+  field {
+    name: "position"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Position"
+    json_name: "position"
+  }
+}
+message_type {
+  name: "SelectionRange"
+  field {
+    name: "range"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  field {
+    name: "parent"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.SelectionRange"
+    json_name: "parent"
+  }
+}
+message_type {
+  name: "HighlightedRange"
+  field {
+    name: "kind"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".editorservices.HighlightedRange.HighlightingKind"
+    json_name: "kind"
+  }
+  field {
+    name: "range"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  enum_type {
+    name: "HighlightingKind"
+    value {
+      name: "UNKNOWN_KIND"
+      number: 0
+    }
+    value {
+      name: "KEYWORD"
+      number: 1
+    }
+    value {
+      name: "COMMENT"
+      number: 2
+    }
+    value {
+      name: "STRING_LITERAL"
+      number: 3
+    }
+    value {
+      name: "NUMBER"
+      number: 4
+    }
+    value {
+      name: "MATCH"
+      number: 5
+    }
+  }
+}
+message_type {
+  name: "DocumentHighlight"
+  field {
+    name: "range"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  field {
+    name: "kind"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".editorservices.DocumentHighlight.Kind"
+    json_name: "kind"
+  }
+  enum_type {
+    name: "Kind"
+    value {
+      name: "UNKNOWN_KIND"
+      number: 0
+    }
+    value {
+      name: "TEXT"
+      number: 1
+    }
+    value {
+      name: "READ"
+      number: 2
+    }
+    value {
+      name: "WRITE"
+      number: 3
+    }
+  }
+}
+message_type {
+  name: "InlayHintLabelPart"
+  field {
+    name: "value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "value"
+  }
+  field {
+    name: "tooltip"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.MarkupContent"
+    json_name: "tooltip"
+  }
+  field {
+    name: "location"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Location"
+    json_name: "location"
+  }
+  field {
+    name: "command"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Command"
+    json_name: "command"
+  }
+}
+message_type {
+  name: "InlayHintLabelPartList"
+  field {
+    name: "parts"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.InlayHintLabelPart"
+    json_name: "parts"
+  }
+}
+message_type {
+  name: "InlayHint"
+  field {
+    name: "position"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Position"
+    json_name: "position"
+  }
+  field {
+    name: "text_label"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "textLabel"
+  }
+  field {
+    name: "label_parts"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.InlayHintLabelPartList"
+    oneof_index: 0
+    json_name: "labelParts"
+  }
+  field {
+    name: "kind"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".editorservices.InlayHintKind"
+    json_name: "kind"
+  }
+  field {
+    name: "accept_edits"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextEditList"
+    json_name: "acceptEdits"
+  }
+  field {
+    name: "tooltip"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.MarkupContent"
+    json_name: "tooltip"
+  }
+  field {
+    name: "padding_left"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "paddingLeft"
+  }
+  field {
+    name: "padding_right"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "paddingRight"
+  }
+  oneof_decl {
+    name: "label"
+  }
+}
+message_type {
+  name: "TextDocumentSnippet"
+  field {
+    name: "position"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Position"
+    json_name: "position"
+  }
+  field {
+    name: "text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "text"
+  }
+  field {
+    name: "highlighted_ranges"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.HighlightedRange"
+    json_name: "highlightedRanges"
+  }
+  field {
+    name: "line_count"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "lineCount"
+  }
+}
+message_type {
+  name: "TextDocumentPreview"
+  field {
+    name: "text_document"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextDocumentIdentifier"
+    json_name: "textDocument"
+  }
+  field {
+    name: "snippets"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextDocumentSnippet"
+    json_name: "snippets"
+  }
+}
+message_type {
+  name: "CompletionOptions"
+  field {
+    name: "resolve_provider"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "resolveProvider"
+  }
+  field {
+    name: "trigger_characters"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "triggerCharacters"
+  }
+}
+message_type {
+  name: "SignatureHelpOptions"
+  field {
+    name: "trigger_characters"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "triggerCharacters"
+  }
+}
+message_type {
+  name: "CodeLensOptions"
+  field {
+    name: "resolve_provider"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "resolveProvider"
+  }
+}
+message_type {
+  name: "DocumentOnTypeFormattingOptions"
+  field {
+    name: "first_trigger_character"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "firstTriggerCharacter"
+  }
+  field {
+    name: "more_trigger_character"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "moreTriggerCharacter"
+  }
+}
+message_type {
+  name: "ReferenceContext"
+  field {
+    name: "include_declaration"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "includeDeclaration"
+  }
+  field {
+    name: "include_generated_code"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "includeGeneratedCode"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "CodeAction"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "kind"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "kind"
+  }
+  field {
+    name: "diagnostics"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Diagnostic"
+    json_name: "diagnostics"
+  }
+  field {
+    name: "is_preferred"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isPreferred"
+  }
+  field {
+    name: "edit"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.WorkspaceEdit"
+    json_name: "edit"
+  }
+  field {
+    name: "command"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Command"
+    json_name: "command"
+  }
+  field {
+    name: "disabled"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.CodeActionDisabled"
+    json_name: "disabled"
+  }
+  field {
+    name: "data"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "data"
+  }
+}
+message_type {
+  name: "CodeActionDisabled"
+  field {
+    name: "reason"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reason"
+  }
+}
+message_type {
+  name: "CodeActionContext"
+  field {
+    name: "diagnostics"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Diagnostic"
+    json_name: "diagnostics"
+  }
+  field {
+    name: "only"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "only"
+  }
+  field {
+    name: "trigger_kind"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".editorservices.CodeActionContext.TriggerKind"
+    json_name: "triggerKind"
+  }
+  enum_type {
+    name: "TriggerKind"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "INVOKED"
+      number: 1
+    }
+    value {
+      name: "AUTOMATIC"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "CodeLens"
+  field {
+    name: "range"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Range"
+    json_name: "range"
+  }
+  field {
+    name: "command"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Command"
+    json_name: "command"
+  }
+  field {
+    name: "data"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "data"
+  }
+}
+message_type {
+  name: "FormattingOptions"
+  field {
+    name: "tab_size"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "tabSize"
+  }
+  field {
+    name: "insert_spaces"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "insertSpaces"
+  }
+  field {
+    name: "trim_trailing_whitespace"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "trimTrailingWhitespace"
+  }
+  field {
+    name: "insert_final_newline"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "insertFinalNewline"
+  }
+  field {
+    name: "trim_final_newlines"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "trimFinalNewlines"
+  }
+}
+message_type {
+  name: "Fixit"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "kind"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "kind"
+  }
+  field {
+    name: "changes"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.TextEditList"
+    oneof_index: 0
+    json_name: "changes"
+  }
+  field {
+    name: "workspace_edit"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.WorkspaceEdit"
+    oneof_index: 0
+    json_name: "workspaceEdit"
+  }
+  field {
+    name: "command"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.Command"
+    json_name: "command"
+  }
+  oneof_decl {
+    name: "edit"
+  }
+}
+message_type {
+  name: "MarkupContent"
+  field {
+    name: "kind"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".editorservices.MarkupContent.MarkupKind"
+    json_name: "kind"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "value"
+  }
+  enum_type {
+    name: "MarkupKind"
+    value {
+      name: "UNKNOWN_KIND"
+      number: 0
+    }
+    value {
+      name: "PLAIN_TEXT"
+      number: 1
+    }
+    value {
+      name: "MARK_DOWN"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "ServerCapabilities"
+  field {
+    name: "hover_provider"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hoverProvider"
+  }
+  field {
+    name: "completion_provider"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.CompletionOptions"
+    json_name: "completionProvider"
+  }
+  field {
+    name: "completion_load_test"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "completionLoadTest"
+  }
+  field {
+    name: "signature_help_provider"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.SignatureHelpOptions"
+    json_name: "signatureHelpProvider"
+  }
+  field {
+    name: "definition_provider"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "definitionProvider"
+  }
+  field {
+    name: "references_provider"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "referencesProvider"
+  }
+  field {
+    name: "document_highlight_provider"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "documentHighlightProvider"
+  }
+  field {
+    name: "document_symbol_provider"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "documentSymbolProvider"
+  }
+  field {
+    name: "workspace_symbol_provider"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "workspaceSymbolProvider"
+  }
+  field {
+    name: "code_action_provider"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "codeActionProvider"
+  }
+  field {
+    name: "code_lens_provider"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.CodeLensOptions"
+    json_name: "codeLensProvider"
+  }
+  field {
+    name: "document_formatting_provider"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "documentFormattingProvider"
+  }
+  field {
+    name: "document_range_formatting_provider"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "documentRangeFormattingProvider"
+  }
+  field {
+    name: "document_on_type_formatting_provider"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".editorservices.DocumentOnTypeFormattingOptions"
+    json_name: "documentOnTypeFormattingProvider"
+  }
+  field {
+    name: "rename_provider"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "renameProvider"
+  }
+  field {
+    name: "selection_range_provider"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "selectionRangeProvider"
+  }
+  field {
+    name: "sync_diagnostics_provider"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "syncDiagnosticsProvider"
+  }
+}
+message_type {
+  name: "SemanticTokens"
+  enum_type {
+    name: "TokenType"
+    value {
+      name: "UNKNOWN_TOKEN_TYPE"
+      number: 0
+    }
+    value {
+      name: "NAMESPACE"
+      number: 1
+    }
+    value {
+      name: "TYPE"
+      number: 2
+    }
+    value {
+      name: "CLASS"
+      number: 3
+    }
+    value {
+      name: "ENUM"
+      number: 4
+    }
+    value {
+      name: "INTERFACE"
+      number: 5
+    }
+    value {
+      name: "STRUCT"
+      number: 6
+    }
+    value {
+      name: "TYPE_PARAMETER"
+      number: 7
+    }
+    value {
+      name: "PARAMETER"
+      number: 8
+    }
+    value {
+      name: "VARIABLE"
+      number: 9
+    }
+    value {
+      name: "PROPERTY"
+      number: 10
+    }
+    value {
+      name: "ENUM_MEMBER"
+      number: 11
+    }
+    value {
+      name: "EVENT"
+      number: 12
+    }
+    value {
+      name: "FUNCTION"
+      number: 13
+    }
+    value {
+      name: "METHOD"
+      number: 14
+    }
+    value {
+      name: "MACRO"
+      number: 15
+    }
+    value {
+      name: "KEYWORD"
+      number: 16
+    }
+    value {
+      name: "MODIFIER"
+      number: 17
+    }
+    value {
+      name: "COMMENT"
+      number: 18
+    }
+    value {
+      name: "STRING"
+      number: 19
+    }
+    value {
+      name: "NUMBER"
+      number: 20
+    }
+    value {
+      name: "REGEXP"
+      number: 21
+    }
+    value {
+      name: "OPERATOR"
+      number: 22
+    }
+    value {
+      name: "DEPENDENT"
+      number: 23
+    }
+    value {
+      name: "CONCEPT"
+      number: 24
+    }
+  }
+  enum_type {
+    name: "TokenModifier"
+    value {
+      name: "UNKNOWN_MODIFIER"
+      number: 0
+    }
+    value {
+      name: "DECLARATION_TOKEN"
+      number: 1
+    }
+    value {
+      name: "DEFINITION_TOKEN"
+      number: 2
+    }
+    value {
+      name: "READONLY_TOKEN"
+      number: 3
+    }
+    value {
+      name: "STATIC_TOKEN"
+      number: 4
+    }
+    value {
+      name: "DEPRECATED_TOKEN"
+      number: 5
+    }
+    value {
+      name: "ABSTRACT_TOKEN"
+      number: 6
+    }
+    value {
+      name: "ASYNC_TOKEN"
+      number: 7
+    }
+    value {
+      name: "MODIFICATION_TOKEN"
+      number: 8
+    }
+    value {
+      name: "DOCUMENTATION_TOKEN"
+      number: 9
+    }
+    value {
+      name: "DEFAULT_LIBRARY_TOKEN"
+      number: 10
+    }
+    value {
+      name: "USED_AS_MUTABLE_REFERENCE_TOKEN"
+      number: 11
+    }
+  }
+}
+message_type {
+  name: "ReferencesStats"
+  field {
+    name: "index_status"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "indexStatus"
+  }
+}
+enum_type {
+  name: "LocationTag"
+  value {
+    name: "UNKNOWN_TAG"
+    number: 0
+  }
+  value {
+    name: "DECLARATION"
+    number: 1
+  }
+  value {
+    name: "DEFINITION"
+    number: 2
+  }
+  value {
+    name: "CALL"
+    number: 3
+  }
+  value {
+    name: "READ"
+    number: 4
+  }
+  value {
+    name: "WRITE"
+    number: 5
+  }
+  value {
+    name: "OVERRIDE"
+    number: 6
+  }
+  value {
+    name: "SUPER"
+    number: 7
+  }
+  value {
+    name: "SUBTYPE"
+    number: 8
+  }
+  value {
+    name: "OVERLOAD"
+    number: 9
+  }
+}
+enum_type {
+  name: "InlayHintKind"
+  value {
+    name: "UNKNOWN_HINT"
+    number: 0
+  }
+  value {
+    name: "HINT_TYPE"
+    number: 1
+  }
+  value {
+    name: "HINT_PARAMETER"
+    number: 2
+  }
+}
+enum_type {
+  name: "TriggerKind"
+  value {
+    name: "TRIGGER_KIND_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "TRIGGER_KIND_INVOKED"
+    number: 1
+  }
+  value {
+    name: "TRIGGER_KIND_CHARACTER"
+    number: 2
+  }
+  value {
+    name: "TRIGGER_KIND_FOR_INCOMPLETE_COMPLETIONS"
+    number: 3
+  }
+  value {
+    name: "TRIGGER_KIND_CURSOR_MOVE"
+    number: 4
+  }
+}
+options {
+  java_package: "com.google.devtools.cider.editorservices"
+  java_multiple_files: true
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

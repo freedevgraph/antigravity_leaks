@@ -1,0 +1,106 @@
+name: "wireless/android/play/playlog/proto/client_info/yeti.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "YetiClientInfo"
+  field {
+    name: "build_label"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "buildLabel"
+  }
+  field {
+    name: "deployment_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deploymentType"
+  }
+  field {
+    name: "environment"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "environment"
+  }
+  field {
+    name: "location"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "location"
+  }
+  field {
+    name: "machine"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "machine"
+  }
+  field {
+    name: "gamelet_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "gameletId"
+  }
+  field {
+    name: "machine_shape"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "machineShape"
+  }
+  field {
+    name: "metro"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "metro"
+  }
+  field {
+    name: "vm_purpose"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "vmPurpose"
+  }
+  field {
+    name: "release_stage"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "releaseStage"
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "YetiProto"
+  java_multiple_files: true
+  cc_enable_arenas: true
+  objc_class_prefix: "CADP"
+}

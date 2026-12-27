@@ -1,0 +1,192 @@
+name: "learning/gemini/agents/projects/memory/backend/clients.proto"
+package: "learning.gemini.memory"
+dependency: "google/protobuf/duration.proto"
+dependency: "learning/gemini/agents/projects/memory/backend/storage.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ClientRegistry"
+  field {
+    name: "clients"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".learning.gemini.memory.ClientRegistry.ClientPermission"
+    json_name: "clients"
+  }
+  nested_type {
+    name: "GroupRetentionPolicy"
+    field {
+      name: "group_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "groupId"
+    }
+    field {
+      name: "memory_ttl"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "memoryTtl"
+    }
+  }
+  nested_type {
+    name: "ClientPermission"
+    field {
+      name: "client_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".learning.gemini.memory.ClientId"
+      json_name: "clientId"
+    }
+    field {
+      name: "allowed_users"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "allowedUsers"
+    }
+    field {
+      name: "allowed_mdb_groups"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "allowedMdbGroups"
+    }
+    field {
+      name: "storage"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".learning.gemini.memory.StorageBackendType"
+      json_name: "storage"
+    }
+    field {
+      name: "default_memory_ttl"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "defaultMemoryTtl"
+    }
+    field {
+      name: "group_retention_policies"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".learning.gemini.memory.ClientRegistry.GroupRetentionPolicy"
+      json_name: "groupRetentionPolicies"
+    }
+  }
+}
+enum_type {
+  name: "ClientId"
+  value {
+    name: "CLIENT_ID_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CLIENT_ID_JETSKI"
+    number: 1
+  }
+  value {
+    name: "CLIENT_ID_REMY"
+    number: 2
+  }
+  value {
+    name: "CLIENT_ID_SOBI"
+    number: 3
+  }
+  value {
+    name: "CLIENT_ID_ASTRA"
+    number: 4
+  }
+  value {
+    name: "CLIENT_ID_JITRO"
+    number: 5
+  }
+  value {
+    name: "CLIENT_ID_VSWE"
+    number: 6
+  }
+  value {
+    name: "CLIENT_ID_VEGA"
+    number: 7
+  }
+  value {
+    name: "CLIENT_ID_AVID"
+    number: 8
+  }
+  value {
+    name: "CLIENT_ID_NEEDLEWORK"
+    number: 9
+  }
+  value {
+    name: "CLIENT_ID_GEMINI_API"
+    number: 10
+  }
+  value {
+    name: "CLIENT_ID_MANGO"
+    number: 11
+  }
+  value {
+    name: "CLIENT_ID_NIVAS"
+    number: 12
+  }
+  value {
+    name: "CLIENT_ID_PROBER"
+    number: 13
+  }
+  value {
+    name: "CLIENT_ID_ASK_STUDIO"
+    number: 14
+  }
+  value {
+    name: "CLIENT_ID_MARS"
+    number: 15
+  }
+  value {
+    name: "CLIENT_ID_LOTUS"
+    number: 16
+  }
+  value {
+    name: "CLIENT_ID_GP_STUDIO"
+    number: 17
+  }
+  value {
+    name: "CLIENT_ID_TEAMLM"
+    number: 18
+  }
+  value {
+    name: "CLIENT_ID_OTTO_3P"
+    number: 19
+    options {
+      features {
+      }
+    }
+  }
+  value {
+    name: "CLIENT_ID_GEMINI_NOTEBOOK"
+    number: 20
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_package: "com.google.learning.gemini.memory"
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

@@ -1,0 +1,77 @@
+name: "google/rpc/context/origin_context.proto"
+package: "google.rpc.context"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "OriginContext"
+  field {
+    name: "remote_ip"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "remoteIp"
+  }
+  field {
+    name: "origin"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "origin"
+  }
+  field {
+    name: "user_agent"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "userAgent"
+  }
+  field {
+    name: "accept_language"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "acceptLanguage"
+  }
+  field {
+    name: "region_code"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "regionCode"
+  }
+  field {
+    name: "network_project"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "networkProject"
+  }
+  field {
+    name: "vnid"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "vnid"
+  }
+  field {
+    name: "gfe_signed_request_headers"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "gfeSignedRequestHeaders"
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+}
+options {
+  java_package: "com.google.rpc.context"
+  java_outer_classname: "OriginContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

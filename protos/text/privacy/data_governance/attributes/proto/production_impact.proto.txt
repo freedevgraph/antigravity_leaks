@@ -1,0 +1,253 @@
+name: "privacy/data_governance/attributes/proto/production_impact.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+dependency: "privacy/data_governance/attributes/proto/data_integrity.proto"
+message_type {
+  name: "ProductionImpact"
+  field {
+    name: "tamper_primary_data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.HasImpact"
+    options {
+    }
+    json_name: "tamperPrimaryData"
+  }
+  field {
+    name: "bypass_access_controls"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.HasImpact"
+    options {
+    }
+    json_name: "bypassAccessControls"
+  }
+  field {
+    name: "bypass_production_controls"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.HasImpact"
+    options {
+    }
+    json_name: "bypassProductionControls"
+  }
+  field {
+    name: "bypass_logging"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.HasImpact"
+    options {
+    }
+    json_name: "bypassLogging"
+  }
+  field {
+    name: "change_production_environment"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.HasImpact"
+    options {
+    }
+    json_name: "changeProductionEnvironment"
+  }
+  field {
+    name: "unconstrained_access"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.HasImpact"
+    options {
+    }
+    json_name: "unconstrainedAccess"
+  }
+  field {
+    name: "outage_scope"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.OutageScope"
+    options {
+    }
+    json_name: "outageScope"
+  }
+  field {
+    name: "outage_severity"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.OutageSeverity"
+    options {
+    }
+    json_name: "outageSeverity"
+  }
+  field {
+    name: "recovery_type"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.Toolbox.RecoveryType"
+    options {
+    }
+    json_name: "recoveryType"
+  }
+  field {
+    name: "impersonation_scope"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.ProductionImpact.ImpersonationScope"
+    options {
+    }
+    json_name: "impersonationScope"
+  }
+  field {
+    name: "other"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "other"
+  }
+  field {
+    name: "impacted_team_product_id"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_INT64
+    options {
+      deprecated: true
+    }
+    json_name: "impactedTeamProductId"
+  }
+  enum_type {
+    name: "HasImpact"
+    value {
+      name: "IMPACT_UNDEFINED"
+      number: 0
+    }
+    value {
+      name: "YES"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "NO"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "OutageScope"
+    value {
+      name: "OUTAGE_SCOPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "OUTAGE_SCOPE_CLUSTER"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SCOPE_ZONAL"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SCOPE_REGIONAL"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SCOPE_MULTI_REGIONAL"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SCOPE_GLOBAL"
+      number: 5
+      options {
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "OutageSeverity"
+    value {
+      name: "OUTAGE_SEVERITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "OUTAGE_SEVERITY_HUGE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SEVERITY_MAJOR"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SEVERITY_MEDIUM"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SEVERITY_MINOR"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "OUTAGE_SEVERITY_NEGLIGIBLE"
+      number: 5
+      options {
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "ImpersonationScope"
+    value {
+      name: "IMPERSONATION_SCOPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "IMPERSONATION_SCOPE_UNIVERSAL"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "IMPERSONATION_SCOPE_LIMITED"
+      number: 2
+      options {
+      }
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

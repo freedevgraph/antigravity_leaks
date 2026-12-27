@@ -1,0 +1,76 @@
+name: "privacy/data_governance/attributes/proto/malout_access.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+message_type {
+  name: "MalOutAccess"
+  field {
+    name: "rpc"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.MalOutAccess.Rpc"
+    oneof_index: 0
+    json_name: "rpc"
+    proto3_optional: true
+  }
+  nested_type {
+    name: "Rpc"
+    field {
+      name: "malout_status"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.MalOutAccess.Rpc.MalOutStatus"
+      options {
+      }
+      oneof_index: 0
+      json_name: "maloutStatus"
+      proto3_optional: true
+    }
+    enum_type {
+      name: "MalOutStatus"
+      value {
+        name: "MALOUT_STATUS_UNDEFINED"
+        number: 0
+      }
+      value {
+        name: "NOT_ANNOTATION_COMPATIBLE"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "NO_ACCESS_IN_SCOPE"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "PRIVILEGED_ACCESS_IN_SCOPE"
+        number: 3
+        options {
+        }
+      }
+      value {
+        name: "ALTERNATE_AUDITING_OR_COMPLIANCE_ESTABLISHED"
+        number: 4
+        options {
+        }
+      }
+      options {
+      }
+    }
+    oneof_decl {
+      name: "_malout_status"
+    }
+  }
+  oneof_decl {
+    name: "_rpc"
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

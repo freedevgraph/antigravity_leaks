@@ -1,0 +1,26 @@
+name: "google/api/stack_type.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+enum_type {
+  name: "StackType"
+  value {
+    name: "STACK_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "STABLE"
+    number: 1
+  }
+  value {
+    name: "EXPRESS"
+    number: 2
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "StackTypeProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

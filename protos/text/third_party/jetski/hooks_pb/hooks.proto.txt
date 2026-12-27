@@ -1,0 +1,941 @@
+name: "third_party/jetski/hooks_pb/hooks.proto"
+package: "exa.hooks_pb"
+dependency: "google/protobuf/struct.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+dependency: "third_party/jetski/cortex_pb/options.proto"
+message_type {
+  name: "HookToolCall"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "args"
+  }
+  field {
+    name: "id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+}
+message_type {
+  name: "HookSystemMessageRenderInfo"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "title_prefix"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "titlePrefix"
+  }
+  field {
+    name: "markdown"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "markdown"
+  }
+  field {
+    name: "hidden"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "hidden"
+  }
+}
+message_type {
+  name: "HookSystemMessage"
+  field {
+    name: "system_message"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "systemMessage"
+  }
+  field {
+    name: "metadata"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookSystemMessage.MetadataEntry"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "media"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Media"
+    json_name: "media"
+  }
+  field {
+    name: "render_info"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookSystemMessageRenderInfo"
+    options {
+    }
+    json_name: "renderInfo"
+  }
+  nested_type {
+    name: "MetadataEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "HookErrorMessage"
+  field {
+    name: "model_message"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelMessage"
+  }
+  field {
+    name: "user_message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userMessage"
+  }
+}
+message_type {
+  name: "HookUserMessage"
+  field {
+    name: "content"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "content"
+  }
+  field {
+    name: "media"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Media"
+    json_name: "media"
+  }
+}
+message_type {
+  name: "HookEphemeralMessage"
+  field {
+    name: "content"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "content"
+  }
+  field {
+    name: "media"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Media"
+    json_name: "media"
+  }
+  field {
+    name: "metadata"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookEphemeralMessage.MetadataEntry"
+    options {
+    }
+    json_name: "metadata"
+  }
+  nested_type {
+    name: "MetadataEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+    deprecated: true
+  }
+}
+message_type {
+  name: "HookCheckpoint"
+  field {
+    name: "session_summary"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sessionSummary"
+  }
+}
+message_type {
+  name: "HookInjectedStep"
+  field {
+    name: "tool_call"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookToolCall"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "toolCall"
+  }
+  field {
+    name: "user_message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "userMessage"
+  }
+  field {
+    name: "ephemeral_message"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "ephemeralMessage"
+  }
+  field {
+    name: "system_message"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookSystemMessage"
+    oneof_index: 0
+    json_name: "systemMessage"
+  }
+  field {
+    name: "error_message"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookErrorMessage"
+    oneof_index: 0
+    json_name: "errorMessage"
+  }
+  field {
+    name: "hook_user_message"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookUserMessage"
+    options {
+    }
+    oneof_index: 0
+    json_name: "hookUserMessage"
+  }
+  field {
+    name: "hook_ephemeral_message"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookEphemeralMessage"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "hookEphemeralMessage"
+  }
+  field {
+    name: "checkpoint"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookCheckpoint"
+    options {
+    }
+    oneof_index: 0
+    json_name: "checkpoint"
+  }
+  field {
+    name: "model_api_content_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelApiContentId"
+  }
+  oneof_decl {
+    name: "step"
+  }
+}
+message_type {
+  name: "HookArgsCommon"
+  field {
+    name: "conversation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "conversationId"
+  }
+  field {
+    name: "workspace_paths"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "workspacePaths"
+  }
+  field {
+    name: "transcript_path"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "transcriptPath"
+  }
+  field {
+    name: "artifact_directory_path"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "artifactDirectoryPath"
+  }
+  field {
+    name: "execution_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "executionId"
+  }
+  field {
+    name: "model_name"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "modelName"
+  }
+  field {
+    name: "is_battle_mode"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isBattleMode"
+  }
+  field {
+    name: "last_user_input"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "lastUserInput"
+  }
+  field {
+    name: "agent_name"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "agentName"
+  }
+  field {
+    name: "parent_conversation_id"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parentConversationId"
+  }
+  field {
+    name: "caller_context"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "callerContext"
+  }
+  field {
+    name: "root_conversation_id"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rootConversationId"
+  }
+  field {
+    name: "hook_event_name"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "hookEventName"
+  }
+  field {
+    name: "cwd"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "cwd"
+  }
+  field {
+    name: "trajectory_source"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trajectorySource"
+  }
+  field {
+    name: "last_response_model"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "lastResponseModel"
+  }
+}
+message_type {
+  name: "HookArgs"
+  field {
+    name: "common"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookArgsCommon"
+    json_name: "common"
+  }
+  field {
+    name: "pre_tool_hook_args"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.PreToolHookArgs"
+    oneof_index: 0
+    json_name: "preToolHookArgs"
+  }
+  field {
+    name: "post_tool_hook_args"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.PostToolHookArgs"
+    oneof_index: 0
+    json_name: "postToolHookArgs"
+  }
+  field {
+    name: "pre_invocation_hook_args"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.PreInvocationHookArgs"
+    oneof_index: 0
+    json_name: "preInvocationHookArgs"
+  }
+  field {
+    name: "post_invocation_hook_args"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.PostInvocationHookArgs"
+    oneof_index: 0
+    json_name: "postInvocationHookArgs"
+  }
+  field {
+    name: "stop_hook_args"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.StopHookArgs"
+    oneof_index: 0
+    json_name: "stopHookArgs"
+  }
+  field {
+    name: "session_start_hook_args"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.SessionStartHookArgs"
+    oneof_index: 0
+    json_name: "sessionStartHookArgs"
+  }
+  oneof_decl {
+    name: "args"
+  }
+}
+message_type {
+  name: "PreToolHookArgs"
+  field {
+    name: "tool_call"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookToolCall"
+    json_name: "toolCall"
+  }
+  field {
+    name: "step_idx"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "stepIdx"
+  }
+  field {
+    name: "invoked_by"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "invokedBy"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_invoked_by"
+  }
+}
+message_type {
+  name: "PreToolHookResult"
+  field {
+    name: "decision"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "decision"
+  }
+  field {
+    name: "reason"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reason"
+  }
+  field {
+    name: "overwrite"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "overwrite"
+  }
+  field {
+    name: "permission_overrides"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "permissionOverrides"
+  }
+  field {
+    name: "allow_tool"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "allowTool"
+    proto3_optional: true
+  }
+  field {
+    name: "deny_reason"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "denyReason"
+  }
+  oneof_decl {
+    name: "_allow_tool"
+  }
+}
+message_type {
+  name: "PostToolHookArgs"
+  field {
+    name: "step_idx"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "stepIdx"
+  }
+  field {
+    name: "tool_call"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookToolCall"
+    json_name: "toolCall"
+  }
+  field {
+    name: "error"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "error"
+  }
+  field {
+    name: "result"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "result"
+  }
+  field {
+    name: "invoked_by"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "invokedBy"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_invoked_by"
+  }
+}
+message_type {
+  name: "PostToolHookResult"
+  field {
+    name: "overwrite_result"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "overwriteResult"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_overwrite_result"
+  }
+}
+message_type {
+  name: "PreInvocationHookArgs"
+  field {
+    name: "invocation_num"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "invocationNum"
+  }
+  field {
+    name: "initial_num_steps"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "initialNumSteps"
+  }
+}
+message_type {
+  name: "PreInvocationHookResult"
+  field {
+    name: "inject_steps"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookInjectedStep"
+    json_name: "injectSteps"
+  }
+  field {
+    name: "termination_behavior"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "terminationBehavior"
+  }
+}
+message_type {
+  name: "PostInvocationHookArgs"
+  field {
+    name: "invocation_num"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "invocationNum"
+  }
+  field {
+    name: "initial_num_steps"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "initialNumSteps"
+  }
+  field {
+    name: "model_output"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelOutput"
+  }
+  field {
+    name: "model_thinking"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelThinking"
+  }
+}
+message_type {
+  name: "PostInvocationHookResult"
+  field {
+    name: "inject_steps"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookInjectedStep"
+    json_name: "injectSteps"
+  }
+  field {
+    name: "termination_behavior"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "terminationBehavior"
+  }
+}
+message_type {
+  name: "StopHookArgs"
+  field {
+    name: "execution_num"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "executionNum"
+  }
+  field {
+    name: "termination_reason"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "terminationReason"
+  }
+  field {
+    name: "error"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "error"
+  }
+  field {
+    name: "fully_idle"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "fullyIdle"
+  }
+  field {
+    name: "final_model_output"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "finalModelOutput"
+  }
+  field {
+    name: "continuation_active"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "continuationActive"
+  }
+}
+message_type {
+  name: "StopHookResult"
+  field {
+    name: "decision"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "decision"
+  }
+  field {
+    name: "reason"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reason"
+  }
+}
+message_type {
+  name: "SessionStartHookArgs"
+}
+message_type {
+  name: "SessionStartHookResult"
+  field {
+    name: "inject_steps"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.HookInjectedStep"
+    json_name: "injectSteps"
+  }
+}
+message_type {
+  name: "CommandHook"
+  field {
+    name: "command"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "command"
+  }
+}
+message_type {
+  name: "PromptHook"
+  field {
+    name: "prompt"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "prompt"
+  }
+  field {
+    name: "model"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "model"
+  }
+}
+message_type {
+  name: "HookHandlerConfig"
+  field {
+    name: "timeout"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "timeout"
+  }
+  field {
+    name: "command"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.CommandHook"
+    oneof_index: 0
+    json_name: "command"
+  }
+  field {
+    name: "prompt"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.hooks_pb.PromptHook"
+    oneof_index: 0
+    json_name: "prompt"
+  }
+  oneof_decl {
+    name: "handler"
+  }
+}
+options {
+  java_outer_classname: "Hooks"
+  java_multiple_files: true
+  go_package: "google3/third_party/jetski/hooks_pb/hooks_go_proto"
+}
+syntax: "proto3"

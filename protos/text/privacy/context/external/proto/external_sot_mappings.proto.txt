@@ -1,0 +1,39 @@
+name: "privacy/context/external/proto/external_sot_mappings.proto"
+package: "privacy.context.external"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ExternalSotMappings"
+  field {
+    name: "client_provided_mapping"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.context.external.ExternalSotMappings.ExternalClientProvidedMapping"
+    json_name: "clientProvidedMapping"
+  }
+  nested_type {
+    name: "ExternalClientProvidedMapping"
+    field {
+      name: "apple_age_range_lower_bound"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "appleAgeRangeLowerBound"
+    }
+    field {
+      name: "apple_age_range_upper_bound"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "appleAgeRangeUpperBound"
+    }
+  }
+}
+options {
+  java_multiple_files: true
+  objc_class_prefix: "PCEP"
+}

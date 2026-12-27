@@ -1,0 +1,432 @@
+name: "third_party/jetski/cascade_plugins_pb/cascade_plugins.proto"
+package: "exa.cascade_plugins_pb"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "CascadePluginTemplate"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "link"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "link"
+  }
+  field {
+    name: "description"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "commands"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginTemplate.CommandsEntry"
+    options {
+      deprecated: true
+    }
+    json_name: "commands"
+  }
+  field {
+    name: "local"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginLocalConfig"
+    oneof_index: 0
+    json_name: "local"
+  }
+  field {
+    name: "remote"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginRemoteConfig"
+    oneof_index: 0
+    json_name: "remote"
+  }
+  field {
+    name: "installation_count"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "installationCount"
+  }
+  field {
+    name: "trust_level"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "trustLevel"
+  }
+  field {
+    name: "readme"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "readme"
+  }
+  nested_type {
+    name: "CommandsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.cascade_plugins_pb.CascadePluginCommand"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "configuration"
+  }
+}
+message_type {
+  name: "CascadePluginLocalConfig"
+  field {
+    name: "commands"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginLocalConfig.CommandsEntry"
+    json_name: "commands"
+  }
+  nested_type {
+    name: "CommandsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.cascade_plugins_pb.CascadePluginCommand"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "CascadePluginCommand"
+  field {
+    name: "template"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginCommandTemplate"
+    json_name: "template"
+  }
+  field {
+    name: "variables"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginCommandVariable"
+    json_name: "variables"
+  }
+}
+message_type {
+  name: "CascadePluginCommandTemplate"
+  field {
+    name: "command"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "command"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "args"
+  }
+  field {
+    name: "env"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginCommandTemplate.EnvEntry"
+    json_name: "env"
+  }
+  nested_type {
+    name: "EnvEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "CascadePluginCommandVariable"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "link"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "link"
+  }
+}
+message_type {
+  name: "CascadePluginRemoteConfig"
+  field {
+    name: "template"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginRemoteConfigTemplate"
+    json_name: "template"
+  }
+}
+message_type {
+  name: "CascadePluginRemoteConfigTemplate"
+  field {
+    name: "server_url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serverUrl"
+  }
+  field {
+    name: "headers"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginRemoteConfigTemplate.HeadersEntry"
+    json_name: "headers"
+  }
+  field {
+    name: "auth_provider_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authProviderType"
+  }
+  nested_type {
+    name: "HeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "GetAvailableCascadePluginsRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "os"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "os"
+  }
+  field {
+    name: "search_query"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "searchQuery"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_search_query"
+  }
+}
+message_type {
+  name: "GetAvailableCascadePluginsResponse"
+  field {
+    name: "plugins"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginTemplate"
+    json_name: "plugins"
+  }
+}
+message_type {
+  name: "InstallCascadePluginRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "plugin_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pluginId"
+  }
+}
+message_type {
+  name: "InstallCascadePluginResponse"
+  field {
+    name: "installation_count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "installationCount"
+  }
+}
+message_type {
+  name: "GetCascadePluginByIdRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "os"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "os"
+  }
+  field {
+    name: "plugin_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pluginId"
+  }
+}
+message_type {
+  name: "GetCascadePluginByIdResponse"
+  field {
+    name: "plugin"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cascade_plugins_pb.CascadePluginTemplate"
+    json_name: "plugin"
+  }
+}
+service {
+  name: "CascadePluginsService"
+  method {
+    name: "GetAvailableCascadePlugins"
+    input_type: ".exa.cascade_plugins_pb.GetAvailableCascadePluginsRequest"
+    output_type: ".exa.cascade_plugins_pb.GetAvailableCascadePluginsResponse"
+    options {
+    }
+  }
+  method {
+    name: "InstallCascadePlugin"
+    input_type: ".exa.cascade_plugins_pb.InstallCascadePluginRequest"
+    output_type: ".exa.cascade_plugins_pb.InstallCascadePluginResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetCascadePluginById"
+    input_type: ".exa.cascade_plugins_pb.GetCascadePluginByIdRequest"
+    output_type: ".exa.cascade_plugins_pb.GetCascadePluginByIdResponse"
+    options {
+    }
+  }
+}
+options {
+}
+syntax: "proto3"

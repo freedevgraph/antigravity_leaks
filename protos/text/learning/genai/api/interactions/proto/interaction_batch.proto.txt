@@ -1,0 +1,315 @@
+name: "learning/genai/api/interactions/proto/interaction_batch.proto"
+package: "genai"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "learning/genai/api/genai_versioning.proto"
+dependency: "learning/genai/api/interactions/proto/error.proto"
+dependency: "learning/genai/api/interactions/proto/interaction.proto"
+dependency: "learning/genai/api/parsing/genai_json_annotations.proto"
+dependency: "learning/genai/api/webhooks/proto/webhook_messages.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "InteractionBatch"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  field {
+    name: "model"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "model"
+  }
+  field {
+    name: "status"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.InteractionBatch.Status"
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "display_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "created"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "created"
+  }
+  field {
+    name: "updated"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "updated"
+  }
+  field {
+    name: "expires"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "expires"
+  }
+  field {
+    name: "request_counts"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionBatch.RequestCounts"
+    options {
+    }
+    json_name: "requestCounts"
+  }
+  field {
+    name: "input_file"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "inputFile"
+  }
+  field {
+    name: "inline_requests"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionBatchRequestItemList"
+    options {
+    }
+    oneof_index: 0
+    json_name: "inlineRequests"
+  }
+  field {
+    name: "responses"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "responses"
+  }
+  field {
+    name: "webhook_config"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.WebhookConfig"
+    options {
+    }
+    json_name: "webhookConfig"
+  }
+  field {
+    name: "error"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Error"
+    options {
+    }
+    json_name: "error"
+  }
+  nested_type {
+    name: "RequestCounts"
+    field {
+      name: "total"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "total"
+    }
+    field {
+      name: "completed"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "completed"
+    }
+    field {
+      name: "failed"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "failed"
+    }
+  }
+  enum_type {
+    name: "Status"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "QUEUED"
+      number: 1
+    }
+    value {
+      name: "IN_PROGRESS"
+      number: 2
+    }
+    value {
+      name: "COMPLETED"
+      number: 3
+    }
+    value {
+      name: "FAILED"
+      number: 4
+    }
+    value {
+      name: "CANCELLED"
+      number: 5
+    }
+    value {
+      name: "EXPIRED"
+      number: 6
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "requests"
+    options {
+    }
+  }
+}
+message_type {
+  name: "InteractionBatchRequestItemList"
+  field {
+    name: "items"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionBatchRequestItem"
+    options {
+    }
+    json_name: "items"
+  }
+  options {
+  }
+}
+message_type {
+  name: "InteractionBatchRequestItem"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "request"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Interaction"
+    options {
+    }
+    json_name: "request"
+  }
+  options {
+  }
+}
+message_type {
+  name: "InteractionBatchOutputItem"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "response"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Interaction"
+    options {
+    }
+    json_name: "response"
+  }
+  field {
+    name: "error"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Error"
+    options {
+    }
+    json_name: "error"
+  }
+  field {
+    name: "status_code"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "statusCode"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.genai"
+  java_outer_classname: "InteractionBatchProto"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

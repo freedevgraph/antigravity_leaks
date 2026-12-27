@@ -1,0 +1,453 @@
+name: "google/iam/v1/rule.proto"
+package: "google.iam.v1"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/cloud/audit/audit_log.proto"
+dependency: "google/cloud/audit/authorization_logging_options.proto"
+dependency: "logs/proto/cloud_iam/agent_metadata.proto"
+dependency: "tech/iam/proto/logging.proto"
+message_type {
+  name: "Rule"
+  field {
+    name: "description"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "permissions"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "permissions"
+  }
+  field {
+    name: "action"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.iam.v1.Rule.Action"
+    json_name: "action"
+  }
+  field {
+    name: "in"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "in"
+  }
+  field {
+    name: "not_in"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "notIn"
+  }
+  field {
+    name: "conditions"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.Condition"
+    json_name: "conditions"
+  }
+  field {
+    name: "log_config"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.LogConfig"
+    json_name: "logConfig"
+  }
+  enum_type {
+    name: "Action"
+    value {
+      name: "NO_ACTION"
+      number: 0
+    }
+    value {
+      name: "ALLOW"
+      number: 1
+    }
+    value {
+      name: "ALLOW_WITH_LOG"
+      number: 4
+    }
+    value {
+      name: "DENY"
+      number: 2
+    }
+    value {
+      name: "DENY_WITH_LOG"
+      number: 5
+    }
+    value {
+      name: "LOG"
+      number: 3
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "Condition"
+  field {
+    name: "iam"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.iam.v1.AuthContext.Attr"
+    oneof_index: 0
+    json_name: "iam"
+  }
+  field {
+    name: "sys"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.iam.v1.SystemContext.Attr"
+    oneof_index: 0
+    json_name: "sys"
+  }
+  field {
+    name: "svc"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "svc"
+  }
+  field {
+    name: "op"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.iam.v1.Condition.Operator"
+    json_name: "op"
+  }
+  field {
+    name: "values"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "values"
+  }
+  enum_type {
+    name: "Operator"
+    value {
+      name: "NO_OP"
+      number: 0
+    }
+    value {
+      name: "EQUALS"
+      number: 1
+    }
+    value {
+      name: "NOT_EQUALS"
+      number: 2
+    }
+    value {
+      name: "IN"
+      number: 3
+    }
+    value {
+      name: "NOT_IN"
+      number: 4
+    }
+    value {
+      name: "DISCHARGED"
+      number: 5
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "Subject"
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+}
+message_type {
+  name: "AuthContext"
+  enum_type {
+    name: "Attr"
+    value {
+      name: "NO_ATTR"
+      number: 0
+    }
+    value {
+      name: "AUTHORITY"
+      number: 1
+    }
+    value {
+      name: "ATTRIBUTION"
+      number: 2
+    }
+    value {
+      name: "SECURITY_REALM"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "APPROVER"
+      number: 4
+    }
+    value {
+      name: "JUSTIFICATION_TYPE"
+      number: 5
+    }
+    value {
+      name: "CREDENTIALS_TYPE"
+      number: 6
+    }
+    value {
+      name: "CREDS_ASSERTION"
+      number: 7
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "SystemContext"
+  enum_type {
+    name: "Attr"
+    value {
+      name: "NO_ATTR"
+      number: 0
+    }
+    value {
+      name: "REGION"
+      number: 1
+    }
+    value {
+      name: "SERVICE"
+      number: 2
+    }
+    value {
+      name: "NAME"
+      number: 3
+    }
+    value {
+      name: "IP"
+      number: 4
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "LogConfig"
+  field {
+    name: "counter"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.LogConfig.CounterOptions"
+    options {
+    }
+    oneof_index: 0
+    json_name: "counter"
+  }
+  field {
+    name: "data_access"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.LogConfig.DataAccessOptions"
+    options {
+    }
+    oneof_index: 0
+    json_name: "dataAccess"
+  }
+  field {
+    name: "cloud_audit"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.LogConfig.CloudAuditOptions"
+    oneof_index: 0
+    json_name: "cloudAudit"
+  }
+  nested_type {
+    name: "CounterOptions"
+    field {
+      name: "metric"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "metric"
+    }
+    field {
+      name: "field"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "field"
+    }
+    field {
+      name: "custom_fields"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.iam.v1.LogConfig.CounterOptions.CustomField"
+      json_name: "customFields"
+    }
+    nested_type {
+      name: "CustomField"
+      field {
+        name: "name"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "name"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "value"
+      }
+    }
+  }
+  nested_type {
+    name: "DataAccessOptions"
+    field {
+      name: "log_mode"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.iam.v1.LogConfig.DataAccessOptions.LogMode"
+      options {
+      }
+      json_name: "logMode"
+    }
+    field {
+      name: "is_direct_auth"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "isDirectAuth"
+      proto3_optional: true
+    }
+    enum_type {
+      name: "LogMode"
+      value {
+        name: "LOG_MODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "LOG_FAIL_CLOSED"
+        number: 1
+      }
+    }
+    oneof_decl {
+      name: "_is_direct_auth"
+    }
+  }
+  nested_type {
+    name: "CloudAuditOptions"
+    field {
+      name: "log_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.iam.v1.LogConfig.CloudAuditOptions.LogName"
+      options {
+      }
+      json_name: "logName"
+    }
+    field {
+      name: "authorization_logging_options"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.audit.AuthorizationLoggingOptions"
+      options {
+      }
+      json_name: "authorizationLoggingOptions"
+    }
+    field {
+      name: "permission_type"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.audit.AuthorizationInfo.PermissionType"
+      options {
+      }
+      json_name: "permissionType"
+    }
+    field {
+      name: "agent_metadata"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".logs.proto.cloud_iam.AgentMetadata"
+      options {
+      }
+      json_name: "agentMetadata"
+    }
+    field {
+      name: "pam_authorization_metadata"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.audit.AuthorizationInfo.PrivilegedAccessManagerMetadata"
+      options {
+      }
+      json_name: "pamAuthorizationMetadata"
+    }
+    field {
+      name: "trace_context_logging_enabled"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "traceContextLoggingEnabled"
+    }
+    enum_type {
+      name: "LogName"
+      value {
+        name: "UNSPECIFIED_LOG_NAME"
+        number: 0
+      }
+      value {
+        name: "ADMIN_ACTIVITY"
+        number: 1
+      }
+      value {
+        name: "DATA_ACCESS"
+        number: 2
+      }
+    }
+    reserved_range {
+      start: 2
+      end: 3
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "type"
+  }
+}
+options {
+  java_package: "com.google.iam.v1"
+  java_outer_classname: "RuleProto"
+  java_multiple_files: true
+  go_package: "cloud.google.com/go/iam/apiv1/iampb;iampb"
+  cc_enable_arenas: true
+  csharp_namespace: "Google.Cloud.Iam.V1"
+  php_namespace: "Google\\Cloud\\Iam\\V1"
+}
+syntax: "proto3"

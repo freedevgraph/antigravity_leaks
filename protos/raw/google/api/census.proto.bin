@@ -1,0 +1,13 @@
+
+google/api/census.proto
+google.apigoogle/api/inclusion.protogoogle/api/visibility.proto"O
+Census,
+rules (2.google.api.CensusRuleRrules:˙“‰ìGOOGLE_INTERNAL"ä
+
+CensusRule
+selector (	Rselector
+product_cui (	R
+productCui&
+log_product_cui (RlogProductCui:˙“‰ìGOOGLE_INTERNALBòä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBCensusProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

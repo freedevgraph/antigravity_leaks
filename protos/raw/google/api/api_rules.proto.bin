@@ -1,0 +1,8 @@
+
+google/api/api_rules.proto
+google.apigoogle/api/inclusion.proto"B
+ApiRules
+selector (	Rselector
+excluded (RexcludedBsä’€“
+all
+com.google.apiBApiRulesProtoPZ;google.golang.org/genproto/googleapis/api/apirules;apirules¯¢GAPIbproto3

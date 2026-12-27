@@ -1,0 +1,75 @@
+name: "security/zatar/s2a/proto/s2a_context.proto"
+package: "s2a.proto"
+dependency: "security/zatar/s2a/proto/common.proto"
+message_type {
+  name: "S2AContext"
+  field {
+    name: "application_protocol"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "applicationProtocol"
+  }
+  field {
+    name: "tls_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.TLSVersion"
+    json_name: "tlsVersion"
+  }
+  field {
+    name: "ciphersuite"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.Ciphersuite"
+    json_name: "ciphersuite"
+  }
+  field {
+    name: "peer_identity"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "peerIdentity"
+  }
+  field {
+    name: "local_identity"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "localIdentity"
+  }
+  field {
+    name: "peer_cert_fingerprint"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "peerCertFingerprint"
+  }
+  field {
+    name: "local_cert_fingerprint"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "localCertFingerprint"
+  }
+  field {
+    name: "is_handshake_resumed"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isHandshakeResumed"
+  }
+}
+options {
+  java_package: "com.google.net.grpc.s2a.handshaker"
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/golang/protobuf/v2/src/google/protobuf/go_features.proto"

@@ -1,0 +1,100 @@
+name: "gmscore/platform/proto/device_types.proto"
+package: "gms.platform"
+dependency: "google/api/inclusion.proto"
+dependency: "wireless/android/telemetry/pitot/service/enum_extensions.proto"
+enum_type {
+  name: "DeviceType"
+  value {
+    name: "DEVICE_TYPE_UNKNOWN"
+    number: 0
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_PHONE"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_PHONE_GO"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_TV"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_WEARABLE"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_AUTOMOTIVE"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_BATTLESTAR"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_CHROME_OS"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_XR"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_DESKTOP"
+    number: 9
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_TYPE_XR_PERIPHERAL"
+    number: 10
+    options {
+    }
+  }
+}
+enum_type {
+  name: "DeviceSubType"
+  value {
+    name: "DEVICE_SUB_TYPE_UNKNOWN"
+    number: 0
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_SUB_TYPE_BINGO"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "DEVICE_SUB_TYPE_GOOGLEBOOK"
+    number: 2
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.gms.platform"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

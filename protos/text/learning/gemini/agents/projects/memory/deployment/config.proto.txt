@@ -1,0 +1,474 @@
+name: "learning/gemini/agents/projects/memory/deployment/config.proto"
+package: "jetski_memory"
+dependency: "google/protobuf/duration.proto"
+dependency: "learning/gemini/agents/projects/memory/fuse/proto/config.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "GroupSet"
+  field {
+    name: "groups"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "groups"
+  }
+  field {
+    name: "all"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "all"
+  }
+}
+message_type {
+  name: "DreamingConfig"
+  field {
+    name: "disable"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disable"
+  }
+  field {
+    name: "write"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.GroupSet"
+    json_name: "write"
+  }
+  field {
+    name: "read"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.GroupSet"
+    json_name: "read"
+  }
+  field {
+    name: "profile"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "profile"
+  }
+  field {
+    name: "lookback"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "lookback"
+  }
+  field {
+    name: "instructions"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "instructions"
+  }
+  field {
+    name: "archive_conversations"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "archiveConversations"
+  }
+  field {
+    name: "schedule"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "schedule"
+  }
+  field {
+    name: "keep_conversations"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "keepConversations"
+  }
+  reserved_range {
+    start: 2
+    end: 5
+  }
+}
+message_type {
+  name: "DocumentarianConfig"
+  field {
+    name: "watch"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.DocumentarianConfig.WatchConfig"
+    json_name: "watch"
+  }
+  field {
+    name: "cascade"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.DocumentarianConfig.CascadeConfig"
+    json_name: "cascade"
+  }
+  field {
+    name: "min_steps"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "2"
+    options {
+      features {
+        field_presence: EXPLICIT
+      }
+    }
+    json_name: "minSteps"
+  }
+  field {
+    name: "prior_context_max_chars"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "400"
+    options {
+      features {
+        field_presence: EXPLICIT
+      }
+    }
+    json_name: "priorContextMaxChars"
+  }
+  field {
+    name: "dream_lock"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.DocumentarianConfig.DreamLockConfig"
+    json_name: "dreamLock"
+  }
+  field {
+    name: "failure_retry"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.DocumentarianConfig.RetryConfig"
+    json_name: "failureRetry"
+  }
+  field {
+    name: "log_vlevel"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "logVlevel"
+  }
+  nested_type {
+    name: "WatchConfig"
+    field {
+      name: "idle_debounce_seconds"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "30"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "idleDebounceSeconds"
+    }
+    field {
+      name: "poll_fallback_seconds"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "60"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "pollFallbackSeconds"
+    }
+    field {
+      name: "disabled_sleep_seconds"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "60"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "disabledSleepSeconds"
+    }
+    field {
+      name: "lock_contention_retry_seconds"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "5"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "lockContentionRetrySeconds"
+    }
+    field {
+      name: "connect_initial_backoff_seconds"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "1"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "connectInitialBackoffSeconds"
+    }
+    field {
+      name: "connect_max_backoff_seconds"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "30"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "connectMaxBackoffSeconds"
+    }
+  }
+  nested_type {
+    name: "CascadeConfig"
+    field {
+      name: "hide_from_conversation_list"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      default_value: "true"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "hideFromConversationList"
+    }
+    reserved_range {
+      start: 1
+      end: 4
+    }
+    reserved_name: "rotation_turn_limit"
+    reserved_name: "max_context_tokens"
+    reserved_name: "idle_ttl_seconds"
+  }
+  nested_type {
+    name: "DreamLockConfig"
+    field {
+      name: "poll_seconds"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "2"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "pollSeconds"
+    }
+    field {
+      name: "timeout_seconds"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "120"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "timeoutSeconds"
+    }
+  }
+  nested_type {
+    name: "RetryConfig"
+    field {
+      name: "initial_backoff_seconds"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "60"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "initialBackoffSeconds"
+    }
+    field {
+      name: "max_backoff_seconds"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      default_value: "3600"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "maxBackoffSeconds"
+    }
+    field {
+      name: "max_attempts"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      default_value: "3"
+      options {
+        features {
+          field_presence: EXPLICIT
+        }
+      }
+      json_name: "maxAttempts"
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "AmbientInjectionConfig"
+  field {
+    name: "disable"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disable"
+  }
+  field {
+    name: "retrieval_query"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "retrievalQuery"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "bin"
+}
+message_type {
+  name: "MemoryConfig"
+  field {
+    name: "ambient_memory"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.AmbientInjectionConfig"
+    json_name: "ambientMemory"
+  }
+  field {
+    name: "dreaming"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.DreamingConfig"
+    json_name: "dreaming"
+  }
+  field {
+    name: "fuse"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetski_memory.FuseConfig"
+    json_name: "fuse"
+  }
+  field {
+    name: "disable_skills"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableSkills"
+  }
+  field {
+    name: "profile"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "profile"
+  }
+  field {
+    name: "release_track"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".jetski_memory.ReleaseTrack"
+    json_name: "releaseTrack"
+  }
+  field {
+    name: "force_experiments"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "forceExperiments"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "reflection"
+  visibility: VISIBILITY_EXPORT
+}
+enum_type {
+  name: "ReleaseTrack"
+  value {
+    name: "RELEASE_TRACK_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "RELEASE_TRACK_STABLE"
+    number: 1
+  }
+  value {
+    name: "RELEASE_TRACK_TESTING"
+    number: 2
+  }
+  value {
+    name: "RELEASE_TRACK_UNSTABLE"
+    number: 3
+  }
+  value {
+    name: "RELEASE_TRACK_OTTO"
+    number: 4
+  }
+  value {
+    name: "RELEASE_TRACK_STABLE_CANARY"
+    number: 5
+  }
+  value {
+    name: "RELEASE_TRACK_OTTO_CANARY"
+    number: 6
+  }
+}
+options {
+  java_package: "com.jetski.memory"
+  java_outer_classname: "MemoryConfigProto"
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

@@ -1,0 +1,1157 @@
+name: "privacy/data_governance/attributes/proto/annotations.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/ads.proto"
+dependency: "privacy/data_governance/attributes/proto/annotations_version.proto"
+dependency: "privacy/data_governance/attributes/proto/apps.proto"
+dependency: "privacy/data_governance/attributes/proto/assurant.proto"
+dependency: "privacy/data_governance/attributes/proto/audio.proto"
+dependency: "privacy/data_governance/attributes/proto/chrome.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+dependency: "privacy/data_governance/attributes/proto/cloud.proto"
+dependency: "privacy/data_governance/attributes/proto/cloud_admin_access.proto"
+dependency: "privacy/data_governance/attributes/proto/common.proto"
+dependency: "privacy/data_governance/attributes/proto/consent_for_sensitive_data.proto"
+dependency: "privacy/data_governance/attributes/proto/consumer_trust.proto"
+dependency: "privacy/data_governance/attributes/proto/data_residency_handling.proto"
+dependency: "privacy/data_governance/attributes/proto/datapol.proto"
+dependency: "privacy/data_governance/attributes/proto/digital_markets_act.proto"
+dependency: "privacy/data_governance/attributes/proto/encryption_key_properties.proto"
+dependency: "privacy/data_governance/attributes/proto/essential_only_mode.proto"
+dependency: "privacy/data_governance/attributes/proto/experimental.proto"
+dependency: "privacy/data_governance/attributes/proto/face_authentication.proto"
+dependency: "privacy/data_governance/attributes/proto/faroe.proto"
+dependency: "privacy/data_governance/attributes/proto/finance.proto"
+dependency: "privacy/data_governance/attributes/proto/geo.proto"
+dependency: "privacy/data_governance/attributes/proto/geo_location.proto"
+dependency: "privacy/data_governance/attributes/proto/health.proto"
+dependency: "privacy/data_governance/attributes/proto/identifiers.proto"
+dependency: "privacy/data_governance/attributes/proto/kansas.proto"
+dependency: "privacy/data_governance/attributes/proto/malout_access.proto"
+dependency: "privacy/data_governance/attributes/proto/medical.proto"
+dependency: "privacy/data_governance/attributes/proto/ml.proto"
+dependency: "privacy/data_governance/attributes/proto/payments.proto"
+dependency: "privacy/data_governance/attributes/proto/photos.proto"
+dependency: "privacy/data_governance/attributes/proto/pii_and_content_sanitization.proto"
+dependency: "privacy/data_governance/attributes/proto/primary_for_portability.proto"
+dependency: "privacy/data_governance/attributes/proto/privacy_documentation.proto"
+dependency: "privacy/data_governance/attributes/proto/processing_type.proto"
+dependency: "privacy/data_governance/attributes/proto/product_association.proto"
+dependency: "privacy/data_governance/attributes/proto/production_impact.proto"
+dependency: "privacy/data_governance/attributes/proto/production_infrastructure.proto"
+dependency: "privacy/data_governance/attributes/proto/ptoken.proto"
+dependency: "privacy/data_governance/attributes/proto/purpose.proto"
+dependency: "privacy/data_governance/attributes/proto/purpose_limitation.proto"
+dependency: "privacy/data_governance/attributes/proto/residency.proto"
+dependency: "privacy/data_governance/attributes/proto/retention.proto"
+dependency: "privacy/data_governance/attributes/proto/search.proto"
+dependency: "privacy/data_governance/attributes/proto/targeted_policy_sampling.proto"
+dependency: "privacy/data_governance/attributes/proto/third_party.proto"
+dependency: "privacy/data_governance/attributes/proto/trusted_core_access.proto"
+dependency: "privacy/data_governance/attributes/proto/youtube.proto"
+dependency: "privacy/pattributes/public/proto/rollout_config_attributes.proto"
+dependency: "privacy/pattributes/public/proto/semantic_purpose.proto"
+dependency: "privacy/pattributes/public/proto/wipeout/wipeout_service.proto"
+message_type {
+  name: "Annotations"
+  field {
+    name: "data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Annotations.Data"
+    json_name: "data"
+  }
+  field {
+    name: "version"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.AnnotationsVersion"
+    json_name: "version"
+  }
+  field {
+    name: "storage"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Annotations.Storage"
+    oneof_index: 0
+    json_name: "storage"
+  }
+  field {
+    name: "rpc"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Annotations.Rpc"
+    oneof_index: 0
+    json_name: "rpc"
+  }
+  field {
+    name: "process"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Annotations.Process"
+    oneof_index: 0
+    json_name: "process"
+  }
+  field {
+    name: "annotation_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_FIXED64
+    json_name: "annotationId"
+  }
+  field {
+    name: "privacy_documentation"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.PrivacyDocumentation"
+    options {
+    }
+    json_name: "privacyDocumentation"
+  }
+  field {
+    name: "custom"
+    number: 101
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Annotations.Custom"
+    json_name: "custom"
+  }
+  nested_type {
+    name: "Data"
+    field {
+      name: "source"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Source"
+      options {
+      }
+      json_name: "source"
+    }
+    field {
+      name: "semantic_context"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.SemanticContext"
+      options {
+      }
+      json_name: "semanticContext"
+    }
+    field {
+      name: "confidentiality"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Confidentiality"
+      options {
+      }
+      json_name: "confidentiality"
+    }
+    field {
+      name: "allowed_locations"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.AllowedLocations"
+      options {
+        deprecated: true
+      }
+      json_name: "allowedLocations"
+    }
+    field {
+      name: "identifiers"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Identifiers"
+      options {
+      }
+      json_name: "identifiers"
+    }
+    field {
+      name: "identifiability"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Identifiability"
+      options {
+      }
+      json_name: "identifiability"
+    }
+    field {
+      name: "anonymization_bug_id"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      options {
+        deprecated: true
+      }
+      json_name: "anonymizationBugId"
+    }
+    field {
+      name: "dataset_tags"
+      number: 9
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.DatasetTag"
+      options {
+      }
+      json_name: "datasetTags"
+    }
+    field {
+      name: "pseudonymization"
+      number: 10
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Pseudonymization"
+      options {
+      }
+      json_name: "pseudonymization"
+    }
+    field {
+      name: "product_association"
+      number: 11
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.DataProductAssociation"
+      options {
+      }
+      json_name: "productAssociation"
+    }
+    field {
+      name: "limited_purposes"
+      number: 12
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.ProcessingPurpose.Purpose"
+      options {
+      }
+      json_name: "limitedPurposes"
+    }
+    field {
+      name: "datapol"
+      number: 13
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.DatapolAnnotations"
+      options {
+      }
+      json_name: "datapol"
+    }
+    field {
+      name: "intended_data_residency_locations"
+      number: 14
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.IntendedDataResidencyLocations"
+      json_name: "intendedDataResidencyLocations"
+    }
+    field {
+      name: "product_association_restriction"
+      number: 15
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.DataProductAssociationRestriction"
+      options {
+      }
+      json_name: "productAssociationRestriction"
+    }
+    field {
+      name: "dual_observation_product_association"
+      number: 16
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.DualObservationProductAssociation"
+      options {
+      }
+      json_name: "dualObservationProductAssociation"
+    }
+    field {
+      name: "identifiers_redacted"
+      number: 17
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Identifiers"
+      json_name: "identifiersRedacted"
+    }
+    field {
+      name: "purpose_limitation"
+      number: 25
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.PurposeLimitation"
+      options {
+      }
+      json_name: "purposeLimitation"
+    }
+    field {
+      name: "custom"
+      number: 101
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Data.Custom"
+      json_name: "custom"
+    }
+    field {
+      name: "category"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.classification.Category"
+      json_name: "category"
+    }
+    nested_type {
+      name: "Custom"
+      field {
+        name: "ads"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Ads.Data"
+        options {
+        }
+        json_name: "ads"
+      }
+      field {
+        name: "apps"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Apps.Data"
+        options {
+        }
+        json_name: "apps"
+      }
+      field {
+        name: "residency"
+        number: 3
+        label: LABEL_REPEATED
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Residency.Data"
+        options {
+        }
+        json_name: "residency"
+      }
+      field {
+        name: "search"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Search.DataSpecs"
+        options {
+        }
+        json_name: "search"
+      }
+      field {
+        name: "medical"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Medical.Data"
+        options {
+          deprecated: true
+        }
+        json_name: "medical"
+      }
+      field {
+        name: "assurant"
+        number: 6
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Assurant.Data"
+        json_name: "assurant"
+      }
+      field {
+        name: "photos"
+        number: 7
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Photos.Data"
+        options {
+        }
+        json_name: "photos"
+      }
+      field {
+        name: "payments"
+        number: 8
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Payments.Data"
+        options {
+        }
+        json_name: "payments"
+      }
+      field {
+        name: "audio"
+        number: 9
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Audio.Data"
+        json_name: "audio"
+      }
+      field {
+        name: "encryption_key_properties"
+        number: 10
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.EncryptionKeyProperties"
+        json_name: "encryptionKeyProperties"
+      }
+      field {
+        name: "essential_only_mode"
+        number: 11
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.EssentialOnlyMode.Data"
+        options {
+        }
+        json_name: "essentialOnlyMode"
+      }
+      field {
+        name: "ml_model"
+        number: 12
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.MlModel.Data"
+        json_name: "mlModel"
+      }
+      field {
+        name: "geo"
+        number: 13
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Geo.Data"
+        json_name: "geo"
+      }
+      field {
+        name: "face_authentication"
+        number: 14
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.FaceAuthentication.Data"
+        json_name: "faceAuthentication"
+      }
+      field {
+        name: "digital_markets_act"
+        number: 15
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.DigitalMarketsAct.Data"
+        json_name: "digitalMarketsAct"
+      }
+      field {
+        name: "youtube"
+        number: 16
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Youtube.Data"
+        json_name: "youtube"
+      }
+      field {
+        name: "faroe"
+        number: 17
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Faroe.Data"
+        options {
+        }
+        json_name: "faroe"
+      }
+      field {
+        name: "finance"
+        number: 18
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Finance.Data"
+        json_name: "finance"
+      }
+      field {
+        name: "third_party"
+        number: 19
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.ThirdParty.Data"
+        options {
+        }
+        json_name: "thirdParty"
+      }
+      field {
+        name: "ptoken"
+        number: 20
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.PToken.Data"
+        options {
+        }
+        json_name: "ptoken"
+      }
+      field {
+        name: "cloud"
+        number: 21
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Cloud.Data"
+        options {
+        }
+        json_name: "cloud"
+      }
+      field {
+        name: "pii_and_content_sanitization"
+        number: 22
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.PiiAndContentSanitization"
+        options {
+        }
+        json_name: "piiAndContentSanitization"
+      }
+      field {
+        name: "cloud_admin_access"
+        number: 23
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.CloudAdminAccess"
+        options {
+        }
+        json_name: "cloudAdminAccess"
+      }
+      field {
+        name: "consent_for_sensitive_data"
+        number: 24
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.ConsentForSensitiveData.Data"
+        json_name: "consentForSensitiveData"
+      }
+      field {
+        name: "ml"
+        number: 25
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.ML.Data"
+        json_name: "ml"
+      }
+      field {
+        name: "chrome"
+        number: 26
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Chrome.Data"
+        options {
+        }
+        json_name: "chrome"
+      }
+      field {
+        name: "experimental"
+        number: 101
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Experimental.Data"
+        options {
+        }
+        json_name: "experimental"
+      }
+    }
+  }
+  nested_type {
+    name: "Storage"
+    field {
+      name: "retention"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Storage.Retention"
+      options {
+      }
+      json_name: "retention"
+    }
+    field {
+      name: "encryption"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.EncryptionProperties"
+      json_name: "encryption"
+    }
+    field {
+      name: "primary_for_portability"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.PrimaryForPortability"
+      json_name: "primaryForPortability"
+    }
+    field {
+      name: "product_association"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.StorageProductAssociation"
+      options {
+      }
+      json_name: "productAssociation"
+    }
+    field {
+      name: "fine_grained_product_association"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.FineGrainedProductAssociation"
+      options {
+      }
+      json_name: "fineGrainedProductAssociation"
+    }
+    field {
+      name: "used_for_personalization"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "usedForPersonalization"
+      proto3_optional: true
+    }
+    field {
+      name: "rollout_config"
+      number: 8
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".pgraph.attributes.ScopedRolloutConfig"
+      options {
+      }
+      json_name: "rolloutConfig"
+    }
+    field {
+      name: "entity_rollout_config"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".pgraph.attributes.EntityRolloutConfig"
+      options {
+      }
+      json_name: "entityRolloutConfig"
+    }
+    field {
+      name: "custom"
+      number: 101
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Storage.Custom"
+      json_name: "custom"
+    }
+    nested_type {
+      name: "Retention"
+      field {
+        name: "plan_id"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        json_name: "planId"
+      }
+      field {
+        name: "wipeout_processor"
+        number: 2
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        json_name: "wipeoutProcessor"
+      }
+      field {
+        name: "exempt_reason"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".privacy.data_governance.attributes.ExemptReason"
+        json_name: "exemptReason"
+      }
+      field {
+        name: "wipeout_service"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".pattributes.wipeout.WipeoutService"
+        json_name: "wipeoutService"
+      }
+    }
+    nested_type {
+      name: "Custom"
+      field {
+        name: "ads"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Ads.Storage"
+        json_name: "ads"
+      }
+      field {
+        name: "residency"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Residency.Storage"
+        options {
+          deprecated: true
+        }
+        json_name: "residency"
+      }
+      field {
+        name: "search"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Search.Storage"
+        json_name: "search"
+      }
+      field {
+        name: "ptoken"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.PToken.Storage"
+        json_name: "ptoken"
+      }
+      field {
+        name: "consumer_trust"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.ConsumerTrust.Storage"
+        json_name: "consumerTrust"
+      }
+      field {
+        name: "kansas"
+        number: 6
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Kansas.Storage"
+        json_name: "kansas"
+      }
+      field {
+        name: "targeted_policy_sampling_criteria"
+        number: 7
+        label: LABEL_REPEATED
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.TargetedPolicySamplingCriteria"
+        options {
+        }
+        json_name: "targetedPolicySamplingCriteria"
+      }
+      field {
+        name: "health"
+        number: 8
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Health.Storage"
+        json_name: "health"
+      }
+    }
+    oneof_decl {
+      name: "_used_for_personalization"
+    }
+    reserved_range {
+      start: 1
+      end: 2
+    }
+  }
+  nested_type {
+    name: "Rpc"
+    field {
+      name: "writes"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Data"
+      json_name: "writes"
+    }
+    field {
+      name: "returns"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Data"
+      json_name: "returns"
+    }
+    field {
+      name: "reads"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Data"
+      json_name: "reads"
+    }
+    field {
+      name: "service_type"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Annotations.ServiceType"
+      options {
+      }
+      json_name: "serviceType"
+    }
+    field {
+      name: "primary_for_portability"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.PrimaryForPortability"
+      json_name: "primaryForPortability"
+    }
+    field {
+      name: "custom"
+      number: 101
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Rpc.Custom"
+      json_name: "custom"
+    }
+    nested_type {
+      name: "Custom"
+      field {
+        name: "trusted_core_access"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.TrustedCoreAccess.Rpc"
+        json_name: "trustedCoreAccess"
+      }
+      field {
+        name: "malout_access"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.MalOutAccess.Rpc"
+        json_name: "maloutAccess"
+      }
+    }
+    reserved_range {
+      start: 1
+      end: 2
+    }
+  }
+  nested_type {
+    name: "Process"
+    field {
+      name: "geo_location"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Process.GeoLocation"
+      json_name: "geoLocation"
+    }
+    field {
+      name: "processing_purpose"
+      number: 9
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.ProcessingPurpose"
+      json_name: "processingPurpose"
+    }
+    field {
+      name: "service_type"
+      number: 10
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Annotations.ServiceType"
+      options {
+      }
+      json_name: "serviceType"
+    }
+    field {
+      name: "product_association"
+      number: 11
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.ProcessProductAssociation"
+      options {
+      }
+      json_name: "productAssociation"
+    }
+    field {
+      name: "processing_type"
+      number: 12
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.ProcessingType"
+      options {
+      }
+      json_name: "processingType"
+    }
+    field {
+      name: "semantic_purpose"
+      number: 13
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".pattributes.SemanticPurpose"
+      options {
+      }
+      oneof_index: 0
+      json_name: "semanticPurpose"
+      proto3_optional: true
+    }
+    field {
+      name: "deferred_semantic_purposes"
+      number: 14
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".pattributes.SemanticPurpose"
+      options {
+      }
+      json_name: "deferredSemanticPurposes"
+    }
+    field {
+      name: "enable_write_observations_computation"
+      number: 15
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 1
+      json_name: "enableWriteObservationsComputation"
+      proto3_optional: true
+    }
+    field {
+      name: "is_limited_manual_access"
+      number: 16
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 2
+      json_name: "isLimitedManualAccess"
+      proto3_optional: true
+    }
+    field {
+      name: "is_ads_associated"
+      number: 17
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 3
+      json_name: "isAdsAssociated"
+      proto3_optional: true
+    }
+    field {
+      name: "legacy_purpose_declarations_allowed"
+      number: 18
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 4
+      json_name: "legacyPurposeDeclarationsAllowed"
+      proto3_optional: true
+    }
+    field {
+      name: "custom"
+      number: 101
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Annotations.Process.Custom"
+      json_name: "custom"
+    }
+    nested_type {
+      name: "GeoLocation"
+      field {
+        name: "location_type"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".privacy.data_governance.attributes.classification.GeoLocation.Process.LocationType"
+        json_name: "locationType"
+      }
+      field {
+        name: "coarsening_transformation"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".privacy.data_governance.attributes.classification.GeoLocation.Process.CoarseningTransformation"
+        json_name: "coarseningTransformation"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "Custom"
+      field {
+        name: "residency"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Residency.Process"
+        options {
+          deprecated: true
+        }
+        json_name: "residency"
+      }
+      field {
+        name: "ads"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Ads.Process"
+        json_name: "ads"
+      }
+      field {
+        name: "essential_only_mode"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.EssentialOnlyMode.Process"
+        json_name: "essentialOnlyMode"
+      }
+      field {
+        name: "audio"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Audio.Process"
+        json_name: "audio"
+      }
+      field {
+        name: "digital_markets_act"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.DigitalMarketsAct.Process"
+        json_name: "digitalMarketsAct"
+      }
+      field {
+        name: "ptoken"
+        number: 6
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.PToken.Process"
+        json_name: "ptoken"
+      }
+      field {
+        name: "ml"
+        number: 7
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.ML.Process"
+        json_name: "ml"
+      }
+      field {
+        name: "cloud"
+        number: 8
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Cloud.Process"
+        json_name: "cloud"
+      }
+      field {
+        name: "consent_for_sensitive_data"
+        number: 9
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.ConsentForSensitiveData.Process"
+        json_name: "consentForSensitiveData"
+      }
+      field {
+        name: "apps"
+        number: 10
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Apps.Process"
+        options {
+        }
+        json_name: "apps"
+      }
+      field {
+        name: "health"
+        number: 11
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".privacy.data_governance.attributes.Health.Process"
+        options {
+        }
+        json_name: "health"
+      }
+    }
+    oneof_decl {
+      name: "_semantic_purpose"
+    }
+    oneof_decl {
+      name: "_enable_write_observations_computation"
+    }
+    oneof_decl {
+      name: "_is_limited_manual_access"
+    }
+    oneof_decl {
+      name: "_is_ads_associated"
+    }
+    oneof_decl {
+      name: "_legacy_purpose_declarations_allowed"
+    }
+  }
+  nested_type {
+    name: "Custom"
+    field {
+      name: "production_impact"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.ProductionImpact"
+      options {
+        deprecated: true
+      }
+      json_name: "productionImpact"
+    }
+    field {
+      name: "production_infrastructure"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.ProductionInfrastructure"
+      options {
+      }
+      json_name: "productionInfrastructure"
+    }
+  }
+  enum_type {
+    name: "ServiceType"
+    value {
+      name: "UNKNOWN"
+      number: 0
+      options {
+      }
+    }
+    value {
+      name: "SERVER"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "PASSTHROUGH"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "LOAD_BALANCER"
+      number: 3
+      options {
+      }
+    }
+    options {
+    }
+  }
+  oneof_decl {
+    name: "family_specific_annotations"
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes.proto1api"
+  java_multiple_files: true
+}
+syntax: "proto3"

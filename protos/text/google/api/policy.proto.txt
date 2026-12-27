@@ -1,0 +1,442 @@
+name: "google/api/policy.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "FieldPolicy"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "resource_permission"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "resourcePermission"
+  }
+  field {
+    name: "resource_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "resourceType"
+  }
+  field {
+    name: "child_resource_type"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "childResourceType"
+  }
+  field {
+    name: "child_resource_name_extractor"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "childResourceNameExtractor"
+  }
+  field {
+    name: "auditing"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "auditing"
+  }
+  field {
+    name: "resource_access_type"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "resourceAccessType"
+  }
+  field {
+    name: "monitored_resource_type"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "monitoredResourceType"
+  }
+  field {
+    name: "monitored_resource_label_extractor"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "monitoredResourceLabelExtractor"
+  }
+  field {
+    name: "org_policies"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.OrgPolicy"
+    options {
+    }
+    json_name: "orgPolicies"
+  }
+  field {
+    name: "is_service_consumer"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isServiceConsumer"
+  }
+  field {
+    name: "location_selector"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "locationSelector"
+  }
+  field {
+    name: "metadata_policies"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetadataPolicy"
+    options {
+    }
+    json_name: "metadataPolicies"
+  }
+  field {
+    name: "resource_location_selector"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "resourceLocationSelector"
+  }
+  field {
+    name: "cmek_key_selector"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cmekKeySelector"
+  }
+  field {
+    name: "custom_org_policy_accessibility"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.FieldPolicy.CustomOrgPolicyAccessibility"
+    options {
+    }
+    json_name: "customOrgPolicyAccessibility"
+  }
+  field {
+    name: "custom_org_policy"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "customOrgPolicy"
+  }
+  field {
+    name: "condition"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "condition"
+  }
+  field {
+    name: "resource_decorator"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "resourceDecorator"
+  }
+  enum_type {
+    name: "CustomOrgPolicyAccessibility"
+    value {
+      name: "CUSTOM_ORG_POLICY_ACCESSIBILITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PUBLIC"
+      number: 1
+    }
+    options {
+    }
+    reserved_range {
+      start: 2
+      end: 2
+    }
+  }
+}
+message_type {
+  name: "OrgPolicy"
+  field {
+    name: "constraint"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "constraint"
+  }
+  field {
+    name: "value_selector"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "valueSelector"
+  }
+  field {
+    name: "enabled"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "enabled"
+  }
+  field {
+    name: "value_extractors"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "valueExtractors"
+  }
+  options {
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+message_type {
+  name: "MetadataPolicy"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  field {
+    name: "value_selector"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "valueSelector"
+  }
+  field {
+    name: "value_extractors"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "valueExtractors"
+  }
+  options {
+  }
+}
+message_type {
+  name: "MethodPolicy"
+  field {
+    name: "action"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "action"
+  }
+  field {
+    name: "selector"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "auditing"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "auditing"
+  }
+  field {
+    name: "authorization"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "authorization"
+  }
+  field {
+    name: "flags"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "flags"
+  }
+  field {
+    name: "active_developer_method"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "activeDeveloperMethod"
+  }
+  field {
+    name: "request_policies"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.FieldPolicy"
+    options {
+    }
+    json_name: "requestPolicies"
+  }
+  field {
+    name: "response_policies"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.FieldPolicy"
+    options {
+    }
+    json_name: "responsePolicies"
+  }
+  field {
+    name: "metadata"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MethodPolicy.MetadataEntry"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "policy_aspects"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.PolicyAspect"
+    options {
+    }
+    json_name: "policyAspects"
+  }
+  field {
+    name: "policy_set"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "policySet"
+  }
+  nested_type {
+    name: "MetadataEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "PolicyAspect"
+  field {
+    name: "kind"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "kind"
+  }
+  field {
+    name: "spec"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "spec"
+  }
+  field {
+    name: "suppress_deterministic_encode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "suppressDeterministicEncode"
+  }
+  options {
+  }
+}
+extension {
+  name: "field_policy"
+  extendee: ".proto2.FieldOptions"
+  number: 158361448
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.FieldPolicy"
+  json_name: "fieldPolicy"
+}
+extension {
+  name: "method_policy"
+  extendee: ".proto2.MethodOptions"
+  number: 161893301
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.MethodPolicy"
+  json_name: "methodPolicy"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "PolicyProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

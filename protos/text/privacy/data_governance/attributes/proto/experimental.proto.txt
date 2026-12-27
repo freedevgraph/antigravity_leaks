@@ -1,0 +1,89 @@
+name: "privacy/data_governance/attributes/proto/experimental.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+message_type {
+  name: "Experimental"
+  field {
+    name: "data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Experimental.Data"
+    json_name: "data"
+  }
+  nested_type {
+    name: "Data"
+    field {
+      name: "data_copy"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Experimental.Data.DataCopy"
+      json_name: "dataCopy"
+    }
+    field {
+      name: "dataset_tag"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Experimental.Data.DatasetTag"
+      options {
+        deprecated: true
+      }
+      json_name: "datasetTag"
+    }
+    enum_type {
+      name: "DataCopy"
+      value {
+        name: "DATA_COPY_UNDEFINED"
+        number: 0
+      }
+      value {
+        name: "DATA_COPY_DISALLOWED"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "DATA_COPY_DISALLOWED_ON_PII"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "DATA_COPY_DISALLOWED_ON_PII_WITHOUT_TTL"
+        number: 3
+        options {
+        }
+      }
+    }
+    enum_type {
+      name: "DatasetTag"
+      value {
+        name: "UNKNOWN_DATASET"
+        number: 0
+      }
+      value {
+        name: "OTHER_DATASET"
+        number: 1
+      }
+      value {
+        name: "HULK"
+        number: 2
+      }
+      value {
+        name: "OOLONG"
+        number: 3
+      }
+      options {
+        deprecated: true
+      }
+    }
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

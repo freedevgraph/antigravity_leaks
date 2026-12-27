@@ -1,0 +1,11 @@
+
+%google/api/experimental/codegen.proto
+google.apigoogle/api/inclusion.proto"8
+Codegen-
+rules (2.google.api.CodegenRuleRrules"u
+CodegenRule
+selector (	Rselector
+	json_name (	RjsonName-
+resource_reference (RresourceReferenceBRä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBCodegenProtoP¢GAPI

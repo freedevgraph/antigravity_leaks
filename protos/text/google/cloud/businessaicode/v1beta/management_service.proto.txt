@@ -1,0 +1,1608 @@
+name: "google/cloud/businessaicode/v1beta/management_service.proto"
+package: "google.cloud.businessaicode.v1beta"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/client.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/cloud/businessaicode/v1main/content.proto"
+dependency: "google/cloud/businessaicode/v1main/entitlement.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "FetchConfigRequest"
+  field {
+    name: "parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parent"
+  }
+  field {
+    name: "entitlement"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Entitlement"
+    options {
+    }
+    json_name: "entitlement"
+  }
+}
+message_type {
+  name: "FetchConfigResponse"
+  field {
+    name: "admin_controls"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AdminControls"
+    options {
+    }
+    json_name: "adminControls"
+  }
+  field {
+    name: "allowed_models"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "allowedModels"
+  }
+  field {
+    name: "allowed_third_party_models"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "allowedThirdPartyModels"
+  }
+  field {
+    name: "available_experiences"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.Experience"
+    options {
+    }
+    json_name: "availableExperiences"
+  }
+  field {
+    name: "agy_surface_config"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig"
+    options {
+    }
+    json_name: "agySurfaceConfig"
+  }
+  field {
+    name: "experiment_config"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.ExperimentConfig"
+    options {
+    }
+    json_name: "experimentConfig"
+  }
+}
+message_type {
+  name: "FetchDefaultConfigRequest"
+  field {
+    name: "vertex_location"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "vertexLocation"
+  }
+}
+message_type {
+  name: "FetchDefaultConfigResponse"
+  field {
+    name: "available_experiences"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.Experience"
+    options {
+    }
+    json_name: "availableExperiences"
+  }
+  field {
+    name: "agy_surface_config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig"
+    options {
+    }
+    json_name: "agySurfaceConfig"
+  }
+  field {
+    name: "experiment_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.ExperimentConfig"
+    options {
+    }
+    json_name: "experimentConfig"
+  }
+}
+message_type {
+  name: "ModelExperimentValue"
+  field {
+    name: "bool_value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 0
+    json_name: "boolValue"
+  }
+  field {
+    name: "float_value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    oneof_index: 0
+    json_name: "floatValue"
+  }
+  field {
+    name: "int_value"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    oneof_index: 0
+    json_name: "intValue"
+  }
+  field {
+    name: "string_value"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "stringValue"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "value"
+  }
+}
+message_type {
+  name: "Experience"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "model"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Model"
+    options {
+    }
+    json_name: "model"
+  }
+  field {
+    name: "surface_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.Experience.ExperienceSurfaceConfig"
+    options {
+    }
+    json_name: "surfaceConfig"
+  }
+  nested_type {
+    name: "ExperienceSurfaceConfig"
+    field {
+      name: "client_model_enum_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "clientModelEnumName"
+    }
+    field {
+      name: "tags"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.Experience.ExperienceSurfaceConfig.Tag"
+      options {
+      }
+      json_name: "tags"
+    }
+    field {
+      name: "disabled"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "disabled"
+    }
+    field {
+      name: "model_experiments"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.Experience.ExperienceSurfaceConfig.ModelExperimentsEntry"
+      options {
+      }
+      json_name: "modelExperiments"
+    }
+    nested_type {
+      name: "Tag"
+      field {
+        name: "title"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "title"
+      }
+      field {
+        name: "description"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "description"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "ModelExperimentsEntry"
+      field {
+        name: "key"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "key"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.cloud.businessaicode.v1beta.ModelExperimentValue"
+        json_name: "value"
+      }
+      options {
+        map_entry: true
+      }
+    }
+    options {
+    }
+  }
+}
+message_type {
+  name: "AgySurfaceConfig"
+  field {
+    name: "image_generation_experiences"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "imageGenerationExperiences"
+  }
+  field {
+    name: "commit_message_experiences"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "commitMessageExperiences"
+  }
+  field {
+    name: "web_search_experiences"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "webSearchExperiences"
+  }
+  field {
+    name: "agent_experiences"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "agentExperiences"
+  }
+  field {
+    name: "tiered_flash_lite_experiences"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "tieredFlashLiteExperiences"
+  }
+  field {
+    name: "tiered_flash_experiences"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "tieredFlashExperiences"
+  }
+  field {
+    name: "tiered_pro_experiences"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "tieredProExperiences"
+  }
+  field {
+    name: "audio_transcription_experiences"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AgySurfaceConfig.ExperienceGroup"
+    options {
+    }
+    json_name: "audioTranscriptionExperiences"
+  }
+  nested_type {
+    name: "ExperienceGroup"
+    field {
+      name: "experience_names"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "experienceNames"
+    }
+    field {
+      name: "default_experience"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "defaultExperience"
+    }
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "ExperimentConfig"
+  field {
+    name: "enabled_experiment_ids"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "enabledExperimentIds"
+  }
+  field {
+    name: "experiment_flags"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.ExperimentConfig.ExperimentFlag"
+    options {
+    }
+    json_name: "experimentFlags"
+  }
+  nested_type {
+    name: "ExperimentFlag"
+    field {
+      name: "bool_value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      oneof_index: 0
+      json_name: "boolValue"
+    }
+    field {
+      name: "float_value"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      options {
+      }
+      oneof_index: 0
+      json_name: "floatValue"
+    }
+    field {
+      name: "int_value"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      oneof_index: 0
+      json_name: "intValue"
+    }
+    field {
+      name: "string_value"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "stringValue"
+    }
+    field {
+      name: "int32_list_value"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.ExperimentConfig.ExperimentFlag.Int32List"
+      options {
+      }
+      oneof_index: 0
+      json_name: "int32ListValue"
+    }
+    field {
+      name: "int64_list_value"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.ExperimentConfig.ExperimentFlag.Int64List"
+      options {
+      }
+      oneof_index: 0
+      json_name: "int64ListValue"
+    }
+    field {
+      name: "string_list_value"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.ExperimentConfig.ExperimentFlag.StringList"
+      options {
+      }
+      oneof_index: 0
+      json_name: "stringListValue"
+    }
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    nested_type {
+      name: "Int32List"
+      field {
+        name: "values"
+        number: 1
+        label: LABEL_REPEATED
+        type: TYPE_INT32
+        options {
+        }
+        json_name: "values"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "Int64List"
+      field {
+        name: "values"
+        number: 1
+        label: LABEL_REPEATED
+        type: TYPE_INT64
+        options {
+        }
+        json_name: "values"
+      }
+      options {
+      }
+    }
+    nested_type {
+      name: "StringList"
+      field {
+        name: "values"
+        number: 1
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "values"
+      }
+      options {
+      }
+    }
+    options {
+    }
+    oneof_decl {
+      name: "value"
+    }
+  }
+}
+message_type {
+  name: "AdminControls"
+  field {
+    name: "agent_controls"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AdminControls.AgentControls"
+    options {
+    }
+    json_name: "agentControls"
+  }
+  field {
+    name: "mcp_controls"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AdminControls.McpControls"
+    options {
+    }
+    json_name: "mcpControls"
+  }
+  field {
+    name: "logging_controls"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AdminControls.LoggingControls"
+    options {
+    }
+    json_name: "loggingControls"
+  }
+  field {
+    name: "feature_controls"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AdminControls.FeatureControls"
+    options {
+    }
+    json_name: "featureControls"
+  }
+  field {
+    name: "browser_controls"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AdminControls.BrowserControls"
+    options {
+    }
+    json_name: "browserControls"
+  }
+  field {
+    name: "plugin_controls"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls"
+    options {
+    }
+    json_name: "pluginControls"
+  }
+  nested_type {
+    name: "AgentControls"
+    field {
+      name: "sandbox_mode_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "sandboxModeEnabled"
+    }
+    field {
+      name: "outside_workspace_file_access_policy"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.AgentControls.FileAccessPolicy"
+      options {
+      }
+      json_name: "outsideWorkspaceFileAccessPolicy"
+    }
+    field {
+      name: "terminal_command_auto_execution_policy"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.AgentControls.TerminalCommandAutoExecutionPolicy"
+      options {
+      }
+      json_name: "terminalCommandAutoExecutionPolicy"
+    }
+    field {
+      name: "permission_preset"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.AgentControls.PermissionPreset"
+      options {
+      }
+      json_name: "permissionPreset"
+    }
+    field {
+      name: "remote_permission_preset"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.AgentControls.PermissionPreset"
+      options {
+      }
+      json_name: "remotePermissionPreset"
+    }
+    enum_type {
+      name: "FileAccessPolicy"
+      value {
+        name: "FILE_ACCESS_POLICY_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "FILE_ACCESS_POLICY_DENY"
+        number: 1
+      }
+      value {
+        name: "FILE_ACCESS_POLICY_ALWAYS_ASK"
+        number: 2
+      }
+      value {
+        name: "FILE_ACCESS_POLICY_NOT_ENFORCED"
+        number: 3
+      }
+    }
+    enum_type {
+      name: "TerminalCommandAutoExecutionPolicy"
+      value {
+        name: "TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_REQUIRE_REVIEW"
+        number: 1
+      }
+      value {
+        name: "TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_PROCEED_IN_SANDBOX"
+        number: 2
+      }
+      value {
+        name: "TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_NOT_ENFORCED"
+        number: 3
+      }
+    }
+    enum_type {
+      name: "PermissionPreset"
+      value {
+        name: "PERMISSION_PRESET_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "PERMISSION_PRESET_LEGACY_V1"
+        number: 1
+      }
+      value {
+        name: "PERMISSION_PRESET_REQUEST_REVIEW"
+        number: 3
+      }
+      value {
+        name: "PERMISSION_PRESET_AUTO"
+        number: 4
+      }
+      value {
+        name: "PERMISSION_PRESET_TURBO"
+        number: 5
+      }
+      reserved_range {
+        start: 2
+        end: 2
+      }
+    }
+  }
+  nested_type {
+    name: "McpControls"
+    field {
+      name: "mcp_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "mcpEnabled"
+    }
+    field {
+      name: "mcp_allowlist"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Struct"
+      options {
+      }
+      json_name: "mcpAllowlist"
+    }
+  }
+  nested_type {
+    name: "LoggingControls"
+    field {
+      name: "metadata_logging_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "metadataLoggingEnabled"
+    }
+    field {
+      name: "prompt_and_response_logging_enabled"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "promptAndResponseLoggingEnabled"
+    }
+  }
+  nested_type {
+    name: "FeatureControls"
+    field {
+      name: "remote_control_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "remoteControlEnabled"
+    }
+    field {
+      name: "multiagent_controls"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.FeatureControls.MultiagentControls"
+      options {
+      }
+      json_name: "multiagentControls"
+    }
+    field {
+      name: "remote_agents_enabled"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "remoteAgentsEnabled"
+    }
+    field {
+      name: "local_agents_disabled"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "localAgentsDisabled"
+    }
+    field {
+      name: "live_voice_enabled"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "liveVoiceEnabled"
+    }
+    nested_type {
+      name: "MultiagentControls"
+      field {
+        name: "boost_command_disabled"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_BOOL
+        options {
+        }
+        json_name: "boostCommandDisabled"
+      }
+      field {
+        name: "teamwork_preview_command_disabled"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_BOOL
+        options {
+        }
+        json_name: "teamworkPreviewCommandDisabled"
+      }
+    }
+    reserved_range {
+      start: 4
+      end: 5
+    }
+    reserved_name: "github_connections_disabled"
+  }
+  nested_type {
+    name: "BrowserControls"
+    field {
+      name: "browser_enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "browserEnabled"
+    }
+    field {
+      name: "javascript_execution_policy"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.BrowserControls.JavascriptExecutionPolicy"
+      options {
+      }
+      json_name: "javascriptExecutionPolicy"
+    }
+    field {
+      name: "actuation_allowed_urls"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "actuationAllowedUrls"
+    }
+    enum_type {
+      name: "JavascriptExecutionPolicy"
+      value {
+        name: "JAVASCRIPT_EXECUTION_POLICY_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "JAVASCRIPT_EXECUTION_POLICY_DISABLED"
+        number: 1
+      }
+      value {
+        name: "JAVASCRIPT_EXECUTION_POLICY_REQUEST_REVIEW"
+        number: 2
+      }
+      value {
+        name: "JAVASCRIPT_EXECUTION_POLICY_NOT_ENFORCED"
+        number: 3
+      }
+    }
+  }
+  nested_type {
+    name: "PluginControls"
+    field {
+      name: "plugins_disabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "pluginsDisabled"
+    }
+    field {
+      name: "marketplace_disabled"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "marketplaceDisabled"
+    }
+    field {
+      name: "catalogs"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.Catalog"
+      options {
+      }
+      json_name: "catalogs"
+    }
+    field {
+      name: "strict_mode_enabled"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "strictModeEnabled"
+    }
+    field {
+      name: "plugin_rules"
+      number: 5
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.PluginPolicyRule"
+      options {
+      }
+      json_name: "pluginRules"
+    }
+    nested_type {
+      name: "Catalog"
+      field {
+        name: "https_source"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.Catalog.HttpsSource"
+        options {
+        }
+        oneof_index: 0
+        json_name: "httpsSource"
+      }
+      field {
+        name: "inline_source"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.Catalog.InlineSource"
+        options {
+        }
+        oneof_index: 0
+        json_name: "inlineSource"
+      }
+      field {
+        name: "name"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "name"
+      }
+      field {
+        name: "display_name"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        json_name: "displayName"
+      }
+      field {
+        name: "disabled"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_BOOL
+        options {
+        }
+        json_name: "disabled"
+      }
+      nested_type {
+        name: "HttpsSource"
+        field {
+          name: "url"
+          number: 1
+          label: LABEL_OPTIONAL
+          type: TYPE_STRING
+          options {
+          }
+          json_name: "url"
+        }
+      }
+      nested_type {
+        name: "InlineSource"
+        field {
+          name: "plugins"
+          number: 1
+          label: LABEL_REPEATED
+          type: TYPE_MESSAGE
+          type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.Catalog.InlineSource.Plugin"
+          options {
+          }
+          json_name: "plugins"
+        }
+        nested_type {
+          name: "Plugin"
+          field {
+            name: "url_source"
+            number: 5
+            label: LABEL_OPTIONAL
+            type: TYPE_MESSAGE
+            type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.Catalog.InlineSource.Plugin.UrlSource"
+            options {
+            }
+            oneof_index: 0
+            json_name: "urlSource"
+          }
+          field {
+            name: "name"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "name"
+          }
+          field {
+            name: "display_name"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "displayName"
+          }
+          field {
+            name: "description"
+            number: 3
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "description"
+          }
+          field {
+            name: "logo_url"
+            number: 4
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "logoUrl"
+          }
+          field {
+            name: "version"
+            number: 6
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "version"
+          }
+          nested_type {
+            name: "UrlSource"
+            field {
+              name: "url"
+              number: 1
+              label: LABEL_OPTIONAL
+              type: TYPE_STRING
+              options {
+              }
+              json_name: "url"
+            }
+            field {
+              name: "sha256"
+              number: 2
+              label: LABEL_OPTIONAL
+              type: TYPE_STRING
+              options {
+              }
+              json_name: "sha256"
+            }
+          }
+          oneof_decl {
+            name: "source"
+          }
+        }
+      }
+      options {
+      }
+      oneof_decl {
+        name: "source"
+      }
+    }
+    nested_type {
+      name: "PluginPolicyRule"
+      field {
+        name: "plugin"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.PluginPolicyRule.PluginRef"
+        options {
+        }
+        oneof_index: 0
+        json_name: "plugin"
+      }
+      field {
+        name: "catalog"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+        }
+        oneof_index: 0
+        json_name: "catalog"
+      }
+      field {
+        name: "disposition"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".google.cloud.businessaicode.v1beta.AdminControls.PluginControls.PluginPolicyRule.Disposition"
+        options {
+        }
+        json_name: "disposition"
+      }
+      nested_type {
+        name: "PluginRef"
+        field {
+          name: "catalog"
+          number: 1
+          label: LABEL_OPTIONAL
+          type: TYPE_STRING
+          options {
+          }
+          json_name: "catalog"
+        }
+        field {
+          name: "name"
+          number: 2
+          label: LABEL_OPTIONAL
+          type: TYPE_STRING
+          options {
+          }
+          json_name: "name"
+        }
+      }
+      enum_type {
+        name: "Disposition"
+        value {
+          name: "DISPOSITION_UNSPECIFIED"
+          number: 0
+        }
+        value {
+          name: "DISPOSITION_AVAILABLE"
+          number: 1
+        }
+        value {
+          name: "DISPOSITION_INSTALLED_BY_DEFAULT"
+          number: 2
+        }
+        value {
+          name: "DISPOSITION_BLOCKED"
+          number: 3
+        }
+      }
+      options {
+      }
+      oneof_decl {
+        name: "target"
+      }
+    }
+  }
+}
+message_type {
+  name: "FetchLicensesRequest"
+}
+message_type {
+  name: "FetchLicensesResponse"
+  field {
+    name: "licenses"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.License"
+    options {
+    }
+    json_name: "licenses"
+  }
+  field {
+    name: "unreachable"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "unreachable"
+  }
+}
+message_type {
+  name: "SelfAssignLicenseRequest"
+  field {
+    name: "parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parent"
+  }
+  field {
+    name: "license_location"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "licenseLocation"
+  }
+}
+message_type {
+  name: "SelfAssignLicenseResponse"
+  field {
+    name: "license"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.License"
+    options {
+    }
+    json_name: "license"
+  }
+}
+message_type {
+  name: "License"
+  field {
+    name: "user_tier"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userTier"
+  }
+  field {
+    name: "tier_display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "tierDisplayName"
+  }
+  field {
+    name: "project_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "projectId"
+  }
+  field {
+    name: "location"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "location"
+  }
+  field {
+    name: "processing_location"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "processingLocation"
+  }
+  field {
+    name: "source"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.License.Source"
+    options {
+    }
+    json_name: "source"
+  }
+  field {
+    name: "organization_display_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "organizationDisplayName"
+  }
+  enum_type {
+    name: "Source"
+    value {
+      name: "SOURCE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "GEMINI_ENTERPRISE_CLASSIC"
+      number: 1
+    }
+    value {
+      name: "GEMINI_ENTERPRISE_SAAS"
+      number: 2
+    }
+    value {
+      name: "GEMINI_ENTERPRISE_WORKSPACE"
+      number: 3
+    }
+  }
+}
+message_type {
+  name: "FetchLicenseLocationsRequest"
+  field {
+    name: "parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parent"
+  }
+}
+message_type {
+  name: "FetchLicenseLocationsResponse"
+  field {
+    name: "license_locations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.LicenseLocation"
+    options {
+    }
+    json_name: "licenseLocations"
+  }
+}
+message_type {
+  name: "LicenseLocation"
+  field {
+    name: "location"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "location"
+  }
+  field {
+    name: "processing_location"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "processingLocation"
+  }
+}
+message_type {
+  name: "FetchExperiencesRequest"
+  field {
+    name: "dev_tools_config"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "devToolsConfig"
+  }
+  options {
+  }
+}
+message_type {
+  name: "FetchExperiencesResponse"
+  field {
+    name: "experiences"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.ConfigurableExperience"
+    options {
+    }
+    json_name: "experiences"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ConfigurableExperience"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "model_provider"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.ConfigurableExperience.ModelProvider"
+    options {
+    }
+    json_name: "modelProvider"
+  }
+  field {
+    name: "preview"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "preview"
+  }
+  field {
+    name: "deprecated"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "deprecated"
+  }
+  field {
+    name: "third_party_model_tos_metadata"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.ConfigurableExperience.ThirdPartyModelTermsOfServiceMetadata"
+    options {
+    }
+    json_name: "thirdPartyModelTosMetadata"
+  }
+  field {
+    name: "supported_locations"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "supportedLocations"
+  }
+  nested_type {
+    name: "ThirdPartyModelTermsOfServiceMetadata"
+    field {
+      name: "service_term_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "serviceTermId"
+    }
+    field {
+      name: "service_term_version"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "serviceTermVersion"
+    }
+    field {
+      name: "service_term_model_display_name"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "serviceTermModelDisplayName"
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "ModelProvider"
+    value {
+      name: "MODEL_PROVIDER_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "GOOGLE"
+      number: 1
+    }
+    value {
+      name: "ANTHROPIC"
+      number: 2
+    }
+    value {
+      name: "OPENAI"
+      number: 3
+    }
+  }
+  options {
+  }
+}
+service {
+  name: "ManagementService"
+  method {
+    name: "FetchConfig"
+    input_type: ".google.cloud.businessaicode.v1beta.FetchConfigRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.FetchConfigResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchDefaultConfig"
+    input_type: ".google.cloud.businessaicode.v1beta.FetchDefaultConfigRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.FetchDefaultConfigResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchLicenses"
+    input_type: ".google.cloud.businessaicode.v1beta.FetchLicensesRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.FetchLicensesResponse"
+    options {
+    }
+  }
+  method {
+    name: "SelfAssignLicense"
+    input_type: ".google.cloud.businessaicode.v1beta.SelfAssignLicenseRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.SelfAssignLicenseResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchLicenseLocations"
+    input_type: ".google.cloud.businessaicode.v1beta.FetchLicenseLocationsRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.FetchLicenseLocationsResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchExperiences"
+    input_type: ".google.cloud.businessaicode.v1beta.FetchExperiencesRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.FetchExperiencesResponse"
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.cloud.businessaicode.v1beta"
+  java_outer_classname: "ManagementServiceProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

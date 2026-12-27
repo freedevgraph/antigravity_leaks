@@ -1,0 +1,117 @@
+name: "devtools/jetski/telemetry/extensions/remote_agent_vm_event.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "RemoteAgentVmEvent"
+  field {
+    name: "event_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentVmEvent.EventType"
+    options {
+    }
+    json_name: "eventType"
+  }
+  field {
+    name: "stop_reason"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentVmEvent.StopReason"
+    options {
+    }
+    json_name: "stopReason"
+  }
+  field {
+    name: "kind"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "kind"
+  }
+  field {
+    name: "uvm_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uvmName"
+  }
+  field {
+    name: "start_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "startTime"
+  }
+  field {
+    name: "end_time"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "endTime"
+  }
+  enum_type {
+    name: "EventType"
+    value {
+      name: "EVENT_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "EVENT_TYPE_START"
+      number: 1
+    }
+    value {
+      name: "EVENT_TYPE_STOP"
+      number: 2
+    }
+    value {
+      name: "EVENT_TYPE_CLAIM"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "StopReason"
+    value {
+      name: "STOP_REASON_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "STOP_REASON_IDLE"
+      number: 1
+    }
+    value {
+      name: "STOP_REASON_TTL"
+      number: 2
+    }
+    value {
+      name: "STOP_REASON_UNEXPECTED"
+      number: 3
+    }
+    value {
+      name: "STOP_REASON_DELETED"
+      number: 4
+    }
+    value {
+      name: "STOP_REASON_OTHER"
+      number: 5
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "RemoteAgentVmEventOuterClass"
+}
+syntax: "editions"
+edition: EDITION_2026

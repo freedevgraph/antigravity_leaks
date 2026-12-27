@@ -1,0 +1,10 @@
+
+&google/api/service_config_source.proto
+google.apigoogle/api/field_behavior.protogoogle/api/service.protogoogle/api/visibility.proto!net/proto2/proto/descriptor.proto"®
+ServiceConfigSource&
+experiments (	B‚ARexperimentsO
+file_descriptor_set (2.proto2.FileDescriptorSetB‚ARfileDescriptorSetG
+raw_service_config (2.google.api.ServiceB‚ARrawServiceConfig6
+api_root_directories (	B‚ARapiRootDirectories:˙“‰ìGOOGLE_INTERNALBz
+com.google.apiBServiceConfigSourceProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3run_workflow ‚Äî Runs a Python orchestration workflow script coordinating subagents and tools.
+  - SAFE / LOW RISK: Inl

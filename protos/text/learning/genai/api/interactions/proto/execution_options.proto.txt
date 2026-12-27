@@ -1,0 +1,55 @@
+name: "learning/genai/api/interactions/proto/execution_options.proto"
+package: "genai"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ExecutionOptions"
+  field {
+    name: "async_execution_options"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AsyncExecutionOptions"
+    options {
+    }
+    json_name: "asyncExecutionOptions"
+  }
+  options {
+  }
+}
+message_type {
+  name: "AsyncExecutionOptions"
+  field {
+    name: "expiration_time"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "expirationTime"
+  }
+  field {
+    name: "priority"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "priority"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.genai"
+  features {
+    field_presence: IMPLICIT
+    enum_type: OPEN
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

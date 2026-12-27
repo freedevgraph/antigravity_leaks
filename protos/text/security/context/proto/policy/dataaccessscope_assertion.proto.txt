@@ -1,0 +1,61 @@
+name: "security/context/proto/policy/dataaccessscope_assertion.proto"
+package: "security.context"
+dependency: "google/api/inclusion.proto"
+dependency: "identity/accesscontrol/proto/data_access_scopes.proto"
+message_type {
+  name: "DataAccessScopeAssertion"
+  field {
+    name: "accepted_authorized_scopes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".identity_accesscontrol.DataAccessScope"
+    json_name: "acceptedAuthorizedScopes"
+  }
+  field {
+    name: "legacy_allow_missing_verdict"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".security.context.DataAccessScopeAssertion.LegacyAllowMissingVerdictAssertion"
+    json_name: "legacyAllowMissingVerdict"
+  }
+  nested_type {
+    name: "LegacyAllowMissingVerdictAssertion"
+    field {
+      name: "original_requesters"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "originalRequesters"
+    }
+    field {
+      name: "loas_and_uptick"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "loasAndUptick"
+    }
+    field {
+      name: "all_impersonation"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "allImpersonation"
+    }
+    field {
+      name: "all_non_oauth"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "allNonOauth"
+    }
+  }
+}
+options {
+  java_package: "com.google.security.context.credentialassertion"
+  java_outer_classname: "DataAccessScopeAssertionProto"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

@@ -1,0 +1,45 @@
+name: "google/type/calendar_period.proto"
+package: "google.type"
+enum_type {
+  name: "CalendarPeriod"
+  value {
+    name: "CALENDAR_PERIOD_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "DAY"
+    number: 1
+  }
+  value {
+    name: "WEEK"
+    number: 2
+  }
+  value {
+    name: "FORTNIGHT"
+    number: 3
+  }
+  value {
+    name: "MONTH"
+    number: 4
+  }
+  value {
+    name: "QUARTER"
+    number: 5
+  }
+  value {
+    name: "HALF"
+    number: 6
+  }
+  value {
+    name: "YEAR"
+    number: 7
+  }
+}
+options {
+  java_package: "com.google.type"
+  java_outer_classname: "CalendarPeriodProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/type/calendarperiod;calendarperiod"
+  objc_class_prefix: "GTP"
+}
+syntax: "proto3"

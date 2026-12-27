@@ -1,0 +1,48 @@
+name: "google/corp/host/archboard/v1/whoami.proto"
+package: "google.corp.host.archboard.v1"
+dependency: "google/corp/host/archboard/v1/exchange.proto"
+dependency: "google/corp/host/archboard/v1/shared.proto"
+message_type {
+  name: "GetRequest"
+  field {
+    name: "identifiers"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.HardwareIdentifier"
+    json_name: "identifiers"
+  }
+  field {
+    name: "arr_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "arrId"
+  }
+}
+message_type {
+  name: "GetResponse"
+  field {
+    name: "star"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.ArchboardStar"
+    json_name: "star"
+  }
+}
+service {
+  name: "Whoami"
+  method {
+    name: "Get"
+    input_type: ".google.corp.host.archboard.v1.GetRequest"
+    output_type: ".google.corp.host.archboard.v1.GetResponse"
+    options {
+    }
+  }
+}
+options {
+  java_outer_classname: "WhoamiProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

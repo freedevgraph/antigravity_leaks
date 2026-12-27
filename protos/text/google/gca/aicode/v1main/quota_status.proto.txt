@@ -1,0 +1,273 @@
+name: "google/gca/aicode/v1main/quota_status.proto"
+package: "google.gca.aicode.v1main"
+dependency: "google/api/versioning.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "QuotaSummary"
+  field {
+    name: "description"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "groups"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.gca.aicode.v1main.QuotaSummary.Group"
+    json_name: "groups"
+  }
+  field {
+    name: "banked_resets"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.gca.aicode.v1main.QuotaSummary.BankedQuotaReset"
+    json_name: "bankedResets"
+  }
+  nested_type {
+    name: "Group"
+    field {
+      name: "display_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "displayName"
+    }
+    field {
+      name: "description"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "description"
+    }
+    field {
+      name: "buckets"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.gca.aicode.v1main.QuotaSummary.Bucket"
+      json_name: "buckets"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Bucket"
+    field {
+      name: "bucket_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "bucketId"
+    }
+    field {
+      name: "display_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "displayName"
+    }
+    field {
+      name: "description"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "description"
+    }
+    field {
+      name: "refresh_window_label"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "refreshWindowLabel"
+    }
+    field {
+      name: "remaining_fraction"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      json_name: "remainingFraction"
+    }
+    field {
+      name: "disabled"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "disabled"
+    }
+    field {
+      name: "reset_time"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      json_name: "resetTime"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "BankedQuotaReset"
+    field {
+      name: "reset_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "resetId"
+    }
+    field {
+      name: "display_label"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "displayLabel"
+    }
+    field {
+      name: "expire_time"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      json_name: "expireTime"
+    }
+    field {
+      name: "claimable"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "claimable"
+    }
+    field {
+      name: "ineligible_reason"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.gca.aicode.v1main.QuotaSummary.BankedQuotaResetIneligibleReason"
+      json_name: "ineligibleReason"
+    }
+    field {
+      name: "remaining_count"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "remainingCount"
+    }
+    field {
+      name: "bucket_ids"
+      number: 7
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "bucketIds"
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "BankedQuotaResetIneligibleReason"
+    value {
+      name: "BANKED_QUOTA_RESET_INELIGIBLE_REASON_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "USAGE_BELOW_THRESHOLD"
+      number: 1
+    }
+    value {
+      name: "PLAN_MANAGER_ONLY"
+      number: 2
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "Credit"
+  field {
+    name: "credit_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.gca.aicode.v1main.Credit.CreditType"
+    json_name: "creditType"
+  }
+  field {
+    name: "credit_amount"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "creditAmount"
+  }
+  field {
+    name: "minimum_usable_credit_amount"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "minimumUsableCreditAmount"
+  }
+  enum_type {
+    name: "CreditType"
+    value {
+      name: "CREDIT_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "GOOGLE_ONE_AI"
+      number: 1
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "CreditUsageMetadata"
+  field {
+    name: "consumed_credits"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.gca.aicode.v1main.Credit"
+    json_name: "consumedCredits"
+  }
+  field {
+    name: "remaining_credits"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.gca.aicode.v1main.Credit"
+    json_name: "remainingCredits"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.gca.aicode.v1main"
+  java_outer_classname: "QuotaStatusProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

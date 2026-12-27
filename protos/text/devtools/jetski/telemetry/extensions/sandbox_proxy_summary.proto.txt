@@ -1,0 +1,103 @@
+name: "devtools/jetski/telemetry/extensions/sandbox_proxy_summary.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "SandboxProxySummaryEvent"
+  field {
+    name: "trajectory_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trajectoryId"
+  }
+  field {
+    name: "execution_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "executionId"
+  }
+  field {
+    name: "step_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "stepIndex"
+  }
+  field {
+    name: "ran_in_sandbox"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "ranInSandbox"
+  }
+  field {
+    name: "sandbox_override"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "sandboxOverride"
+  }
+  field {
+    name: "secure_sandbox_opt_out"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "secureSandboxOptOut"
+  }
+  field {
+    name: "hitl_prompted"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "hitlPrompted"
+  }
+  field {
+    name: "proxy_block_count"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "proxyBlockCount"
+  }
+  field {
+    name: "audit_mode_hits"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "auditModeHits"
+  }
+  field {
+    name: "blocked_targets"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "blockedTargets"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

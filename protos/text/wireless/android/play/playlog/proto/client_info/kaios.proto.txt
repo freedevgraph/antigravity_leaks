@@ -1,0 +1,60 @@
+name: "wireless/android/play/playlog/proto/client_info/kaios.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "KaiosClientInfo"
+  field {
+    name: "app_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "appVersion"
+  }
+  field {
+    name: "core_app_version"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "coreAppVersion"
+  }
+  field {
+    name: "device_model"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deviceModel"
+  }
+  field {
+    name: "mcc_mnc"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mccMnc"
+  }
+  field {
+    name: "locale"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "locale"
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "KaiosProto"
+  java_multiple_files: true
+  objc_class_prefix: "CADP"
+}

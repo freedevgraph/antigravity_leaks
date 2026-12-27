@@ -1,0 +1,114 @@
+name: "google/api/analytics.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Analytics"
+  field {
+    name: "producer_destinations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Analytics.AnalyticsDestination"
+    json_name: "producerDestinations"
+  }
+  field {
+    name: "rules"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AnalyticsRule"
+    json_name: "rules"
+  }
+  nested_type {
+    name: "AnalyticsDestination"
+    field {
+      name: "monitored_resource"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "monitoredResource"
+    }
+    field {
+      name: "metrics"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "metrics"
+    }
+  }
+}
+message_type {
+  name: "AnalyticsRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "sampling_configuration"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AnalyticsSamplingConfiguration"
+    json_name: "samplingConfiguration"
+  }
+  field {
+    name: "business_intelligence"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BusinessIntelligenceConfig"
+    options {
+    }
+    json_name: "businessIntelligence"
+  }
+  field {
+    name: "append_trace_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "appendTraceId"
+  }
+}
+message_type {
+  name: "AnalyticsSamplingConfiguration"
+  field {
+    name: "enable_sampling"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableSampling"
+  }
+  field {
+    name: "sampling_ratio"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "samplingRatio"
+  }
+}
+message_type {
+  name: "BusinessIntelligenceConfig"
+  field {
+    name: "active_developer_method"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "activeDeveloperMethod"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "AnalyticsProto"
+  java_multiple_files: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

@@ -1,0 +1,347 @@
+name: "google/api/metric.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/label.proto"
+dependency: "google/api/launch_stage.proto"
+dependency: "google/api/monitoring_migration.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+message_type {
+  name: "MetricDescriptor"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "type"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "labels"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.LabelDescriptor"
+    json_name: "labels"
+  }
+  field {
+    name: "metric_kind"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.MetricDescriptor.MetricKind"
+    options {
+    }
+    json_name: "metricKind"
+  }
+  field {
+    name: "value_type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.MetricDescriptor.ValueType"
+    options {
+    }
+    json_name: "valueType"
+  }
+  field {
+    name: "unit"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "unit"
+  }
+  field {
+    name: "description"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "display_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  field {
+    name: "visibility_restriction"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "visibilityRestriction"
+  }
+  field {
+    name: "metadata"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetricDescriptor.MetricDescriptorMetadata"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "monitoring_migration"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoringMigration"
+    options {
+    }
+    json_name: "monitoringMigration"
+  }
+  field {
+    name: "launch_stage"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    options {
+    }
+    json_name: "launchStage"
+  }
+  field {
+    name: "monitored_resource_types"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "monitoredResourceTypes"
+  }
+  nested_type {
+    name: "MetricDescriptorMetadata"
+    field {
+      name: "launch_stage"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.LaunchStage"
+      options {
+        deprecated: true
+      }
+      json_name: "launchStage"
+    }
+    field {
+      name: "sample_period"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "samplePeriod"
+    }
+    field {
+      name: "ingest_delay"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "ingestDelay"
+    }
+    field {
+      name: "time_series_resource_hierarchy_level"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".google.api.MetricDescriptor.MetricDescriptorMetadata.TimeSeriesResourceHierarchyLevel"
+      options {
+      }
+      json_name: "timeSeriesResourceHierarchyLevel"
+    }
+    field {
+      name: "metric_tier"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.MetricDescriptor.MetricDescriptorMetadata.MetricTier"
+      options {
+      }
+      json_name: "metricTier"
+    }
+    enum_type {
+      name: "TimeSeriesResourceHierarchyLevel"
+      value {
+        name: "TIME_SERIES_RESOURCE_HIERARCHY_LEVEL_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "PROJECT"
+        number: 1
+      }
+      value {
+        name: "ORGANIZATION"
+        number: 2
+      }
+      value {
+        name: "FOLDER"
+        number: 3
+      }
+    }
+    enum_type {
+      name: "MetricTier"
+      value {
+        name: "METRIC_TIER_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "INFORMATIONAL"
+        number: 1
+      }
+      value {
+        name: "STANDARD"
+        number: 2
+      }
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "MetricKind"
+    value {
+      name: "METRIC_KIND_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "GAUGE"
+      number: 1
+    }
+    value {
+      name: "DELTA"
+      number: 2
+    }
+    value {
+      name: "CUMULATIVE"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "ValueType"
+    value {
+      name: "VALUE_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BOOL"
+      number: 1
+    }
+    value {
+      name: "INT64"
+      number: 2
+    }
+    value {
+      name: "DOUBLE"
+      number: 3
+    }
+    value {
+      name: "STRING"
+      number: 4
+    }
+    value {
+      name: "DISTRIBUTION"
+      number: 5
+    }
+    value {
+      name: "MONEY"
+      number: 6
+    }
+  }
+}
+message_type {
+  name: "Metric"
+  field {
+    name: "type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  field {
+    name: "labels"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Metric.LabelsEntry"
+    json_name: "labels"
+  }
+  nested_type {
+    name: "LabelsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "AreaUnderCurveParams"
+  field {
+    name: "snapshot_metric"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "snapshotMetric"
+  }
+  field {
+    name: "change_metric"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "changeMetric"
+  }
+  field {
+    name: "generated_metric"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "generatedMetric"
+  }
+  field {
+    name: "aggregation_labels"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "aggregationLabels"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "MetricProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/metric;metric"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

@@ -1,0 +1,73 @@
+name: "google/api/filtering.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Filtering"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.FilterRule"
+    json_name: "rules"
+  }
+  options {
+  }
+}
+message_type {
+  name: "FilterRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "skip_filters"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.api.FilterType"
+    json_name: "skipFilters"
+  }
+  options {
+  }
+}
+enum_type {
+  name: "FilterType"
+  value {
+    name: "UNKNOWN_FIELD_FILTER"
+    number: 0
+  }
+  value {
+    name: "UNKNOWN_JSON_FILTER"
+    number: 3
+  }
+  value {
+    name: "VISIBILITY_FILTER"
+    number: 1
+  }
+  value {
+    name: "STUBBY_VISIBILITY_FILTER"
+    number: 2
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "API_VERSION_FILTER"
+    number: 4
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "FilteringProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

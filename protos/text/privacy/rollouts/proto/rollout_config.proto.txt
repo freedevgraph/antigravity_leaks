@@ -1,0 +1,231 @@
+name: "privacy/rollouts/proto/rollout_config.proto"
+package: "ptoken.policy_rollouts"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/ptoken/public/client/integration_id.proto"
+dependency: "privacy/ptoken/public/proto/policies/policy_id.proto"
+dependency: "privacy/rollouts/proto/launchable.proto"
+dependency: "privacy/rollouts/proto/request_context_enforceable_mode_config.proto"
+dependency: "privacy/rollouts/proto/rollout_signal.proto"
+message_type {
+  name: "RolloutThresholds"
+  field {
+    name: "aom_percent"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "aomPercent"
+  }
+  field {
+    name: "hard_enforcement_bucket_threshold"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "hardEnforcementBucketThreshold"
+  }
+  field {
+    name: "online_hard_enforcement_bucket_threshold"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "onlineHardEnforcementBucketThreshold"
+  }
+  field {
+    name: "offline_hard_enforcement_bucket_threshold"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "offlineHardEnforcementBucketThreshold"
+  }
+  field {
+    name: "task_hard_enforcement_bucket_threshold"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+      deprecated: true
+    }
+    json_name: "taskHardEnforcementBucketThreshold"
+  }
+}
+message_type {
+  name: "PerPolicyRolloutConfig"
+  field {
+    name: "policy_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ptoken.PolicyId.Enum"
+    json_name: "policyId"
+  }
+  field {
+    name: "mode"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ptoken.policy_rollouts.RequestContextEnforceableModeConfig.RequestContextEnforceableMode"
+    json_name: "mode"
+  }
+  field {
+    name: "thresholds"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.RolloutThresholds"
+    json_name: "thresholds"
+  }
+  field {
+    name: "template_info"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "templateInfo"
+  }
+}
+message_type {
+  name: "AttributesDarkLaunchConfig"
+  field {
+    name: "dark_launch_sampling_permyriad"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "darkLaunchSamplingPermyriad"
+  }
+  field {
+    name: "row_level_dark_launch_sampling_permyriad"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "rowLevelDarkLaunchSamplingPermyriad"
+  }
+}
+message_type {
+  name: "PerLaunchGroupRolloutConfig"
+  field {
+    name: "launch_group"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.rollouts.LaunchGroup.Enum"
+    json_name: "launchGroup"
+  }
+  field {
+    name: "mode"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ptoken.policy_rollouts.RequestContextEnforceableModeConfig.RequestContextEnforceableMode"
+    json_name: "mode"
+  }
+  field {
+    name: "thresholds"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.RolloutThresholds"
+    json_name: "thresholds"
+  }
+}
+message_type {
+  name: "PerLaunchableRolloutConfig"
+  field {
+    name: "launchable"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.rollouts.Launchable"
+    json_name: "launchable"
+  }
+  field {
+    name: "mode"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ptoken.policy_rollouts.RequestContextEnforceableModeConfig.RequestContextEnforceableMode"
+    json_name: "mode"
+  }
+  field {
+    name: "thresholds"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.RolloutThresholds"
+    json_name: "thresholds"
+  }
+}
+message_type {
+  name: "RolloutConfig"
+  field {
+    name: "integration_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ptoken.IntegrationId.Enum"
+    json_name: "integrationId"
+  }
+  field {
+    name: "per_policy_rollout_configs"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.PerPolicyRolloutConfig"
+    json_name: "perPolicyRolloutConfigs"
+  }
+  field {
+    name: "attributes_dark_launch_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.AttributesDarkLaunchConfig"
+    json_name: "attributesDarkLaunchConfig"
+  }
+  field {
+    name: "per_launch_group_rollout_configs"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.PerLaunchGroupRolloutConfig"
+    json_name: "perLaunchGroupRolloutConfigs"
+  }
+  field {
+    name: "per_launchable_rollout_configs"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.PerLaunchableRolloutConfig"
+    json_name: "perLaunchableRolloutConfigs"
+  }
+  field {
+    name: "downstream_rollout_control"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.DownstreamRolloutControl"
+    json_name: "downstreamRolloutControl"
+  }
+}
+message_type {
+  name: "DownstreamRolloutControl"
+  field {
+    name: "add_rollout_enforcement_mode_in_request_context"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "addRolloutEnforcementModeInRequestContext"
+  }
+  field {
+    name: "add_rollout_enforcement_mode_in_defaults"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "addRolloutEnforcementModeInDefaults"
+  }
+}
+options {
+  java_package: "com.google.privacy.ptoken.policyrollouts"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

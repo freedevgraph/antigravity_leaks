@@ -1,0 +1,39 @@
+name: "google/api/authz.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "AuthorizationRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "permissions"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "permissions"
+  }
+}
+extension {
+  name: "authz"
+  extendee: ".proto2.FieldOptions"
+  number: 119718449
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.AuthorizationRule"
+  json_name: "authz"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "AuthzProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

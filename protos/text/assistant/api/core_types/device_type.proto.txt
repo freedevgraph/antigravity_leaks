@@ -1,0 +1,492 @@
+name: "assistant/api/core_types/device_type.proto"
+package: "assistant.api.core_types"
+dependency: "assistant/api/annotations/version_annotations.proto"
+dependency: "frameworks/protobuf/protoui/protoui.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "CastDevice"
+  field {
+    name: "cast_device_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".assistant.api.core_types.CastDevice.CastDeviceType"
+    json_name: "castDeviceType"
+  }
+  field {
+    name: "human_friendly_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "humanFriendlyName"
+  }
+  field {
+    name: "device_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deviceId"
+  }
+  enum_type {
+    name: "CastDeviceType"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "CHROMECAST"
+      number: 1
+    }
+    value {
+      name: "AUDIOCAST"
+      number: 2
+    }
+    value {
+      name: "CHIRP"
+      number: 3
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "DeviceId"
+  field {
+    name: "device_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "deviceType"
+  }
+  field {
+    name: "canonical_device_id"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "canonicalDeviceId"
+  }
+  field {
+    name: "client_instance_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientInstanceId"
+  }
+  field {
+    name: "agsa_client_instance_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "agsaClientInstanceId"
+  }
+  field {
+    name: "cast_device_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "castDeviceId"
+  }
+  field {
+    name: "allo_device_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "alloDeviceId"
+  }
+  field {
+    name: "multi_hotword_arbitration_device_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "multiHotwordArbitrationDeviceId"
+  }
+  field {
+    name: "device_config"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".assistant.api.core_types.DeviceConfig"
+    json_name: "deviceConfig"
+  }
+  field {
+    name: "quartz_device_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "quartzDeviceId"
+  }
+  field {
+    name: "libassistant_device_id"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "libassistantDeviceId"
+  }
+  field {
+    name: "opa_ios_device_id"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "opaIosDeviceId"
+  }
+  field {
+    name: "home_graph_device_id"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "homeGraphDeviceId"
+  }
+  field {
+    name: "connected_dock_id"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "connectedDockId"
+  }
+  options {
+  }
+}
+message_type {
+  name: "DeviceConfig"
+  field {
+    name: "device_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deviceId"
+  }
+  field {
+    name: "agent_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "agentId"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "SurfaceType"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".assistant.api.core_types.SurfaceType.Type"
+    json_name: "type"
+  }
+  enum_type {
+    name: "Type"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "ANDROID_ALLO"
+      number: 14
+    }
+    value {
+      name: "ANDROID_AUTO"
+      number: 4
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ANDROID_THINGS_CUBE"
+      number: 47
+    }
+    value {
+      name: "ANDROID_THINGS_JASPER"
+      number: 33
+    }
+    value {
+      name: "ANDROID_TV"
+      number: 5
+    }
+    value {
+      name: "ANDROID_TV_KIDS"
+      number: 45
+    }
+    value {
+      name: "ANDROID_WEAR"
+      number: 2
+    }
+    value {
+      name: "AR_GLASSES"
+      number: 57
+    }
+    value {
+      name: "ASSISTANT_SDK"
+      number: 28
+    }
+    value {
+      name: "AUDIOWEAR"
+      number: 13
+    }
+    value {
+      name: "BUBBLE_CHARACTERS_IOS"
+      number: 58
+    }
+    value {
+      name: "CAPABILITY_BASED_SURFACE"
+      number: 29
+    }
+    value {
+      name: "CHROMECAST_ASSISTANT"
+      number: 27
+    }
+    value {
+      name: "CHROMECAST_MANHATTAN"
+      number: 42
+    }
+    value {
+      name: "CHROMECAST_SEARCH"
+      number: 18
+    }
+    value {
+      name: "CLOUD_DEVICE"
+      number: 54
+    }
+    value {
+      name: "COMPANION_SCREEN"
+      number: 31
+    }
+    value {
+      name: "DYNAMITE_WEB"
+      number: 25
+    }
+    value {
+      name: "ENSEMBLE"
+      number: 3
+    }
+    value {
+      name: "EYESFREE_AGSA"
+      number: 7
+    }
+    value {
+      name: "EYESFREE_GMM"
+      number: 8
+    }
+    value {
+      name: "GBOARD"
+      number: 24
+    }
+    value {
+      name: "GLASS"
+      number: 9
+    }
+    value {
+      name: "GOOGLE_HOME"
+      number: 6
+    }
+    value {
+      name: "GOOGLE_HOME_APP"
+      number: 60
+    }
+    value {
+      name: "THIRD_PARTY_PARTNER_APP"
+      number: 61
+    }
+    value {
+      name: "HANGOUTS_CHATBOT"
+      number: 19
+    }
+    value {
+      name: "IOS_ALLO"
+      number: 15
+    }
+    value {
+      name: "IOS_GSA"
+      number: 10
+    }
+    value {
+      name: "IOS_WEAR"
+      number: 11
+    }
+    value {
+      name: "LIBASSISTANT"
+      number: 35
+    }
+    value {
+      name: "LINE_CHATBOT"
+      number: 20
+    }
+    value {
+      name: "MATTER"
+      number: 59
+    }
+    value {
+      name: "MULTIMODAL_AGSA"
+      number: 1
+    }
+    value {
+      name: "NON_ASSISTANT_SURFACE"
+      number: 41
+    }
+    value {
+      name: "OPA_AGSA"
+      number: 12
+    }
+    value {
+      name: "OPA_AGSA_CHROME_OS"
+      number: 26
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "OPA_ANDROID_AUTO"
+      number: 17
+    }
+    value {
+      name: "OPA_ANDROID_LITE"
+      number: 34
+    }
+    value {
+      name: "OPA_ANDROID_SCREENLESS"
+      number: 23
+    }
+    value {
+      name: "OPA_ANDROID_SMART_DISPLAY"
+      number: 56
+    }
+    value {
+      name: "OPA_ANDROID_TABLET"
+      number: 40
+    }
+    value {
+      name: "OPA_CROS"
+      number: 46
+    }
+    value {
+      name: "OPA_GACS"
+      number: 51
+    }
+    value {
+      name: "OPA_IOS"
+      number: 16
+    }
+    value {
+      name: "OPA_IOS_SCREENLESS"
+      number: 30
+    }
+    value {
+      name: "OPA_KAIOS"
+      number: 38
+    }
+    value {
+      name: "OPA_MOBILE_WEB"
+      number: 53
+    }
+    value {
+      name: "RTOS_PHONE"
+      number: 55
+    }
+    value {
+      name: "SMS_CHATBOT"
+      number: 21
+    }
+    value {
+      name: "TELEGRAM_CHATBOT"
+      number: 22
+    }
+    value {
+      name: "TELEPHONE_ASSISTANT"
+      number: 49
+    }
+    value {
+      name: "VERILY_ONDUO"
+      number: 32
+    }
+    value {
+      name: "YOUTUBE_APP"
+      number: 36
+    }
+    value {
+      name: "AGSA_BISTO_FOR_EVAL"
+      number: 37
+    }
+    value {
+      name: "COGSWORTH_FOR_EVAL"
+      number: 39
+    }
+    value {
+      name: "LOCKHART_MIC_FOR_EVAL"
+      number: 48
+    }
+    value {
+      name: "OPA_ANDROID_AUTO_EMBEDDED_FAKE"
+      number: 50
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "SPARK"
+      number: 43
+    }
+    value {
+      name: "WALLE"
+      number: 52
+    }
+    value {
+      name: "UNIT_TESTING"
+      number: 44
+    }
+    value {
+      name: "ANDROID_SMART_DISPLAY_COSMOS"
+      number: 62
+    }
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.assistant.api.proto.proto1api"
+  java_outer_classname: "DeviceProto"
+  cc_enable_arenas: true
+  objc_class_prefix: "ASTCT"
+}

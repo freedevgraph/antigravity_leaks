@@ -1,0 +1,151 @@
+name: "devtools/jetski/telemetry/extensions/cortex_trajectory.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/cortex_pb/cortex.proto"
+message_type {
+  name: "CortexTrajectory"
+  field {
+    name: "trajectory_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trajectoryId"
+  }
+  field {
+    name: "cascade_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cascadeId"
+  }
+  field {
+    name: "trajectory_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.cortex_pb.CortexTrajectoryType"
+    options {
+    }
+    json_name: "trajectoryType"
+  }
+  field {
+    name: "trajectory_source"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.cortex_pb.CortexTrajectorySource"
+    options {
+    }
+    json_name: "trajectorySource"
+  }
+  field {
+    name: "parents"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.cortex_pb.CortexTrajectoryReference"
+    json_name: "parents"
+  }
+  field {
+    name: "trajectory_metadata"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cortex_pb.CortexTrajectoryMetadata"
+    json_name: "trajectoryMetadata"
+  }
+  field {
+    name: "ide_version"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ideVersion"
+  }
+  field {
+    name: "ide_name"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ideName"
+  }
+  field {
+    name: "os_name"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osName"
+  }
+  field {
+    name: "redaction_info"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.RedactionInfo"
+    json_name: "redactionInfo"
+  }
+  options {
+    features {
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "RedactionInfo"
+  field {
+    name: "reason"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reason"
+  }
+  field {
+    name: "last_retained_step_index"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "lastRetainedStepIndex"
+  }
+  field {
+    name: "last_retained_generator_metadata_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "lastRetainedGeneratorMetadataIndex"
+  }
+  field {
+    name: "is_partially_retained"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isPartiallyRetained"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "CortexTrajectoryOuterClass"
+  features {
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/java/protobuf/java_features.proto"
+option_dependency: "third_party/protobuf/cpp_features.proto"

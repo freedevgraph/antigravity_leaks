@@ -1,0 +1,565 @@
+name: "google/cloud/businessaicode/v1beta/telemetry_service.proto"
+package: "google.cloud.businessaicode.v1beta"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/cloud/businessaicode/v1main/entitlement.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "SendTelemetryRequest"
+  field {
+    name: "parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parent"
+  }
+  field {
+    name: "feedback_events"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.FeedbackEvent"
+    options {
+    }
+    json_name: "feedbackEvents"
+  }
+  field {
+    name: "entitlement"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Entitlement"
+    options {
+    }
+    json_name: "entitlement"
+  }
+}
+message_type {
+  name: "SendTelemetryResponse"
+}
+message_type {
+  name: "FeedbackEvent"
+  field {
+    name: "inference_resolved"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.InferenceResolved"
+    options {
+    }
+    oneof_index: 0
+    json_name: "inferenceResolved"
+  }
+  field {
+    name: "inference_interaction"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.InferenceInteraction"
+    options {
+    }
+    oneof_index: 0
+    json_name: "inferenceInteraction"
+  }
+  field {
+    name: "event_time"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "eventTime"
+  }
+  field {
+    name: "inference_request_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "inferenceRequestId"
+  }
+  field {
+    name: "prompt_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "promptId"
+  }
+  field {
+    name: "trajectory_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trajectoryId"
+  }
+  oneof_decl {
+    name: "event"
+  }
+}
+message_type {
+  name: "InferenceResolved"
+  field {
+    name: "resolution"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.Resolution"
+    options {
+    }
+    json_name: "resolution"
+  }
+  field {
+    name: "inference_model_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "inferenceModelVersion"
+  }
+  field {
+    name: "initiation_method"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.InitiationMethod"
+    options {
+    }
+    json_name: "initiationMethod"
+  }
+  field {
+    name: "programming_language"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "programmingLanguage"
+  }
+  field {
+    name: "ttft_latency"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    oneof_index: 0
+    json_name: "ttftLatency"
+    proto3_optional: true
+  }
+  field {
+    name: "ttlt_latency"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    oneof_index: 1
+    json_name: "ttltLatency"
+    proto3_optional: true
+  }
+  field {
+    name: "trajectory_start"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "trajectoryStart"
+  }
+  oneof_decl {
+    name: "_ttft_latency"
+  }
+  oneof_decl {
+    name: "_ttlt_latency"
+  }
+}
+message_type {
+  name: "Resolution"
+  field {
+    name: "http_error_code"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    oneof_index: 0
+    json_name: "httpErrorCode"
+  }
+  field {
+    name: "client_error_tag"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.ClientErrorTag"
+    options {
+    }
+    oneof_index: 0
+    json_name: "clientErrorTag"
+  }
+  field {
+    name: "status"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.Resolution.Status"
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "streaming"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "streaming"
+  }
+  field {
+    name: "candidate_count"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "candidateCount"
+  }
+  field {
+    name: "winning_candidate_index"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    oneof_index: 1
+    json_name: "winningCandidateIndex"
+    proto3_optional: true
+  }
+  field {
+    name: "interaction_type"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.InteractionType"
+    options {
+    }
+    json_name: "interactionType"
+  }
+  field {
+    name: "tool_calls_count"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "toolCallsCount"
+  }
+  field {
+    name: "interactive_tool_calls_count"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "interactiveToolCallsCount"
+  }
+  enum_type {
+    name: "Status"
+    value {
+      name: "STATUS_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SUCCESS"
+      number: 1
+    }
+    value {
+      name: "ERROR"
+      number: 2
+    }
+    value {
+      name: "CANCELLED"
+      number: 3
+    }
+  }
+  oneof_decl {
+    name: "error"
+  }
+  oneof_decl {
+    name: "_winning_candidate_index"
+  }
+}
+message_type {
+  name: "InferenceInteraction"
+  field {
+    name: "interaction"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.Interaction"
+    options {
+    }
+    json_name: "interaction"
+  }
+  field {
+    name: "inference_model_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "inferenceModelVersion"
+  }
+  field {
+    name: "initiation_method"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.InitiationMethod"
+    options {
+    }
+    json_name: "initiationMethod"
+  }
+  field {
+    name: "programming_language"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "programmingLanguage"
+  }
+  field {
+    name: "command"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.InferenceInteraction.Command"
+    options {
+    }
+    json_name: "command"
+  }
+  field {
+    name: "subcommand"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.InferenceInteraction.Subcommand"
+    options {
+    }
+    json_name: "subcommand"
+  }
+  enum_type {
+    name: "Command"
+    value {
+      name: "COMMAND_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "GIT"
+      number: 1
+    }
+    value {
+      name: "COMMAND_OTHER"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "Subcommand"
+    value {
+      name: "SUBCOMMAND_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PULL"
+      number: 1
+    }
+    value {
+      name: "COMMIT"
+      number: 2
+    }
+    value {
+      name: "PUSH"
+      number: 3
+    }
+    value {
+      name: "SUBCOMMAND_OTHER"
+      number: 4
+    }
+  }
+}
+message_type {
+  name: "Interaction"
+  field {
+    name: "outcome"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.Outcome"
+    options {
+    }
+    json_name: "outcome"
+  }
+  field {
+    name: "type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.InteractionType"
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "interaction_latency"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    oneof_index: 0
+    json_name: "interactionLatency"
+    proto3_optional: true
+  }
+  field {
+    name: "winning_candidate_index"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    oneof_index: 1
+    json_name: "winningCandidateIndex"
+    proto3_optional: true
+  }
+  field {
+    name: "tool_call_index"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    oneof_index: 2
+    json_name: "toolCallIndex"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_interaction_latency"
+  }
+  oneof_decl {
+    name: "_winning_candidate_index"
+  }
+  oneof_decl {
+    name: "_tool_call_index"
+  }
+}
+enum_type {
+  name: "ClientErrorTag"
+  value {
+    name: "CLIENT_ERROR_TAG_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "TIMEOUT"
+    number: 1
+  }
+  value {
+    name: "PARSE_ERROR"
+    number: 2
+  }
+}
+enum_type {
+  name: "InteractionType"
+  value {
+    name: "INTERACTION_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "NONE"
+    number: 1
+  }
+  value {
+    name: "PROPOSAL_ACCEPTANCE"
+    number: 2
+  }
+  value {
+    name: "PERMISSION_GRANT"
+    number: 3
+  }
+  value {
+    name: "TEXT_CLARIFICATION"
+    number: 4
+  }
+  value {
+    name: "INTERACTION_TYPE_OTHER"
+    number: 5
+  }
+}
+enum_type {
+  name: "InitiationMethod"
+  value {
+    name: "INITIATION_METHOD_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "AGENT_CHAT"
+    number: 1
+  }
+  value {
+    name: "AGENT_LOOP"
+    number: 2
+  }
+}
+enum_type {
+  name: "Outcome"
+  value {
+    name: "OUTCOME_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "ACCEPTED"
+    number: 1
+  }
+  value {
+    name: "REJECTED"
+    number: 2
+  }
+  value {
+    name: "MODIFIED"
+    number: 3
+  }
+}
+service {
+  name: "TelemetryService"
+  method {
+    name: "SendTelemetry"
+    input_type: ".google.cloud.businessaicode.v1beta.SendTelemetryRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.SendTelemetryResponse"
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.cloud.businessaicode.v1beta"
+  java_outer_classname: "TelemetryServiceProto"
+  java_multiple_files: true
+  go_package: "cloud.google.com/go/businessaicode/apiv1beta/businessaicodepb;businessaicodepb"
+}
+syntax: "proto3"

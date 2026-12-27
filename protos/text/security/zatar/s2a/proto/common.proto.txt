@@ -1,0 +1,139 @@
+name: "security/zatar/s2a/proto/common.proto"
+package: "s2a.proto"
+dependency: "third_party/golang/protobuf/v2/src/google/protobuf/go_features.proto"
+message_type {
+  name: "L7lbId"
+  field {
+    name: "project_number"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "projectNumber"
+  }
+  field {
+    name: "backend_service_incarnation_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FIXED64
+    json_name: "backendServiceIncarnationId"
+  }
+}
+message_type {
+  name: "Identity"
+  field {
+    name: "spiffe_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "spiffeId"
+  }
+  field {
+    name: "hostname"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "hostname"
+  }
+  field {
+    name: "uid"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "uid"
+  }
+  field {
+    name: "username"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "username"
+  }
+  field {
+    name: "gcp_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "gcpId"
+  }
+  field {
+    name: "l7lb_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.L7lbId"
+    oneof_index: 0
+    json_name: "l7lbId"
+  }
+  field {
+    name: "attributes"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity.AttributesEntry"
+    json_name: "attributes"
+  }
+  nested_type {
+    name: "AttributesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "identity_oneof"
+  }
+}
+enum_type {
+  name: "Ciphersuite"
+  value {
+    name: "AES_128_GCM_SHA256"
+    number: 0
+  }
+  value {
+    name: "AES_256_GCM_SHA384"
+    number: 1
+  }
+  value {
+    name: "CHACHA20_POLY1305_SHA256"
+    number: 2
+  }
+}
+enum_type {
+  name: "TLSVersion"
+  value {
+    name: "TLS1_2"
+    number: 0
+  }
+  value {
+    name: "TLS1_3"
+    number: 1
+  }
+}
+options {
+  java_package: "com.google.net.grpc.s2a.handshaker"
+  java_outer_classname: "CommonProto"
+  java_multiple_files: true
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

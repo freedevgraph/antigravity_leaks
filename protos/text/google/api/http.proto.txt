@@ -1,0 +1,248 @@
+name: "google/api/http.proto"
+package: "google.api"
+dependency: "google/api/authz.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/media.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Http"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.HttpRule"
+    json_name: "rules"
+  }
+  field {
+    name: "fully_decode_reserved_expansion"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "fullyDecodeReservedExpansion"
+  }
+}
+message_type {
+  name: "HttpRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "get"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "get"
+  }
+  field {
+    name: "put"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "put"
+  }
+  field {
+    name: "post"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "post"
+  }
+  field {
+    name: "delete"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "delete"
+  }
+  field {
+    name: "patch"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "patch"
+  }
+  field {
+    name: "custom"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CustomHttpPattern"
+    oneof_index: 0
+    json_name: "custom"
+  }
+  field {
+    name: "body"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "body"
+  }
+  field {
+    name: "response_body"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "responseBody"
+  }
+  field {
+    name: "media_upload"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MediaUpload"
+    options {
+    }
+    json_name: "mediaUpload"
+  }
+  field {
+    name: "media_download"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MediaDownload"
+    options {
+    }
+    json_name: "mediaDownload"
+  }
+  field {
+    name: "additional_bindings"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.HttpRule"
+    json_name: "additionalBindings"
+  }
+  field {
+    name: "rest_collection"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "restCollection"
+  }
+  field {
+    name: "rest_method_name"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "restMethodName"
+  }
+  field {
+    name: "authorizations"
+    number: 15
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AuthorizationRule"
+    options {
+    }
+    json_name: "authorizations"
+  }
+  field {
+    name: "allow_half_duplex"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowHalfDuplex"
+  }
+  field {
+    name: "derived"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "derived"
+  }
+  field {
+    name: "cross_origin_validation"
+    number: 18
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CrossOriginValidation"
+    options {
+    }
+    json_name: "crossOriginValidation"
+  }
+  oneof_decl {
+    name: "pattern"
+  }
+}
+message_type {
+  name: "CrossOriginValidation"
+  field {
+    name: "allowed_origins"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedOrigins"
+  }
+  field {
+    name: "allowed_methods"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedMethods"
+  }
+  field {
+    name: "allowed_headers"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedHeaders"
+  }
+  field {
+    name: "allowed_origin_pen_users"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_INT64
+    json_name: "allowedOriginPenUsers"
+  }
+  field {
+    name: "legacy_path_prefix"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "legacyPathPrefix"
+  }
+}
+message_type {
+  name: "CustomHttpPattern"
+  field {
+    name: "kind"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "kind"
+  }
+  field {
+    name: "path"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "path"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "HttpProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

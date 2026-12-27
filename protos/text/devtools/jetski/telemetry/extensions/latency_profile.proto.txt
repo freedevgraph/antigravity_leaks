@@ -1,0 +1,318 @@
+name: "devtools/jetski/telemetry/extensions/latency_profile.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "devtools/jetski/telemetry/extensions/common.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "LatencyProfile"
+  field {
+    name: "cuj_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cujName"
+  }
+  field {
+    name: "trace_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "traceId"
+  }
+  field {
+    name: "sink_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sinkName"
+  }
+  field {
+    name: "outcome"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "outcome"
+  }
+  field {
+    name: "view"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "view"
+  }
+  field {
+    name: "total_duration_ms"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "totalDurationMs"
+  }
+  field {
+    name: "critical_path_duration_ms"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "criticalPathDurationMs"
+  }
+  field {
+    name: "scheduling_delay_ms"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "schedulingDelayMs"
+  }
+  field {
+    name: "page_hidden"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "pageHidden"
+  }
+  field {
+    name: "truncated"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "truncated"
+  }
+  field {
+    name: "attributes"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.ExtraMetadata"
+    json_name: "attributes"
+  }
+  field {
+    name: "spans"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.LatencyProfile.Span"
+    json_name: "spans"
+  }
+  field {
+    name: "critical_edges"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools.jetski.telemetry.extensions.LatencyProfile.DependencyDrag"
+    json_name: "criticalEdges"
+  }
+  field {
+    name: "browser_session_id"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "browserSessionId"
+  }
+  field {
+    name: "conversation_id"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "conversationId"
+  }
+  nested_type {
+    name: "Span"
+    field {
+      name: "id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "id"
+    }
+    field {
+      name: "name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    field {
+      name: "start_offset_ms"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "startOffsetMs"
+    }
+    field {
+      name: "end_offset_ms"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "endOffsetMs"
+    }
+    field {
+      name: "duration_ms"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "durationMs"
+    }
+    field {
+      name: "dep_ids"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "depIds"
+    }
+    field {
+      name: "parent_id"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "parentId"
+    }
+    field {
+      name: "status"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools.jetski.telemetry.extensions.LatencyProfile.SpanStatus"
+      options {
+      }
+      json_name: "status"
+    }
+    field {
+      name: "on_critical_path"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "onCriticalPath"
+    }
+    field {
+      name: "drag_ms"
+      number: 10
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "dragMs"
+    }
+    field {
+      name: "slack_ms"
+      number: 11
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "slackMs"
+    }
+    field {
+      name: "scheduling_delay_ms"
+      number: 12
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "schedulingDelayMs"
+    }
+    field {
+      name: "error_code"
+      number: 13
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "errorCode"
+    }
+  }
+  nested_type {
+    name: "DependencyDrag"
+    field {
+      name: "predecessor_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "predecessorId"
+    }
+    field {
+      name: "successor_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "successorId"
+    }
+    field {
+      name: "drag_ms"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "dragMs"
+    }
+  }
+  enum_type {
+    name: "SpanStatus"
+    value {
+      name: "SPAN_STATUS_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SPAN_STATUS_OK"
+      number: 1
+    }
+    value {
+      name: "SPAN_STATUS_ERROR"
+      number: 2
+    }
+    value {
+      name: "SPAN_STATUS_CANCELED"
+      number: 3
+    }
+    value {
+      name: "SPAN_STATUS_INCOMPLETE"
+      number: 4
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+}
+syntax: "editions"
+edition: EDITION_2026

@@ -1,0 +1,2295 @@
+name: "privacy/ptoken/public/core/ptoken_type.proto"
+package: "ptoken"
+dependency: "google/api/inclusion.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "PTokenType"
+  nested_type {
+    name: "CollapsedPTokenType"
+    field {
+      name: "subtypes"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".ptoken.PTokenType.Enum"
+      options {
+        packed: true
+      }
+      json_name: "subtypes"
+    }
+    field {
+      name: "preprod"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "preprod"
+    }
+  }
+  enum_type {
+    name: "Enum"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "MARS_DATA"
+      number: 120
+    }
+    value {
+      name: "AISTORE_CUSTOMER_DATA"
+      number: 25
+    }
+    value {
+      name: "AISTORE_USER_DATA"
+      number: 24
+    }
+    value {
+      name: "ANDROID_ID_DATA"
+      number: 49
+    }
+    value {
+      name: "APP_MANAGER_APP_DATA"
+      number: 77
+    }
+    value {
+      name: "APP_PLATFORM_CONSENTS_DATA"
+      number: 64
+    }
+    value {
+      name: "ASSISTANT_BARD_WORKSPACE"
+      number: 62
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ASSISTANT_BARD_YOUTUBE"
+      number: 67
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ASSISTANT_BARD_DATA"
+      number: 78
+    }
+    value {
+      name: "ASSISTANT_QUERY"
+      number: 5
+    }
+    value {
+      name: "ASSISTANT_REQUEST"
+      number: 26
+    }
+    value {
+      name: "ASSISTANT_WORKSPACE"
+      number: 109
+    }
+    value {
+      name: "CAT_POTENTIAL_ABUSE_DATA"
+      number: 60
+    }
+    value {
+      name: "CLOUD_BILLING_ACCOUNT_DATA"
+      number: 72
+    }
+    value {
+      name: "CLOUD_GAIA_DATA"
+      number: 129
+    }
+    value {
+      name: "CLOUD_LOCATION_RESTRICTED_DATA"
+      number: 89
+    }
+    value {
+      name: "CLOUD_RESOURCE_DATA"
+      number: 128
+    }
+    value {
+      name: "CLOUD_TELAMON_PROJECT"
+      number: 87
+    }
+    value {
+      name: "COMMON_PERSONAL_DATA"
+      number: 48
+    }
+    value {
+      name: "NON_PERSONAL_DATA"
+      number: 68
+    }
+    value {
+      name: "COMMON_REQUEST"
+      number: 31
+    }
+    value {
+      name: "COMPOSITE_DOC"
+      number: 3
+    }
+    value {
+      name: "CONNECTED_APP_DATA"
+      number: 125
+    }
+    value {
+      name: "CROWDSOURCE_PHOTO"
+      number: 190
+    }
+    value {
+      name: "DEVICE_ACCOUNT_DATA"
+      number: 52
+    }
+    value {
+      name: "DGO_STORAGE_DATA"
+      number: 82
+    }
+    value {
+      name: "DGO_PROCESSING"
+      number: 91
+    }
+    value {
+      name: "DISPLAY_ADS_PUBLISHER_DATA"
+      number: 126
+    }
+    value {
+      name: "DISPLAY_ADS_WEBPROPERTY_DATA"
+      number: 127
+    }
+    value {
+      name: "DYNAMITE_SPACE_DATA"
+      number: 39
+    }
+    value {
+      name: "EDU_ADD_ON_ATTACHMENT_DATA"
+      number: 73
+    }
+    value {
+      name: "EDU_CLASSROOM_USER"
+      number: 191
+    }
+    value {
+      name: "EDU_COURSE_DATA"
+      number: 84
+    }
+    value {
+      name: "EDU_STREAM_ITEM_DATA"
+      number: 85
+    }
+    value {
+      name: "FIREBASE_INSTALLATION"
+      number: 14
+    }
+    value {
+      name: "FITBIT_ACCOUNT_DATA"
+      number: 38
+    }
+    value {
+      name: "FITBIT_HFD_USER"
+      number: 69
+    }
+    value {
+      name: "FITBIT_TSS_DATA"
+      number: 80
+    }
+    value {
+      name: "FITBIT_GDD_DATA"
+      number: 95
+    }
+    value {
+      name: "FOOTPRINTS_DATA"
+      number: 40
+    }
+    value {
+      name: "FOOTPRINTS_GEMINI_AUDIO_DATA"
+      number: 182
+    }
+    value {
+      name: "FOOTPRINTS_SPEECH_DATA"
+      number: 57
+    }
+    value {
+      name: "GCS_BUCKET_DATA"
+      number: 181
+    }
+    value {
+      name: "GEMINI_TRAFFIC_FOR_GROUNDING_DATA"
+      number: 81
+    }
+    value {
+      name: "GHIRE_APPLICATION"
+      number: 56
+    }
+    value {
+      name: "GHIRE_CANDIDATE"
+      number: 55
+    }
+    value {
+      name: "GMAIL_GAIA_DATA"
+      number: 61
+    }
+    value {
+      name: "GOOGLE_PHOTOS_EVENT_DATA"
+      number: 117
+    }
+    value {
+      name: "GPAY_USER_ACTIVITY"
+      number: 17
+    }
+    value {
+      name: "GPAY_ACTOR_DATA"
+      number: 65
+    }
+    value {
+      name: "GPAY_GAIA_DATA"
+      number: 112
+    }
+    value {
+      name: "HOME_DEVICE_DATA"
+      number: 343
+    }
+    value {
+      name: "HOME_STRUCTURE_DATA"
+      number: 107
+    }
+    value {
+      name: "HOME_USER_DATA"
+      number: 110
+    }
+    value {
+      name: "HR_PERSON_DATA"
+      number: 36
+    }
+    value {
+      name: "INCOGNITO_REQUEST"
+      number: 66
+    }
+    value {
+      name: "KANSAS_SEARCH_DATA"
+      number: 54
+    }
+    value {
+      name: "LEGACY_DECORUM_EECC"
+      number: 19
+    }
+    value {
+      name: "LEGACY_PS1"
+      number: 2
+    }
+    value {
+      name: "LEGACY_PS1_MODEL_T"
+      number: 18
+    }
+    value {
+      name: "LEGACY_WIPEOUT_CLOUD_PRINCIPAL_ID"
+      number: 15
+    }
+    value {
+      name: "LEGACY_WIPEOUT_DASHER"
+      number: 8
+    }
+    value {
+      name: "LEGACY_WIPEOUT_GAIA"
+      number: 7
+    }
+    value {
+      name: "LEGACY_WIPEOUT_IDENTITY_POOL_CPI_PREFIX_ID"
+      number: 16
+    }
+    value {
+      name: "LEGACY_WIPEOUT_YOUTUBE_CHANNEL"
+      number: 9
+    }
+    value {
+      name: "LEGACY_WIPEOUT_YOUTUBE_PLAYLIST"
+      number: 10
+    }
+    value {
+      name: "LEGACY_WIPEOUT_YOUTUBE_VIDEO"
+      number: 11
+    }
+    value {
+      name: "LEGACY_WIPEOUT_ZWIEBACK"
+      number: 12
+    }
+    value {
+      name: "LMS_CANON_ASSET_DATA"
+      number: 86
+    }
+    value {
+      name: "LOCATION_HISTORY"
+      number: 4
+    }
+    value {
+      name: "LOCATION_SENSITIVE_DATA"
+      number: 75
+    }
+    value {
+      name: "LOGS_DATA"
+      number: 51
+    }
+    value {
+      name: "GCP_SECOPS_CUSTOMER_DATA"
+      number: 88
+    }
+    value {
+      name: "OOLONG_EVENT"
+      number: 53
+    }
+    value {
+      name: "PANELIST_DATA"
+      number: 92
+    }
+    value {
+      name: "PAYMENTS_CUSTOMER_DATA"
+      number: 119
+    }
+    value {
+      name: "PHOTOS_DATA"
+      number: 193
+    }
+    value {
+      name: "PHOTOS_EVAL_DATA"
+      number: 118
+    }
+    value {
+      name: "PLAY_BOOKS_USER_VOLUME_DATA"
+      number: 94
+    }
+    value {
+      name: "PLAY_DEVICE_DATA"
+      number: 106
+    }
+    value {
+      name: "PS1_AVOCADO_DATA"
+      number: 33
+    }
+    value {
+      name: "PS1_CUSTOMER_DATA"
+      number: 20
+    }
+    value {
+      name: "PS1_CUSTOMER_OWNED_OBJECT"
+      number: 44
+    }
+    value {
+      name: "PS1_GAIA_OWNED_OBJECT"
+      number: 42
+    }
+    value {
+      name: "PS1_GPAY_ACTOR_DATA"
+      number: 34
+    }
+    value {
+      name: "PS1_MANAGED_OBJECT"
+      number: 27
+    }
+    value {
+      name: "PS1_NO_OWNER_DATA"
+      number: 35
+    }
+    value {
+      name: "PS1_PHOTOS_USER_DATA"
+      number: 30
+    }
+    value {
+      name: "PS1_USER_DATA"
+      number: 21
+    }
+    value {
+      name: "PS1_ZWIEBACK_DATA"
+      number: 32
+    }
+    value {
+      name: "PS1_UNIDENTIFIED_USER_DATA"
+      number: 116
+    }
+    value {
+      name: "RETENTION_TTL_DATA"
+      number: 37
+    }
+    value {
+      name: "ROSTER_AND_GAIA_DATA"
+      number: 74
+    }
+    value {
+      name: "SEARCH_ANALYTICS"
+      number: 6
+    }
+    value {
+      name: "SEARCH_ANALYTICS_BETA"
+      number: 28
+    }
+    value {
+      name: "SEARCH_G1_BENEFITS"
+      number: 79
+    }
+    value {
+      name: "SUPERROOT_REQUEST"
+      number: 43
+    }
+    value {
+      name: "SYNTHETIC_SEARCH_REQUEST"
+      number: 96
+    }
+    value {
+      name: "TAMPR_ANALYSIS_DATA"
+      number: 108
+    }
+    value {
+      name: "TORUS_DEVICE_DATA"
+      number: 50
+    }
+    value {
+      name: "UGC_CONTRIBUTION_DATA"
+      number: 83
+    }
+    value {
+      name: "VAULT_MATTER_DATA"
+      number: 58
+    }
+    value {
+      name: "VERTEX_TRAFFIC_FOR_GROUNDING_DATA"
+      number: 76
+    }
+    value {
+      name: "WAZE_USER_DATA"
+      number: 411
+    }
+    value {
+      name: "WEB_AND_APP_ACTIVITY"
+      number: 22
+    }
+    value {
+      name: "WEB_DATA"
+      number: 93
+    }
+    value {
+      name: "WORKSPACE_AI_USER_DATA"
+      number: 101
+    }
+    value {
+      name: "WORKSPACE_INTELLIGENCE_DATA"
+      number: 47
+    }
+    value {
+      name: "WORKSPACE_USER_DATA"
+      number: 59
+    }
+    value {
+      name: "YOUTUBE"
+      number: 1
+    }
+    value {
+      name: "YOUTUBE_COMMENT"
+      number: 45
+    }
+    value {
+      name: "YOUTUBE_GAIA_DATA"
+      number: 46
+    }
+    value {
+      name: "YOUTUBE_POST"
+      number: 13
+    }
+    value {
+      name: "YOUTUBE_USER_REQUEST"
+      number: 41
+    }
+    value {
+      name: "YOUTUBE_VISITOR_DATA"
+      number: 29
+    }
+    value {
+      name: "YOUTUBE_FILE_DATA"
+      number: 70
+    }
+    value {
+      name: "YOUTUBE_IMAGE_DATA"
+      number: 71
+    }
+    value {
+      name: "YOUTUBE_AUTHORING_ASSET_DATA"
+      number: 98
+    }
+    value {
+      name: "YOUTUBE_CHANNEL_SUB_ENTITY_DATA"
+      number: 99
+    }
+    value {
+      name: "YOUTUBE_PLAYLIST_SUB_ENTITY_DATA"
+      number: 100
+    }
+    value {
+      name: "YOUTUBE_VIDEO_SUB_ENTITY_DATA"
+      number: 352
+    }
+    value {
+      name: "ZWIEBACK_DATA"
+      number: 90
+    }
+    value {
+      name: "ADS_PERSONAL_DATA"
+      number: 63
+    }
+    value {
+      name: "ML_LINEAGE_DATA"
+      number: 97
+    }
+    value {
+      name: "SAWMILL_EVENT_DATA"
+      number: 102
+    }
+    value {
+      name: "PLAY_APP_ID_DATA"
+      number: 103
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "PLAY_APP_DATA"
+      number: 104
+    }
+    value {
+      name: "BETTERBUG_BUG_DATA"
+      number: 105
+    }
+    value {
+      name: "GEO_POI_DATA"
+      number: 111
+    }
+    value {
+      name: "UNIDENTIFIED_USER_ID_DATA"
+      number: 115
+    }
+    value {
+      name: "GOOGLE_ADS_CUSTOMER_DATA"
+      number: 113
+    }
+    value {
+      name: "GOOGLE_ADS_USER_DATA"
+      number: 114
+    }
+    value {
+      name: "AGENT_CONTEXT"
+      number: 124
+    }
+    value {
+      name: "ABD_AR_CPD"
+      number: 145
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_CR"
+      number: 183
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_CR_FD"
+      number: 347
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_CR_FD_PUD"
+      number: 192
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_CR_IR"
+      number: 194
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_CR_PUD"
+      number: 184
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_FD"
+      number: 146
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_FD_IR"
+      number: 195
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_FD_PPUD_PUD"
+      number: 196
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_FD_PUD"
+      number: 185
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_IR"
+      number: 197
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_IR_PUD"
+      number: 198
+      options {
+      }
+    }
+    value {
+      name: "ABD_AR_CPD_PUD"
+      number: 186
+      options {
+      }
+    }
+    value {
+      name: "ABD_CLRD_CPD"
+      number: 199
+      options {
+      }
+    }
+    value {
+      name: "ABD_CLRD_LD"
+      number: 344
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD"
+      number: 122
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_CR"
+      number: 187
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_CR_FD"
+      number: 200
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_CR_FD_PUD"
+      number: 201
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_CR_IR"
+      number: 202
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_CR_PPUD_PUD"
+      number: 203
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_CR_PUD"
+      number: 188
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_FD"
+      number: 147
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_FD_IR"
+      number: 204
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_FD_PPUD_PUD"
+      number: 205
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_FD_PUD"
+      number: 189
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_IR"
+      number: 206
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_IR_PUD"
+      number: 207
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_PPUD_PUD"
+      number: 208
+      options {
+      }
+    }
+    value {
+      name: "ABD_CPD_PUD"
+      number: 148
+      options {
+      }
+    }
+    value {
+      name: "ABD_LD"
+      number: 121
+      options {
+      }
+    }
+    value {
+      name: "AC_ABD_AR_CPD"
+      number: 348
+      options {
+      }
+    }
+    value {
+      name: "AC_ABD_AR_CPD_CR"
+      number: 349
+      options {
+      }
+    }
+    value {
+      name: "AC_ABD_AR_CPD_CR_FD"
+      number: 350
+      options {
+      }
+    }
+    value {
+      name: "AC_ABD_AR_CPD_FD"
+      number: 351
+      options {
+      }
+    }
+    value {
+      name: "AC_ABD_CPD"
+      number: 412
+      options {
+      }
+    }
+    value {
+      name: "AC_CPD"
+      number: 353
+      options {
+      }
+    }
+    value {
+      name: "APCD_CPD"
+      number: 149
+      options {
+      }
+    }
+    value {
+      name: "APCD_CPD_CR"
+      number: 209
+      options {
+      }
+    }
+    value {
+      name: "APCD_LD"
+      number: 210
+      options {
+      }
+    }
+    value {
+      name: "APD_APCD"
+      number: 150
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_FD_HUD_LH_LSD_PUD_SA"
+      number: 211
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_FD_HUD_LH_PUD"
+      number: 212
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_FD_HUD_LH_PUD_SA"
+      number: 213
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_FD_HUD_LSD_PUD_SA"
+      number: 214
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_FD_HUD_PUD"
+      number: 215
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_FD_HUD_PUD_SA"
+      number: 216
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_IR_LH_PUD"
+      number: 217
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_IR_LH_PUD_SA"
+      number: 218
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_LH_LSD_PUD"
+      number: 219
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_LH_LSD_PUD_SA"
+      number: 220
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_LH_PUD"
+      number: 221
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_LH_PUD_SA"
+      number: 222
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_LSD_PUD"
+      number: 223
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_LSD_PUD_SA"
+      number: 224
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_PUD"
+      number: 225
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_HUD_PUD_SA"
+      number: 226
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_LH_LSD_PUD"
+      number: 227
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_LH_LSD_PUD_SA"
+      number: 228
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_LH_PUD"
+      number: 229
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_LH_PUD_SA"
+      number: 230
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_LSD_PUD_SA"
+      number: 231
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_PUD"
+      number: 232
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_CR_PUD_SA"
+      number: 233
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_FD_HUD_LH_PUD"
+      number: 234
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_FD_HUD_LH_PUD_SA"
+      number: 235
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_FD_HUD_PUD"
+      number: 236
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_FD_HUD_PUD_SA"
+      number: 237
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_HUD_LH_PUD"
+      number: 238
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_HUD_LH_PUD_SA"
+      number: 239
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_HUD_PUD"
+      number: 240
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_AW_HUD_PUD_SA"
+      number: 241
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_FD_HUD_LH_PUD_SA"
+      number: 242
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_FD_HUD_PUD_SA"
+      number: 243
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_FD_LH_PUD"
+      number: 244
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_FD_LH_PUD_SA"
+      number: 245
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_FD_PUD_SA"
+      number: 246
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_IR_LH_PUD_SA"
+      number: 247
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_LH_LSD_PUD"
+      number: 248
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_LH_LSD_PUD_SA"
+      number: 249
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_LH_PUD"
+      number: 250
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_LH_PUD_SA"
+      number: 251
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_LSD_PUD"
+      number: 252
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_LSD_PUD_SA"
+      number: 253
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_PUD"
+      number: 254
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_HUD_PUD_SA"
+      number: 255
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_IR_LH_PUD"
+      number: 256
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_IR_LH_PUD_SA"
+      number: 257
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_IR_PUD_SA"
+      number: 258
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_LH_LSD_PUD"
+      number: 259
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_LH_LSD_PUD_SA"
+      number: 260
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_LH_PUD"
+      number: 261
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_LH_PUD_SA"
+      number: 262
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_LSD_PUD"
+      number: 263
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_LSD_PUD_SA"
+      number: 264
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_PUD"
+      number: 265
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_CR_PUD_SA"
+      number: 266
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_FD_LH_PUD"
+      number: 267
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_FD_LH_PUD_SA"
+      number: 268
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_HUD_LH_PUD"
+      number: 269
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_HUD_LH_PUD_SA"
+      number: 270
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_HUD_PUD"
+      number: 271
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_HUD_PUD_SA"
+      number: 272
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_LH_PUD"
+      number: 273
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_LH_PUD_SA"
+      number: 274
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_PUD"
+      number: 275
+      options {
+      }
+    }
+    value {
+      name: "APD_AQ_AR_PUD_SA"
+      number: 276
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_FD_HUD_LH_PUD"
+      number: 277
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_FD_HUD_LH_PUD_SA"
+      number: 278
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_FD_HUD_PUD"
+      number: 279
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_FD_HUD_PUD_SA"
+      number: 280
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_HUD_LH_LSD_PUD_SA"
+      number: 281
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_HUD_LH_PUD"
+      number: 282
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_HUD_LH_PUD_SA"
+      number: 283
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_HUD_PUD"
+      number: 284
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_CR_HUD_PUD_SA"
+      number: 285
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_FD_HUD_LH_PUD"
+      number: 286
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_FD_HUD_LH_PUD_SA"
+      number: 287
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_HUD_LH_PUD"
+      number: 288
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_HUD_LH_PUD_SA"
+      number: 289
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_HUD_PUD"
+      number: 290
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_AW_HUD_PUD_SA"
+      number: 291
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_FD_LH_LSD_PUD"
+      number: 292
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_FD_LH_PUD"
+      number: 293
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_FD_LH_PUD_SA"
+      number: 294
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_FD_PUD_SA"
+      number: 295
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_HUD_LH_LSD_PUD_SA"
+      number: 296
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_HUD_LH_PUD"
+      number: 297
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_HUD_LH_PUD_SA"
+      number: 298
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_HUD_PUD"
+      number: 299
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_HUD_PUD_SA"
+      number: 300
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_IR_LH_PUD"
+      number: 301
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_IR_LH_PUD_SA"
+      number: 302
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_LH_LSD_PUD"
+      number: 303
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_LH_LSD_PUD_SA"
+      number: 304
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_LH_PUD"
+      number: 305
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_LH_PUD_SA"
+      number: 306
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_LSD_PUD"
+      number: 307
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_LSD_PUD_SA"
+      number: 308
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_PUD"
+      number: 309
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_CR_PUD_SA"
+      number: 310
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_FD_LH_PUD"
+      number: 311
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_FD_LH_PUD_SA"
+      number: 312
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_HUD_LH_PUD"
+      number: 313
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_HUD_LH_PUD_SA"
+      number: 314
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_HUD_PUD"
+      number: 315
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_HUD_PUD_SA"
+      number: 316
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_LH_PUD"
+      number: 317
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_LH_PUD_SA"
+      number: 318
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_PUD"
+      number: 319
+      options {
+      }
+    }
+    value {
+      name: "APD_AR_PUD_SA"
+      number: 320
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_FD_LH_PUD"
+      number: 321
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_FD_PUD"
+      number: 322
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_IR_LH_PUD"
+      number: 323
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_IR_PUD"
+      number: 324
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_LH_LSD_PUD"
+      number: 325
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_LH_PUD"
+      number: 326
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_LSD_PUD"
+      number: 327
+      options {
+      }
+    }
+    value {
+      name: "APD_CR_PUD"
+      number: 328
+      options {
+      }
+    }
+    value {
+      name: "APD_FD_LH_PUD"
+      number: 329
+      options {
+      }
+    }
+    value {
+      name: "APD_FD_PUD"
+      number: 330
+      options {
+      }
+    }
+    value {
+      name: "APD_IR_LH_PUD"
+      number: 331
+      options {
+      }
+    }
+    value {
+      name: "APD_IR_PUD"
+      number: 332
+      options {
+      }
+    }
+    value {
+      name: "APD_LH_PUD"
+      number: 333
+      options {
+      }
+    }
+    value {
+      name: "APD_PUD"
+      number: 151
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR"
+      number: 334
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_FD_HUD_LH_LSD_PUD_SA"
+      number: 335
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_FD_HUD_LH_PUD"
+      number: 336
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_FD_HUD_LH_PUD_SA"
+      number: 337
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_FD_HUD_PUD"
+      number: 338
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_FD_HUD_PUD_SA"
+      number: 339
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_FD_PUD_SA"
+      number: 340
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_HUD"
+      number: 341
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_HUD_IR_LH_PUD"
+      number: 342
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_HUD_LH_PUD"
+      number: 354
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_HUD_LH_PUD_SA"
+      number: 355
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_HUD_PUD"
+      number: 356
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_HUD_PUD_SA"
+      number: 357
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_CR_PUD"
+      number: 358
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_FD_HUD"
+      number: 359
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_FD_HUD_PUD"
+      number: 360
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_FD_HUD_PUD_SA"
+      number: 361
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_HUD"
+      number: 152
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_HUD_LH_PUD"
+      number: 362
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_HUD_PUD"
+      number: 153
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_HUD_PUD_SA"
+      number: 363
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_AW_CPD_HUD_SA"
+      number: 364
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD"
+      number: 154
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR"
+      number: 155
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR_HUD_PUD"
+      number: 365
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR_HUD_PUD_SA"
+      number: 366
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR_LH_PUD"
+      number: 367
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR_LH_PUD_SA"
+      number: 368
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR_PUD"
+      number: 369
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR_PUD_SA"
+      number: 370
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_CR_SA"
+      number: 156
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_HUD"
+      number: 157
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_HUD_PUD"
+      number: 158
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_HUD_PUD_SA"
+      number: 371
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_HUD_SA"
+      number: 372
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_PUD"
+      number: 159
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_PUD_SA"
+      number: 373
+      options {
+      }
+    }
+    value {
+      name: "AQ_AR_CPD_SA"
+      number: 160
+      options {
+      }
+    }
+    value {
+      name: "AR_AW_CPD_FD_HUD"
+      number: 374
+      options {
+      }
+    }
+    value {
+      name: "AR_AW_CPD_FD_HUD_PUD"
+      number: 375
+      options {
+      }
+    }
+    value {
+      name: "AR_AW_CPD_HUD"
+      number: 376
+      options {
+      }
+    }
+    value {
+      name: "AR_AW_CPD_HUD_PUD"
+      number: 377
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD"
+      number: 161
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_CR"
+      number: 162
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_CR_FSD"
+      number: 378
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_CR_LH_PUD"
+      number: 379
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_CR_LH_PUD_SA"
+      number: 380
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_CR_PUD"
+      number: 381
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_CR_PUD_SA"
+      number: 163
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_CR_SA"
+      number: 164
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_FD"
+      number: 165
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_FD_PUD"
+      number: 382
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_FD_PUD_SA"
+      number: 383
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_FD_SA"
+      number: 384
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_FSD"
+      number: 385
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_HUD"
+      number: 386
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_HUD_PUD"
+      number: 387
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_LH_PUD_SA"
+      number: 388
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_PUD"
+      number: 166
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_PUD_SA"
+      number: 167
+      options {
+      }
+    }
+    value {
+      name: "AR_CPD_SA"
+      number: 168
+      options {
+      }
+    }
+    value {
+      name: "AR_CR"
+      number: 389
+      options {
+      }
+    }
+    value {
+      name: "AR_CR_LD_SA"
+      number: 390
+      options {
+      }
+    }
+    value {
+      name: "AW_PUD"
+      number: 132
+      options {
+      }
+    }
+    value {
+      name: "CLRD_CPD"
+      number: 345
+      options {
+      }
+    }
+    value {
+      name: "CLRD_LD"
+      number: 346
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR"
+      number: 169
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_FD"
+      number: 391
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_FSD"
+      number: 392
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_GUA_PPUD_PUD"
+      number: 393
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_GUA_PUD"
+      number: 394
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_IR"
+      number: 395
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_LH_PUD"
+      number: 396
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_LSD"
+      number: 397
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_LSD_PUD"
+      number: 398
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_OE"
+      number: 170
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_PPUD_PUD"
+      number: 399
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_PUD"
+      number: 171
+      options {
+      }
+    }
+    value {
+      name: "CPD_CR_SGB"
+      number: 400
+      options {
+      }
+    }
+    value {
+      name: "CPD_FD"
+      number: 172
+      options {
+      }
+    }
+    value {
+      name: "CPD_FD_OE"
+      number: 401
+      options {
+      }
+    }
+    value {
+      name: "CPD_FD_PUD"
+      number: 402
+      options {
+      }
+    }
+    value {
+      name: "CPD_GUA_PUD"
+      number: 403
+      options {
+      }
+    }
+    value {
+      name: "CPD_IR"
+      number: 173
+      options {
+      }
+    }
+    value {
+      name: "CPD_IR_OE"
+      number: 404
+      options {
+      }
+    }
+    value {
+      name: "CPD_LH_PMO_PUD"
+      number: 405
+      options {
+      }
+    }
+    value {
+      name: "CPD_LH_PUD"
+      number: 174
+      options {
+      }
+    }
+    value {
+      name: "CPD_LSD"
+      number: 406
+      options {
+      }
+    }
+    value {
+      name: "CPD_OE"
+      number: 175
+      options {
+      }
+    }
+    value {
+      name: "CPD_PCD"
+      number: 407
+      options {
+      }
+    }
+    value {
+      name: "CPD_PGAD"
+      number: 176
+      options {
+      }
+    }
+    value {
+      name: "CPD_PMO"
+      number: 408
+      options {
+      }
+    }
+    value {
+      name: "CPD_PMO_PUD"
+      number: 409
+      options {
+      }
+    }
+    value {
+      name: "CPD_PPUD_PUD"
+      number: 177
+      options {
+      }
+    }
+    value {
+      name: "CPD_PUD"
+      number: 130
+      options {
+      }
+    }
+    value {
+      name: "CPD_PUD_SGB"
+      number: 410
+      options {
+      }
+    }
+    value {
+      name: "CPD_SGB"
+      number: 178
+      options {
+      }
+    }
+    value {
+      name: "CR_FD_LD"
+      number: 413
+      options {
+      }
+    }
+    value {
+      name: "CR_LD"
+      number: 414
+      options {
+      }
+    }
+    value {
+      name: "CR_MD"
+      number: 179
+      options {
+      }
+    }
+    value {
+      name: "FD_LD"
+      number: 415
+      options {
+      }
+    }
+    value {
+      name: "PPUD_PUD"
+      number: 180
+      options {
+      }
+    }
+    value {
+      name: "PUD_WID"
+      number: 131
+      options {
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_AR_CPD"
+      number: 133
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_AR_CPD_CR"
+      number: 134
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_AR_CPD_CR_PUD"
+      number: 135
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_AR_CPD_FD"
+      number: 136
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_AR_CPD_FD_PUD"
+      number: 137
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_AR_CPD_PUD"
+      number: 138
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_CPD"
+      number: 139
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_CPD_CR"
+      number: 140
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_CPD_CR_PUD"
+      number: 141
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_CPD_FD"
+      number: 142
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_CPD_FD_PUD"
+      number: 143
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "ABD_ABW_ABY_CPD_PUD"
+      number: 144
+      options {
+        deprecated: true
+      }
+    }
+    reserved_range {
+      start: 23
+      end: 23
+    }
+    reserved_name: "LEGACY_WIPEOUT_EVERCLEAR"
+  }
+}
+extension {
+  name: "ptoken_type"
+  extendee: ".proto2.MessageOptions"
+  number: 320170681
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".ptoken.PTokenType.Enum"
+  json_name: "ptokenType"
+}
+extension {
+  name: "collapsed_type"
+  extendee: ".proto2.EnumValueOptions"
+  number: 535802592
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".ptoken.PTokenType.CollapsedPTokenType"
+  json_name: "collapsedType"
+}
+options {
+  java_package: "com.google.privacy.ptoken.core.proto1api"
+  java_multiple_files: true
+}

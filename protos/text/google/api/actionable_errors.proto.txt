@@ -1,0 +1,327 @@
+name: "google/api/actionable_errors.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/rpc/code.proto"
+dependency: "google/rpc/error_details.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Errors"
+  field {
+    name: "domain"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+  field {
+    name: "common_field_errors"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.FieldError"
+    json_name: "commonFieldErrors"
+  }
+  field {
+    name: "error_messages"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ErrorMessage"
+    json_name: "errorMessages"
+  }
+  field {
+    name: "error_catalog_product_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "errorCatalogProductId"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ErrorParameter"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "parameter_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ErrorParameter.ParameterType"
+    json_name: "parameterType"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "pii_safe"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "piiSafe"
+  }
+  enum_type {
+    name: "ParameterType"
+    value {
+      name: "PARAMETER_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "STRING"
+      number: 1
+    }
+    value {
+      name: "INTEGER"
+      number: 2
+    }
+    value {
+      name: "INT64"
+      number: 3
+    }
+    value {
+      name: "DECIMAL"
+      number: 4
+    }
+    value {
+      name: "STRING_LIST"
+      number: 5
+    }
+  }
+}
+message_type {
+  name: "FieldError"
+  field {
+    name: "reason"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reason"
+  }
+  field {
+    name: "fields"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fields"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "message"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "message"
+  }
+}
+message_type {
+  name: "ApiVersionSelector"
+  field {
+    name: "operation_selectors"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "operationSelectors"
+  }
+  field {
+    name: "api_versions"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersions"
+  }
+}
+message_type {
+  name: "ErrorMessage"
+  field {
+    name: "reason"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reason"
+  }
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "domain"
+    number: 9990
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "domain"
+  }
+  field {
+    name: "description"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "http_code"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+      deprecated: true
+    }
+    json_name: "httpCode"
+  }
+  field {
+    name: "canonical_code"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.rpc.Code"
+    json_name: "canonicalCode"
+  }
+  field {
+    name: "message"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "message"
+  }
+  field {
+    name: "localized_message"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "localizedMessage"
+  }
+  field {
+    name: "fields"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "fields"
+  }
+  field {
+    name: "parameters"
+    number: 16
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ErrorParameter"
+    json_name: "parameters"
+  }
+  field {
+    name: "troubleshooting_link"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "troubleshootingLink"
+  }
+  field {
+    name: "help"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.Help"
+    json_name: "help"
+  }
+  field {
+    name: "api_versions"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersions"
+  }
+  field {
+    name: "api_version_selectors"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionSelector"
+    json_name: "apiVersionSelectors"
+  }
+  field {
+    name: "name_suffix"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "nameSuffix"
+  }
+  field {
+    name: "internal_message"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "internalMessage"
+  }
+  field {
+    name: "field_errors"
+    number: 15
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.FieldError"
+    json_name: "fieldErrors"
+  }
+  field {
+    name: "additional_details"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "additionalDetails"
+  }
+  field {
+    name: "visibility_restriction"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "visibilityRestriction"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ActionableErrorsProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

@@ -1,0 +1,135 @@
+name: "google/api/endpoint.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/launch_stage.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Endpoint"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "aliases"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "aliases"
+  }
+  field {
+    name: "features"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "features"
+  }
+  field {
+    name: "target"
+    number: 101
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "target"
+  }
+  field {
+    name: "allow_cors"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowCors"
+  }
+  field {
+    name: "url_map"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "urlMap"
+  }
+  field {
+    name: "launch_stage"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LaunchStage"
+    options {
+    }
+    json_name: "launchStage"
+  }
+  field {
+    name: "project_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "projectId"
+  }
+  field {
+    name: "location"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "location"
+  }
+  field {
+    name: "network_exposure_intent"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.Endpoint.NetworkExposureIntent"
+    options {
+    }
+    json_name: "networkExposureIntent"
+  }
+  enum_type {
+    name: "NetworkExposureIntent"
+    value {
+      name: "NETWORK_EXPOSURE_INTENT_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "INTERNAL"
+      number: 1
+    }
+    value {
+      name: "EXTERNAL"
+      number: 2
+    }
+    value {
+      name: "INTERNAL_WITHOUT_LOCKDOWN"
+      number: 3
+    }
+    options {
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "EndpointProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

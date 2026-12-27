@@ -1,0 +1,179 @@
+name: "google/api/backend.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/rename.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Backend"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendRule"
+    options {
+    }
+    json_name: "rules"
+  }
+  field {
+    name: "rename_rules"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.RenameRule"
+    options {
+    }
+    json_name: "renameRules"
+  }
+}
+message_type {
+  name: "BackendRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "address"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "address"
+  }
+  field {
+    name: "deadline"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "deadline"
+  }
+  field {
+    name: "min_deadline"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+      deprecated: true
+    }
+    json_name: "minDeadline"
+  }
+  field {
+    name: "operation_deadline"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "operationDeadline"
+  }
+  field {
+    name: "path_translation"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.BackendRule.PathTranslation"
+    options {
+    }
+    json_name: "pathTranslation"
+  }
+  field {
+    name: "jwt_audience"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "jwtAudience"
+  }
+  field {
+    name: "disable_auth"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 0
+    json_name: "disableAuth"
+  }
+  field {
+    name: "protocol"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "protocol"
+  }
+  field {
+    name: "overrides_by_request_protocol"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendRule.OverridesByRequestProtocolEntry"
+    json_name: "overridesByRequestProtocol"
+  }
+  field {
+    name: "load_balancing_policy"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "loadBalancingPolicy"
+  }
+  nested_type {
+    name: "OverridesByRequestProtocolEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.BackendRule"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "PathTranslation"
+    value {
+      name: "PATH_TRANSLATION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CONSTANT_ADDRESS"
+      number: 1
+    }
+    value {
+      name: "APPEND_PATH_TO_ADDRESS"
+      number: 2
+    }
+  }
+  oneof_decl {
+    name: "authentication"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "BackendProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

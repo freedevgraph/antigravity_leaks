@@ -1,0 +1,74 @@
+name: "google/rpc/context/project_context.proto"
+package: "google.rpc.context"
+dependency: "google/protobuf/timestamp.proto"
+message_type {
+  name: "ProjectContext"
+  field {
+    name: "project_number"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "projectNumber"
+  }
+  field {
+    name: "project_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "projectId"
+  }
+  field {
+    name: "properties"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.context.ProjectContext.PropertiesEntry"
+    json_name: "properties"
+  }
+  field {
+    name: "read_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "readTime"
+  }
+  nested_type {
+    name: "PropertiesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.rpc.context.ProjectProperty"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ProjectProperty"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "values"
+  }
+}
+options {
+  java_package: "com.google.rpc.context"
+  java_outer_classname: "ProjectContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

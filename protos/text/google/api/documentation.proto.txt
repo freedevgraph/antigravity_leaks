@@ -1,0 +1,399 @@
+name: "google/api/documentation.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Documentation"
+  field {
+    name: "summary"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "summary"
+  }
+  field {
+    name: "pages"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Page"
+    json_name: "pages"
+  }
+  field {
+    name: "rules"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DocumentationRule"
+    json_name: "rules"
+  }
+  field {
+    name: "documentation_root_url"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "documentationRootUrl"
+  }
+  field {
+    name: "service_root_url"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceRootUrl"
+  }
+  field {
+    name: "overview"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "overview"
+  }
+  field {
+    name: "additional_iam_info"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "additionalIamInfo"
+  }
+  field {
+    name: "documentation_per_version"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.DocumentationPerVersion"
+    options {
+    }
+    json_name: "documentationPerVersion"
+  }
+  field {
+    name: "unattached_type_behaviors"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "unattachedTypeBehaviors"
+  }
+  field {
+    name: "section_overrides"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Page"
+    json_name: "sectionOverrides"
+  }
+  field {
+    name: "reference_nodes"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ReferenceNode"
+    options {
+    }
+    json_name: "referenceNodes"
+  }
+  field {
+    name: "code_snippet_rules"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CodeSnippetRule"
+    options {
+    }
+    json_name: "codeSnippetRules"
+  }
+}
+message_type {
+  name: "DocumentationRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "deprecation_description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "deprecationDescription"
+  }
+  field {
+    name: "disable_replacement_words"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "disableReplacementWords"
+  }
+}
+message_type {
+  name: "CodeSnippetRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "code_snippets"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CodeSnippet"
+    json_name: "codeSnippets"
+  }
+  options {
+  }
+}
+message_type {
+  name: "CodeSnippet"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "includes"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CodeSnippetInclude"
+    json_name: "includes"
+  }
+  options {
+  }
+}
+message_type {
+  name: "CodeSnippetInclude"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "code_language"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.CodeSnippetLanguage"
+    json_name: "codeLanguage"
+  }
+  field {
+    name: "region_tag"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "regionTag"
+  }
+  field {
+    name: "github_include"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GitHubInclude"
+    oneof_index: 0
+    json_name: "githubInclude"
+  }
+  field {
+    name: "inline_include"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.InlineInclude"
+    oneof_index: 0
+    json_name: "inlineInclude"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "code_snippet_type"
+  }
+}
+message_type {
+  name: "GitHubInclude"
+  field {
+    name: "account"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "account"
+  }
+  field {
+    name: "project"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "project"
+  }
+  field {
+    name: "file"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "file"
+  }
+  field {
+    name: "branch"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "branch"
+  }
+  options {
+  }
+}
+message_type {
+  name: "InlineInclude"
+  field {
+    name: "content"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "content"
+  }
+  options {
+  }
+}
+message_type {
+  name: "Page"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "content"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "content"
+  }
+  field {
+    name: "subpages"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Page"
+    json_name: "subpages"
+  }
+}
+message_type {
+  name: "DocumentationPerVersion"
+  field {
+    name: "version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "version"
+  }
+  field {
+    name: "additional_type_names"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "additionalTypeNames"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ReferenceNode"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "bundle"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "bundle"
+  }
+  options {
+  }
+}
+enum_type {
+  name: "CodeSnippetLanguage"
+  value {
+    name: "CODE_SNIPPET_LANGUAGE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "C_PLUS_PLUS"
+    number: 1
+  }
+  value {
+    name: "C_SHARP"
+    number: 2
+  }
+  value {
+    name: "GO"
+    number: 3
+  }
+  value {
+    name: "JAVA"
+    number: 4
+  }
+  value {
+    name: "KOTLIN"
+    number: 5
+  }
+  value {
+    name: "JAVASCRIPT"
+    number: 6
+  }
+  value {
+    name: "PHP"
+    number: 7
+  }
+  value {
+    name: "PYTHON"
+    number: 8
+  }
+  value {
+    name: "RUBY"
+    number: 9
+  }
+  value {
+    name: "SHELL"
+    number: 10
+  }
+  value {
+    name: "TYPESCRIPT"
+    number: 11
+  }
+  value {
+    name: "SWIFT"
+    number: 12
+  }
+  value {
+    name: "DART"
+    number: 13
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "DocumentationProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

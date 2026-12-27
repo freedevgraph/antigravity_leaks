@@ -1,0 +1,61 @@
+name: "learning/genai/api/interactions/proto/interaction_service.proto"
+package: "genai"
+dependency: "learning/genai/api/interactions/proto/events.proto"
+dependency: "learning/genai/api/interactions/proto/interaction.proto"
+dependency: "learning/genai/api/interactions/proto/interactions_service_messages.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+service {
+  name: "InteractionService"
+  method {
+    name: "CreateInteractionBidiStream"
+    input_type: ".genai.ClientEventBatch"
+    output_type: ".genai.ServerEventBatch"
+    options {
+    }
+    client_streaming: true
+    server_streaming: true
+  }
+  method {
+    name: "CreateInteractionStream"
+    input_type: ".genai.CreateInteractionEvent"
+    output_type: ".genai.ServerEventBatch"
+    options {
+    }
+    server_streaming: true
+  }
+  method {
+    name: "CreateInteraction"
+    input_type: ".genai.CreateInteractionEvent"
+    output_type: ".genai.Interaction"
+    options {
+    }
+  }
+  method {
+    name: "GetActorInteraction"
+    input_type: ".genai.GetActorInteractionRequest"
+    output_type: ".genai.ActorInteraction"
+    options {
+    }
+  }
+  method {
+    name: "StreamActorInteraction"
+    input_type: ".genai.StreamActorInteractionRequest"
+    output_type: ".genai.StreamActorInteractionResponse"
+    options {
+    }
+    server_streaming: true
+  }
+  method {
+    name: "CountTokens"
+    input_type: ".genai.CreateInteractionEvent"
+    output_type: ".genai.CountInteractionTokensResponse"
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.genai"
+  java_outer_classname: "InteractionServiceProto"
+}
+syntax: "editions"
+edition: EDITION_2024

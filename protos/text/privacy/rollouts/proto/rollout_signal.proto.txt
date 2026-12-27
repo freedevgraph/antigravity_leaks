@@ -1,0 +1,118 @@
+name: "privacy/rollouts/proto/rollout_signal.proto"
+package: "privacy.rollouts"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "LaunchGroup"
+  enum_type {
+    name: "Enum"
+    value {
+      name: "LAUNCH_GROUP_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "OPT_IN_PURPOSE_CONSENT_WAVE1"
+      number: 1
+    }
+    value {
+      name: "POSI_WAVE1"
+      number: 2
+    }
+    value {
+      name: "DMA52_WAVE3"
+      number: 3
+    }
+    value {
+      name: "CSD_WAVE1"
+      number: 4
+    }
+    value {
+      name: "DMA52_WAVE4"
+      number: 5
+    }
+    value {
+      name: "DMA52_BUGFIX_V6_1"
+      number: 6
+    }
+    value {
+      name: "PERSONAL_INTELLIGENCE_WAVE1"
+      number: 7
+    }
+    value {
+      name: "DMA52_WAVE4_5"
+      number: 8
+    }
+    value {
+      name: "DMA52_WAVE5"
+      number: 9
+    }
+    value {
+      name: "P18E_HEALTH_WRITE_WAVE1"
+      number: 10
+    }
+    value {
+      name: "P18E_HEALTH_READ_WAVE1"
+      number: 11
+    }
+    value {
+      name: "DMA52_WAVE4_V7_2"
+      number: 12
+    }
+  }
+}
+message_type {
+  name: "Mode"
+  enum_type {
+    name: "Enum"
+    value {
+      name: "MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DISCOVERY_OPT_IN"
+      number: 1
+    }
+    value {
+      name: "TESTING_EARLY_OPT_IN"
+      number: 2
+    }
+    value {
+      name: "HARD_ENFORCEMENT_OPT_IN"
+      number: 3
+    }
+    value {
+      name: "OPT_OUT"
+      number: 4
+    }
+    value {
+      name: "OPT_OUT_FILTERING"
+      number: 5
+    }
+    value {
+      name: "WEAK_OPT_OUT_FILTERING"
+      number: 6
+    }
+  }
+}
+message_type {
+  name: "RolloutSignal"
+  field {
+    name: "launch_group"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.rollouts.LaunchGroup.Enum"
+    json_name: "launchGroup"
+  }
+  field {
+    name: "mode"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.rollouts.Mode.Enum"
+    json_name: "mode"
+  }
+}
+options {
+  java_package: "com.google.privacy.rollouts"
+  java_multiple_files: true
+}

@@ -1,0 +1,53 @@
+name: "devtools/cider/shared/proto/stats.proto"
+package: "editorservices.logging"
+message_type {
+  name: "Activity"
+  field {
+    name: "activity_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "activityType"
+  }
+  field {
+    name: "count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "count"
+  }
+  field {
+    name: "walltime_usec"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "walltimeUsec"
+  }
+  field {
+    name: "total_duration_usec"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "totalDurationUsec"
+  }
+  field {
+    name: "total_bytes"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "totalBytes"
+  }
+  options {
+    features {
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "Stats"
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024
+option_dependency: "third_party/java/protobuf/java_features.proto"

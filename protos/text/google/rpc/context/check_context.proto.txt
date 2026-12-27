@@ -1,0 +1,107 @@
+name: "google/rpc/context/check_context.proto"
+package: "google.rpc.context"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "CheckContext"
+  field {
+    name: "service_config_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceConfigId"
+  }
+  field {
+    name: "service_rollout_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceRolloutId"
+  }
+  field {
+    name: "restricted_containers"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "restrictedContainers"
+  }
+  field {
+    name: "unrestricted_containers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "unrestrictedContainers"
+  }
+  field {
+    name: "consumer_type"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.rpc.context.CheckContext.ConsumerType"
+    json_name: "consumerType"
+  }
+  field {
+    name: "has_only_fail_open_errors"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hasOnlyFailOpenErrors"
+  }
+  field {
+    name: "principal_email"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "principalEmail"
+  }
+  field {
+    name: "has_quota_unavailability_error"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hasQuotaUnavailabilityError"
+  }
+  field {
+    name: "iam_principal"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "iamPrincipal"
+  }
+  field {
+    name: "auth_api_key_project_number"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "authApiKeyProjectNumber"
+  }
+  enum_type {
+    name: "ConsumerType"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "CLIENT_PROJECT"
+      number: 1
+    }
+    value {
+      name: "RESOURCE_CONTAINER"
+      number: 2
+    }
+    value {
+      name: "USER_PROJECT"
+      number: 3
+    }
+  }
+}
+options {
+  java_package: "com.google.rpc.context"
+  java_outer_classname: "CheckContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

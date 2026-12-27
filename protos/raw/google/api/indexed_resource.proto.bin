@@ -1,0 +1,8 @@
+
+!google/api/indexed_resource.proto
+google.apigoogle/api/inclusion.protogoogle/api/visibility.proto"q
+IndexedResource#
+resource_type (	RresourceType 
+permissions (	Rpermissions:úÒä“GOOGLE_INTERNALB¤ŠÕÛÒ%
+#proto_file:google/api/service.proto
+com.google.apiBIndexedResourceProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfigø¢GAPIbproto3

@@ -1,0 +1,12 @@
+
+google/api/operation.proto
+google.apigoogle/api/inclusion.proto"=
+
+Operations/
+rules (2.google.api.OperationRuleRrules"É
+OperationRule
+selector (	Rselector*
+lro_response_type (	RlroResponseType*
+lro_metadata_type (	RlroMetadataTypeBüä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBOperationProtoPZ=google.golang.org/genproto/googleapis/api/operation;operation¢GAPIÚ	OPAQUE_V0bproto3

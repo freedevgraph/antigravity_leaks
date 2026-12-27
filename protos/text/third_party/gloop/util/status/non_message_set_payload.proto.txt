@@ -1,0 +1,27 @@
+name: "third_party/gloop/util/status/non_message_set_payload.proto"
+package: "util"
+dependency: "google/protobuf/any.proto"
+dependency: "net/proto2/bridge/proto/message_set.proto"
+message_type {
+  name: "NonMessageSetPayload"
+  field {
+    name: "payloads"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+  }
+  extension {
+    name: "message_set_extension"
+    extendee: ".proto2.bridge.MessageSet"
+    number: 258191113
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".util.NonMessageSetPayload"
+  }
+}
+options {
+  java_package: "com.google.net.util"
+}
+syntax: "editions"
+edition: EDITION_2023

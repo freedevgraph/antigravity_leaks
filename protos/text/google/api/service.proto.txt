@@ -1,0 +1,654 @@
+name: "google/api/service.proto"
+package: "google.api"
+dependency: "google/api/actionable_errors.proto"
+dependency: "google/api/analytics.proto"
+dependency: "google/api/api_rules.proto"
+dependency: "google/api/api_versioning.proto"
+dependency: "google/api/aspect.proto"
+dependency: "google/api/auditing.proto"
+dependency: "google/api/auth.proto"
+dependency: "google/api/backend.proto"
+dependency: "google/api/billing.proto"
+dependency: "google/api/build_data.proto"
+dependency: "google/api/census.proto"
+dependency: "google/api/client.proto"
+dependency: "google/api/consumer.proto"
+dependency: "google/api/context.proto"
+dependency: "google/api/control.proto"
+dependency: "google/api/discovery.proto"
+dependency: "google/api/documentation.proto"
+dependency: "google/api/endpoint.proto"
+dependency: "google/api/error.proto"
+dependency: "google/api/experimental/experimental.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/filtering.proto"
+dependency: "google/api/http.proto"
+dependency: "google/api/iam.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/indexed_resource.proto"
+dependency: "google/api/label.proto"
+dependency: "google/api/legacy.proto"
+dependency: "google/api/location.proto"
+dependency: "google/api/log.proto"
+dependency: "google/api/logging.proto"
+dependency: "google/api/metric.proto"
+dependency: "google/api/migration.proto"
+dependency: "google/api/monitored_resource.proto"
+dependency: "google/api/monitoring.proto"
+dependency: "google/api/operation.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/product_mapping.proto"
+dependency: "google/api/quota.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/sharing.proto"
+dependency: "google/api/slo.proto"
+dependency: "google/api/source_info.proto"
+dependency: "google/api/stack_type.proto"
+dependency: "google/api/system_parameter.proto"
+dependency: "google/api/url_map.proto"
+dependency: "google/api/usage.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "google/protobuf/api.proto"
+dependency: "google/protobuf/type.proto"
+dependency: "google/protobuf/wrappers.proto"
+dependency: "security/context/proto/policy/rpc_security_policy.proto"
+message_type {
+  name: "Service"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "producer_project_id"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "producerProjectId"
+  }
+  field {
+    name: "id"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "apis"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Api"
+    json_name: "apis"
+  }
+  field {
+    name: "types"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Type"
+    json_name: "types"
+  }
+  field {
+    name: "enums"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Enum"
+    json_name: "enums"
+  }
+  field {
+    name: "documentation"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Documentation"
+    json_name: "documentation"
+  }
+  field {
+    name: "visibility"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Visibility"
+    options {
+    }
+    json_name: "visibility"
+  }
+  field {
+    name: "backend"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Backend"
+    options {
+    }
+    json_name: "backend"
+  }
+  field {
+    name: "http"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Http"
+    json_name: "http"
+  }
+  field {
+    name: "quota"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Quota"
+    options {
+    }
+    json_name: "quota"
+  }
+  field {
+    name: "authentication"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Authentication"
+    options {
+    }
+    json_name: "authentication"
+  }
+  field {
+    name: "context"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Context"
+    options {
+    }
+    json_name: "context"
+  }
+  field {
+    name: "legacy"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Legacy"
+    options {
+    }
+    json_name: "legacy"
+  }
+  field {
+    name: "usage"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Usage"
+    options {
+    }
+    json_name: "usage"
+  }
+  field {
+    name: "errors"
+    number: 47
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Errors"
+    options {
+    }
+    json_name: "errors"
+  }
+  field {
+    name: "custom_error"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CustomError"
+    options {
+    }
+    json_name: "customError"
+  }
+  field {
+    name: "project_properties"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ProjectProperties"
+    options {
+    }
+    json_name: "projectProperties"
+  }
+  field {
+    name: "endpoints"
+    number: 18
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Endpoint"
+    options {
+    }
+    json_name: "endpoints"
+  }
+  field {
+    name: "discovery"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Discovery"
+    options {
+    }
+    json_name: "discovery"
+  }
+  field {
+    name: "control"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Control"
+    options {
+    }
+    json_name: "control"
+  }
+  field {
+    name: "logs"
+    number: 23
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.LogDescriptor"
+    options {
+    }
+    json_name: "logs"
+  }
+  field {
+    name: "metrics"
+    number: 24
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MetricDescriptor"
+    options {
+    }
+    json_name: "metrics"
+  }
+  field {
+    name: "monitored_resources"
+    number: 25
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MonitoredResourceDescriptor"
+    options {
+    }
+    json_name: "monitoredResources"
+  }
+  field {
+    name: "resources"
+    number: 40
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ResourceDescriptor"
+    options {
+    }
+    json_name: "resources"
+  }
+  field {
+    name: "billing"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Billing"
+    options {
+    }
+    json_name: "billing"
+  }
+  field {
+    name: "logging"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Logging"
+    options {
+    }
+    json_name: "logging"
+  }
+  field {
+    name: "monitoring"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Monitoring"
+    options {
+    }
+    json_name: "monitoring"
+  }
+  field {
+    name: "analytics"
+    number: 35
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Analytics"
+    options {
+    }
+    json_name: "analytics"
+  }
+  field {
+    name: "system_parameters"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SystemParameters"
+    options {
+    }
+    json_name: "systemParameters"
+  }
+  field {
+    name: "auditing"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Auditing"
+    options {
+    }
+    json_name: "auditing"
+  }
+  field {
+    name: "resource_container"
+    number: 36
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ResourceContainer"
+    options {
+      deprecated: true
+    }
+    json_name: "resourceContainer"
+  }
+  field {
+    name: "labels"
+    number: 32
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.LabelDescriptor"
+    options {
+    }
+    json_name: "labels"
+  }
+  field {
+    name: "migration"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Migration"
+    options {
+    }
+    json_name: "migration"
+  }
+  field {
+    name: "source_info"
+    number: 37
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SourceInfo"
+    json_name: "sourceInfo"
+  }
+  field {
+    name: "rpc_security_policy"
+    number: 38
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".security.context.RpcSecurityPolicy"
+    options {
+    }
+    json_name: "rpcSecurityPolicy"
+  }
+  field {
+    name: "slo"
+    number: 39
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Slo"
+    options {
+    }
+    json_name: "slo"
+  }
+  field {
+    name: "sharing"
+    number: 42
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Sharing"
+    options {
+    }
+    json_name: "sharing"
+  }
+  field {
+    name: "supported_location"
+    number: 43
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SupportedLocation"
+    options {
+    }
+    json_name: "supportedLocation"
+  }
+  field {
+    name: "url_maps"
+    number: 44
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UrlMap"
+    options {
+    }
+    json_name: "urlMaps"
+  }
+  field {
+    name: "publishing"
+    number: 45
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Publishing"
+    options {
+    }
+    json_name: "publishing"
+  }
+  field {
+    name: "api_versioning"
+    number: 46
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersioning"
+    options {
+    }
+    json_name: "apiVersioning"
+  }
+  field {
+    name: "derived_data"
+    number: 100
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    options {
+    }
+    json_name: "derivedData"
+  }
+  field {
+    name: "experimental"
+    number: 101
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Experimental"
+    options {
+    }
+    json_name: "experimental"
+  }
+  field {
+    name: "system_types"
+    number: 102
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Type"
+    json_name: "systemTypes"
+  }
+  field {
+    name: "features"
+    number: 103
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "features"
+  }
+  field {
+    name: "filtering"
+    number: 104
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Filtering"
+    options {
+    }
+    json_name: "filtering"
+  }
+  field {
+    name: "iam"
+    number: 105
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Iam"
+    options {
+    }
+    json_name: "iam"
+  }
+  field {
+    name: "indexed_resources"
+    number: 106
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.IndexedResource"
+    options {
+    }
+    json_name: "indexedResources"
+  }
+  field {
+    name: "census"
+    number: 107
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Census"
+    options {
+    }
+    json_name: "census"
+  }
+  field {
+    name: "operations"
+    number: 108
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Operations"
+    options {
+    }
+    json_name: "operations"
+  }
+  field {
+    name: "api_service_type"
+    number: 109
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "apiServiceType"
+  }
+  field {
+    name: "product_mapping"
+    number: 110
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ProductMapping"
+    options {
+      deprecated: true
+    }
+    json_name: "productMapping"
+  }
+  field {
+    name: "api_rules"
+    number: 111
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiRules"
+    options {
+    }
+    json_name: "apiRules"
+  }
+  field {
+    name: "aspects"
+    number: 112
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Aspect"
+    json_name: "aspects"
+  }
+  field {
+    name: "facade_apis"
+    number: 113
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Api"
+    options {
+    }
+    json_name: "facadeApis"
+  }
+  field {
+    name: "build_data"
+    number: 114
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BuildData"
+    options {
+    }
+    json_name: "buildData"
+  }
+  field {
+    name: "stack_type"
+    number: 115
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.StackType"
+    options {
+    }
+    json_name: "stackType"
+  }
+  field {
+    name: "config_version"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.UInt32Value"
+    json_name: "configVersion"
+  }
+  reserved_range {
+    start: 14
+    end: 15
+  }
+  reserved_range {
+    start: 31
+    end: 32
+  }
+  reserved_range {
+    start: 41
+    end: 42
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ServiceProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

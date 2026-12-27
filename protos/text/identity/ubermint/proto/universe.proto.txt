@@ -1,0 +1,122 @@
+name: "identity/ubermint/proto/universe.proto"
+package: "ubermint"
+dependency: "google/api/inclusion.proto"
+dependency: "identity/ubermint/proto/platform_options.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "UberMintUniverse"
+  field {
+    name: "platform"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ubermint.UberMintPlatform"
+    json_name: "platform"
+  }
+  field {
+    name: "data_realm"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".ubermint.UberMintUniverse.UberMintDataRealm"
+    json_name: "dataRealm"
+  }
+  enum_type {
+    name: "UberMintDataRealm"
+    value {
+      name: "DATA_REALM_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PROD"
+      number: 1
+    }
+    value {
+      name: "TEST"
+      number: 2
+    }
+    value {
+      name: "FAKE"
+      number: 3
+    }
+  }
+}
+enum_type {
+  name: "UberMintPlatform"
+  value {
+    name: "PLATFORM_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SANDBOX"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "CLOUD"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "DEVICE"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "SANDCASTLE"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "LEGACY_GAIA"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "PROD_ACCOUNT"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "FITBIT"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "BORG_NOTARY_ATTESTATION"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "BORG_NOTARY_APPROVAL"
+    number: 9
+    options {
+    }
+  }
+  value {
+    name: "BORG_NOTARY_ENDORSEMENT"
+    number: 10
+    options {
+    }
+  }
+  value {
+    name: "HOME_FEDERATED_USER"
+    number: 11
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.identity.ubermint"
+  java_outer_classname: "UniverseProtoFile"
+  java_multiple_files: true
+}
+syntax: "proto3"

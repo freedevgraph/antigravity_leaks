@@ -1,0 +1,741 @@
+name: "third_party/jetski/vcs_pb/vcs.proto"
+package: "exa.vcs_pb"
+message_type {
+  name: "VcsFileChange"
+  field {
+    name: "uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+  field {
+    name: "operation"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.vcs_pb.VcsFileChange.Operation"
+    json_name: "operation"
+  }
+  field {
+    name: "original_uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "originalUri"
+    proto3_optional: true
+  }
+  field {
+    name: "content_hash"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 1
+    json_name: "contentHash"
+    proto3_optional: true
+  }
+  field {
+    name: "stats"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsDiffStats"
+    json_name: "stats"
+  }
+  enum_type {
+    name: "Operation"
+    value {
+      name: "OPERATION_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "OPERATION_ADDED"
+      number: 1
+    }
+    value {
+      name: "OPERATION_MODIFIED"
+      number: 2
+    }
+    value {
+      name: "OPERATION_DELETED"
+      number: 3
+    }
+    value {
+      name: "OPERATION_RENAMED"
+      number: 4
+    }
+    value {
+      name: "OPERATION_COPIED"
+      number: 5
+    }
+  }
+  oneof_decl {
+    name: "_original_uri"
+  }
+  oneof_decl {
+    name: "_content_hash"
+  }
+}
+message_type {
+  name: "VcsDiffStats"
+  field {
+    name: "additions"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "additions"
+  }
+  field {
+    name: "deletions"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "deletions"
+  }
+}
+message_type {
+  name: "VcsConflictFile"
+  field {
+    name: "path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "path"
+  }
+  field {
+    name: "yours"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsConflictFile.Side"
+    json_name: "yours"
+  }
+  field {
+    name: "theirs"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsConflictFile.Side"
+    json_name: "theirs"
+  }
+  field {
+    name: "uri"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+  nested_type {
+    name: "Side"
+    field {
+      name: "label"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      oneof_index: 0
+      json_name: "label"
+      proto3_optional: true
+    }
+    oneof_decl {
+      name: "_label"
+    }
+  }
+}
+message_type {
+  name: "VcsConflictState"
+  field {
+    name: "in_conflict"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "inConflict"
+  }
+  field {
+    name: "operation"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.vcs_pb.VcsConflictState.Operation"
+    json_name: "operation"
+  }
+  field {
+    name: "conflicts"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsConflictFile"
+    json_name: "conflicts"
+  }
+  enum_type {
+    name: "Operation"
+    value {
+      name: "OPERATION_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "OPERATION_MERGE"
+      number: 1
+    }
+    value {
+      name: "OPERATION_REBASE"
+      number: 2
+    }
+    value {
+      name: "OPERATION_CHERRY_PICK"
+      number: 3
+    }
+    value {
+      name: "OPERATION_EVOLVE"
+      number: 4
+    }
+  }
+}
+message_type {
+  name: "VcsCommit"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "change_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "changeId"
+    proto3_optional: true
+  }
+  field {
+    name: "parent_ids"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "parentIds"
+  }
+  field {
+    name: "author"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsCommit.Author"
+    json_name: "author"
+  }
+  field {
+    name: "timestamp_ms"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "timestampMs"
+  }
+  field {
+    name: "message"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsCommit.Message"
+    json_name: "message"
+  }
+  field {
+    name: "status"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsCommit.Status"
+    json_name: "status"
+  }
+  field {
+    name: "refs"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsCommit.Refs"
+    json_name: "refs"
+  }
+  field {
+    name: "evolution"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsCommit.Evolution"
+    oneof_index: 1
+    json_name: "evolution"
+    proto3_optional: true
+  }
+  field {
+    name: "lineage"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsCommit.Lineage"
+    oneof_index: 2
+    json_name: "lineage"
+    proto3_optional: true
+  }
+  nested_type {
+    name: "Author"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "name"
+    }
+    field {
+      name: "email"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      oneof_index: 0
+      json_name: "email"
+      proto3_optional: true
+    }
+    field {
+      name: "ldap"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      oneof_index: 1
+      json_name: "ldap"
+      proto3_optional: true
+    }
+    oneof_decl {
+      name: "_email"
+    }
+    oneof_decl {
+      name: "_ldap"
+    }
+  }
+  nested_type {
+    name: "Message"
+    field {
+      name: "subject"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "subject"
+    }
+    field {
+      name: "description"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "description"
+    }
+  }
+  nested_type {
+    name: "Status"
+    field {
+      name: "is_active"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isActive"
+    }
+    field {
+      name: "is_submitted"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isSubmitted"
+    }
+    field {
+      name: "is_draft"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isDraft"
+    }
+    field {
+      name: "is_secret"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      oneof_index: 0
+      json_name: "isSecret"
+      proto3_optional: true
+    }
+    field {
+      name: "is_empty"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      oneof_index: 1
+      json_name: "isEmpty"
+      proto3_optional: true
+    }
+    field {
+      name: "has_conflict"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      oneof_index: 2
+      json_name: "hasConflict"
+      proto3_optional: true
+    }
+    oneof_decl {
+      name: "_is_secret"
+    }
+    oneof_decl {
+      name: "_is_empty"
+    }
+    oneof_decl {
+      name: "_has_conflict"
+    }
+  }
+  nested_type {
+    name: "Refs"
+    field {
+      name: "branches"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "branches"
+    }
+    field {
+      name: "bookmarks"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "bookmarks"
+    }
+    field {
+      name: "tags"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "tags"
+    }
+    field {
+      name: "working_copies"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "workingCopies"
+    }
+  }
+  nested_type {
+    name: "Evolution"
+    field {
+      name: "is_obsolete"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isObsolete"
+    }
+    field {
+      name: "is_orphaned"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isOrphaned"
+    }
+    field {
+      name: "is_divergent"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isDivergent"
+    }
+    field {
+      name: "successors"
+      number: 4
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "successors"
+    }
+    field {
+      name: "precursors"
+      number: 5
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "precursors"
+    }
+  }
+  nested_type {
+    name: "Lineage"
+    field {
+      name: "is_trunk"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isTrunk"
+    }
+    field {
+      name: "trunk_order"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      oneof_index: 0
+      json_name: "trunkOrder"
+      proto3_optional: true
+    }
+    oneof_decl {
+      name: "_trunk_order"
+    }
+  }
+  oneof_decl {
+    name: "_change_id"
+  }
+  oneof_decl {
+    name: "_evolution"
+  }
+  oneof_decl {
+    name: "_lineage"
+  }
+}
+message_type {
+  name: "VcsWorkspaceState"
+  field {
+    name: "vcs_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.vcs_pb.VcsType"
+    json_name: "vcsType"
+  }
+  field {
+    name: "current_ref"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "currentRef"
+    proto3_optional: true
+  }
+  field {
+    name: "active_commit_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 1
+    json_name: "activeCommitId"
+    proto3_optional: true
+  }
+  field {
+    name: "commits"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsCommit"
+    json_name: "commits"
+  }
+  field {
+    name: "working_directory_changes"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsFileChange"
+    json_name: "workingDirectoryChanges"
+  }
+  field {
+    name: "conflict_state"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsConflictState"
+    oneof_index: 2
+    json_name: "conflictState"
+    proto3_optional: true
+  }
+  field {
+    name: "working_directory_stats"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsDiffStats"
+    json_name: "workingDirectoryStats"
+  }
+  field {
+    name: "staged_stats"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsDiffStats"
+    json_name: "stagedStats"
+  }
+  field {
+    name: "branch_stats"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsDiffStats"
+    json_name: "branchStats"
+  }
+  field {
+    name: "staged_changes"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsFileChange"
+    json_name: "stagedChanges"
+  }
+  field {
+    name: "branch_changes"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsFileChange"
+    json_name: "branchChanges"
+  }
+  field {
+    name: "merge_base_commit_id"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 3
+    json_name: "mergeBaseCommitId"
+    proto3_optional: true
+  }
+  field {
+    name: "target_branch"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 4
+    json_name: "targetBranch"
+    proto3_optional: true
+  }
+  field {
+    name: "upstream_branch"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 5
+    json_name: "upstreamBranch"
+    proto3_optional: true
+  }
+  field {
+    name: "commits_ahead"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    oneof_index: 6
+    json_name: "commitsAhead"
+    proto3_optional: true
+  }
+  field {
+    name: "commits_behind"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    oneof_index: 7
+    json_name: "commitsBehind"
+    proto3_optional: true
+  }
+  field {
+    name: "has_push_remote"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 8
+    json_name: "hasPushRemote"
+    proto3_optional: true
+  }
+  field {
+    name: "repo_path"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 9
+    json_name: "repoPath"
+    proto3_optional: true
+  }
+  field {
+    name: "sub_repos"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.vcs_pb.VcsWorkspaceState"
+    json_name: "subRepos"
+  }
+  oneof_decl {
+    name: "_current_ref"
+  }
+  oneof_decl {
+    name: "_active_commit_id"
+  }
+  oneof_decl {
+    name: "_conflict_state"
+  }
+  oneof_decl {
+    name: "_merge_base_commit_id"
+  }
+  oneof_decl {
+    name: "_target_branch"
+  }
+  oneof_decl {
+    name: "_upstream_branch"
+  }
+  oneof_decl {
+    name: "_commits_ahead"
+  }
+  oneof_decl {
+    name: "_commits_behind"
+  }
+  oneof_decl {
+    name: "_has_push_remote"
+  }
+  oneof_decl {
+    name: "_repo_path"
+  }
+}
+message_type {
+  name: "JJWorktree"
+  field {
+    name: "base_commit_description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "baseCommitDescription"
+  }
+  field {
+    name: "uri"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uri"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+enum_type {
+  name: "VcsType"
+  value {
+    name: "VCS_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VCS_TYPE_PIPER"
+    number: 1
+  }
+  value {
+    name: "VCS_TYPE_FIG"
+    number: 2
+  }
+  value {
+    name: "VCS_TYPE_JJ"
+    number: 3
+  }
+  value {
+    name: "VCS_TYPE_GIT"
+    number: 4
+  }
+  value {
+    name: "VCS_TYPE_GOB_REPO"
+    number: 5
+  }
+  value {
+    name: "VCS_TYPE_GOB_COG"
+    number: 6
+  }
+}
+syntax: "proto3"

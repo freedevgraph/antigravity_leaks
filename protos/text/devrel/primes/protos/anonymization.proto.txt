@@ -1,0 +1,165 @@
+name: "devrel/primes/protos/anonymization.proto"
+package: "devrel.primes.protos"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "AnonymizedMessage"
+  field {
+    name: "source"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devrel.primes.protos.AnonymizedMessageSource"
+    json_name: "source"
+  }
+  field {
+    name: "message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "message"
+  }
+}
+message_type {
+  name: "AnonymizableMessage"
+  field {
+    name: "method"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devrel.primes.protos.AnonymizationMethod"
+    json_name: "method"
+  }
+  field {
+    name: "source"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devrel.primes.protos.AnonymizedMessageSource"
+    json_name: "source"
+  }
+  field {
+    name: "message"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "message"
+  }
+}
+message_type {
+  name: "PseudonymousIdentifier"
+  field {
+    name: "strategy"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devrel.primes.protos.PseudonymizationStrategy"
+    json_name: "strategy"
+  }
+  field {
+    name: "identifier"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "identifier"
+  }
+}
+message_type {
+  name: "AnonymizedMessageRequest"
+  field {
+    name: "anonymizable_messages"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devrel.primes.protos.AnonymizableMessage"
+    json_name: "anonymizableMessages"
+  }
+  field {
+    name: "pseudonymous_identifier"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devrel.primes.protos.PseudonymousIdentifier"
+    json_name: "pseudonymousIdentifier"
+  }
+}
+message_type {
+  name: "AnonymizedMessageConfig"
+  field {
+    name: "anonymized_messages"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devrel.primes.protos.AnonymizedMessage"
+    json_name: "anonymizedMessages"
+  }
+}
+enum_type {
+  name: "AnonymizationMethod"
+  value {
+    name: "ANONYMIZATION_METHOD_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "K_ANON"
+    number: 1
+  }
+}
+enum_type {
+  name: "AnonymizedMessageSource"
+  value {
+    name: "ANONYMIZED_MESSAGE_SOURCE_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "UNHANDLED_EXCEPTION_IOS"
+    number: 1
+  }
+  value {
+    name: "UNHANDLED_EXCEPTION_ANDROID"
+    number: 2
+  }
+  value {
+    name: "ABORT_MESSAGE_IOS"
+    number: 3
+  }
+  value {
+    name: "ABORT_MESSAGE_ANDROID"
+    number: 4
+  }
+  value {
+    name: "THREAD_NAME_IOS"
+    number: 5
+  }
+  value {
+    name: "THREAD_NAME_ANDROID"
+    number: 6
+  }
+}
+enum_type {
+  name: "PseudonymizationStrategy"
+  value {
+    name: "PSEUDONYMIZATION_STRATEGY_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "PSEUDONYMIZATION_STRATEGY_SHA_1_FIRST_BYTE"
+    number: 1
+  }
+}
+options {
+  java_package: "com.google.devrel.primes.protos"
+  java_outer_classname: "AnonymizationProto"
+  java_multiple_files: true
+  features {
+    enum_type: CLOSED
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

@@ -1,0 +1,60 @@
+name: "google/api/logging.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+message_type {
+  name: "Logging"
+  field {
+    name: "producer_destinations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Logging.LoggingDestination"
+    options {
+    }
+    json_name: "producerDestinations"
+  }
+  field {
+    name: "consumer_destinations"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Logging.LoggingDestination"
+    options {
+    }
+    json_name: "consumerDestinations"
+  }
+  nested_type {
+    name: "LoggingDestination"
+    field {
+      name: "monitored_resource"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "monitoredResource"
+    }
+    field {
+      name: "logs"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "logs"
+    }
+    reserved_range {
+      start: 2
+      end: 3
+    }
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "LoggingProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

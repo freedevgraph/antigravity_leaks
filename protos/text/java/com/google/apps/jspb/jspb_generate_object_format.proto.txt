@@ -1,0 +1,23 @@
+name: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+package: "jspb"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "generate_object_format_accessors_for_message"
+  extendee: ".proto2.MessageOptions"
+  number: 448127178
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "generateObjectFormatAccessorsForMessage"
+}
+extension {
+  name: "generate_object_format_accessors"
+  extendee: ".proto2.FileOptions"
+  number: 448127178
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "generateObjectFormatAccessors"
+}
+options {
+  java_package: "com.google.apps.jspb"
+  go_package: "google.golang.org/apps/jspb"
+}

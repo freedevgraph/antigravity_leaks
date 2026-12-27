@@ -1,0 +1,28 @@
+name: "third_party/jetski/dev_pb/dev.proto"
+package: "exa.dev_pb"
+message_type {
+  name: "DevRequest"
+  field {
+    name: "command"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "command"
+  }
+}
+message_type {
+  name: "DevResponse"
+}
+service {
+  name: "DevService"
+  method {
+    name: "Dev"
+    input_type: ".exa.dev_pb.DevRequest"
+    output_type: ".exa.dev_pb.DevResponse"
+    options {
+    }
+  }
+}
+options {
+}
+syntax: "proto3"

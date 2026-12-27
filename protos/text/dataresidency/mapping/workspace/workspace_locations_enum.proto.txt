@@ -1,0 +1,96 @@
+name: "dataresidency/mapping/workspace/workspace_locations_enum.proto"
+package: "data_residency.mapping.workspace"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+enum_type {
+  name: "WorkspaceDataResidencyLocation"
+  value {
+    name: "WORKSPACE_DATA_RESIDENCY_LOCATION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "EU"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "US"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "CA"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "AU"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "BR"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "IN"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "JP"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "GB"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "PROTOTYPE"
+    number: 10
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "REGIONPROTOTYPE"
+    number: 11
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "XX"
+    number: 12
+    options {
+    }
+  }
+  value {
+    name: "DE"
+    number: 13
+    options {
+    }
+  }
+  value {
+    name: "SG"
+    number: 14
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.dataresidency.mapping.workspace"
+  java_multiple_files: true
+}
+syntax: "proto3"

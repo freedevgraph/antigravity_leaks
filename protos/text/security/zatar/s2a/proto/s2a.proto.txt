@@ -1,0 +1,433 @@
+name: "security/zatar/s2a/proto/s2a.proto"
+package: "s2a.proto"
+dependency: "security/zatar/s2a/proto/common.proto"
+message_type {
+  name: "AuthenticationMechanism"
+  field {
+    name: "identity"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "identity"
+  }
+  field {
+    name: "token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "token"
+  }
+  oneof_decl {
+    name: "mechanism_oneof"
+  }
+}
+message_type {
+  name: "ClientSessionStartReq"
+  field {
+    name: "application_protocols"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "applicationProtocols"
+  }
+  field {
+    name: "min_tls_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.TLSVersion"
+    json_name: "minTlsVersion"
+  }
+  field {
+    name: "max_tls_version"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.TLSVersion"
+    json_name: "maxTlsVersion"
+  }
+  field {
+    name: "tls_ciphersuites"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.Ciphersuite"
+    json_name: "tlsCiphersuites"
+  }
+  field {
+    name: "target_identities"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "targetIdentities"
+  }
+  field {
+    name: "local_identity"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "localIdentity"
+  }
+  field {
+    name: "target_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "targetName"
+  }
+  field {
+    name: "record_protocol_version"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "recordProtocolVersion"
+  }
+}
+message_type {
+  name: "ServerSessionStartReq"
+  field {
+    name: "application_protocols"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "applicationProtocols"
+  }
+  field {
+    name: "min_tls_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.TLSVersion"
+    json_name: "minTlsVersion"
+  }
+  field {
+    name: "max_tls_version"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.TLSVersion"
+    json_name: "maxTlsVersion"
+  }
+  field {
+    name: "tls_ciphersuites"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.Ciphersuite"
+    json_name: "tlsCiphersuites"
+  }
+  field {
+    name: "local_identities"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "localIdentities"
+  }
+  field {
+    name: "in_bytes"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "inBytes"
+  }
+  field {
+    name: "record_protocol_version"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "recordProtocolVersion"
+  }
+}
+message_type {
+  name: "SessionNextReq"
+  field {
+    name: "in_bytes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "inBytes"
+  }
+}
+message_type {
+  name: "ResumptionTicketReq"
+  field {
+    name: "in_bytes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_BYTES
+    json_name: "inBytes"
+  }
+  field {
+    name: "connection_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "connectionId"
+  }
+  field {
+    name: "local_identity"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "localIdentity"
+  }
+}
+message_type {
+  name: "SessionReq"
+  field {
+    name: "client_start"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.ClientSessionStartReq"
+    oneof_index: 0
+    json_name: "clientStart"
+  }
+  field {
+    name: "server_start"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.ServerSessionStartReq"
+    oneof_index: 0
+    json_name: "serverStart"
+  }
+  field {
+    name: "next"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.SessionNextReq"
+    oneof_index: 0
+    json_name: "next"
+  }
+  field {
+    name: "resumption_ticket"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.ResumptionTicketReq"
+    oneof_index: 0
+    json_name: "resumptionTicket"
+  }
+  field {
+    name: "auth_mechanisms"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.AuthenticationMechanism"
+    json_name: "authMechanisms"
+  }
+  oneof_decl {
+    name: "req_oneof"
+  }
+}
+message_type {
+  name: "SessionState"
+  field {
+    name: "tls_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.TLSVersion"
+    json_name: "tlsVersion"
+  }
+  field {
+    name: "tls_ciphersuite"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.Ciphersuite"
+    json_name: "tlsCiphersuite"
+  }
+  field {
+    name: "in_sequence"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "inSequence"
+  }
+  field {
+    name: "out_sequence"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "outSequence"
+  }
+  field {
+    name: "in_key"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "inKey"
+  }
+  field {
+    name: "out_key"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "outKey"
+  }
+  field {
+    name: "in_fixed_nonce"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "inFixedNonce"
+  }
+  field {
+    name: "out_fixed_nonce"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "outFixedNonce"
+  }
+  field {
+    name: "connection_id"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "connectionId"
+  }
+  field {
+    name: "is_handshake_resumed"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isHandshakeResumed"
+  }
+}
+message_type {
+  name: "SessionResult"
+  field {
+    name: "application_protocol"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "applicationProtocol"
+  }
+  field {
+    name: "state"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.SessionState"
+    json_name: "state"
+  }
+  field {
+    name: "peer_identity"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "peerIdentity"
+  }
+  field {
+    name: "local_identity"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "localIdentity"
+  }
+  field {
+    name: "local_cert_fingerprint"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "localCertFingerprint"
+  }
+  field {
+    name: "peer_cert_fingerprint"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "peerCertFingerprint"
+  }
+}
+message_type {
+  name: "SessionStatus"
+  field {
+    name: "code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "code"
+  }
+  field {
+    name: "details"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "details"
+  }
+}
+message_type {
+  name: "SessionResp"
+  field {
+    name: "local_identity"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.Identity"
+    json_name: "localIdentity"
+  }
+  field {
+    name: "out_frames"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "outFrames"
+  }
+  field {
+    name: "bytes_consumed"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "bytesConsumed"
+  }
+  field {
+    name: "result"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.SessionResult"
+    json_name: "result"
+  }
+  field {
+    name: "status"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.SessionStatus"
+    json_name: "status"
+  }
+}
+service {
+  name: "S2AService"
+  method {
+    name: "SetUpSession"
+    input_type: ".s2a.proto.SessionReq"
+    output_type: ".s2a.proto.SessionResp"
+    options {
+    }
+    client_streaming: true
+    server_streaming: true
+  }
+}
+options {
+  java_package: "com.google.net.grpc.s2a.handshaker"
+  java_outer_classname: "S2AProto"
+  java_multiple_files: true
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

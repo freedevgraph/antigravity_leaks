@@ -1,0 +1,21 @@
+name: "devtools/jetski/telemetry/extensions/error_trace_metadata.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "ErrorTraceMetadata"
+  field {
+    name: "error_trace"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.ErrorTrace"
+    json_name: "errorTrace"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "ErrorTraceMetadataOuterClass"
+}
+syntax: "editions"
+edition: EDITION_2026

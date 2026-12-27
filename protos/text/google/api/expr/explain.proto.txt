@@ -1,0 +1,49 @@
+name: "google/api/expr/explain.proto"
+package: "google.api.expr"
+dependency: "google/api/expr/value.proto"
+message_type {
+  name: "Explain"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.Value"
+    json_name: "values"
+  }
+  field {
+    name: "expr_steps"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.Explain.ExprStep"
+    json_name: "exprSteps"
+  }
+  nested_type {
+    name: "ExprStep"
+    field {
+      name: "id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "id"
+    }
+    field {
+      name: "value_index"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "valueIndex"
+    }
+  }
+  options {
+    deprecated: true
+  }
+}
+options {
+  java_package: "com.google.api.expr"
+  java_outer_classname: "ExplainProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/expr;expr"
+}
+syntax: "proto3"

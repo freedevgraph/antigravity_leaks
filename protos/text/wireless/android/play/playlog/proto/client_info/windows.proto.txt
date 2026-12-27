@@ -1,0 +1,291 @@
+name: "wireless/android/play/playlog/proto/client_info/windows.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "WindowsClientInfo"
+  field {
+    name: "device_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.WindowsClientInfo.DeviceType"
+    options {
+    }
+    json_name: "deviceType"
+  }
+  field {
+    name: "device_manufacturer"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deviceManufacturer"
+  }
+  field {
+    name: "device_model"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "deviceModel"
+  }
+  field {
+    name: "physical_memory"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "physicalMemory"
+  }
+  field {
+    name: "processor_count"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "processorCount"
+  }
+  field {
+    name: "logical_processor_count"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "logicalProcessorCount"
+  }
+  field {
+    name: "os_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osName"
+  }
+  field {
+    name: "os_version"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osVersion"
+  }
+  field {
+    name: "os_architecture"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osArchitecture"
+  }
+  field {
+    name: "os_language_code"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "osLanguageCode"
+  }
+  field {
+    name: "cpu_manufacturer"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cpuManufacturer"
+  }
+  field {
+    name: "cpu_name"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cpuName"
+  }
+  field {
+    name: "bluetooth_driver_infos"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".wireless_android_play_playlog.WindowsClientInfo.DriverInfo"
+    options {
+    }
+    json_name: "bluetoothDriverInfos"
+  }
+  field {
+    name: "network_driver_infos"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".wireless_android_play_playlog.WindowsClientInfo.DriverInfo"
+    options {
+    }
+    json_name: "networkDriverInfos"
+  }
+  field {
+    name: "ble_extd_adv_supported"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "bleExtdAdvSupported"
+  }
+  field {
+    name: "bluetooth_info"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".wireless_android_play_playlog.WindowsClientInfo.BluetoothInfo"
+    options {
+    }
+    json_name: "bluetoothInfo"
+  }
+  field {
+    name: "usage_type"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.WindowsClientInfo.UsageType"
+    options {
+    }
+    json_name: "usageType"
+  }
+  nested_type {
+    name: "DriverInfo"
+    field {
+      name: "manufacturer"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "manufacturer"
+    }
+    field {
+      name: "device_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "deviceName"
+    }
+    field {
+      name: "driver_provider_name"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "driverProviderName"
+    }
+    field {
+      name: "driver_version"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "driverVersion"
+    }
+    field {
+      name: "driver_date"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "driverDate"
+    }
+  }
+  nested_type {
+    name: "BluetoothInfo"
+    field {
+      name: "is_extended_advertising_supported"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "isExtendedAdvertisingSupported"
+    }
+    field {
+      name: "is_peripheral_role_supported"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "isPeripheralRoleSupported"
+    }
+    field {
+      name: "is_low_energy_supported"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "isLowEnergySupported"
+    }
+    field {
+      name: "is_advertisement_offload_supported"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "isAdvertisementOffloadSupported"
+    }
+  }
+  enum_type {
+    name: "DeviceType"
+    value {
+      name: "UNKNOWN_DEVICE_TYPE"
+      number: 0
+    }
+    value {
+      name: "PHONE"
+      number: 1
+    }
+    value {
+      name: "TABLET"
+      number: 2
+    }
+    value {
+      name: "LAPTOP"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "UsageType"
+    value {
+      name: "UNKNOWN_USAGE_TYPE"
+      number: 0
+    }
+    value {
+      name: "USAGE_TYPE_PHENOTYPE"
+      number: 1
+    }
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "WindowsProto"
+  java_multiple_files: true
+  objc_class_prefix: "CADP"
+}

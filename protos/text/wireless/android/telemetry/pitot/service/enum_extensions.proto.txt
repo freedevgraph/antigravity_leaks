@@ -1,0 +1,36 @@
+name: "wireless/android/telemetry/pitot/service/enum_extensions.proto"
+package: "android.telemetry.pitot"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "disp"
+  extendee: ".proto2.EnumValueOptions"
+  number: 512045532
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "disp"
+}
+extension {
+  name: "doc_text"
+  extendee: ".proto2.EnumValueOptions"
+  number: 535802509
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "docText"
+}
+extension {
+  name: "doc_md"
+  extendee: ".proto2.EnumValueOptions"
+  number: 535802510
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "docMd"
+}
+options {
+  java_package: "com.google.wireless.android.telemetry.pitot.service"
+  java_outer_classname: "PitotStatsEnumExtensionsProto"
+  features {
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

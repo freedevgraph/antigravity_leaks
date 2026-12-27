@@ -1,0 +1,425 @@
+name: "devtools/jetski/telemetry/extensions/remote_agent_event.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "RemoteAgentEvent"
+  field {
+    name: "event_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentEvent.EventType"
+    options {
+    }
+    json_name: "eventType"
+  }
+  field {
+    name: "status"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "duration_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "durationMs"
+  }
+  field {
+    name: "cascade_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cascadeId"
+  }
+  field {
+    name: "routing"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentEvent.Routing"
+    options {
+    }
+    json_name: "routing"
+  }
+  field {
+    name: "environment"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentEvent.Environment"
+    options {
+    }
+    json_name: "environment"
+  }
+  field {
+    name: "client"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "client"
+  }
+  field {
+    name: "plugin_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pluginId"
+  }
+  field {
+    name: "resource_types"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "resourceTypes"
+  }
+  field {
+    name: "agent_kind"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.RemoteAgentEvent.AgentKind"
+    options {
+    }
+    json_name: "agentKind"
+  }
+  field {
+    name: "agent_id"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "agentId"
+  }
+  field {
+    name: "is_agy_ultra_external"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isAgyUltraExternal"
+  }
+  field {
+    name: "is_swarm"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "isSwarm"
+  }
+  field {
+    name: "sidecar_id"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sidecarId"
+  }
+  enum_type {
+    name: "EventType"
+    value {
+      name: "EVENT_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "EVENT_TYPE_START_CASCADE"
+      number: 1
+    }
+    value {
+      name: "EVENT_TYPE_SEND_USER_CASCADE_MESSAGE"
+      number: 2
+    }
+    value {
+      name: "EVENT_TYPE_CANCEL_CASCADE"
+      number: 3
+    }
+    value {
+      name: "EVENT_TYPE_CREATE_PROJECT"
+      number: 4
+    }
+    value {
+      name: "EVENT_TYPE_CREATE_WORKSPACE"
+      number: 5
+    }
+    value {
+      name: "EVENT_TYPE_UPLOAD_PROJECT_FILE"
+      number: 6
+    }
+    value {
+      name: "EVENT_TYPE_CONNECT_PLUGIN_OAUTH"
+      number: 7
+    }
+    value {
+      name: "EVENT_TYPE_DISCONNECT_PLUGIN"
+      number: 8
+    }
+    value {
+      name: "EVENT_TYPE_CREATE_TRIGGER"
+      number: 9
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_TRIGGER"
+      number: 10
+    }
+    value {
+      name: "EVENT_TYPE_DELETE_TRIGGER"
+      number: 11
+    }
+    value {
+      name: "EVENT_TYPE_CREATE_TERMINAL"
+      number: 12
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_PROJECT_RESOURCES"
+      number: 13
+    }
+    value {
+      name: "EVENT_TYPE_HANDLE_CASCADE_USER_INTERACTION"
+      number: 14
+    }
+    value {
+      name: "EVENT_TYPE_TRIGGER_RUN"
+      number: 15
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_PROJECT"
+      number: 16
+    }
+    value {
+      name: "EVENT_TYPE_CREATE_AGENT"
+      number: 17
+    }
+    value {
+      name: "EVENT_TYPE_DELETE_AGENT"
+      number: 18
+    }
+    value {
+      name: "EVENT_TYPE_CREATE_AGENT_REMOTE_SESSION"
+      number: 19
+    }
+    value {
+      name: "EVENT_TYPE_APPEND_AGENT_REMOTE_SESSION_MESSAGE"
+      number: 20
+    }
+    value {
+      name: "EVENT_TYPE_DELIVER_AGENT_EVENT"
+      number: 21
+    }
+    value {
+      name: "EVENT_TYPE_APPEND_AGENT_COORDINATION_MESSAGE"
+      number: 22
+    }
+    value {
+      name: "EVENT_TYPE_RUN_VERSION_CONTROL_ACTION"
+      number: 23
+    }
+    value {
+      name: "EVENT_TYPE_FETCH_SANDBOX_PORT"
+      number: 24
+    }
+    value {
+      name: "EVENT_TYPE_UPLOAD_SKILL"
+      number: 25
+    }
+    value {
+      name: "EVENT_TYPE_DELETE_SKILL"
+      number: 26
+    }
+    value {
+      name: "EVENT_TYPE_DELETE_ALL_USER_DATA"
+      number: 27
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_PERMISSION_SETTINGS"
+      number: 28
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_AGENT_CONFIG"
+      number: 29
+    }
+    value {
+      name: "EVENT_TYPE_STREAM_AUDIO_TRANSCRIPTION"
+      number: 30
+    }
+    value {
+      name: "EVENT_TYPE_INSTALL_PLUGIN"
+      number: 31
+    }
+    value {
+      name: "EVENT_TYPE_UNINSTALL_PLUGIN"
+      number: 32
+    }
+    value {
+      name: "EVENT_TYPE_ENABLE_PLUGIN"
+      number: 33
+    }
+    value {
+      name: "EVENT_TYPE_DISABLE_PLUGIN"
+      number: 34
+    }
+    value {
+      name: "EVENT_TYPE_START_CONVERSATION_SIDECAR"
+      number: 35
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_AGENT"
+      number: 36
+    }
+    value {
+      name: "EVENT_TYPE_ENABLE_AGENT"
+      number: 37
+    }
+    value {
+      name: "EVENT_TYPE_DISABLE_AGENT"
+      number: 38
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_AGENT_REMOTE_SESSION"
+      number: 39
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_AGENT_REMOTE_SESSION_VIEWER_STATE"
+      number: 40
+    }
+    value {
+      name: "EVENT_TYPE_SET_AGENT_REMOTE_SESSION_FOLLOWER"
+      number: 41
+    }
+    value {
+      name: "EVENT_TYPE_SET_AGENT_REMOTE_SESSION_MESSAGE_REACTION"
+      number: 42
+    }
+    value {
+      name: "EVENT_TYPE_CANCEL_AGENT_TURN"
+      number: 43
+    }
+    value {
+      name: "EVENT_TYPE_CANCEL_AGENT_REMOTE_SESSION_MESSAGE"
+      number: 44
+    }
+    value {
+      name: "EVENT_TYPE_CREATE_AGENT_FEED_VIEW"
+      number: 45
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_AGENT_FEED_VIEW"
+      number: 46
+    }
+    value {
+      name: "EVENT_TYPE_DELETE_AGENT_FEED_VIEW"
+      number: 47
+    }
+    value {
+      name: "EVENT_TYPE_MERGE_AGENT_REMOTE_TOPICS"
+      number: 48
+    }
+    value {
+      name: "EVENT_TYPE_UNMERGE_AGENT_REMOTE_TOPIC"
+      number: 49
+    }
+    value {
+      name: "EVENT_TYPE_RESOLVE_AGENT_TOPIC_MERGE_SUGGESTION"
+      number: 50
+    }
+    value {
+      name: "EVENT_TYPE_MANAGE_AGENT_MEMBERSHIP"
+      number: 51
+    }
+    value {
+      name: "EVENT_TYPE_SET_AGENT_TRIGGER_PAUSED"
+      number: 52
+    }
+    value {
+      name: "EVENT_TYPE_UPDATE_AGENT_PLUGINS"
+      number: 53
+    }
+    value {
+      name: "EVENT_TYPE_SEARCH_AGENT_REMOTE_SESSIONS"
+      number: 54
+    }
+    value {
+      name: "EVENT_TYPE_SEARCH_AGENT_REMOTE_SESSION_MESSAGES"
+      number: 55
+    }
+    value {
+      name: "EVENT_TYPE_SEARCH_AGENT_REMOTE_TOPICS"
+      number: 56
+    }
+  }
+  enum_type {
+    name: "AgentKind"
+    value {
+      name: "AGENT_KIND_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "AGENT_KIND_DEDICATED"
+      number: 1
+    }
+    value {
+      name: "AGENT_KIND_PERSONAL"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "Routing"
+    value {
+      name: "ROUTING_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ROUTING_FIRST_PARTY"
+      number: 1
+    }
+    value {
+      name: "ROUTING_THIRD_PARTY"
+      number: 2
+    }
+    value {
+      name: "ROUTING_FORCED_THIRD_PARTY"
+      number: 3
+      options {
+        deprecated: true
+      }
+    }
+  }
+  enum_type {
+    name: "Environment"
+    value {
+      name: "ENVIRONMENT_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ENVIRONMENT_CAPSULE"
+      number: 1
+    }
+    value {
+      name: "ENVIRONMENT_ACE"
+      number: 2
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "RemoteAgentEventOuterClass"
+}
+syntax: "editions"
+edition: EDITION_2026

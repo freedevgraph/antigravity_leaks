@@ -1,0 +1,88 @@
+name: "google/api/auditing.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Auditing"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AuditingRule"
+    json_name: "rules"
+  }
+  field {
+    name: "labels"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Auditing.LabelsEntry"
+    json_name: "labels"
+  }
+  nested_type {
+    name: "LabelsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "AuditingRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "directive"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "directive"
+  }
+}
+extension {
+  name: "field_auditing"
+  extendee: ".proto2.FieldOptions"
+  number: 112199341
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.AuditingRule"
+  json_name: "fieldAuditing"
+}
+extension {
+  name: "method_auditing"
+  extendee: ".proto2.MethodOptions"
+  number: 112199341
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.AuditingRule"
+  json_name: "methodAuditing"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "AuditingProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/auditing;auditing"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

@@ -1,0 +1,21 @@
+name: "devtools/cider/proto/annotations.proto"
+package: "cider.annotations"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "has_source_code"
+  extendee: ".proto2.FieldOptions"
+  number: 535801200
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "hasSourceCode"
+}
+extension {
+  name: "has_sensitive_content"
+  extendee: ".proto2.FieldOptions"
+  number: 535801521
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "hasSensitiveContent"
+}
+syntax: "editions"
+edition: EDITION_2023

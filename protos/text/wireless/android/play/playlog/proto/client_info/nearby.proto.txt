@@ -1,0 +1,37 @@
+name: "wireless/android/play/playlog/proto/client_info/nearby.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "NearbyClientInfo"
+  field {
+    name: "usage_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.NearbyClientInfo.UsageType"
+    options {
+    }
+    json_name: "usageType"
+  }
+  enum_type {
+    name: "UsageType"
+    value {
+      name: "USAGE_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "PHENOTYPE"
+      number: 1
+    }
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "NearbyProto"
+  java_multiple_files: true
+  cc_enable_arenas: true
+  objc_class_prefix: "CADP"
+}

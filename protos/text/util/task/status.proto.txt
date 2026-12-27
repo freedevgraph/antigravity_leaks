@@ -1,0 +1,73 @@
+name: "util/task/status.proto"
+package: "util"
+dependency: "net/proto2/bridge/proto/message_set.proto"
+dependency: "security/loas/l2/internal/securewrapper/multihop_clients/boundary_proxy.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/boundary_proxy/proto_compare/annotation.proto"
+message_type {
+  name: "StatusProto"
+  field {
+    name: "code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "code"
+  }
+  field {
+    name: "space"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "space"
+  }
+  field {
+    name: "message"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "message"
+  }
+  field {
+    name: "canonical_code"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "canonicalCode"
+  }
+  field {
+    name: "message_set"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.bridge.MessageSet"
+    options {
+    }
+    json_name: "messageSet"
+  }
+  extension {
+    name: "message_set_extension"
+    extendee: ".proto2.bridge.MessageSet"
+    number: 10071
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".util.StatusProto"
+    json_name: "messageSetExtension"
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+options {
+  java_package: "com.google.net.util"
+  cc_enable_arenas: true
+  objc_class_prefix: "UTIL"
+}

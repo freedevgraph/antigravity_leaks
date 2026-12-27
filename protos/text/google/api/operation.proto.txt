@@ -1,0 +1,46 @@
+name: "google/api/operation.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "Operations"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.OperationRule"
+    json_name: "rules"
+  }
+}
+message_type {
+  name: "OperationRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "lro_response_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "lroResponseType"
+  }
+  field {
+    name: "lro_metadata_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "lroMetadataType"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "OperationProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/operation;operation"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

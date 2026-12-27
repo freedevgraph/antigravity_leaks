@@ -1,0 +1,118 @@
+name: "third_party/oneharness/internal/tasks/proto/schedule_task.proto"
+package: "oneharness.internal.tasks"
+message_type {
+  name: "ScheduleTaskSpec"
+  field {
+    name: "task_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "taskId"
+  }
+  field {
+    name: "prompt"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "prompt"
+  }
+  field {
+    name: "timer"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.ScheduleTaskSpec.Timer"
+    oneof_index: 0
+    json_name: "timer"
+  }
+  field {
+    name: "cron"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.ScheduleTaskSpec.Cron"
+    oneof_index: 0
+    json_name: "cron"
+  }
+  nested_type {
+    name: "Timer"
+    field {
+      name: "duration_seconds"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "durationSeconds"
+    }
+    field {
+      name: "any_message"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".oneharness.internal.tasks.ScheduleTaskSpec.Timer.AnyMessage"
+      oneof_index: 0
+      json_name: "anyMessage"
+    }
+    field {
+      name: "sender_id"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      oneof_index: 0
+      json_name: "senderId"
+    }
+    nested_type {
+      name: "AnyMessage"
+    }
+    oneof_decl {
+      name: "early_cancel"
+    }
+  }
+  nested_type {
+    name: "Cron"
+    field {
+      name: "cron_expression"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "cronExpression"
+    }
+    field {
+      name: "max_iterations"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "maxIterations"
+    }
+    field {
+      name: "is_daemon"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isDaemon"
+    }
+    field {
+      name: "exact_timing"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "exactTiming"
+    }
+    field {
+      name: "jitter_key"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "jitterKey"
+    }
+  }
+  oneof_decl {
+    name: "schedule"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

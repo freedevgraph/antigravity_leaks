@@ -1,0 +1,173 @@
+name: "devtools/jetski/telemetry/extensions/trusted_cli_decision.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "TrustedCliDecisionEvent"
+  field {
+    name: "trajectory_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trajectoryId"
+  }
+  field {
+    name: "execution_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "executionId"
+  }
+  field {
+    name: "step_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "stepIndex"
+  }
+  field {
+    name: "invocation_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "invocationId"
+  }
+  field {
+    name: "decision_seq"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    options {
+    }
+    json_name: "decisionSeq"
+  }
+  field {
+    name: "plugin_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pluginId"
+  }
+  field {
+    name: "binary"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "binary"
+  }
+  field {
+    name: "action"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "action"
+  }
+  field {
+    name: "rule_id"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ruleId"
+  }
+  field {
+    name: "mode"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mode"
+  }
+  field {
+    name: "verdict"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "verdict"
+  }
+  field {
+    name: "reason"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reason"
+  }
+  field {
+    name: "requested_grant"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestedGrant"
+  }
+  field {
+    name: "matched_grant"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "matchedGrant"
+  }
+  field {
+    name: "latency_ms"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "latencyMs"
+  }
+  field {
+    name: "timed_out"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "timedOut"
+  }
+  field {
+    name: "truncated"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "truncated"
+  }
+  field {
+    name: "error"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "error"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+}
+syntax: "editions"
+edition: EDITION_2026

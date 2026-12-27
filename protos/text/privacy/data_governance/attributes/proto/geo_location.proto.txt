@@ -1,0 +1,93 @@
+name: "privacy/data_governance/attributes/proto/geo_location.proto"
+package: "privacy.data_governance.attributes.classification"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+message_type {
+  name: "GeoLocation"
+  nested_type {
+    name: "Process"
+    enum_type {
+      name: "LocationType"
+      value {
+        name: "LOCATION_UNDEFINED"
+        number: 0
+      }
+      value {
+        name: "CURRENT_USER_LOCATION"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "HISTORICAL_USER_LOCATION"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "NOT_A_USER_LOCATION"
+        number: 3
+        options {
+        }
+      }
+      value {
+        name: "LOCATION_OTHER"
+        number: 4
+        options {
+        }
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "CoarseningTransformation"
+      value {
+        name: "COARSENING_TRANSFORMATION_UNDEFINED"
+        number: 0
+      }
+      value {
+        name: "UNCOARSENED"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "COARSENED_AT_3_PLUS_1_LEVEL"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "COARSENED_AT_COUNTRY_LEVEL"
+        number: 3
+        options {
+        }
+      }
+      value {
+        name: "LOCATION_REMOVED"
+        number: 4
+        options {
+        }
+      }
+      value {
+        name: "LOCATION_FORWARDED"
+        number: 5
+        options {
+        }
+      }
+      value {
+        name: "COARSENING_TRANSFORMATION_OTHER"
+        number: 6
+        options {
+        }
+      }
+      options {
+      }
+    }
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

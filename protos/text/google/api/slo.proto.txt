@@ -1,0 +1,479 @@
+name: "google/api/slo.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "google/type/calendar_period.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Slo"
+  field {
+    name: "rolling_period"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    oneof_index: 0
+    json_name: "rollingPeriod"
+  }
+  field {
+    name: "calendar_period"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.type.CalendarPeriod"
+    oneof_index: 0
+    json_name: "calendarPeriod"
+  }
+  field {
+    name: "objectives"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloObjective"
+    json_name: "objectives"
+  }
+  field {
+    name: "rules"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloRule"
+    json_name: "rules"
+  }
+  field {
+    name: "metadata"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloRepoMetadata"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "report_resource_location"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "reportResourceLocation"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "period_type"
+  }
+}
+message_type {
+  name: "SloBadMinute"
+  field {
+    name: "minimum_bad_to_total_ratio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "minimumBadToTotalRatio"
+  }
+}
+message_type {
+  name: "SloObjective"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "availability"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloObjective.AvailabilityCriteria"
+    oneof_index: 0
+    json_name: "availability"
+  }
+  field {
+    name: "latency"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloObjective.LatencyCriteria"
+    oneof_index: 0
+    json_name: "latency"
+  }
+  field {
+    name: "operation_availability"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloObjective.OperationAvailabilityCriteria"
+    oneof_index: 0
+    json_name: "operationAvailability"
+  }
+  field {
+    name: "operation_latency"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloObjective.OperationLatencyCriteria"
+    oneof_index: 0
+    json_name: "operationLatency"
+  }
+  field {
+    name: "goal"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "goal"
+  }
+  field {
+    name: "locations"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "locations"
+  }
+  field {
+    name: "slo_objective_metadata"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloObjective.SloObjectiveMetadata"
+    json_name: "sloObjectiveMetadata"
+  }
+  field {
+    name: "bad_minute"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloBadMinute"
+    oneof_index: 1
+    json_name: "badMinute"
+  }
+  field {
+    name: "display_name"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  nested_type {
+    name: "AvailabilityCriteria"
+  }
+  nested_type {
+    name: "LatencyCriteria"
+    field {
+      name: "threshold"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      json_name: "threshold"
+    }
+    field {
+      name: "latency_experience"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.SloObjective.LatencyExperience"
+      json_name: "latencyExperience"
+    }
+  }
+  nested_type {
+    name: "OperationAvailabilityCriteria"
+  }
+  nested_type {
+    name: "OperationLatencyCriteria"
+    field {
+      name: "threshold"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      json_name: "threshold"
+    }
+    field {
+      name: "latency_experience"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.SloObjective.LatencyExperience"
+      json_name: "latencyExperience"
+    }
+  }
+  nested_type {
+    name: "SloObjectiveMetadata"
+    field {
+      name: "lifecycle_stage"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.api.SloObjective.SloObjectiveMetadata.LifecycleStage"
+      json_name: "lifecycleStage"
+    }
+    field {
+      name: "custom_metadata_pairs"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.CustomMetadataPair"
+      json_name: "customMetadataPairs"
+    }
+    enum_type {
+      name: "LifecycleStage"
+      value {
+        name: "LIFECYCLE_STAGE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "EXPERIMENTAL"
+        number: 1
+      }
+      value {
+        name: "CURRENT"
+        number: 2
+      }
+      value {
+        name: "TARGET"
+        number: 3
+      }
+      value {
+        name: "RETIRED"
+        number: 4
+      }
+    }
+  }
+  enum_type {
+    name: "LatencyExperience"
+    value {
+      name: "LATENCY_EXPERIENCE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DELIGHTING"
+      number: 1
+    }
+    value {
+      name: "SATISFYING"
+      number: 2
+    }
+    value {
+      name: "ANNOYING"
+      number: 3
+    }
+  }
+  oneof_decl {
+    name: "sli"
+  }
+  oneof_decl {
+    name: "model"
+  }
+}
+message_type {
+  name: "SloRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "objectives"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "objectives"
+  }
+  field {
+    name: "name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "slo_rule_metadata"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloRule.SloRuleMetadata"
+    json_name: "sloRuleMetadata"
+  }
+  nested_type {
+    name: "SloRuleMetadata"
+    field {
+      name: "custom_metadata_pairs"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.CustomMetadataPair"
+      json_name: "customMetadataPairs"
+    }
+    field {
+      name: "slo_objective_metadata_overrides"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.SloRule.SloRuleMetadata.SloObjectiveMetadataOverride"
+      json_name: "sloObjectiveMetadataOverrides"
+    }
+    nested_type {
+      name: "SloObjectiveMetadataOverride"
+      field {
+        name: "objective"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "objective"
+      }
+      field {
+        name: "slo_objective_metadata"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.api.SloObjective.SloObjectiveMetadata"
+        json_name: "sloObjectiveMetadata"
+      }
+    }
+  }
+}
+message_type {
+  name: "SloRepoMetadata"
+  field {
+    name: "teams"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "teams"
+  }
+  field {
+    name: "emails"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "emails"
+  }
+  field {
+    name: "learnmore_url"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "learnmoreUrl"
+  }
+  field {
+    name: "approve_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "approveTime"
+  }
+  field {
+    name: "approvers"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "approvers"
+  }
+  field {
+    name: "taxonomy_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "taxonomyId"
+  }
+  field {
+    name: "enable_per_consumer_sli"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enablePerConsumerSli"
+  }
+  field {
+    name: "enable_slomatic"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableSlomatic"
+  }
+  field {
+    name: "owning_group"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "owningGroup"
+  }
+  field {
+    name: "slo_access_control"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.SloAccessControl"
+    json_name: "sloAccessControl"
+  }
+  options {
+  }
+  reserved_range {
+    start: 10
+    end: 11
+  }
+}
+message_type {
+  name: "SloAccessControl"
+  field {
+    name: "reader_groups"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "readerGroups"
+  }
+  field {
+    name: "annotations_writer_groups"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "annotationsWriterGroups"
+  }
+  options {
+  }
+}
+message_type {
+  name: "CustomMetadataPair"
+  field {
+    name: "key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "key"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "value"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "SloProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

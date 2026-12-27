@@ -1,0 +1,283 @@
+name: "learning/deepmind/evergreen/model_access/proto/system_info.proto"
+package: "deepmind.evergreen.v1"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "learning/deepmind/evergreen/model_access/proto/content.proto"
+dependency: "learning/deepmind/evergreen/model_access/proto/generation_config.proto"
+dependency: "learning/deepmind/goodall/proto/evergreen/gdm_labs_config.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ContentExample"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "content"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.Content"
+    json_name: "content"
+  }
+}
+message_type {
+  name: "SubstreamInfo"
+  field {
+    name: "substream_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "substreamName"
+  }
+  field {
+    name: "mimetypes"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "mimetypes"
+  }
+}
+message_type {
+  name: "SystemConfiguration"
+  field {
+    name: "identifier"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "identifier"
+  }
+  field {
+    name: "vars"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "vars"
+  }
+  field {
+    name: "subsystems"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.SystemConfiguration"
+    json_name: "subsystems"
+  }
+  field {
+    name: "checkpoints"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.SystemConfiguration.CheckpointInfo"
+    json_name: "checkpoints"
+  }
+  field {
+    name: "default_generation_config"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.GenerationConfig"
+    json_name: "defaultGenerationConfig"
+  }
+  field {
+    name: "max_input_token_count"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "maxInputTokenCount"
+  }
+  field {
+    name: "max_output_token_count"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "maxOutputTokenCount"
+  }
+  field {
+    name: "preamble"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.Content"
+    json_name: "preamble"
+  }
+  field {
+    name: "batch_size"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "batchSize"
+  }
+  field {
+    name: "history_cache_enabled"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "historyCacheEnabled"
+  }
+  field {
+    name: "model_specific_config_types"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "modelSpecificConfigTypes"
+  }
+  nested_type {
+    name: "CheckpointInfo"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "path"
+    }
+  }
+}
+message_type {
+  name: "RuntimeInfo"
+  field {
+    name: "xmanager_xid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "xmanagerXid"
+  }
+  field {
+    name: "endpoint_urls"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "endpointUrls"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "SystemInfo"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "allowed_users"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "allowedUsers"
+  }
+  field {
+    name: "content_examples"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.ContentExample"
+    json_name: "contentExamples"
+  }
+  field {
+    name: "docs_to_ack"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "docsToAck"
+  }
+  field {
+    name: "input_substreams"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.SubstreamInfo"
+    json_name: "inputSubstreams"
+  }
+  field {
+    name: "output_substreams"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.SubstreamInfo"
+    json_name: "outputSubstreams"
+  }
+  field {
+    name: "system_configuration"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.SystemConfiguration"
+    json_name: "systemConfiguration"
+  }
+  field {
+    name: "runtime_info"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind.evergreen.v1.RuntimeInfo"
+    json_name: "runtimeInfo"
+  }
+  field {
+    name: "capabilities"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".deepmind.evergreen.v1.Capability"
+    json_name: "capabilities"
+  }
+  field {
+    name: "gdm_labs_config"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind_goodall_proto_evergreen.GdmLabsConfig"
+    json_name: "gdmLabsConfig"
+  }
+}
+enum_type {
+  name: "Capability"
+  value {
+    name: "CAPABILITY_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CAPABILITY_INTERACTIVE_TOKENIZE"
+    number: 1
+  }
+  value {
+    name: "CAPABILITY_REALTIME_INTERACTION"
+    number: 2
+  }
+}
+options {
+  java_package: "com.google.learning.deepmind.evergreen.v1"
+  java_multiple_files: true
+}
+syntax: "proto3"

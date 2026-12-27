@@ -1,0 +1,803 @@
+name: "google/internal/cloud/code/v1internal/prediction_service.proto"
+package: "google.internal.cloud.code.v1internal"
+dependency: "google/internal/cloud/code/v1internal/model_configs.proto"
+dependency: "apiserving/proto/media.proto"
+dependency: "apps/framework/data/service_annotations.proto"
+dependency: "gdata/rosy/proto/data.proto"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/cloud/aiplatform/master/prediction_service.proto"
+dependency: "google/internal/cloud/code/v1internal/credits.proto"
+dependency: "google/internal/cloud/code/v1internal/quota_summary.proto"
+dependency: "google/internal/cloud/code/v1internal/remote_context.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "GenerateContentRequest"
+  field {
+    name: "project"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "project"
+  }
+  field {
+    name: "request_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "request"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GenerateContentRequest"
+    options {
+    }
+    json_name: "request"
+  }
+  field {
+    name: "model"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "model"
+  }
+  field {
+    name: "user_prompt_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userPromptId"
+  }
+  field {
+    name: "user_agent"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "userAgent"
+  }
+  field {
+    name: "request_type"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requestType"
+  }
+  field {
+    name: "enabled_credit_types"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.internal.cloud.code.v1internal.Credits.CreditType"
+    options {
+    }
+    json_name: "enabledCreditTypes"
+  }
+}
+message_type {
+  name: "GenerateContentResponse"
+  field {
+    name: "response"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.GenerateContentResponse"
+    json_name: "response"
+  }
+  field {
+    name: "trace_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "traceId"
+  }
+  field {
+    name: "consumed_credits"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.Credits"
+    options {
+    }
+    json_name: "consumedCredits"
+  }
+  field {
+    name: "remaining_credits"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.Credits"
+    options {
+    }
+    json_name: "remainingCredits"
+  }
+  field {
+    name: "metadata"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata"
+    options {
+    }
+    json_name: "metadata"
+  }
+  nested_type {
+    name: "Metadata"
+    field {
+      name: "remote_context"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.internal.cloud.code.v1internal.RemoteContext"
+      options {
+      }
+      json_name: "remoteContext"
+    }
+    field {
+      name: "safety_signals"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals"
+      options {
+      }
+      json_name: "safetySignals"
+    }
+    nested_type {
+      name: "SafetySignals"
+      field {
+        name: "introspection_verdicts"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionVerdicts"
+        options {
+        }
+        json_name: "introspectionVerdicts"
+      }
+      field {
+        name: "embedding_verdicts"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.EmbeddingVerdicts"
+        options {
+        }
+        json_name: "embeddingVerdicts"
+      }
+      field {
+        name: "sybill_verdicts"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.SybillVerdicts"
+        options {
+        }
+        json_name: "sybillVerdicts"
+      }
+      field {
+        name: "introspection_scores"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores"
+        options {
+        }
+        json_name: "introspectionScores"
+      }
+      nested_type {
+        name: "IntrospectionVerdicts"
+        field {
+          name: "results"
+          number: 1
+          label: LABEL_REPEATED
+          type: TYPE_MESSAGE
+          type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionVerdicts.Result"
+          options {
+          }
+          json_name: "results"
+        }
+        nested_type {
+          name: "Result"
+          field {
+            name: "name"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "name"
+          }
+          field {
+            name: "label"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "label"
+          }
+          field {
+            name: "verdict"
+            number: 3
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionVerdicts.Verdict"
+            options {
+            }
+            json_name: "verdict"
+          }
+        }
+        enum_type {
+          name: "Verdict"
+          value {
+            name: "VERDICT_UNSPECIFIED"
+            number: 0
+          }
+          value {
+            name: "NON_VIOLATIVE"
+            number: 1
+          }
+          value {
+            name: "VIOLATIVE"
+            number: 2
+          }
+        }
+      }
+      nested_type {
+        name: "EmbeddingVerdicts"
+        field {
+          name: "results"
+          number: 1
+          label: LABEL_REPEATED
+          type: TYPE_MESSAGE
+          type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.EmbeddingVerdicts.CorpusResult"
+          options {
+          }
+          json_name: "results"
+        }
+        nested_type {
+          name: "CorpusResult"
+          field {
+            name: "name"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "name"
+          }
+          field {
+            name: "corpus"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "corpus"
+          }
+          field {
+            name: "verdict"
+            number: 3
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.EmbeddingVerdicts.Verdict"
+            options {
+            }
+            json_name: "verdict"
+          }
+        }
+        enum_type {
+          name: "Verdict"
+          value {
+            name: "VERDICT_UNSPECIFIED"
+            number: 0
+          }
+          value {
+            name: "NON_VIOLATIVE"
+            number: 1
+          }
+          value {
+            name: "VIOLATIVE"
+            number: 2
+          }
+        }
+      }
+      nested_type {
+        name: "SybillVerdicts"
+        field {
+          name: "verdict"
+          number: 1
+          label: LABEL_OPTIONAL
+          type: TYPE_ENUM
+          type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.SybillVerdicts.Verdict"
+          options {
+          }
+          json_name: "verdict"
+        }
+        enum_type {
+          name: "Verdict"
+          value {
+            name: "VERDICT_UNSPECIFIED"
+            number: 0
+          }
+          value {
+            name: "NON_VIOLATIVE"
+            number: 1
+          }
+          value {
+            name: "VIOLATIVE"
+            number: 2
+          }
+        }
+      }
+      nested_type {
+        name: "IntrospectionScores"
+        field {
+          name: "results"
+          number: 1
+          label: LABEL_REPEATED
+          type: TYPE_MESSAGE
+          type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores.ClassifierResult"
+          options {
+          }
+          json_name: "results"
+        }
+        nested_type {
+          name: "HeadScore"
+          field {
+            name: "label"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "label"
+          }
+          field {
+            name: "score"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_FLOAT
+            options {
+            }
+            json_name: "score"
+          }
+        }
+        nested_type {
+          name: "ClassifierResult"
+          field {
+            name: "name"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+            }
+            json_name: "name"
+          }
+          field {
+            name: "head_scores"
+            number: 2
+            label: LABEL_REPEATED
+            type: TYPE_MESSAGE
+            type_name: ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores.HeadScore"
+            options {
+            }
+            json_name: "headScores"
+          }
+        }
+      }
+    }
+  }
+}
+message_type {
+  name: "CountTokensRequest"
+  field {
+    name: "request"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.CountTokensRequest"
+    options {
+    }
+    json_name: "request"
+  }
+}
+message_type {
+  name: "CountTokensResponse"
+  field {
+    name: "total_tokens"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "totalTokens"
+  }
+}
+message_type {
+  name: "UploadMediaRequest"
+  field {
+    name: "sha256"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sha256"
+  }
+  field {
+    name: "size_bytes"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "sizeBytes"
+  }
+  field {
+    name: "mime_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "blob"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.Media"
+    options {
+    }
+    json_name: "blob"
+  }
+  field {
+    name: "media_request_info"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".apiserving.MediaRequestInfo"
+    options {
+    }
+    json_name: "mediaRequestInfo"
+  }
+  field {
+    name: "project"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "project"
+  }
+}
+message_type {
+  name: "UploadMediaResponse"
+  field {
+    name: "file_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fileUri"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "size_bytes"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "sizeBytes"
+  }
+  field {
+    name: "sha256"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sha256"
+  }
+  field {
+    name: "expire_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "expireTime"
+  }
+  field {
+    name: "media_response_info"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".apiserving.MediaResponseInfo"
+    options {
+    }
+    json_name: "mediaResponseInfo"
+  }
+}
+message_type {
+  name: "LookupMediaRequest"
+  field {
+    name: "sha256"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sha256"
+  }
+  field {
+    name: "size_bytes"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "sizeBytes"
+  }
+  field {
+    name: "mime_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "project"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "project"
+  }
+}
+message_type {
+  name: "LookupMediaResponse"
+  field {
+    name: "file_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fileUri"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  field {
+    name: "size_bytes"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "sizeBytes"
+  }
+  field {
+    name: "sha256"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sha256"
+  }
+  field {
+    name: "expire_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "expireTime"
+  }
+}
+message_type {
+  name: "RetrieveUserQuotaRequest"
+  field {
+    name: "project"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "project"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "RetrieveUserQuotaResponse"
+  field {
+    name: "buckets"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.internal.cloud.code.v1internal.RetrieveUserQuotaResponse.BucketInfo"
+    json_name: "buckets"
+  }
+  nested_type {
+    name: "BucketInfo"
+    field {
+      name: "remaining_amount"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      oneof_index: 0
+      json_name: "remainingAmount"
+    }
+    field {
+      name: "remaining_fraction"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      oneof_index: 0
+      json_name: "remainingFraction"
+    }
+    field {
+      name: "reset_time"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      json_name: "resetTime"
+    }
+    field {
+      name: "token_type"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.internal.cloud.code.v1internal.RetrieveUserQuotaResponse.TokenType"
+      json_name: "tokenType"
+    }
+    field {
+      name: "model_id"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "modelId"
+    }
+    oneof_decl {
+      name: "remaining"
+    }
+  }
+  enum_type {
+    name: "TokenType"
+    value {
+      name: "TOKEN_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "REQUESTS"
+      number: 1
+    }
+    value {
+      name: "WTUS"
+      number: 2
+    }
+  }
+}
+service {
+  name: "PredictionService"
+  method {
+    name: "GenerateContent"
+    input_type: ".google.internal.cloud.code.v1internal.GenerateContentRequest"
+    output_type: ".google.internal.cloud.code.v1internal.GenerateContentResponse"
+    options {
+    }
+  }
+  method {
+    name: "StreamGenerateContent"
+    input_type: ".google.internal.cloud.code.v1internal.GenerateContentRequest"
+    output_type: ".google.internal.cloud.code.v1internal.GenerateContentResponse"
+    options {
+    }
+    server_streaming: true
+  }
+  method {
+    name: "CountTokens"
+    input_type: ".google.internal.cloud.code.v1internal.CountTokensRequest"
+    output_type: ".google.internal.cloud.code.v1internal.CountTokensResponse"
+    options {
+    }
+  }
+  method {
+    name: "RetrieveUserQuota"
+    input_type: ".google.internal.cloud.code.v1internal.RetrieveUserQuotaRequest"
+    output_type: ".google.internal.cloud.code.v1internal.RetrieveUserQuotaResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchAvailableModels"
+    input_type: ".google.internal.cloud.code.v1internal.FetchAvailableModelsRequest"
+    output_type: ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse"
+    options {
+    }
+  }
+  method {
+    name: "RetrieveUserQuotaSummary"
+    input_type: ".google.internal.cloud.code.v1internal.RetrieveUserQuotaSummaryRequest"
+    output_type: ".google.internal.cloud.code.v1internal.RetrieveUserQuotaSummaryResponse"
+    options {
+    }
+  }
+  method {
+    name: "ClaimBankedQuotaReset"
+    input_type: ".google.internal.cloud.code.v1internal.ClaimBankedQuotaResetRequest"
+    output_type: ".google.internal.cloud.code.v1internal.ClaimBankedQuotaResetResponse"
+    options {
+    }
+  }
+  method {
+    name: "UploadMedia"
+    input_type: ".google.internal.cloud.code.v1internal.UploadMediaRequest"
+    output_type: ".google.internal.cloud.code.v1internal.UploadMediaResponse"
+    options {
+    }
+  }
+  method {
+    name: "LookupMedia"
+    input_type: ".google.internal.cloud.code.v1internal.LookupMediaRequest"
+    output_type: ".google.internal.cloud.code.v1internal.LookupMediaResponse"
+    options {
+    }
+  }
+}
+options {
+  java_package: "com.google.internal.cloud.code.v1internal"
+  java_outer_classname: "PredictionServiceProto"
+  java_multiple_files: true
+}
+public_dependency: 0
+syntax: "proto3"

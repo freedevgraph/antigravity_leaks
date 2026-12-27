@@ -1,0 +1,78 @@
+name: "google/api/field_behavior.proto"
+package: "google.api"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+enum_type {
+  name: "FieldBehavior"
+  value {
+    name: "FIELD_BEHAVIOR_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "OPTIONAL"
+    number: 1
+  }
+  value {
+    name: "REQUIRED"
+    number: 2
+  }
+  value {
+    name: "OUTPUT_ONLY"
+    number: 3
+  }
+  value {
+    name: "INPUT_ONLY"
+    number: 4
+  }
+  value {
+    name: "IMMUTABLE"
+    number: 5
+  }
+  value {
+    name: "UNORDERED_LIST"
+    number: 6
+  }
+  value {
+    name: "NON_EMPTY_DEFAULT"
+    number: 7
+  }
+  value {
+    name: "IDENTIFIER"
+    number: 8
+  }
+  value {
+    name: "MUTABLE_RESOURCE_CONTAINER"
+    number: 9
+    options {
+    }
+  }
+  value {
+    name: "MUTABLE_RESOURCE_NAME"
+    number: 10
+    options {
+    }
+  }
+  value {
+    name: "LEGACY_RESOURCE_IDENTIFIER"
+    number: 11
+    options {
+    }
+  }
+}
+extension {
+  name: "field_behavior"
+  extendee: ".proto2.FieldOptions"
+  number: 1052
+  label: LABEL_REPEATED
+  type: TYPE_ENUM
+  type_name: ".google.api.FieldBehavior"
+  json_name: "fieldBehavior"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "FieldBehaviorProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

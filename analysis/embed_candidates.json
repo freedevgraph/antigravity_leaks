@@ -1,0 +1,121 @@
+[
+ {
+  "off": 92959472,
+  "name": "SKILL.md",
+  "datalen": 16,
+  "hashlen": 16,
+  "dataoff": 82697262
+ },
+ {
+  "off": 93896984,
+  "name": "composite_prompts/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 93897032,
+  "name": "composite_prompts/voice/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 93897080,
+  "name": "composite_prompts/voice/tools/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94030648,
+  "name": "mixed_tape_prompts/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94030696,
+  "name": "mixed_tape_prompts/voice/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94490504,
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94490552,
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/helpers/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94490600,
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94490648,
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94490744,
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94491224,
+  "name": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/",
+  "datalen": 0,
+  "hashlen": 0,
+  "dataoff": null
+ },
+ {
+  "off": 94766336,
+  "name": "./docs/templates/plugin.rb",
+  "datalen": 17,
+  "hashlen": 9,
+  "dataoff": 82814478
+ },
+ {
+  "off": 94766576,
+  "name": "/server/templates/",
+  "datalen": 15,
+  "hashlen": 1,
+  "dataoff": 82652833
+ },
+ {
+  "off": 95009504,
+  "name": "php/smarty/blob/master/demo/templates/header.tpl",
+  "datalen": 47,
+  "hashlen": 6,
+  "dataoff": 84207933
+ },
+ {
+  "off": 95009520,
+  "name": "php/smarty/blob/master/demo/templates/index.tpl",
+  "datalen": 6,
+  "hashlen": 4,
+  "dataoff": 81790381
+ },
+ {
+  "off": 229712144,
+  "name": "SKILL.md",
+  "datalen": 0,
+  "hashlen": 1,
+  "dataoff": null
+ }
+]

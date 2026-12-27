@@ -1,0 +1,46 @@
+name: "google/api/product_mapping.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "ProductMapping"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ProductMappingRule"
+    json_name: "rules"
+  }
+}
+message_type {
+  name: "ProductMappingRule"
+  field {
+    name: "expression"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "expression"
+  }
+  field {
+    name: "product_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "productId"
+  }
+  field {
+    name: "type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ProductMappingProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/productmapping;productmapping"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

@@ -1,0 +1,124 @@
+name: "google/api/billing.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/metric.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Billing"
+  field {
+    name: "metrics"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "metrics"
+  }
+  field {
+    name: "rules"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BillingStatusRule"
+    options {
+    }
+    json_name: "rules"
+  }
+  field {
+    name: "billing_service_name"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "billingServiceName"
+  }
+  field {
+    name: "area_under_curve_params"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.AreaUnderCurveParams"
+    options {
+    }
+    json_name: "areaUnderCurveParams"
+  }
+  field {
+    name: "consumer_destinations"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Billing.BillingDestination"
+    options {
+    }
+    json_name: "consumerDestinations"
+  }
+  nested_type {
+    name: "BillingDestination"
+    field {
+      name: "monitored_resource"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "monitoredResource"
+    }
+    field {
+      name: "metrics"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "metrics"
+    }
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "BillingStatusRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "allowed_statuses"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedStatuses"
+  }
+  field {
+    name: "flags"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "flags"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "BillingProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

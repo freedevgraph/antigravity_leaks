@@ -1,0 +1,92 @@
+name: "google/iam/v1/pam_binding_id.proto"
+package: "google.iam.v1"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "PamBindingId"
+  field {
+    name: "project"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.PamBindingId.AttachmentProject"
+    oneof_index: 0
+    json_name: "project"
+  }
+  field {
+    name: "folder"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.PamBindingId.AttachmentFolder"
+    oneof_index: 0
+    json_name: "folder"
+  }
+  field {
+    name: "organization"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.PamBindingId.AttachmentOrganization"
+    oneof_index: 0
+    json_name: "organization"
+  }
+  field {
+    name: "grant_uuid"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "grantUuid"
+  }
+  nested_type {
+    name: "AttachmentProject"
+    field {
+      name: "project"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "project"
+    }
+  }
+  nested_type {
+    name: "AttachmentFolder"
+    field {
+      name: "folder"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "folder"
+    }
+  }
+  nested_type {
+    name: "AttachmentOrganization"
+    field {
+      name: "organization"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "organization"
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "container"
+  }
+}
+options {
+  java_package: "com.google.iam.v1"
+  java_outer_classname: "PamBindingIdProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

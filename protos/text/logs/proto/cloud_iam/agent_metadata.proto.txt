@@ -1,0 +1,29 @@
+name: "logs/proto/cloud_iam/agent_metadata.proto"
+package: "logs.proto.cloud_iam"
+dependency: "google/api/inclusion.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "AgentMetadata"
+  field {
+    name: "agent_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "agentName"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+options {
+  java_outer_classname: "AgentMetadataOuterClass"
+  java_multiple_files: true
+  features {
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

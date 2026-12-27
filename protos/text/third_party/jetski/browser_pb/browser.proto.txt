@@ -1,0 +1,167 @@
+name: "third_party/jetski/browser_pb/browser.proto"
+package: "exa.browser_pb"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "SerializablePageState"
+  field {
+    name: "page_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pageId"
+  }
+  field {
+    name: "metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.BrowserPageMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "dom_tree"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.DOMTree"
+    json_name: "domTree"
+  }
+  field {
+    name: "screenshot"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.ImageData"
+    options {
+      deprecated: true
+    }
+    json_name: "screenshot"
+  }
+  field {
+    name: "agent_mouse_position"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.browser_pb.AgentMousePosition"
+    json_name: "agentMousePosition"
+  }
+  field {
+    name: "console_logs"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.ConsoleLogScopeItem"
+    json_name: "consoleLogs"
+  }
+  field {
+    name: "added_time"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "addedTime"
+  }
+  field {
+    name: "serialized_dom_tree"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serializedDomTree"
+  }
+  field {
+    name: "media_screenshot"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Media"
+    json_name: "mediaScreenshot"
+  }
+}
+message_type {
+  name: "AgentMousePosition"
+  field {
+    name: "x"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "x"
+  }
+  field {
+    name: "y"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "y"
+  }
+}
+enum_type {
+  name: "ClickType"
+  value {
+    name: "CLICK_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CLICK_TYPE_LEFT"
+    number: 1
+  }
+  value {
+    name: "CLICK_TYPE_RIGHT"
+    number: 2
+  }
+  value {
+    name: "CLICK_TYPE_DOUBLE"
+    number: 3
+  }
+  value {
+    name: "CLICK_TYPE_NONE"
+    number: 4
+  }
+}
+enum_type {
+  name: "ScrollDirection"
+  value {
+    name: "SCROLL_DIRECTION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SCROLL_DIRECTION_UP"
+    number: 1
+  }
+  value {
+    name: "SCROLL_DIRECTION_DOWN"
+    number: 2
+  }
+  value {
+    name: "SCROLL_DIRECTION_LEFT"
+    number: 3
+  }
+  value {
+    name: "SCROLL_DIRECTION_RIGHT"
+    number: 4
+  }
+}
+enum_type {
+  name: "WindowState"
+  value {
+    name: "WINDOW_STATE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "WINDOW_STATE_NORMAL"
+    number: 1
+  }
+  value {
+    name: "WINDOW_STATE_MINIMIZED"
+    number: 2
+  }
+  value {
+    name: "WINDOW_STATE_MAXIMIZED"
+    number: 3
+  }
+  value {
+    name: "WINDOW_STATE_FULLSCREEN"
+    number: 4
+  }
+}
+syntax: "proto3"

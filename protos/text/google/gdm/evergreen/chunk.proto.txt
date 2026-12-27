@@ -1,0 +1,303 @@
+name: "google/gdm/evergreen/chunk.proto"
+package: "evergreen.v2"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Content"
+  field {
+    name: "chunks"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Chunk"
+    json_name: "chunks"
+  }
+}
+message_type {
+  name: "Chunk"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.ChunkMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "ref"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "ref"
+  }
+  field {
+    name: "data"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    oneof_index: 0
+    json_name: "data"
+  }
+  field {
+    name: "tokens_ref"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 1
+    json_name: "tokensRef"
+  }
+  field {
+    name: "tokens_chunk"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.TokenizedChunk"
+    options {
+    }
+    oneof_index: 1
+    json_name: "tokensChunk"
+  }
+  field {
+    name: "role"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".evergreen.v2.Chunk.Role"
+    json_name: "role"
+  }
+  field {
+    name: "channel"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".evergreen.v2.Chunk.Channel"
+    json_name: "channel"
+  }
+  enum_type {
+    name: "Role"
+    value {
+      name: "ROLE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ROLE_USER"
+      number: 1
+    }
+    value {
+      name: "ROLE_ASSISTANT"
+      number: 2
+    }
+    value {
+      name: "ROLE_SYSTEM"
+      number: 3
+    }
+    value {
+      name: "ROLE_DEVELOPER"
+      number: 4
+    }
+    value {
+      name: "ROLE_CONTEXT"
+      number: 5
+    }
+    value {
+      name: "ROLE_TOOL_CALL"
+      number: 6
+    }
+    value {
+      name: "ROLE_TOOL_RESULT"
+      number: 7
+    }
+  }
+  enum_type {
+    name: "Channel"
+    value {
+      name: "CHANNEL_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CHANNEL_THOUGHT"
+      number: 1
+    }
+  }
+  oneof_decl {
+    name: "payload"
+  }
+  oneof_decl {
+    name: "tokens"
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+}
+message_type {
+  name: "ChunkMetadata"
+  field {
+    name: "mimetype"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "mimetype"
+  }
+  field {
+    name: "role"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "channel"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "channel"
+  }
+  field {
+    name: "environment"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "environment"
+  }
+  field {
+    name: "original_file_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "originalFileName"
+  }
+  field {
+    name: "capture_time"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "captureTime"
+  }
+  field {
+    name: "experimental"
+    number: 100
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "experimental"
+  }
+  field {
+    name: "thought_signature"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "thoughtSignature"
+  }
+}
+message_type {
+  name: "Array"
+  field {
+    name: "dtype"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "dtype"
+  }
+  field {
+    name: "data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "data"
+  }
+  field {
+    name: "shape"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "shape"
+  }
+}
+message_type {
+  name: "TokenizedChunk"
+  field {
+    name: "tokenizer"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "tokenizer"
+  }
+  field {
+    name: "token_ids"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "tokenIds"
+  }
+  field {
+    name: "data"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_BYTES
+    json_name: "data"
+  }
+  field {
+    name: "logprobs"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_FLOAT
+    json_name: "logprobs"
+  }
+  field {
+    name: "soft_tokens"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Array"
+    options {
+    }
+    json_name: "softTokens"
+  }
+  field {
+    name: "top_k_tokens"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Array"
+    options {
+    }
+    json_name: "topKTokens"
+  }
+  field {
+    name: "top_k_scores"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Array"
+    options {
+    }
+    json_name: "topKScores"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.evergreen.v2"
+  java_multiple_files: true
+}
+syntax: "proto3"

@@ -1,0 +1,10 @@
+
+google/api/sharing.proto
+google.apigoogle/api/inclusion.proto"ü
+Sharing'
+target_services (	RtargetServices%
+resource_types (	RresourceTypes'
+iam_permissions (	RiamPermissions
+	iam_roles (	RiamRolesB°ä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBEntityReferenceProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

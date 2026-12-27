@@ -1,0 +1,19 @@
+name: "java/com/google/protobuf/contrib/j2cl/options/js_enum.proto"
+package: "protobuf.contrib.j2cl.options"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "generate_js_enum"
+  extendee: ".proto2.EnumOptions"
+  number: 13371
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "generateJsEnum"
+}
+extension {
+  name: "generate_js_case_enum"
+  extendee: ".proto2.OneofOptions"
+  number: 13372
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "generateJsCaseEnum"
+}

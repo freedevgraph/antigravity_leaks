@@ -1,0 +1,57 @@
+name: "google/api/build_data.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ConfigGeneratorBuildData"
+  field {
+    name: "changelist"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    oneof_index: 0
+    json_name: "changelist"
+    proto3_optional: true
+  }
+  field {
+    name: "invocation_time"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "invocationTime"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_changelist"
+  }
+}
+message_type {
+  name: "BuildData"
+  field {
+    name: "config_generator"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ConfigGeneratorBuildData"
+    json_name: "configGenerator"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "BuildDataProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+  csharp_namespace: "Google.Api"
+}
+syntax: "proto3"

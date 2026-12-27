@@ -1,0 +1,1869 @@
+name: "third_party/jetski/index_pb/index.proto"
+package: "exa.index_pb"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "IndexDbVersion"
+  field {
+    name: "version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "version"
+  }
+  field {
+    name: "enterprise_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "enterpriseVersion"
+  }
+}
+message_type {
+  name: "IndexBuildConfig"
+  field {
+    name: "db_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexDbVersion"
+    json_name: "dbVersion"
+  }
+  field {
+    name: "cci_timeout_secs"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "cciTimeoutSecs"
+  }
+  field {
+    name: "index_mode"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.index_pb.IndexMode"
+    json_name: "indexMode"
+  }
+}
+message_type {
+  name: "RepositoryConfig"
+  field {
+    name: "git_url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "gitUrl"
+  }
+  field {
+    name: "scm_provider"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ScmProvider"
+    json_name: "scmProvider"
+  }
+  field {
+    name: "auto_index_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RepositoryConfig.AutoIndexConfig"
+    json_name: "autoIndexConfig"
+  }
+  field {
+    name: "store_snippets"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "storeSnippets"
+  }
+  field {
+    name: "whitelisted_groups"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "whitelistedGroups"
+  }
+  field {
+    name: "use_github_app"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useGithubApp"
+  }
+  field {
+    name: "auth_uid"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authUid"
+  }
+  field {
+    name: "email"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "service_key_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceKeyId"
+  }
+  nested_type {
+    name: "AutoIndexConfig"
+    field {
+      name: "branch_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "branchName"
+    }
+    field {
+      name: "interval"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      json_name: "interval"
+    }
+    field {
+      name: "max_num_auto_indexes"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "maxNumAutoIndexes"
+    }
+  }
+}
+message_type {
+  name: "IndexConfig"
+  field {
+    name: "prune_time"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "pruneTime"
+  }
+  field {
+    name: "prune_interval"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "pruneInterval"
+  }
+  field {
+    name: "enable_prune"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enablePrune"
+  }
+  field {
+    name: "enable_smallest_repo_first"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableSmallestRepoFirst"
+  }
+  field {
+    name: "enable_round_robin"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableRoundRobin"
+  }
+}
+message_type {
+  name: "VectorIndexStats"
+  field {
+    name: "num_embeddings"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "numEmbeddings"
+  }
+  field {
+    name: "index_bytes_count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "indexBytesCount"
+  }
+}
+message_type {
+  name: "ProgressBar"
+  field {
+    name: "progress"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "progress"
+  }
+  field {
+    name: "text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "text"
+  }
+  field {
+    name: "remaining_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "remainingTime"
+  }
+}
+message_type {
+  name: "Index"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "repo_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+  field {
+    name: "workspace"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "workspace"
+  }
+  field {
+    name: "repo_info"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.GitRepoInfo"
+    json_name: "repoInfo"
+  }
+  field {
+    name: "created_at"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdAt"
+  }
+  field {
+    name: "updated_at"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "updatedAt"
+  }
+  field {
+    name: "scheduled_at"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "scheduledAt"
+  }
+  field {
+    name: "status"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.index_pb.IndexingStatus"
+    json_name: "status"
+  }
+  field {
+    name: "status_detail"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "statusDetail"
+  }
+  field {
+    name: "auto_indexed"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "autoIndexed"
+  }
+  field {
+    name: "has_snippets"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hasSnippets"
+  }
+  field {
+    name: "auth_uid"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authUid"
+  }
+  field {
+    name: "email"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "repo_stats"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Index.RepoStats"
+    json_name: "repoStats"
+  }
+  field {
+    name: "indexing_progress"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Index.IndexingProgressEntry"
+    json_name: "indexingProgress"
+  }
+  field {
+    name: "index_stats"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.VectorIndexStats"
+    json_name: "indexStats"
+  }
+  nested_type {
+    name: "RepoStats"
+    field {
+      name: "size"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "size"
+    }
+    field {
+      name: "file_count"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "fileCount"
+    }
+    field {
+      name: "size_no_ignore"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "sizeNoIgnore"
+    }
+    field {
+      name: "file_count_no_ignore"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "fileCountNoIgnore"
+    }
+  }
+  nested_type {
+    name: "IndexingProgressEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.index_pb.ProgressBar"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "Repository"
+  field {
+    name: "repo_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+  field {
+    name: "config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RepositoryConfig"
+    json_name: "config"
+  }
+  field {
+    name: "created_at"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdAt"
+  }
+  field {
+    name: "updated_at"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "updatedAt"
+  }
+  field {
+    name: "last_used_at"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "lastUsedAt"
+  }
+  field {
+    name: "latest_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Index"
+    json_name: "latestIndex"
+  }
+}
+message_type {
+  name: "RequestIndexVersion"
+  field {
+    name: "commit"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "commit"
+  }
+  field {
+    name: "branch"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "branch"
+  }
+  field {
+    name: "version_alias"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "versionAlias"
+  }
+  oneof_decl {
+    name: "version"
+  }
+}
+message_type {
+  name: "ManagementMetadata"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "auth_uid"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authUid"
+  }
+  field {
+    name: "service_key"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceKey"
+  }
+  field {
+    name: "force_target_public_index"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "forceTargetPublicIndex"
+  }
+  field {
+    name: "force_team_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "forceTeamId"
+  }
+  field {
+    name: "service_key_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceKeyId"
+  }
+}
+message_type {
+  name: "AddRepositoryRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RepositoryConfig"
+    json_name: "config"
+  }
+  field {
+    name: "initial_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RequestIndexVersion"
+    json_name: "initialIndex"
+  }
+}
+message_type {
+  name: "AddRepositoryResponse"
+  field {
+    name: "repo_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+  field {
+    name: "index_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "indexId"
+  }
+}
+message_type {
+  name: "EnableIndexingRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexBuildConfig"
+    json_name: "config"
+  }
+}
+message_type {
+  name: "EnableIndexingResponse"
+}
+message_type {
+  name: "DisableIndexingRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "DisableIndexingResponse"
+}
+message_type {
+  name: "EditRepositoryRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "repo_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+  field {
+    name: "config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RepositoryConfig"
+    json_name: "config"
+  }
+}
+message_type {
+  name: "EditRepositoryResponse"
+}
+message_type {
+  name: "DeleteRepositoryRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "repo_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+  field {
+    name: "repo_names"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "repoNames"
+  }
+}
+message_type {
+  name: "DeleteRepositoryResponse"
+}
+message_type {
+  name: "GetRepositoriesFilter"
+  field {
+    name: "repo_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+  field {
+    name: "group_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupId"
+  }
+}
+message_type {
+  name: "GetRepositoriesRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "filter"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.GetRepositoriesFilter"
+    json_name: "filter"
+  }
+}
+message_type {
+  name: "GetRepositoriesResponse"
+  field {
+    name: "repositories"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Repository"
+    json_name: "repositories"
+  }
+}
+message_type {
+  name: "GetIndexesRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "repo_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+}
+message_type {
+  name: "GetIndexesResponse"
+  field {
+    name: "indexes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Index"
+    json_name: "indexes"
+  }
+}
+message_type {
+  name: "GetIndexRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "index_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "indexId"
+  }
+}
+message_type {
+  name: "GetIndexResponse"
+  field {
+    name: "index"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Index"
+    json_name: "index"
+  }
+  field {
+    name: "repository"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Repository"
+    json_name: "repository"
+  }
+}
+message_type {
+  name: "RemoteIndexStats"
+  field {
+    name: "index_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "indexId"
+  }
+  field {
+    name: "cci_count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "cciCount"
+  }
+  field {
+    name: "snippet_count"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "snippetCount"
+  }
+  field {
+    name: "embedding_count"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "embeddingCount"
+  }
+}
+message_type {
+  name: "GetRemoteIndexStatsRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "index_ids"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "indexIds"
+  }
+}
+message_type {
+  name: "GetRemoteIndexStatsResponse"
+  field {
+    name: "index_stats"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RemoteIndexStats"
+    json_name: "indexStats"
+  }
+}
+message_type {
+  name: "AddIndexRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "repo_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repoName"
+  }
+  field {
+    name: "version"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RequestIndexVersion"
+    json_name: "version"
+  }
+}
+message_type {
+  name: "AddIndexResponse"
+  field {
+    name: "index_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "indexId"
+  }
+}
+message_type {
+  name: "CancelIndexingRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "index_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "indexId"
+  }
+  field {
+    name: "index_ids"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "indexIds"
+  }
+}
+message_type {
+  name: "CancelIndexingResponse"
+}
+message_type {
+  name: "RetryIndexingRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "index_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "indexId"
+  }
+  field {
+    name: "index_ids"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "indexIds"
+  }
+}
+message_type {
+  name: "RetryIndexingResponse"
+}
+message_type {
+  name: "DeleteIndexRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "index_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "indexId"
+  }
+  field {
+    name: "index_ids"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "indexIds"
+  }
+}
+message_type {
+  name: "DeleteIndexResponse"
+}
+message_type {
+  name: "PruneDatabaseRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "PruneDatabaseResponse"
+}
+message_type {
+  name: "GetDatabaseStatsRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "GetDatabaseStatsResponse"
+  field {
+    name: "database_total_bytes_count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "databaseTotalBytesCount"
+  }
+  field {
+    name: "table_total_bytes_count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "tableTotalBytesCount"
+  }
+  field {
+    name: "index_total_bytes_count"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "indexTotalBytesCount"
+  }
+  field {
+    name: "estimate_prunable_bytes"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "estimatePrunableBytes"
+  }
+  field {
+    name: "is_pruning"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isPruning"
+  }
+  field {
+    name: "last_prune_error"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "lastPruneError"
+  }
+  field {
+    name: "all_tables_bytes_count"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "allTablesBytesCount"
+  }
+}
+message_type {
+  name: "SetIndexConfigRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "index_config"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexConfig"
+    json_name: "indexConfig"
+  }
+}
+message_type {
+  name: "SetIndexConfigResponse"
+}
+message_type {
+  name: "GetIndexConfigRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "GetIndexConfigResponse"
+  field {
+    name: "index_config"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexConfig"
+    json_name: "indexConfig"
+  }
+}
+message_type {
+  name: "GetNumberConnectionsRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "GetNumberConnectionsResponse"
+  field {
+    name: "connections_map"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.GetNumberConnectionsResponse.ConnectionsMapEntry"
+    json_name: "connectionsMap"
+  }
+  nested_type {
+    name: "ConnectionsMapEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "GetConnectionsDebugInfoRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ManagementMetadata"
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "GetConnectionsDebugInfoResponse"
+  field {
+    name: "debug_info"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "debugInfo"
+  }
+}
+message_type {
+  name: "GetIndexedRepositoriesRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "include_incomplete"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "includeIncomplete"
+  }
+  field {
+    name: "group_ids_filter"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "groupIdsFilter"
+  }
+}
+message_type {
+  name: "GetIndexedRepositoriesResponse"
+  field {
+    name: "repositories"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.GitRepoInfo"
+    json_name: "repositories"
+  }
+  field {
+    name: "indexes"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.Index"
+    json_name: "indexes"
+  }
+}
+message_type {
+  name: "RepositoryFilter"
+  field {
+    name: "repository"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.GitRepoInfo"
+    json_name: "repository"
+  }
+  field {
+    name: "excluded_files"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "excludedFiles"
+  }
+  field {
+    name: "filter_paths"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "filterPaths"
+  }
+}
+message_type {
+  name: "GetMatchingFilePathsRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "repository"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.GitRepoInfo"
+    json_name: "repository"
+  }
+  field {
+    name: "query"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "query"
+  }
+  field {
+    name: "max_items"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "maxItems"
+  }
+  field {
+    name: "group_ids_filter"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "groupIdsFilter"
+  }
+}
+message_type {
+  name: "GetMatchingFilePathsResponse"
+  field {
+    name: "relative_file_paths"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "relativeFilePaths"
+  }
+}
+message_type {
+  name: "GetNearestCCIsFromEmbeddingRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "embedding"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Embedding"
+    json_name: "embedding"
+  }
+  field {
+    name: "repository_filters"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.RepositoryFilter"
+    json_name: "repositoryFilters"
+  }
+  field {
+    name: "max_results"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "maxResults"
+  }
+  field {
+    name: "group_ids_filter"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "groupIdsFilter"
+  }
+}
+message_type {
+  name: "ScoredContextItem"
+  field {
+    name: "code_context_item"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CodeContextItem"
+    json_name: "codeContextItem"
+  }
+  field {
+    name: "score"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "score"
+  }
+}
+message_type {
+  name: "GetNearestCCIsFromEmbeddingResponse"
+  field {
+    name: "scored_context_items"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.ScoredContextItem"
+    json_name: "scoredContextItems"
+  }
+}
+message_type {
+  name: "GetEmbeddingsForCodeContextItemsRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "code_context_items"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CodeContextItem"
+    json_name: "codeContextItems"
+  }
+  field {
+    name: "snippet_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ContextSnippetType"
+    json_name: "snippetType"
+  }
+}
+message_type {
+  name: "GetEmbeddingsForCodeContextItemsResponse"
+  field {
+    name: "embeddings"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Embedding"
+    json_name: "embeddings"
+  }
+}
+message_type {
+  name: "IndexStats"
+  field {
+    name: "repository_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "repositoryName"
+  }
+  field {
+    name: "file_count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "fileCount"
+  }
+  field {
+    name: "code_context_item_count"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "codeContextItemCount"
+  }
+}
+message_type {
+  name: "IndexerEvent"
+  field {
+    name: "uid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "uid"
+  }
+  field {
+    name: "deletion"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexerEvent.Deletion"
+    oneof_index: 0
+    json_name: "deletion"
+  }
+  field {
+    name: "untrack"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexerEvent.Untrack"
+    oneof_index: 0
+    json_name: "untrack"
+  }
+  field {
+    name: "update"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexerEvent.Update"
+    oneof_index: 0
+    json_name: "update"
+  }
+  field {
+    name: "add_workspace"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexerEvent.AddWorkspace"
+    oneof_index: 0
+    json_name: "addWorkspace"
+  }
+  field {
+    name: "remove_workspace"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexerEvent.RemoveWorkspace"
+    oneof_index: 0
+    json_name: "removeWorkspace"
+  }
+  field {
+    name: "ignore_workspace"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexerEvent.IgnoreWorkspace"
+    oneof_index: 0
+    json_name: "ignoreWorkspace"
+  }
+  field {
+    name: "add_commit"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.index_pb.IndexerEvent.AddCommit"
+    oneof_index: 0
+    json_name: "addCommit"
+  }
+  nested_type {
+    name: "Deletion"
+    field {
+      name: "absolute_uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "absoluteUri"
+    }
+  }
+  nested_type {
+    name: "Untrack"
+    field {
+      name: "absolute_uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "absoluteUri"
+    }
+    field {
+      name: "paths"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".exa.codeium_common_pb.WorkspacePath"
+      json_name: "paths"
+    }
+    field {
+      name: "workspace_uri"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "workspaceUri"
+    }
+  }
+  nested_type {
+    name: "Update"
+    field {
+      name: "absolute_uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "absoluteUri"
+    }
+    field {
+      name: "paths"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".exa.codeium_common_pb.WorkspacePath"
+      json_name: "paths"
+    }
+    field {
+      name: "mod_time"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      json_name: "modTime"
+    }
+    field {
+      name: "add_workspace_info"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.index_pb.IndexerEvent.Update.AddWorkspaceInfo"
+      json_name: "addWorkspaceInfo"
+    }
+    nested_type {
+      name: "AddWorkspaceInfo"
+      field {
+        name: "add_workspace_uid"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_UINT64
+        json_name: "addWorkspaceUid"
+      }
+      field {
+        name: "add_workspace_queue_uid"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_UINT64
+        json_name: "addWorkspaceQueueUid"
+      }
+    }
+  }
+  nested_type {
+    name: "AddWorkspace"
+    field {
+      name: "add_workspace_uid"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      json_name: "addWorkspaceUid"
+    }
+    field {
+      name: "add_workspace_queue_uid"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      json_name: "addWorkspaceQueueUid"
+    }
+    field {
+      name: "workspace_uri"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "workspaceUri"
+    }
+    field {
+      name: "num_files"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "numFiles"
+    }
+    field {
+      name: "size"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "size"
+    }
+  }
+  nested_type {
+    name: "RemoveWorkspace"
+    field {
+      name: "workspace_uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "workspaceUri"
+    }
+  }
+  nested_type {
+    name: "IgnoreWorkspace"
+    field {
+      name: "workspace_uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "workspaceUri"
+    }
+  }
+  nested_type {
+    name: "AddCommit"
+    field {
+      name: "sha"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "sha"
+    }
+  }
+  oneof_decl {
+    name: "event_oneof"
+  }
+}
+enum_type {
+  name: "IndexMode"
+  value {
+    name: "INDEX_MODE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "INDEX_MODE_HALFVEC"
+    number: 1
+  }
+  value {
+    name: "INDEX_MODE_BINARY"
+    number: 2
+  }
+  value {
+    name: "INDEX_MODE_BINARY_WITH_RERANK"
+    number: 3
+  }
+  value {
+    name: "INDEX_MODE_BRUTE_FORCE"
+    number: 4
+  }
+  value {
+    name: "INDEX_MODE_RANDOM_SEARCH"
+    number: 5
+  }
+}
+enum_type {
+  name: "IndexingStatus"
+  value {
+    name: "INDEXING_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "INDEXING_STATUS_ERROR"
+    number: 1
+  }
+  value {
+    name: "INDEXING_STATUS_QUEUED"
+    number: 2
+  }
+  value {
+    name: "INDEXING_STATUS_CLONING_REPO"
+    number: 3
+  }
+  value {
+    name: "INDEXING_STATUS_SCANNING_REPO"
+    number: 4
+  }
+  value {
+    name: "INDEXING_STATUS_GENERATING_EMBEDDINGS"
+    number: 5
+  }
+  value {
+    name: "INDEXING_STATUS_VECTOR_INDEXING"
+    number: 6
+  }
+  value {
+    name: "INDEXING_STATUS_DONE"
+    number: 7
+  }
+  value {
+    name: "INDEXING_STATUS_CANCELING"
+    number: 8
+  }
+  value {
+    name: "INDEXING_STATUS_CANCELED"
+    number: 9
+  }
+}
+service {
+  name: "IndexManagementService"
+  method {
+    name: "EnableIndexing"
+    input_type: ".exa.index_pb.EnableIndexingRequest"
+    output_type: ".exa.index_pb.EnableIndexingResponse"
+    options {
+    }
+  }
+  method {
+    name: "DisableIndexing"
+    input_type: ".exa.index_pb.DisableIndexingRequest"
+    output_type: ".exa.index_pb.DisableIndexingResponse"
+    options {
+    }
+  }
+  method {
+    name: "AddRepository"
+    input_type: ".exa.index_pb.AddRepositoryRequest"
+    output_type: ".exa.index_pb.AddRepositoryResponse"
+    options {
+    }
+  }
+  method {
+    name: "EditRepository"
+    input_type: ".exa.index_pb.EditRepositoryRequest"
+    output_type: ".exa.index_pb.EditRepositoryResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteRepository"
+    input_type: ".exa.index_pb.DeleteRepositoryRequest"
+    output_type: ".exa.index_pb.DeleteRepositoryResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetRepositories"
+    input_type: ".exa.index_pb.GetRepositoriesRequest"
+    output_type: ".exa.index_pb.GetRepositoriesResponse"
+    options {
+    }
+  }
+  method {
+    name: "AddIndex"
+    input_type: ".exa.index_pb.AddIndexRequest"
+    output_type: ".exa.index_pb.AddIndexResponse"
+    options {
+    }
+  }
+  method {
+    name: "CancelIndexing"
+    input_type: ".exa.index_pb.CancelIndexingRequest"
+    output_type: ".exa.index_pb.CancelIndexingResponse"
+    options {
+    }
+  }
+  method {
+    name: "RetryIndexing"
+    input_type: ".exa.index_pb.RetryIndexingRequest"
+    output_type: ".exa.index_pb.RetryIndexingResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteIndex"
+    input_type: ".exa.index_pb.DeleteIndexRequest"
+    output_type: ".exa.index_pb.DeleteIndexResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetIndexes"
+    input_type: ".exa.index_pb.GetIndexesRequest"
+    output_type: ".exa.index_pb.GetIndexesResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetIndex"
+    input_type: ".exa.index_pb.GetIndexRequest"
+    output_type: ".exa.index_pb.GetIndexResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetRemoteIndexStats"
+    input_type: ".exa.index_pb.GetRemoteIndexStatsRequest"
+    output_type: ".exa.index_pb.GetRemoteIndexStatsResponse"
+    options {
+    }
+  }
+  method {
+    name: "PruneDatabase"
+    input_type: ".exa.index_pb.PruneDatabaseRequest"
+    output_type: ".exa.index_pb.PruneDatabaseResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetDatabaseStats"
+    input_type: ".exa.index_pb.GetDatabaseStatsRequest"
+    output_type: ".exa.index_pb.GetDatabaseStatsResponse"
+    options {
+    }
+  }
+  method {
+    name: "SetIndexConfig"
+    input_type: ".exa.index_pb.SetIndexConfigRequest"
+    output_type: ".exa.index_pb.SetIndexConfigResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetIndexConfig"
+    input_type: ".exa.index_pb.GetIndexConfigRequest"
+    output_type: ".exa.index_pb.GetIndexConfigResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetNumberConnections"
+    input_type: ".exa.index_pb.GetNumberConnectionsRequest"
+    output_type: ".exa.index_pb.GetNumberConnectionsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetConnectionsDebugInfo"
+    input_type: ".exa.index_pb.GetConnectionsDebugInfoRequest"
+    output_type: ".exa.index_pb.GetConnectionsDebugInfoResponse"
+    options {
+    }
+  }
+}
+service {
+  name: "IndexService"
+  method {
+    name: "GetIndexedRepositories"
+    input_type: ".exa.index_pb.GetIndexedRepositoriesRequest"
+    output_type: ".exa.index_pb.GetIndexedRepositoriesResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetNearestCCIsFromEmbedding"
+    input_type: ".exa.index_pb.GetNearestCCIsFromEmbeddingRequest"
+    output_type: ".exa.index_pb.GetNearestCCIsFromEmbeddingResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetEmbeddingsForCodeContextItems"
+    input_type: ".exa.index_pb.GetEmbeddingsForCodeContextItemsRequest"
+    output_type: ".exa.index_pb.GetEmbeddingsForCodeContextItemsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetMatchingFilePaths"
+    input_type: ".exa.index_pb.GetMatchingFilePathsRequest"
+    output_type: ".exa.index_pb.GetMatchingFilePathsResponse"
+    options {
+    }
+  }
+}
+options {
+}
+syntax: "proto3"

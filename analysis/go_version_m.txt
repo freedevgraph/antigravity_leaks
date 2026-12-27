@@ -1,0 +1,12 @@
+.\language_server.exe: go1.28-20261211-RC00 cl/1042562424 +8b66a5f510 X:boringcrypto,nogolistexportnewformat,noruntimecgopurego
+	path	google3/third_party/jetski/cmd/language_server/language_server
+	mod	google3	(devel)	
+	build	-buildmode=pie
+	build	-compiler=gc
+	build	-tags=external,include_agyhub_bundle
+	build	DefaultGODEBUG=cryptocustomrand=1,httpservecontentkeepheaders=1,randseednop=0,rsa1024min=0,x509negativeserial=1,x509usepolicies=0
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOEXPERIMENT=boringcrypto,greenteagc,mapsplitgroup,nogolistexportnewformat,noruntimecgopurego,randomizedheapbase64
+	build	GOOS=windows
+	build	GOAMD64=v1

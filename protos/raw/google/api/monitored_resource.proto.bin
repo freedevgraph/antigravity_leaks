@@ -1,0 +1,27 @@
+
+#google/api/monitored_resource.proto
+google.apigoogle/api/inclusion.protogoogle/api/label.protogoogle/api/launch_stage.proto%google/api/monitoring_migration.protogoogle/api/policy.protogoogle/api/visibility.protogoogle/protobuf/struct.proto"á
+MonitoredResourceDescriptor
+name (	B	ÂöŒÜ€Rname
+type (	B	ÂöŒÜ€Rtype,
+display_name (	B	ÂöŒÜ€RdisplayName+
+description (	B	ÂöŒÜ€Rdescription3
+labels (2.google.api.LabelDescriptorRlabels@
+label_extractor (	BúÒä“GOOGLE_INTERNALRlabelExtractorE
+launch_stage (2.google.api.LaunchStageB	ÂöŒÜ€RlaunchStagek
+monitoring_migration (2.google.api.MonitoringMigrationBúÒä“GOOGLE_INTERNALRmonitoringMigration"¥
+MonitoredResource
+type (	RtypeA
+labels (2).google.api.MonitoredResource.LabelsEntryRlabels9
+LabelsEntry
+key (	Rkey
+value (	Rvalue:8"ð
+MonitoredResourceMetadata<
+system_labels (2.google.protobuf.StructRsystemLabelsV
+user_labels (25.google.api.MonitoredResourceMetadata.UserLabelsEntryR
+userLabels=
+UserLabelsEntry
+key (	Rkey
+value (	Rvalue:8B„ŠÕÛÒ
+all
+com.google.apiBMonitoredResourceProtoPZCgoogle.golang.org/genproto/googleapis/api/monitoredres;monitoredresø¢GAPIbproto3

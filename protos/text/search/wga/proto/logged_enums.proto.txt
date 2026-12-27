@@ -1,0 +1,2672 @@
+name: "search/wga/proto/logged_enums.proto"
+package: "wga"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+enum_type {
+  name: "SuggestionType"
+  value {
+    name: "SUGGESTION_TYPE_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "SUGGESTION_TYPE_WEB_SEARCH"
+    number: 1
+  }
+  value {
+    name: "SUGGESTION_TYPE_WEB_HISTORY"
+    number: 2
+  }
+  value {
+    name: "SUGGESTION_TYPE_LOCAL_APP"
+    number: 3
+  }
+  value {
+    name: "SUGGESTION_TYPE_WINDOWS_SETTING"
+    number: 24
+  }
+  value {
+    name: "SUGGESTION_TYPE_LOCAL_FILE"
+    number: 4
+  }
+  value {
+    name: "SUGGESTION_TYPE_GOOGLE_DRIVE_FILE"
+    number: 5
+  }
+  value {
+    name: "SUGGESTION_TYPE_WEBSITE"
+    number: 6
+  }
+  value {
+    name: "SUGGESTION_TYPE_LENS_MULTIMODAL"
+    number: 7
+  }
+  value {
+    name: "SUGGESTION_TYPE_WEB_SEARCH_ECHO"
+    number: 18
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_LENS_MULTIMODAL_ECHO"
+    number: 19
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_IMAGE"
+    number: 20
+  }
+  value {
+    name: "SUGGESTION_TYPE_PDF"
+    number: 21
+  }
+  value {
+    name: "SUGGESTION_TYPE_IMAGE_ECHO"
+    number: 22
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_PDF_ECHO"
+    number: 23
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_CANNED"
+    number: 25
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_WEATHER"
+    number: 9
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_TRANSLATION"
+    number: 10
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_DICTIONARY"
+    number: 11
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_FINANCE"
+    number: 12
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_SUNRISE_SUNSET"
+    number: 13
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_SPORTS"
+    number: 14
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_CURRENCY"
+    number: 15
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_ANSWER_GENERIC"
+    number: 16
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SUGGESTION_TYPE_CALCULATOR"
+    number: 17
+  }
+  reserved_range {
+    start: 8
+    end: 8
+  }
+}
+enum_type {
+  name: "SuggestionSubtype"
+  value {
+    name: "SUGGESTION_SUBTYPE_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_APP_START_MENU"
+    number: 1
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_APP_FILE_ASSOCIATIONS"
+    number: 2
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_APP_UWP"
+    number: 3
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_APP_ENV_PATH"
+    number: 4
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_APP_APP_PATH"
+    number: 5
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_APP_APP_COMPAT"
+    number: 6
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_APP_DESKTOP"
+    number: 11
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_LOCAL_FILE_USERS"
+    number: 12
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_WEBSITE_BOOKMARK"
+    number: 7
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_WEBSITE_PREDEFINED"
+    number: 8
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_WEBSITE_TYPED"
+    number: 9
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_WEB_SEARCH_AIM"
+    number: 10
+  }
+  value {
+    name: "SUGGESTION_SUBTYPE_SPELL_CORRECTED"
+    number: 13
+  }
+}
+enum_type {
+  name: "TriggerSource"
+  value {
+    name: "TRIGGER_SOURCE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "TRIGGER_SOURCE_HOTKEY"
+    number: 1
+  }
+  value {
+    name: "TRIGGER_SOURCE_TRAY_ICON"
+    number: 2
+  }
+  value {
+    name: "TRIGGER_SOURCE_APP_LAUNCH"
+    number: 3
+  }
+  value {
+    name: "TRIGGER_SOURCE_APP_LAUNCH_HIDDEN"
+    number: 4
+  }
+  value {
+    name: "TRIGGER_SOURCE_RESTORE_OTHER_INSTANCE"
+    number: 5
+  }
+  value {
+    name: "TRIGGER_SOURCE_ADD_CONTEXT"
+    number: 6
+  }
+  value {
+    name: "TRIGGER_SOURCE_STARTED_BY_CONTEXT"
+    number: 7
+  }
+  value {
+    name: "TRIGGER_SOURCE_DAY1_NOTIFICATION"
+    number: 8
+  }
+  value {
+    name: "TRIGGER_SOURCE_STARTED_BY_DAY1_NOTIFICATION"
+    number: 9
+  }
+  value {
+    name: "TRIGGER_SOURCE_SHARE_SCREEN"
+    number: 10
+  }
+  value {
+    name: "TRIGGER_SOURCE_STARTED_BY_SHARE_SCREEN"
+    number: 11
+  }
+  value {
+    name: "TRIGGER_SOURCE_USER_UNIMINIMIZED"
+    number: 12
+  }
+  value {
+    name: "TRIGGER_SOURCE_SCREENSHOT_HOTKEY"
+    number: 13
+  }
+  value {
+    name: "TRIGGER_SOURCE_REGAINED_FOREGROUND"
+    number: 14
+  }
+  value {
+    name: "TRIGGER_SOURCE_WINDOW_CLICK"
+    number: 15
+  }
+  value {
+    name: "TRIGGER_SOURCE_TRAY_NOTIFICATION"
+    number: 16
+  }
+  value {
+    name: "TRIGGER_SOURCE_MOUSE_GESTURE"
+    number: 17
+  }
+  value {
+    name: "TRIGGER_SOURCE_TRAY_SETTINGS"
+    number: 18
+  }
+}
+enum_type {
+  name: "ContextSource"
+  value {
+    name: "CONTEXT_SOURCE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CONTEXT_SOURCE_DRAG_AND_DROP"
+    number: 1
+  }
+  value {
+    name: "CONTEXT_SOURCE_PASTE"
+    number: 2
+  }
+  value {
+    name: "CONTEXT_SOURCE_CONTEXT_MENU"
+    number: 3
+  }
+  value {
+    name: "CONTEXT_SOURCE_CONTEXT_MENU_FALLBACK"
+    number: 4
+  }
+  value {
+    name: "CONTEXT_SOURCE_FILE_OPEN"
+    number: 5
+  }
+  value {
+    name: "CONTEXT_SOURCE_PASTED_IMAGE"
+    number: 6
+  }
+  value {
+    name: "CONTEXT_SOURCE_INTERNAL_DRAG"
+    number: 7
+  }
+  value {
+    name: "CONTEXT_SOURCE_SCREEN_CAPTURE"
+    number: 8
+  }
+  value {
+    name: "CONTEXT_SOURCE_LENS"
+    number: 9
+  }
+  value {
+    name: "CONTEXT_SOURCE_DRAG_AND_DROP_IMAGE"
+    number: 10
+  }
+}
+enum_type {
+  name: "HideSource"
+  value {
+    name: "HIDE_SOURCE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "HIDE_SOURCE_HOTKEY"
+    number: 1
+  }
+  value {
+    name: "HIDE_SOURCE_FADE_KEY"
+    number: 2
+  }
+  value {
+    name: "HIDE_SOURCE_APP_LAUNCH_HIDDEN"
+    number: 3
+  }
+  value {
+    name: "HIDE_SOURCE_FOCUS_LOST"
+    number: 4
+  }
+  value {
+    name: "HIDE_SOURCE_WINDOW_CLOSE"
+    number: 5
+  }
+  value {
+    name: "HIDE_SOURCE_EXIT_CLICKED"
+    number: 6
+  }
+  value {
+    name: "HIDE_SOURCE_LOGGED_OUT"
+    number: 7
+  }
+  value {
+    name: "HIDE_SOURCE_USER_MINIMIZED"
+    number: 8
+  }
+}
+enum_type {
+  name: "SelectionSource"
+  value {
+    name: "SELECTION_SOURCE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SELECTION_SOURCE_CLICK"
+    number: 1
+  }
+  value {
+    name: "SELECTION_SOURCE_ENTER_KEY"
+    number: 2
+  }
+  value {
+    name: "SELECTION_SOURCE_TAP"
+    number: 3
+  }
+  value {
+    name: "SELECTION_SOURCE_PEN"
+    number: 4
+  }
+}
+enum_type {
+  name: "ButtonType"
+  value {
+    name: "BUTTON_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "BUTTON_TYPE_SEARCH"
+    number: 1
+  }
+  value {
+    name: "BUTTON_TYPE_LENS"
+    number: 2
+  }
+  value {
+    name: "BUTTON_TYPE_PROFILE_PICTURE"
+    number: 3
+  }
+  value {
+    name: "BUTTON_TYPE_LABS_LINK"
+    number: 4
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "BUTTON_TYPE_LOGIN"
+    number: 5
+  }
+  value {
+    name: "BUTTON_TYPE_ELIGIBILITY_ERROR_VISIT_LABS"
+    number: 6
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "BUTTON_TYPE_ELIGIBILITY_ERROR_TRY_AGAIN"
+    number: 7
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "BUTTON_TYPE_ELIGIBILITY_ERROR_CLOSE"
+    number: 8
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "BUTTON_TYPE_WHATS_NEW"
+    number: 9
+  }
+  value {
+    name: "BUTTON_TYPE_WHATS_NEW_WITH_BADGE"
+    number: 10
+  }
+  value {
+    name: "BUTTON_TYPE_MINIMIZE"
+    number: 11
+  }
+  value {
+    name: "BUTTON_TYPE_EXIT"
+    number: 12
+  }
+  value {
+    name: "BUTTON_TYPE_ADD"
+    number: 13
+  }
+  value {
+    name: "BUTTON_TYPE_TRAY_QUIT"
+    number: 14
+  }
+  value {
+    name: "BUTTON_TYPE_SWITCH_PROFILE"
+    number: 15
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "BUTTON_TYPE_ADD_PROFILE"
+    number: 16
+  }
+  value {
+    name: "BUTTON_TYPE_SEND_FEEDBACK"
+    number: 17
+  }
+  value {
+    name: "BUTTON_TYPE_THIRD_PARTY_LICENSES"
+    number: 18
+  }
+  value {
+    name: "BUTTON_TYPE_CHANGE_HOTKEY"
+    number: 19
+  }
+  value {
+    name: "BUTTON_TYPE_MANAGE_PROFILES"
+    number: 20
+  }
+  value {
+    name: "BUTTON_TYPE_LIVE_SEARCH"
+    number: 21
+  }
+  value {
+    name: "BUTTON_TYPE_CLEAR_SEARCHBOX"
+    number: 22
+  }
+  value {
+    name: "BUTTON_TYPE_TRAY_LOGOUT"
+    number: 23
+  }
+  value {
+    name: "BUTTON_TYPE_SETTINGS_LOGOUT"
+    number: 24
+  }
+  value {
+    name: "BUTTON_TYPE_SCREEN_SHARE"
+    number: 25
+  }
+  value {
+    name: "BUTTON_TYPE_SCREEN_SHARE_AIM"
+    number: 26
+  }
+  value {
+    name: "BUTTON_TYPE_STOP_SCREEN_SHARE"
+    number: 27
+  }
+  value {
+    name: "BUTTON_TYPE_STOP_SCREEN_SHARE_AIM"
+    number: 28
+  }
+  value {
+    name: "BUTTON_TYPE_START_SCREEN_SHARE"
+    number: 29
+  }
+  value {
+    name: "BUTTON_TYPE_SCREEN_SHARE_CANCELLED"
+    number: 30
+  }
+  value {
+    name: "BUTTON_TYPE_OPEN_PRIVACY_POLICY"
+    number: 31
+  }
+  value {
+    name: "BUTTON_TYPE_OPEN_TOS"
+    number: 32
+  }
+  value {
+    name: "BUTTON_TYPE_DISMISS_ERROR"
+    number: 33
+  }
+  value {
+    name: "BUTTON_TYPE_REPLACE_CONFIRM_YES"
+    number: 34
+  }
+  value {
+    name: "BUTTON_TYPE_REPLACE_CONFIRM_NO"
+    number: 35
+  }
+  value {
+    name: "BUTTON_TYPE_FEEDBACK_CANCELLED"
+    number: 36
+  }
+  value {
+    name: "BUTTON_TYPE_FEEDBACK_CLOSE"
+    number: 37
+  }
+  value {
+    name: "BUTTON_TYPE_WHATS_NEW_TOGGLE_MONTH"
+    number: 38
+  }
+  value {
+    name: "BUTTON_TYPE_DELETE_PROFILE"
+    number: 39
+  }
+  value {
+    name: "BUTTON_TYPE_TRAY_RIGHT_CLICK"
+    number: 40
+  }
+  value {
+    name: "BUTTON_TYPE_SCREEN_SHARE_NOTICE_CONTINUE"
+    number: 41
+  }
+  value {
+    name: "BUTTON_TYPE_SCREEN_SHARE_NOTICE_CLOSE"
+    number: 42
+  }
+  value {
+    name: "BUTTON_TYPE_CLOSE_WHATS_NEW_WINDOW"
+    number: 43
+  }
+  value {
+    name: "BUTTON_TYPE_NEW_THREAD"
+    number: 44
+  }
+  value {
+    name: "BUTTON_TYPE_NETWORK_SETTINGS"
+    number: 45
+  }
+  value {
+    name: "BUTTON_TYPE_DELETE_SUGGESTION_HISTORY_ITEM"
+    number: 46
+  }
+  value {
+    name: "BUTTON_TYPE_AIM_HISTORY"
+    number: 47
+  }
+  value {
+    name: "BUTTON_TYPE_TITLEBAR_NEW_THREAD"
+    number: 48
+  }
+  value {
+    name: "BUTTON_TYPE_CONTEXT_LIMIT_REACHED_DISMISS"
+    number: 49
+  }
+  value {
+    name: "BUTTON_TYPE_SCREEN_SHARE_NOTICE_LEARN_MORE"
+    number: 50
+  }
+  value {
+    name: "BUTTON_TYPE_STOP_LIVE_SEARCH"
+    number: 51
+  }
+  value {
+    name: "BUTTON_TYPE_PIN_TO_TASKBAR"
+    number: 52
+  }
+  value {
+    name: "BUTTON_TYPE_DISMISS_PIN_PROMOTION"
+    number: 53
+  }
+  value {
+    name: "BUTTON_TYPE_PAUSE_LIVE_SEARCH"
+    number: 54
+  }
+  value {
+    name: "BUTTON_TYPE_RESUME_LIVE_SEARCH"
+    number: 55
+  }
+  value {
+    name: "BUTTON_TYPE_LIVE_SEARCH_NOTICE_START"
+    number: 56
+  }
+  value {
+    name: "BUTTON_TYPE_LIVE_SEARCH_NOTICE_CLOSE"
+    number: 57
+  }
+  value {
+    name: "BUTTON_TYPE_ALLOW_DRIVE_PROMOTION"
+    number: 58
+  }
+  value {
+    name: "BUTTON_TYPE_DISMISS_DRIVE_PROMOTION"
+    number: 59
+  }
+  value {
+    name: "BUTTON_TYPE_OPEN_LEGAL_HELP"
+    number: 60
+  }
+}
+enum_type {
+  name: "LensActionType"
+  value {
+    name: "LENS_ACTION_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "LENS_ACTION_TYPE_SEARCH"
+    number: 1
+  }
+  value {
+    name: "LENS_ACTION_TYPE_TRANSLATE"
+    number: 2
+  }
+  value {
+    name: "LENS_ACTION_TYPE_COPY_TEXT"
+    number: 3
+  }
+  value {
+    name: "LENS_ACTION_TYPE_COPY_IMAGE"
+    number: 4
+  }
+  value {
+    name: "LENS_ACTION_TYPE_CLOSE_LENS"
+    number: 5
+  }
+}
+enum_type {
+  name: "LensSelectionSource"
+  value {
+    name: "LENS_SELECTION_SOURCE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "LENS_SELECTION_SOURCE_NEW"
+    number: 1
+  }
+  value {
+    name: "LENS_SELECTION_SOURCE_MOVE"
+    number: 2
+  }
+  value {
+    name: "LENS_SELECTION_SOURCE_RESIZE"
+    number: 3
+  }
+}
+enum_type {
+  name: "SearchboxContext"
+  value {
+    name: "SEARCHBOX_CONTEXT_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_SEARCH"
+    number: 1
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_LENS"
+    number: 2
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_CLIPBOARD"
+    number: 3
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_CLEAR_AFTER_OPEN"
+    number: 4
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_NAVIGATION"
+    number: 5
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_CLEAR_AFTER_ZERO_STATE"
+    number: 6
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_ZERO_STATE_SUGGESTIONS"
+    number: 7
+  }
+  value {
+    name: "SEARCHBOX_CONTEXT_AIM_WEB_INPUT"
+    number: 8
+  }
+}
+enum_type {
+  name: "ProvidersPhase"
+  value {
+    name: "PHASE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PHASE_LOCAL"
+    number: 1
+  }
+  value {
+    name: "PHASE_WEB"
+    number: 2
+  }
+  value {
+    name: "PHASE_LOCAL_FILES"
+    number: 4
+  }
+  value {
+    name: "PHASE_DRIVE"
+    number: 3
+  }
+}
+enum_type {
+  name: "Theme"
+  value {
+    name: "THEME_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "THEME_LIGHT"
+    number: 1
+  }
+  value {
+    name: "THEME_DARK"
+    number: 2
+  }
+  value {
+    name: "THEME_DEVICE"
+    number: 3
+  }
+}
+enum_type {
+  name: "OnboardingPageType"
+  value {
+    name: "ONBOARDING_PAGE_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "ONBOARDING_PAGE_TYPE_HOTKEY"
+    number: 1
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ONBOARDING_PAGE_TYPE_LENS"
+    number: 2
+  }
+  value {
+    name: "ONBOARDING_PAGE_TYPE_SEARCH"
+    number: 3
+  }
+  value {
+    name: "ONBOARDING_PAGE_TYPE_UPLOAD"
+    number: 4
+  }
+  value {
+    name: "ONBOARDING_PAGE_TYPE_SETTINGS"
+    number: 5
+  }
+  value {
+    name: "ONBOARDING_PAGE_TYPE_PERMISSION"
+    number: 6
+  }
+  value {
+    name: "ONBOARDING_PAGE_TYPE_SCREEN_SHARE"
+    number: 7
+  }
+}
+enum_type {
+  name: "Key"
+  value {
+    name: "UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "LBUTTON"
+    number: 1
+  }
+  value {
+    name: "RBUTTON"
+    number: 2
+  }
+  value {
+    name: "CANCEL"
+    number: 3
+  }
+  value {
+    name: "MBUTTON"
+    number: 4
+  }
+  value {
+    name: "X_BUTTON1"
+    number: 5
+  }
+  value {
+    name: "X_BUTTON2"
+    number: 6
+  }
+  value {
+    name: "BACK"
+    number: 8
+  }
+  value {
+    name: "TAB"
+    number: 9
+  }
+  value {
+    name: "CLEAR"
+    number: 12
+  }
+  value {
+    name: "RETURN"
+    number: 13
+  }
+  value {
+    name: "SHIFT"
+    number: 16
+  }
+  value {
+    name: "CONTROL"
+    number: 17
+  }
+  value {
+    name: "MENU"
+    number: 18
+  }
+  value {
+    name: "PAUSE"
+    number: 19
+  }
+  value {
+    name: "CAPITAL"
+    number: 20
+  }
+  value {
+    name: "KANA"
+    number: 21
+  }
+  value {
+    name: "HANGUL"
+    number: 21
+  }
+  value {
+    name: "IME_ON"
+    number: 22
+  }
+  value {
+    name: "JUNJA"
+    number: 23
+  }
+  value {
+    name: "FINAL"
+    number: 24
+  }
+  value {
+    name: "HANJA"
+    number: 25
+  }
+  value {
+    name: "KANJI"
+    number: 25
+  }
+  value {
+    name: "IME_OFF"
+    number: 26
+  }
+  value {
+    name: "ESCAPE"
+    number: 27
+  }
+  value {
+    name: "CONVERT"
+    number: 28
+  }
+  value {
+    name: "NONCONVERT"
+    number: 29
+  }
+  value {
+    name: "ACCEPT"
+    number: 30
+  }
+  value {
+    name: "MODECHANGE"
+    number: 31
+  }
+  value {
+    name: "SPACE"
+    number: 32
+  }
+  value {
+    name: "PRIOR"
+    number: 33
+  }
+  value {
+    name: "NEXT"
+    number: 34
+  }
+  value {
+    name: "END"
+    number: 35
+  }
+  value {
+    name: "HOME"
+    number: 36
+  }
+  value {
+    name: "LEFT"
+    number: 37
+  }
+  value {
+    name: "UP"
+    number: 38
+  }
+  value {
+    name: "RIGHT"
+    number: 39
+  }
+  value {
+    name: "DOWN"
+    number: 40
+  }
+  value {
+    name: "SELECT"
+    number: 41
+  }
+  value {
+    name: "PRINT"
+    number: 42
+  }
+  value {
+    name: "EXECUTE"
+    number: 43
+  }
+  value {
+    name: "SNAPSHOT"
+    number: 44
+  }
+  value {
+    name: "INSERT"
+    number: 45
+  }
+  value {
+    name: "DELETE"
+    number: 46
+  }
+  value {
+    name: "HELP"
+    number: 47
+  }
+  value {
+    name: "KEY_0"
+    number: 48
+  }
+  value {
+    name: "KEY_1"
+    number: 49
+  }
+  value {
+    name: "KEY_2"
+    number: 50
+  }
+  value {
+    name: "KEY_3"
+    number: 51
+  }
+  value {
+    name: "KEY_4"
+    number: 52
+  }
+  value {
+    name: "KEY_5"
+    number: 53
+  }
+  value {
+    name: "KEY_6"
+    number: 54
+  }
+  value {
+    name: "KEY_7"
+    number: 55
+  }
+  value {
+    name: "KEY_8"
+    number: 56
+  }
+  value {
+    name: "KEY_9"
+    number: 57
+  }
+  value {
+    name: "KEY_A"
+    number: 65
+  }
+  value {
+    name: "KEY_B"
+    number: 66
+  }
+  value {
+    name: "KEY_C"
+    number: 67
+  }
+  value {
+    name: "KEY_D"
+    number: 68
+  }
+  value {
+    name: "KEY_E"
+    number: 69
+  }
+  value {
+    name: "KEY_F"
+    number: 70
+  }
+  value {
+    name: "KEY_G"
+    number: 71
+  }
+  value {
+    name: "KEY_H"
+    number: 72
+  }
+  value {
+    name: "KEY_I"
+    number: 73
+  }
+  value {
+    name: "KEY_J"
+    number: 74
+  }
+  value {
+    name: "KEY_K"
+    number: 75
+  }
+  value {
+    name: "KEY_L"
+    number: 76
+  }
+  value {
+    name: "KEY_M"
+    number: 77
+  }
+  value {
+    name: "KEY_N"
+    number: 78
+  }
+  value {
+    name: "KEY_O"
+    number: 79
+  }
+  value {
+    name: "KEY_P"
+    number: 80
+  }
+  value {
+    name: "KEY_Q"
+    number: 81
+  }
+  value {
+    name: "KEY_R"
+    number: 82
+  }
+  value {
+    name: "KEY_S"
+    number: 83
+  }
+  value {
+    name: "KEY_T"
+    number: 84
+  }
+  value {
+    name: "KEY_U"
+    number: 85
+  }
+  value {
+    name: "KEY_V"
+    number: 86
+  }
+  value {
+    name: "KEY_W"
+    number: 87
+  }
+  value {
+    name: "KEY_X"
+    number: 88
+  }
+  value {
+    name: "KEY_Y"
+    number: 89
+  }
+  value {
+    name: "KEY_Z"
+    number: 90
+  }
+  value {
+    name: "LWIN"
+    number: 91
+  }
+  value {
+    name: "RWIN"
+    number: 92
+  }
+  value {
+    name: "APPS"
+    number: 93
+  }
+  value {
+    name: "SLEEP"
+    number: 95
+  }
+  value {
+    name: "NUMPAD0"
+    number: 96
+  }
+  value {
+    name: "NUMPAD1"
+    number: 97
+  }
+  value {
+    name: "NUMPAD2"
+    number: 98
+  }
+  value {
+    name: "NUMPAD3"
+    number: 99
+  }
+  value {
+    name: "NUMPAD4"
+    number: 100
+  }
+  value {
+    name: "NUMPAD5"
+    number: 101
+  }
+  value {
+    name: "NUMPAD6"
+    number: 102
+  }
+  value {
+    name: "NUMPAD7"
+    number: 103
+  }
+  value {
+    name: "NUMPAD8"
+    number: 104
+  }
+  value {
+    name: "NUMPAD9"
+    number: 105
+  }
+  value {
+    name: "MULTIPLY"
+    number: 106
+  }
+  value {
+    name: "ADD"
+    number: 107
+  }
+  value {
+    name: "SEPARATOR"
+    number: 108
+  }
+  value {
+    name: "SUBTRACT"
+    number: 109
+  }
+  value {
+    name: "DECIMAL"
+    number: 110
+  }
+  value {
+    name: "DIVIDE"
+    number: 111
+  }
+  value {
+    name: "F1"
+    number: 112
+  }
+  value {
+    name: "F2"
+    number: 113
+  }
+  value {
+    name: "F3"
+    number: 114
+  }
+  value {
+    name: "F4"
+    number: 115
+  }
+  value {
+    name: "F5"
+    number: 116
+  }
+  value {
+    name: "F6"
+    number: 117
+  }
+  value {
+    name: "F7"
+    number: 118
+  }
+  value {
+    name: "F8"
+    number: 119
+  }
+  value {
+    name: "F9"
+    number: 120
+  }
+  value {
+    name: "F10"
+    number: 121
+  }
+  value {
+    name: "F11"
+    number: 122
+  }
+  value {
+    name: "F12"
+    number: 123
+  }
+  value {
+    name: "F13"
+    number: 124
+  }
+  value {
+    name: "F14"
+    number: 125
+  }
+  value {
+    name: "F15"
+    number: 126
+  }
+  value {
+    name: "F16"
+    number: 127
+  }
+  value {
+    name: "F17"
+    number: 128
+  }
+  value {
+    name: "F18"
+    number: 129
+  }
+  value {
+    name: "F19"
+    number: 130
+  }
+  value {
+    name: "F20"
+    number: 131
+  }
+  value {
+    name: "F21"
+    number: 132
+  }
+  value {
+    name: "F22"
+    number: 133
+  }
+  value {
+    name: "F23"
+    number: 134
+  }
+  value {
+    name: "F24"
+    number: 135
+  }
+  value {
+    name: "NUMLOCK"
+    number: 144
+  }
+  value {
+    name: "SCROLL"
+    number: 145
+  }
+  value {
+    name: "KEY_0x92"
+    number: 146
+  }
+  value {
+    name: "KEY_0x93"
+    number: 147
+  }
+  value {
+    name: "KEY_0x94"
+    number: 148
+  }
+  value {
+    name: "KEY_0x95"
+    number: 149
+  }
+  value {
+    name: "KEY_0x96"
+    number: 150
+  }
+  value {
+    name: "LSHIFT"
+    number: 160
+  }
+  value {
+    name: "RSHIFT"
+    number: 161
+  }
+  value {
+    name: "LCONTROL"
+    number: 162
+  }
+  value {
+    name: "RCONTROL"
+    number: 163
+  }
+  value {
+    name: "LMENU"
+    number: 164
+  }
+  value {
+    name: "RMENU"
+    number: 165
+  }
+  value {
+    name: "BROWSER_BACK"
+    number: 166
+  }
+  value {
+    name: "BROWSER_FORWARD"
+    number: 167
+  }
+  value {
+    name: "BROWSER_REFRESH"
+    number: 168
+  }
+  value {
+    name: "BROWSER_STOP"
+    number: 169
+  }
+  value {
+    name: "BROWSER_SEARCH"
+    number: 170
+  }
+  value {
+    name: "BROWSER_FAVORITES"
+    number: 171
+  }
+  value {
+    name: "BROWSER_HOME"
+    number: 172
+  }
+  value {
+    name: "VOLUME_MUTE"
+    number: 173
+  }
+  value {
+    name: "VOLUME_DOWN"
+    number: 174
+  }
+  value {
+    name: "VOLUME_UP"
+    number: 175
+  }
+  value {
+    name: "MEDIA_NEXT_TRACK"
+    number: 176
+  }
+  value {
+    name: "MEDIA_PREV_TRACK"
+    number: 177
+  }
+  value {
+    name: "MEDIA_STOP"
+    number: 178
+  }
+  value {
+    name: "MEDIA_PLAY_PAUSE"
+    number: 179
+  }
+  value {
+    name: "LAUNCH_MAIL"
+    number: 180
+  }
+  value {
+    name: "LAUNCH_MEDIA_SELECT"
+    number: 181
+  }
+  value {
+    name: "LAUNCH_APP1"
+    number: 182
+  }
+  value {
+    name: "LAUNCH_APP2"
+    number: 183
+  }
+  value {
+    name: "OEM_1"
+    number: 186
+  }
+  value {
+    name: "OEM_PLUS"
+    number: 187
+  }
+  value {
+    name: "OEM_COMMA"
+    number: 188
+  }
+  value {
+    name: "OEM_MINUS"
+    number: 189
+  }
+  value {
+    name: "OEM_PERIOD"
+    number: 190
+  }
+  value {
+    name: "OEM_2"
+    number: 191
+  }
+  value {
+    name: "OEM_3"
+    number: 192
+  }
+  value {
+    name: "OEM_4"
+    number: 219
+  }
+  value {
+    name: "OEM_5"
+    number: 220
+  }
+  value {
+    name: "OEM_6"
+    number: 221
+  }
+  value {
+    name: "OEM_7"
+    number: 222
+  }
+  value {
+    name: "OEM_8"
+    number: 223
+  }
+  value {
+    name: "KEY_0xE1"
+    number: 225
+  }
+  value {
+    name: "OEM_102"
+    number: 226
+  }
+  value {
+    name: "KEY_0xE3"
+    number: 227
+  }
+  value {
+    name: "KEY_0xE4"
+    number: 228
+  }
+  value {
+    name: "PROCESSKEY"
+    number: 229
+  }
+  value {
+    name: "KEY_0xE6"
+    number: 230
+  }
+  value {
+    name: "PACKET"
+    number: 231
+  }
+  value {
+    name: "KEY_0xE9"
+    number: 233
+  }
+  value {
+    name: "KEY_0xEA"
+    number: 234
+  }
+  value {
+    name: "KEY_0xEB"
+    number: 235
+  }
+  value {
+    name: "KEY_0xEC"
+    number: 236
+  }
+  value {
+    name: "KEY_0xED"
+    number: 237
+  }
+  value {
+    name: "KEY_0xEE"
+    number: 238
+  }
+  value {
+    name: "KEY_0xEF"
+    number: 239
+  }
+  value {
+    name: "KEY_0xF0"
+    number: 240
+  }
+  value {
+    name: "KEY_0xF1"
+    number: 241
+  }
+  value {
+    name: "KEY_0xF2"
+    number: 242
+  }
+  value {
+    name: "KEY_0xF3"
+    number: 243
+  }
+  value {
+    name: "KEY_0xF4"
+    number: 244
+  }
+  value {
+    name: "KEY_0xF5"
+    number: 245
+  }
+  value {
+    name: "ATTN"
+    number: 246
+  }
+  value {
+    name: "CRSEL"
+    number: 247
+  }
+  value {
+    name: "EXSEL"
+    number: 248
+  }
+  value {
+    name: "EREOF"
+    number: 249
+  }
+  value {
+    name: "PLAY"
+    number: 250
+  }
+  value {
+    name: "ZOOM"
+    number: 251
+  }
+  value {
+    name: "NONAME"
+    number: 252
+  }
+  value {
+    name: "PA1"
+    number: 253
+  }
+  value {
+    name: "OEM_CLEAR"
+    number: 254
+  }
+  options {
+    allow_alias: true
+  }
+}
+enum_type {
+  name: "NavigationInterceptedReason"
+  value {
+    name: "NAVIGATION_INTERCEPTED_REASON_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "NAVIGATION_INTERCEPTED_REASON_EXTERNAL_NAVIGATION"
+    number: 1
+  }
+  value {
+    name: "NAVIGATION_INTERCEPTED_REASON_TBM_NWS"
+    number: 2
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "NAVIGATION_INTERCEPTED_REASON_UDM_NOT_ALLOWED"
+    number: 3
+  }
+  value {
+    name: "NAVIGATION_INTERCEPTED_REASON_NEW_AIM_THREAD"
+    number: 4
+  }
+}
+enum_type {
+  name: "CpuArchitecture"
+  value {
+    name: "CPU_ARCHITECTURE_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "CPU_ARCHITECTURE_X86"
+    number: 1
+  }
+  value {
+    name: "CPU_ARCHITECTURE_X64"
+    number: 2
+  }
+  value {
+    name: "CPU_ARCHITECTURE_ARM"
+    number: 3
+  }
+  value {
+    name: "CPU_ARCHITECTURE_ARM64"
+    number: 4
+  }
+  value {
+    name: "CPU_ARCHITECTURE_IA64"
+    number: 5
+  }
+}
+enum_type {
+  name: "NetworkEnvironment"
+  value {
+    name: "NETWORK_ENVIRONMENT_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "NETWORK_ENVIRONMENT_STANDALONE"
+    number: 1
+  }
+  value {
+    name: "NETWORK_ENVIRONMENT_WORKGROUP"
+    number: 2
+  }
+  value {
+    name: "NETWORK_ENVIRONMENT_DOMAIN"
+    number: 3
+  }
+}
+enum_type {
+  name: "WindowsEdition"
+  value {
+    name: "WINDOWS_EDITION_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "WINDOWS_EDITION_HOME"
+    number: 1
+  }
+  value {
+    name: "WINDOWS_EDITION_PROFESSIONAL"
+    number: 2
+  }
+  value {
+    name: "WINDOWS_EDITION_ENTERPRISE"
+    number: 3
+  }
+  value {
+    name: "WINDOWS_EDITION_EDUCATION"
+    number: 4
+  }
+  value {
+    name: "WINDOWS_EDITION_IOT"
+    number: 5
+  }
+  value {
+    name: "WINDOWS_EDITION_SERVER"
+    number: 6
+  }
+  value {
+    name: "WINDOWS_EDITION_UNLICENSED"
+    number: 7
+  }
+}
+enum_type {
+  name: "InstallerResult"
+  value {
+    name: "INSTALLER_RESULT_SUCCESS"
+    number: 0
+  }
+  value {
+    name: "INSTALLER_RESULT_FAILED_CUSTOM_ERROR"
+    number: 1
+  }
+  value {
+    name: "INSTALLER_RESULT_FAILED_MSI_ERROR"
+    number: 2
+  }
+  value {
+    name: "INSTALLER_RESULT_FAILED_SYSTEM_ERROR"
+    number: 3
+  }
+  value {
+    name: "INSTALLER_RESULT_FAILED_EXIT_CODE"
+    number: 4
+  }
+}
+enum_type {
+  name: "UpdaterExitCode"
+  value {
+    name: "UPDATER_EXIT_CODE_SUCCESS"
+    number: 0
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_RENAME_LATEST_FAILED"
+    number: 75102
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_PROMOTION_FAILED"
+    number: 75103
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_WAIT_TIMEOUT"
+    number: 75104
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_NEW_EXE_NOT_FOUND"
+    number: 75105
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_NO_VERSION_DIR"
+    number: 75106
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_PROMOTE_FIRST_TIME_FAILED"
+    number: 75107
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_REMOVE_PREVIOUS_FAILED"
+    number: 75108
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_LOCK_FAILED"
+    number: 75109
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_REGISTRY_ARM_FAILED"
+    number: 75110
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_CANDIDATE_OLDER_THAN_LATEST"
+    number: 75111
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_CD_FAILED"
+    number: 75201
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_INVALID_SFX_PAYLOAD"
+    number: 75301
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_EXTRACT_ZIP_FAILED"
+    number: 75302
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_PAYLOAD_NOT_FOUND"
+    number: 75303
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_COPY_PAYLOAD_FAILED"
+    number: 75304
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_UNZIP_FAILED"
+    number: 75305
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_CREATE_TEMP_DIR_FAILED"
+    number: 75306
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_READ_VERSION_FAILED"
+    number: 75307
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_CREATE_VERSION_DIR_FAILED"
+    number: 75308
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_SHORTCUT_CREATION_FAILED"
+    number: 75309
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_REGISTRY_KEYS_FAILED"
+    number: 75310
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_UNINSTALL_REGISTRY_FAILED"
+    number: 75311
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_ROOT_UPDATER_COPY_FAILED"
+    number: 75312
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_APPX_REGISTRATION_FAILED"
+    number: 75313
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_DELETE_VERSION_DIR_FAILED"
+    number: 75314
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_WEBVIEW2_NOT_FOUND"
+    number: 75315
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_WEBVIEW2_CANNOT_PARSE_VERSION"
+    number: 75316
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_INSTALLER_WEBVIEW2_VERSION_TOO_LOW"
+    number: 75317
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_UNINSTALL_APPX_FAILED"
+    number: 75401
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_UNINSTALL_SHORTCUTS_FAILED"
+    number: 75402
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_UNINSTALL_REGISTRY_FAILED"
+    number: 75403
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_UNINSTALL_CREDENTIALS_FAILED"
+    number: 75404
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_UNINSTALL_FILES_FAILED"
+    number: 75405
+  }
+  value {
+    name: "UPDATER_EXIT_CODE_UNKNOWN_ERROR"
+    number: 75999
+  }
+  reserved_range {
+    start: 1
+    end: 74999
+  }
+}
+enum_type {
+  name: "SearchLabsState"
+  value {
+    name: "SEARCH_LABS_STATE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SEARCH_LABS_STATE_ENABLED"
+    number: 1
+  }
+  value {
+    name: "SEARCH_LABS_STATE_DISABLED_CAN_TOGGLE"
+    number: 2
+  }
+  value {
+    name: "SEARCH_LABS_STATE_OTHER"
+    number: 3
+  }
+}
+enum_type {
+  name: "D3DFeatureLevel"
+  value {
+    name: "D3D_FEATURE_LEVEL_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_1_0_CORE"
+    number: 1
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_9_1"
+    number: 2
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_9_2"
+    number: 3
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_9_3"
+    number: 4
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_10_0"
+    number: 5
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_10_1"
+    number: 6
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_11_0"
+    number: 7
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_11_1"
+    number: 8
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_12_0"
+    number: 9
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_12_1"
+    number: 10
+  }
+  value {
+    name: "D3D_FEATURE_LEVEL_12_2"
+    number: 11
+  }
+}
+enum_type {
+  name: "WebviewNavigationMode"
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_OTHER"
+    number: 1
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_SEARCH_ALL"
+    number: 2
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_WEB"
+    number: 3
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_LENS_UNIMODAL"
+    number: 4
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_LENS_MULTIMODAL"
+    number: 5
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_AI_MODE_TEXT"
+    number: 6
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_AI_MODE_IMAGE_UNIMODAL"
+    number: 7
+  }
+  value {
+    name: "WEBVIEW_NAVIGATION_MODE_AI_MODE_IMAGE_MULTIMODAL"
+    number: 8
+  }
+}
+enum_type {
+  name: "RegistrationStatus"
+  value {
+    name: "REGISTRATION_STATUS_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "REGISTRATION_STATUS_PACKAGE_NOT_REGISTERED"
+    number: 1
+  }
+  value {
+    name: "REGISTRATION_STATUS_PACKAGE_REGISTERED"
+    number: 2
+  }
+  value {
+    name: "REGISTRATION_STATUS_COM_SERVER_LOADABLE"
+    number: 3
+  }
+}
+enum_type {
+  name: "WindowType"
+  value {
+    name: "WINDOW_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "WINDOW_TYPE_DETECTION_FAILED"
+    number: 1
+  }
+  value {
+    name: "WINDOW_TYPE_OTHER"
+    number: 2
+  }
+  value {
+    name: "WINDOW_TYPE_CHROME"
+    number: 3
+  }
+  value {
+    name: "WINDOW_TYPE_EDGE"
+    number: 4
+  }
+  value {
+    name: "WINDOW_TYPE_CHROMIUM_OTHER"
+    number: 5
+  }
+  value {
+    name: "WINDOW_TYPE_EXPLORER"
+    number: 6
+  }
+  value {
+    name: "WINDOW_TYPE_ATL"
+    number: 7
+  }
+  value {
+    name: "WINDOW_TYPE_TERMINAL"
+    number: 8
+  }
+  value {
+    name: "WINDOW_TYPE_ACROBAT"
+    number: 9
+  }
+  value {
+    name: "WINDOW_TYPE_WORD"
+    number: 10
+  }
+  value {
+    name: "WINDOW_TYPE_POWERPOINT"
+    number: 11
+  }
+  value {
+    name: "WINDOW_TYPE_EXCEL"
+    number: 12
+  }
+  value {
+    name: "WINDOW_TYPE_OFFICE_OTHER"
+    number: 13
+  }
+  value {
+    name: "WINDOW_TYPE_SPOTIFY"
+    number: 14
+  }
+  value {
+    name: "WINDOW_TYPE_WHATSAPP"
+    number: 15
+  }
+  value {
+    name: "WINDOW_TYPE_CODEX"
+    number: 16
+  }
+  value {
+    name: "WINDOW_TYPE_VISUAL_STUDIO"
+    number: 17
+  }
+  value {
+    name: "WINDOW_TYPE_ZOOM"
+    number: 18
+  }
+  value {
+    name: "WINDOW_TYPE_VSCODE"
+    number: 19
+  }
+  value {
+    name: "WINDOW_TYPE_APPLICATION_FRAME_HOST"
+    number: 20
+  }
+}
+enum_type {
+  name: "AuxWindow"
+  value {
+    name: "AUX_WINDOW_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "AUX_WINDOW_SCREEN_SHARE_NOTICE"
+    number: 1
+  }
+  value {
+    name: "AUX_WINDOW_WHATS_NEW"
+    number: 2
+  }
+  value {
+    name: "AUX_WINDOW_CAPTURE"
+    number: 3
+  }
+  value {
+    name: "AUX_WINDOW_AIM_HISTORY"
+    number: 4
+  }
+  value {
+    name: "AUX_WINDOW_TOOLS_MENU"
+    number: 5
+  }
+  value {
+    name: "AUX_WINDOW_SCREENSHOT"
+    number: 6
+  }
+  value {
+    name: "AUX_WINDOW_SETTINGS"
+    number: 7
+  }
+  value {
+    name: "AUX_WINDOW_COOKIE_CONSENT"
+    number: 8
+  }
+}
+enum_type {
+  name: "CookieConsentOutcome"
+  value {
+    name: "COOKIE_CONSENT_OUTCOME_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "COOKIE_CONSENT_OUTCOME_COOKIE_OBTAINED"
+    number: 1
+  }
+  value {
+    name: "COOKIE_CONSENT_OUTCOME_NO_COOKIE"
+    number: 2
+  }
+  value {
+    name: "COOKIE_CONSENT_OUTCOME_COOKIE_FETCH_FAILED"
+    number: 3
+  }
+  value {
+    name: "COOKIE_CONSENT_OUTCOME_DISMISSED"
+    number: 4
+  }
+  value {
+    name: "COOKIE_CONSENT_OUTCOME_SHOW_FAILED"
+    number: 5
+  }
+}
+enum_type {
+  name: "RemoteApiEndpoint"
+  value {
+    name: "ENDPOINT_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "ENDPOINT_GOOGLE_USER_INFO"
+    number: 1
+  }
+  value {
+    name: "ENDPOINT_SEARCH_LABS_STATE"
+    number: 2
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ENDPOINT_DRIVE_FILES"
+    number: 3
+  }
+  value {
+    name: "ENDPOINT_WEB_SUGGEST"
+    number: 4
+  }
+  value {
+    name: "ENDPOINT_WEB_SUGGEST_DELETE"
+    number: 5
+  }
+  value {
+    name: "ENDPOINT_LENS_TRANSLATE"
+    number: 6
+  }
+  value {
+    name: "ENDPOINT_LENS_UPLOAD"
+    number: 7
+  }
+  value {
+    name: "ENDPOINT_AIM_ELIGIBILITY"
+    number: 8
+  }
+  value {
+    name: "ENDPOINT_CLEARCUT"
+    number: 9
+  }
+  value {
+    name: "ENDPOINT_AIM_LIST_THREADS"
+    number: 10
+  }
+  value {
+    name: "ENDPOINT_AIM_SEARCH_THREADS"
+    number: 11
+  }
+  value {
+    name: "ENDPOINT_AIM_DELETE_THREAD"
+    number: 12
+  }
+  value {
+    name: "ENDPOINT_AIM_SHARE_THREAD"
+    number: 13
+  }
+  value {
+    name: "ENDPOINT_PEC_CONFIG"
+    number: 14
+  }
+}
+enum_type {
+  name: "DeviceAvailability"
+  value {
+    name: "DEVICE_AVAILABILITY_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "DEVICE_AVAILABILITY_AVAILABLE"
+    number: 1
+  }
+  value {
+    name: "DEVICE_AVAILABILITY_NO_DEVICE"
+    number: 2
+  }
+  value {
+    name: "DEVICE_AVAILABILITY_ACCESS_DENIED"
+    number: 3
+  }
+  value {
+    name: "DEVICE_AVAILABILITY_MUTED"
+    number: 4
+  }
+  value {
+    name: "DEVICE_AVAILABILITY_UNDETECTABLE"
+    number: 5
+  }
+}
+enum_type {
+  name: "MicAvailability"
+  value {
+    name: "MIC_AVAILABILITY_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "MIC_AVAILABILITY_AVAILABLE"
+    number: 1
+  }
+  value {
+    name: "MIC_AVAILABILITY_NO_DEVICE"
+    number: 2
+  }
+  value {
+    name: "MIC_AVAILABILITY_ACCESS_DENIED"
+    number: 3
+  }
+  value {
+    name: "MIC_AVAILABILITY_MUTED"
+    number: 4
+  }
+  value {
+    name: "MIC_AVAILABILITY_UNDETECTABLE"
+    number: 5
+  }
+  options {
+    deprecated: true
+  }
+}
+enum_type {
+  name: "PinningStatus"
+  value {
+    name: "PINNING_STATUS_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "PINNING_STATUS_NOT_SUPPORTED"
+    number: 1
+  }
+  value {
+    name: "PINNING_STATUS_ALREADY_PINNED"
+    number: 2
+  }
+  value {
+    name: "PINNING_STATUS_USER_DECLINED"
+    number: 3
+  }
+  value {
+    name: "PINNING_STATUS_ERROR"
+    number: 4
+  }
+  value {
+    name: "PINNING_STATUS_SUCCESS"
+    number: 5
+  }
+}
+enum_type {
+  name: "AimEligibilityFetchStatus"
+  value {
+    name: "AIM_ELIGIBILITY_FETCH_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "AIM_ELIGIBILITY_FETCH_STATUS_SUCCESS"
+    number: 1
+  }
+  value {
+    name: "AIM_ELIGIBILITY_FETCH_STATUS_API_ERROR"
+    number: 2
+  }
+  value {
+    name: "AIM_ELIGIBILITY_FETCH_STATUS_PARSE_ERROR"
+    number: 3
+  }
+}
+enum_type {
+  name: "LogOutSource"
+  value {
+    name: "LOGOUT_SOURCE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "LOGOUT_SOURCE_TRAY_ICON"
+    number: 1
+  }
+  value {
+    name: "LOGOUT_SOURCE_SETTINGS"
+    number: 2
+  }
+}
+enum_type {
+  name: "ProcessGroup"
+  value {
+    name: "PROCESS_GROUP_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PROCESS_GROUP_ALL"
+    number: 1
+  }
+  value {
+    name: "PROCESS_GROUP_MAIN_APP"
+    number: 2
+  }
+  value {
+    name: "PROCESS_GROUP_CRASHPAD"
+    number: 3
+  }
+  value {
+    name: "PROCESS_GROUP_WEBVIEW2"
+    number: 4
+  }
+}
+enum_type {
+  name: "SwitchProfileReason"
+  value {
+    name: "SWITCH_PROFILE_REASON_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SWITCH_PROFILE_REASON_SETTINGS"
+    number: 1
+  }
+  value {
+    name: "SWITCH_PROFILE_REASON_TRAY_ICON"
+    number: 2
+  }
+  value {
+    name: "SWITCH_PROFILE_REASON_LOGGED_OUT"
+    number: 3
+  }
+}
+enum_type {
+  name: "ToggleType"
+  value {
+    name: "TOGGLE_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "TOGGLE_TYPE_AI_MODE_BY_DEFAULT"
+    number: 1
+  }
+  value {
+    name: "TOGGLE_TYPE_SEARCH_LOCAL_FILES"
+    number: 2
+  }
+  value {
+    name: "TOGGLE_TYPE_SEARCH_DRIVE_FILES"
+    number: 3
+  }
+  value {
+    name: "TOGGLE_TYPE_ONBOARDING_SEARCH_LOCAL_FILES"
+    number: 4
+  }
+  value {
+    name: "TOGGLE_TYPE_ONBOARDING_SEARCH_DRIVE_FILES"
+    number: 5
+  }
+  value {
+    name: "TOGGLE_TYPE_ALWAYS_ON_TOP"
+    number: 6
+  }
+  value {
+    name: "TOGGLE_TYPE_HIDE_WHEN_MINIMIZED"
+    number: 7
+  }
+  value {
+    name: "TOGGLE_TYPE_SHOW_ON_START"
+    number: 8
+  }
+  value {
+    name: "TOGGLE_TYPE_MIDDLE_CLICK_LIVE_SEARCH"
+    number: 9
+  }
+  value {
+    name: "TOGGLE_TYPE_TASKBAR_VISIBILITY"
+    number: 10
+  }
+}
+enum_type {
+  name: "ContextKind"
+  value {
+    name: "CONTEXT_KIND_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CONTEXT_KIND_IMAGE"
+    number: 1
+  }
+  value {
+    name: "CONTEXT_KIND_PDF"
+    number: 2
+  }
+  value {
+    name: "CONTEXT_KIND_FILE"
+    number: 3
+  }
+  value {
+    name: "CONTEXT_KIND_SCREEN_SHARE"
+    number: 4
+  }
+}
+enum_type {
+  name: "ScreenshotHotkeyResult"
+  value {
+    name: "SCREENSHOT_HOTKEY_RESULT_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SCREENSHOT_HOTKEY_RESULT_IGNORED"
+    number: 1
+  }
+  value {
+    name: "SCREENSHOT_HOTKEY_RESULT_SHOWED_APP"
+    number: 2
+  }
+  value {
+    name: "SCREENSHOT_HOTKEY_RESULT_ENTERED_SCREENSHOT_STATE"
+    number: 3
+  }
+}
+enum_type {
+  name: "DefaultBrowser"
+  value {
+    name: "DEFAULT_BROWSER_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "DEFAULT_BROWSER_CHROME"
+    number: 1
+  }
+  value {
+    name: "DEFAULT_BROWSER_EDGE"
+    number: 2
+  }
+  value {
+    name: "DEFAULT_BROWSER_FIREFOX"
+    number: 3
+  }
+  value {
+    name: "DEFAULT_BROWSER_BRAVE"
+    number: 4
+  }
+  value {
+    name: "DEFAULT_BROWSER_OPERA"
+    number: 5
+  }
+  value {
+    name: "DEFAULT_BROWSER_SAFARI"
+    number: 6
+  }
+  value {
+    name: "DEFAULT_BROWSER_INTERNET_EXPLORER"
+    number: 7
+  }
+  value {
+    name: "DEFAULT_BROWSER_OTHER"
+    number: 8
+  }
+}
+enum_type {
+  name: "TokenElevationType"
+  value {
+    name: "TOKEN_ELEVATION_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "TOKEN_ELEVATION_TYPE_DEFAULT"
+    number: 1
+  }
+  value {
+    name: "TOKEN_ELEVATION_TYPE_FULL"
+    number: 2
+  }
+  value {
+    name: "TOKEN_ELEVATION_TYPE_LIMITED"
+    number: 3
+  }
+}
+enum_type {
+  name: "SideloadingStatus"
+  value {
+    name: "SIDELOADING_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SIDELOADING_STATUS_DISABLED"
+    number: 1
+  }
+  value {
+    name: "SIDELOADING_STATUS_SIDELOADING_ALLOWED"
+    number: 2
+  }
+  value {
+    name: "SIDELOADING_STATUS_DEVELOPER_MODE_ALLOWED"
+    number: 3
+  }
+}
+enum_type {
+  name: "MsiDisableBehavior"
+  value {
+    name: "MSI_DISABLE_BEHAVIOR_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "MSI_DISABLE_BEHAVIOR_ALLOW_ALWAYS"
+    number: 1
+  }
+  value {
+    name: "MSI_DISABLE_BEHAVIOR_ALLOW_NON_MANAGED_ONLY"
+    number: 2
+  }
+  value {
+    name: "MSI_DISABLE_BEHAVIOR_DISABLE_ALWAYS"
+    number: 3
+  }
+}
+enum_type {
+  name: "AimToolMode"
+  value {
+    name: "AIM_TOOL_MODE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "AIM_TOOL_MODE_DEEP_SEARCH"
+    number: 1
+  }
+  value {
+    name: "AIM_TOOL_MODE_CANVAS"
+    number: 2
+  }
+  value {
+    name: "AIM_TOOL_MODE_IMAGE_GEN"
+    number: 4
+  }
+  value {
+    name: "AIM_TOOL_MODE_DEEP_BROWSE"
+    number: 5
+  }
+  value {
+    name: "AIM_TOOL_MODE_AGENT_TASK"
+    number: 11
+  }
+}
+enum_type {
+  name: "AimModelMode"
+  value {
+    name: "AIM_MODEL_MODE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "AIM_MODEL_MODE_GEMINI_REGULAR"
+    number: 1
+  }
+  value {
+    name: "AIM_MODEL_MODE_GEMINI_PRO"
+    number: 2
+  }
+  value {
+    name: "AIM_MODEL_MODE_GEMINI_PRO_VARIANT"
+    number: 3
+  }
+  value {
+    name: "AIM_MODEL_MODE_GEMINI_PRO_NEW"
+    number: 4
+  }
+  value {
+    name: "AIM_MODEL_MODE_GEMINI_FLASH_LATEST"
+    number: 5
+  }
+}
+enum_type {
+  name: "PromoTooltipType"
+  value {
+    name: "PROMO_TOOLTIP_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PROMO_TOOLTIP_TYPE_VOICE_SEARCH"
+    number: 1
+  }
+  value {
+    name: "PROMO_TOOLTIP_TYPE_SEARCH_LIVE"
+    number: 2
+  }
+  value {
+    name: "PROMO_TOOLTIP_TYPE_LENS"
+    number: 3
+  }
+  value {
+    name: "PROMO_TOOLTIP_TYPE_SHARE_SCREEN"
+    number: 4
+  }
+  value {
+    name: "PROMO_TOOLTIP_TYPE_TITLEBAR_SHORTCUT"
+    number: 5
+  }
+}
+options {
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

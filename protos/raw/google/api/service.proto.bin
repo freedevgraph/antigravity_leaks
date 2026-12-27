@@ -1,0 +1,86 @@
+
+google/api/service.proto
+google.api"google/api/actionable_errors.protogoogle/api/analytics.protogoogle/api/api_rules.protogoogle/api/api_versioning.protogoogle/api/aspect.protogoogle/api/auditing.protogoogle/api/auth.protogoogle/api/backend.protogoogle/api/billing.protogoogle/api/build_data.protogoogle/api/census.protogoogle/api/client.protogoogle/api/consumer.protogoogle/api/context.protogoogle/api/control.protogoogle/api/discovery.protogoogle/api/documentation.protogoogle/api/endpoint.protogoogle/api/error.proto*google/api/experimental/experimental.protogoogle/api/field_behavior.protogoogle/api/filtering.protogoogle/api/http.protogoogle/api/iam.protogoogle/api/inclusion.proto!google/api/indexed_resource.protogoogle/api/label.protogoogle/api/legacy.protogoogle/api/location.protogoogle/api/log.protogoogle/api/logging.protogoogle/api/metric.protogoogle/api/migration.proto#google/api/monitored_resource.protogoogle/api/monitoring.protogoogle/api/operation.protogoogle/api/policy.proto google/api/product_mapping.protogoogle/api/quota.protogoogle/api/resource.protogoogle/api/sharing.protogoogle/api/slo.protogoogle/api/source_info.protogoogle/api/stack_type.proto!google/api/system_parameter.protogoogle/api/url_map.protogoogle/api/usage.protogoogle/api/visibility.protogoogle/protobuf/any.protogoogle/protobuf/api.protogoogle/protobuf/type.protogoogle/protobuf/wrappers.proto7security/context/proto/policy/rpc_security_policy.proto"š!
+Service
+name (	B	ÂöŒÜ€Rname
+title (	B	ÂöŒÜ€Rtitle9
+producer_project_id (	B	ÂöŒÜ€RproducerProjectId
+id! (	Rid(
+apis (2.google.protobuf.ApiRapis+
+types (2.google.protobuf.TypeRtypes+
+enums (2.google.protobuf.EnumRenums?
+documentation (2.google.api.DocumentationRdocumentationX
+
+visibility (2.google.api.VisibilityB úÒä“GOOGLE_INTERNAL,PANTHEONR
+visibility8
+backend (2.google.api.BackendB	ÂöŒÜ€Rbackend$
+http	 (2.google.api.HttpRhttp2
+quota
+ (2.google.api.QuotaB	ÂöŒÜ€RquotaM
+authentication (2.google.api.AuthenticationB	ÂöŒÜ€Rauthentication8
+context (2.google.api.ContextB	ÂöŒÜ€RcontextL
+legacy (2.google.api.LegacyB úÒä“GOOGLE_INTERNAL,PANTHEONRlegacy2
+usage (2.google.api.UsageB	ÂöŒÜ€RusageC
+errors/ (2.google.api.ErrorsBúÒä“GOOGLE_INTERNALRerrorsE
+custom_error (2.google.api.CustomErrorB	ÂöŒÜ€RcustomErrorn
+project_properties (2.google.api.ProjectPropertiesB úÒä“GOOGLE_INTERNAL,PANTHEONRprojectProperties=
+	endpoints (2.google.api.EndpointB	ÂöŒÜ€R	endpointsY
+	discovery (2.google.api.DiscoveryB$úÒä“GOOGLE_EXPERIMENTAL,PANTHEONR	discovery8
+control (2.google.api.ControlB	ÂöŒÜ€Rcontrol8
+logs (2.google.api.LogDescriptorB	ÂöŒÜ€RlogsA
+metrics (2.google.api.MetricDescriptorB	ÂöŒÜ€Rmetricsc
+monitored_resources (2'.google.api.MonitoredResourceDescriptorB	ÂöŒÜ€RmonitoredResourcesU
+	resources( (2.google.api.ResourceDescriptorBúÒä“GOOGLE_INTERNALR	resources8
+billing (2.google.api.BillingB	ÂöŒÜ€Rbilling8
+logging (2.google.api.LoggingB	ÂöŒÜ€RloggingA
+
+monitoring (2.google.api.MonitoringB	ÂöŒÜ€R
+monitoringU
+	analytics# (2.google.api.AnalyticsB úÒä“GOOGLE_INTERNAL,PANTHEONR	analyticsT
+system_parameters (2.google.api.SystemParametersB	ÂöŒÜ€RsystemParametersM
+auditing (2.google.api.AuditingBúÒä“GOOGLE_EXPERIMENTALRauditingg
+resource_container$ (2.google.api.ResourceContainerBúÒä“GOOGLE_INTERNALRresourceContainerP
+labels  (2.google.api.LabelDescriptorBúÒä“GOOGLE_EXPERIMENTALRlabelsL
+	migration" (2.google.api.MigrationBúÒä“GOOGLE_INTERNALR	migration7
+source_info% (2.google.api.SourceInfoR
+sourceInfol
+rpc_security_policy& (2#.security.context.RpcSecurityPolicyBúÒä“GOOGLE_INTERNALRrpcSecurityPolicy:
+slo' (2.google.api.SloBúÒä“GOOGLE_INTERNALRsloF
+sharing* (2.google.api.SharingBúÒä“GOOGLE_INTERNALRsharinge
+supported_location+ (2.google.api.SupportedLocationBúÒä“GOOGLE_INTERNALRsupportedLocationF
+url_maps, (2.google.api.UrlMapBúÒä“GOOGLE_INTERNALRurlMapsA
+
+publishing- (2.google.api.PublishingB	ÂöŒÜ€R
+publishingY
+api_versioning. (2.google.api.ApiVersioningBúÒä“GOOGLE_INTERNALRapiVersioningM
+derived_datad (2.google.protobuf.AnyBúÒä“GOOGLE_TOOLSRderivedDataY
+experimentale (2.google.api.ExperimentalBúÒä“GOOGLE_EXPERIMENTALRexperimental8
+system_typesf (2.google.protobuf.TypeRsystemTypes<
+featuresg (	B úÒä“GOOGLE_INTERNAL,PANTHEONRfeaturesL
+	filteringh (2.google.api.FilteringBúÒä“GOOGLE_INTERNALR	filtering:
+iami (2.google.api.IamBúÒä“GOOGLE_INTERNALRiama
+indexed_resourcesj (2.google.api.IndexedResourceBúÒä“GOOGLE_INTERNALRindexedResourcesC
+censusk (2.google.api.CensusBúÒä“GOOGLE_INTERNALRcensusO
+
+operationsl (2.google.api.OperationsBúÒä“GOOGLE_INTERNALR
+operationsA
+api_service_typem (	BúÒä“GOOGLE_INTERNALRapiServiceType^
+product_mappingn (2.google.api.ProductMappingBúÒä“GOOGLE_INTERNALRproductMappingJ
+	api_ruleso (2.google.api.ApiRulesBúÒä“GOOGLE_INTERNALRapiRules,
+aspectsp (2.google.api.AspectRaspectsN
+facade_apisq (2.google.protobuf.ApiBúÒä“GOOGLE_INTERNALR
+facadeApisM
+
+build_datar (2.google.api.BuildDataBúÒä“GOOGLE_INTERNALR	buildDataQ
+
+stack_types (2.google.api.StackTypeBâAúÒä“GOOGLE_INTERNALR	stackTypeC
+config_version (2.google.protobuf.UInt32ValueRconfigVersionJJ J)*BÌŠÕÛÒ×
+package:google/api/cloudquotas
+,package:google/api/serviceconsumermanagement
+$package:google/api/servicemanagement
+package:google/api/serviceusage
+&package:google/cloud/servicenetworking
+-package:google/internal/api/servicemanagement
+(package:google/internal/cloud/apigateway
+?package:java/com/google/developers/console/testing/fakebackends
+com.google.apiBServiceProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

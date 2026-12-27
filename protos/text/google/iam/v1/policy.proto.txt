@@ -1,0 +1,331 @@
+name: "google/iam/v1/policy.proto"
+package: "google.iam.v1"
+dependency: "google/api/auditing.proto"
+dependency: "google/iam/v1/rule.proto"
+dependency: "google/type/expr.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/iam/v1/pam_binding_id.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "tech/iam/proto/logging.proto"
+message_type {
+  name: "Policy"
+  field {
+    name: "version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "version"
+  }
+  field {
+    name: "bindings"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.Binding"
+    options {
+    }
+    json_name: "bindings"
+  }
+  field {
+    name: "audit_configs"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.AuditConfig"
+    options {
+    }
+    json_name: "auditConfigs"
+  }
+  field {
+    name: "rules"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.Rule"
+    options {
+    }
+    json_name: "rules"
+  }
+  field {
+    name: "etag"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "etag"
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "Binding"
+  field {
+    name: "role"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "role"
+  }
+  field {
+    name: "members"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "members"
+  }
+  field {
+    name: "condition"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.type.Expr"
+    options {
+    }
+    json_name: "condition"
+  }
+  field {
+    name: "binding_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bindingId"
+  }
+  field {
+    name: "pam_binding_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.PamBindingId"
+    options {
+    }
+    json_name: "pamBindingId"
+  }
+}
+message_type {
+  name: "AuditConfig"
+  field {
+    name: "service"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "service"
+  }
+  field {
+    name: "audit_log_configs"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.AuditLogConfig"
+    options {
+    }
+    json_name: "auditLogConfigs"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "AuditLogConfig"
+  field {
+    name: "log_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.iam.v1.AuditLogConfig.LogType"
+    options {
+    }
+    json_name: "logType"
+  }
+  field {
+    name: "exempted_members"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "exemptedMembers"
+  }
+  field {
+    name: "ignore_child_exemptions"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "ignoreChildExemptions"
+  }
+  enum_type {
+    name: "LogType"
+    value {
+      name: "LOG_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ADMIN_READ"
+      number: 1
+    }
+    value {
+      name: "DATA_WRITE"
+      number: 2
+    }
+    value {
+      name: "DATA_READ"
+      number: 3
+    }
+  }
+}
+message_type {
+  name: "PolicyDelta"
+  field {
+    name: "binding_deltas"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.BindingDelta"
+    json_name: "bindingDeltas"
+  }
+  field {
+    name: "audit_config_deltas"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.iam.v1.AuditConfigDelta"
+    json_name: "auditConfigDeltas"
+  }
+}
+message_type {
+  name: "BindingDelta"
+  field {
+    name: "action"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.iam.v1.BindingDelta.Action"
+    json_name: "action"
+  }
+  field {
+    name: "role"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "member"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "member"
+  }
+  field {
+    name: "condition"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.type.Expr"
+    json_name: "condition"
+  }
+  enum_type {
+    name: "Action"
+    value {
+      name: "ACTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ADD"
+      number: 1
+    }
+    value {
+      name: "REMOVE"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "AuditConfigDelta"
+  field {
+    name: "action"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.iam.v1.AuditConfigDelta.Action"
+    json_name: "action"
+  }
+  field {
+    name: "service"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "service"
+  }
+  field {
+    name: "exempted_member"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "exemptedMember"
+  }
+  field {
+    name: "log_type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "logType"
+  }
+  field {
+    name: "ignore_child_exemptions"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "ignoreChildExemptions"
+  }
+  enum_type {
+    name: "Action"
+    value {
+      name: "ACTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ADD"
+      number: 1
+    }
+    value {
+      name: "REMOVE"
+      number: 2
+    }
+  }
+}
+options {
+  java_package: "com.google.iam.v1"
+  java_outer_classname: "PolicyProto"
+  java_multiple_files: true
+  go_package: "cloud.google.com/go/iam/apiv1/iampb;iampb"
+  cc_enable_arenas: true
+  csharp_namespace: "Google.Cloud.Iam.V1"
+  php_namespace: "Google\\Cloud\\Iam\\V1"
+}
+public_dependency: 0
+public_dependency: 1
+public_dependency: 2
+syntax: "proto3"

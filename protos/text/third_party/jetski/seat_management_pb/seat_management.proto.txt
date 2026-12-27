@@ -1,0 +1,5139 @@
+name: "third_party/jetski/seat_management_pb/seat_management.proto"
+package: "exa.seat_management_pb"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "User"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "email"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "signup_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "signupTime"
+  }
+  field {
+    name: "last_update_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "lastUpdateTime"
+  }
+  field {
+    name: "id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "team_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "team_status"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.UserTeamStatus"
+    json_name: "teamStatus"
+  }
+  field {
+    name: "username"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "username"
+  }
+  field {
+    name: "preferred_time_zone"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "preferredTimeZone"
+  }
+  field {
+    name: "public_profile_enabled"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "publicProfileEnabled"
+  }
+  field {
+    name: "bio"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "bio"
+  }
+  field {
+    name: "pro"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "pro"
+  }
+  field {
+    name: "profile_picture_uri"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "profilePictureUri"
+  }
+  field {
+    name: "disable_codeium"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableCodeium"
+  }
+  field {
+    name: "profile_picture_presigned_url"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "profilePicturePresignedUrl"
+  }
+  field {
+    name: "occupation_company"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "occupationCompany"
+  }
+  field {
+    name: "occupation_role"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "occupationRole"
+  }
+  field {
+    name: "years_of_experience_min"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "yearsOfExperienceMin"
+  }
+  field {
+    name: "years_of_experience_max"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "yearsOfExperienceMax"
+  }
+  field {
+    name: "newsletter"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "newsletter"
+  }
+  field {
+    name: "disabled_telemetry"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disabledTelemetry"
+  }
+  field {
+    name: "inbound_source"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inboundSource"
+  }
+  field {
+    name: "signup_stage"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "signupStage"
+  }
+  field {
+    name: "used_trial"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "usedTrial"
+  }
+  field {
+    name: "first_antigravity_use_time"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "firstAntigravityUseTime"
+  }
+  field {
+    name: "antigravity_pro_trial_end_time"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "antigravityProTrialEndTime"
+  }
+  field {
+    name: "used_prompt_credits"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+      deprecated: true
+    }
+    json_name: "usedPromptCredits"
+  }
+  field {
+    name: "used_flow_credits"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+      deprecated: true
+    }
+    json_name: "usedFlowCredits"
+  }
+  field {
+    name: "referral_code"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "referralCode"
+  }
+}
+message_type {
+  name: "Team"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "signup_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "signupTime"
+  }
+  field {
+    name: "invite_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inviteId"
+  }
+  field {
+    name: "used_trial"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "usedTrial"
+  }
+  field {
+    name: "stripe_subscription_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "stripeSubscriptionId"
+  }
+  field {
+    name: "subscription_active"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "subscriptionActive"
+  }
+  field {
+    name: "stripe_customer_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "stripeCustomerId"
+  }
+  field {
+    name: "current_billing_period_start"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "currentBillingPeriodStart"
+  }
+  field {
+    name: "current_billing_period_end"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "currentBillingPeriodEnd"
+  }
+  field {
+    name: "num_seats_current_billing_period"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "numSeatsCurrentBillingPeriod"
+  }
+  field {
+    name: "attribution_enabled"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "attributionEnabled"
+  }
+  field {
+    name: "sso_provider_id"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "ssoProviderId"
+  }
+  field {
+    name: "offers_enabled"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "offersEnabled"
+  }
+  field {
+    name: "teams_tier"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.TeamsTier"
+    json_name: "teamsTier"
+  }
+  field {
+    name: "flex_credit_quota"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "flexCreditQuota"
+  }
+  field {
+    name: "used_flow_credits"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "usedFlowCredits"
+  }
+  field {
+    name: "used_prompt_credits"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "usedPromptCredits"
+  }
+  field {
+    name: "num_cascade_seats"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "numCascadeSeats"
+  }
+  field {
+    name: "cascade_usage_month_start"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "cascadeUsageMonthStart"
+  }
+  field {
+    name: "cascade_usage_month_end"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "cascadeUsageMonthEnd"
+  }
+  field {
+    name: "cascade_seat_type"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.seat_management_pb.CascadeSeatType"
+    json_name: "cascadeSeatType"
+  }
+  field {
+    name: "top_up_enabled"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "topUpEnabled"
+  }
+  field {
+    name: "monthly_top_up_amount"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "monthlyTopUpAmount"
+  }
+  field {
+    name: "top_up_spent"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "topUpSpent"
+  }
+  field {
+    name: "top_up_increment"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "topUpIncrement"
+  }
+  field {
+    name: "used_flex_credits"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "usedFlexCredits"
+  }
+}
+message_type {
+  name: "PreapprovedUser"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "email"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "team_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "issued_by_api_key"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "issuedByApiKey"
+  }
+  field {
+    name: "created_at"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdAt"
+  }
+  field {
+    name: "updated_at"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "updatedAt"
+  }
+}
+message_type {
+  name: "UserSettings"
+  field {
+    name: "exists"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "exists"
+  }
+  field {
+    name: "newsletter"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "newsletter"
+  }
+  field {
+    name: "disabled_telemetry"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disabledTelemetry"
+  }
+  field {
+    name: "inbound_source"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inboundSource"
+  }
+  field {
+    name: "signup_stage"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "signupStage"
+  }
+}
+message_type {
+  name: "UserRole"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+  field {
+    name: "roles"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "roles"
+  }
+  field {
+    name: "role_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "roleId"
+  }
+  field {
+    name: "role_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "roleName"
+  }
+}
+message_type {
+  name: "GetUserStatusRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "GetUserStatusResponse"
+  field {
+    name: "user_status"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.UserStatus"
+    json_name: "userStatus"
+  }
+  field {
+    name: "plan_info"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.PlanInfo"
+    json_name: "planInfo"
+  }
+}
+message_type {
+  name: "GetCurrentUserRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "generate_profile_picture_url"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "generateProfilePictureUrl"
+  }
+  field {
+    name: "create_if_not_exist"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "createIfNotExist"
+  }
+  field {
+    name: "include_subscription"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "includeSubscription"
+  }
+  field {
+    name: "sso_token"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "ssoToken"
+  }
+  field {
+    name: "saml_provider_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "samlProviderId"
+  }
+}
+message_type {
+  name: "ReferralInfo"
+  field {
+    name: "referrer_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "referrerName"
+  }
+  field {
+    name: "referrer_email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "referrerEmail"
+  }
+  field {
+    name: "referral_accepted_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "referralAcceptedTime"
+  }
+  field {
+    name: "granted_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "grantedTime"
+  }
+}
+message_type {
+  name: "GetCurrentUserResponse"
+  field {
+    name: "user"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.User"
+    json_name: "user"
+  }
+  field {
+    name: "roles"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "roles"
+  }
+  field {
+    name: "team"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.Team"
+    json_name: "team"
+  }
+  field {
+    name: "subscription"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserSettings"
+    json_name: "subscription"
+  }
+  field {
+    name: "permissions"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Permission"
+    json_name: "permissions"
+  }
+  field {
+    name: "role"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserRole"
+    json_name: "role"
+  }
+  field {
+    name: "plan_info"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.PlanInfo"
+    json_name: "planInfo"
+  }
+  field {
+    name: "user_team_details"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserTeamDetails"
+    json_name: "userTeamDetails"
+  }
+  field {
+    name: "referral"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.ReferralInfo"
+    json_name: "referral"
+  }
+  field {
+    name: "team_features"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.GetCurrentUserResponse.TeamFeaturesEntry"
+    json_name: "teamFeatures"
+  }
+  field {
+    name: "group_ids"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "groupIds"
+  }
+  nested_type {
+    name: "TeamFeaturesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.codeium_common_pb.TeamsFeaturesMetadata"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_name: "license"
+}
+message_type {
+  name: "GetUsersRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "group_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupId"
+  }
+}
+message_type {
+  name: "GetUsersResponse"
+  field {
+    name: "users"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.User"
+    json_name: "users"
+  }
+  field {
+    name: "user_roles"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserRole"
+    json_name: "userRoles"
+  }
+  field {
+    name: "user_team_details"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserTeamDetails"
+    json_name: "userTeamDetails"
+  }
+  field {
+    name: "user_cascade_details"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserCascadeDetails"
+    json_name: "userCascadeDetails"
+  }
+}
+message_type {
+  name: "GetRolesForUserRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "api_key"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+}
+message_type {
+  name: "GetRolesForUserResponse"
+  field {
+    name: "roles"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "roles"
+  }
+}
+message_type {
+  name: "AddUserRoleRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "api_key"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+  field {
+    name: "role"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "group_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupId"
+  }
+  field {
+    name: "service_key"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceKey"
+  }
+}
+message_type {
+  name: "AddUserRoleResponse"
+}
+message_type {
+  name: "RemoveUserRoleRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "api_key"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+  field {
+    name: "role"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "group_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupId"
+  }
+}
+message_type {
+  name: "RemoveUserRoleResponse"
+}
+message_type {
+  name: "RegisterUserRequest"
+  field {
+    name: "firebase_id_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "firebase_id_token"
+  }
+}
+message_type {
+  name: "RegisterUserResponse"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "api_key"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "api_server_url"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "api_server_url"
+  }
+}
+message_type {
+  name: "MigrateApiKeyRequest"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "api_key"
+  }
+}
+message_type {
+  name: "MigrateApiKeyResponse"
+  field {
+    name: "session_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "session_token"
+  }
+}
+message_type {
+  name: "UpdateNameRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "full_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "fullName"
+  }
+}
+message_type {
+  name: "UpdateNameResponse"
+}
+message_type {
+  name: "GetProfilePicturePresignedUploadUrlRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetProfilePicturePresignedUploadUrlResponse"
+  field {
+    name: "url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "url"
+  }
+}
+message_type {
+  name: "ProfilePictureUploadCompleteRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "ProfilePictureUploadCompleteResponse"
+}
+message_type {
+  name: "GetProfileDataRequest"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+}
+message_type {
+  name: "GetProfileDataResponse"
+  field {
+    name: "profile_picture_url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "profilePictureUrl"
+  }
+}
+message_type {
+  name: "DeleteProfilePictureRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "DeleteProfilePictureResponse"
+}
+message_type {
+  name: "UpdateInboundSourceRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "inbound_source"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inboundSource"
+  }
+}
+message_type {
+  name: "UpdateInboundSourceResponse"
+}
+message_type {
+  name: "DeleteUserRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "api_key"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+}
+message_type {
+  name: "DeleteUserResponse"
+}
+message_type {
+  name: "RequestTeamAccessRequest"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+  field {
+    name: "invite_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inviteId"
+  }
+}
+message_type {
+  name: "RequestTeamAccessResponse"
+}
+message_type {
+  name: "GetTeamMetadataRequest"
+  field {
+    name: "invite_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inviteId"
+  }
+}
+message_type {
+  name: "GetTeamMetadataResponse"
+  field {
+    name: "team"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.Team"
+    json_name: "team"
+  }
+}
+message_type {
+  name: "RemoveUserFromTeamRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "api_key"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+}
+message_type {
+  name: "RemoveUserFromTeamResponse"
+}
+message_type {
+  name: "RefreshTeamInviteIdRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "RefreshTeamInviteIdResponse"
+  field {
+    name: "team"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.Team"
+    json_name: "team"
+  }
+}
+message_type {
+  name: "GrantPreapprovalRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "preapprovals"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.GrantPreapprovalRequest.PreapprovalUserItem"
+    json_name: "preapprovals"
+  }
+  nested_type {
+    name: "PreapprovalUserItem"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "name"
+    }
+    field {
+      name: "email"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "email"
+    }
+  }
+}
+message_type {
+  name: "GrantPreapprovalResponse"
+  field {
+    name: "preapprovals"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.PreapprovedUser"
+    json_name: "preapprovals"
+  }
+}
+message_type {
+  name: "GetPreapprovalsRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetPreapprovalsResponse"
+  field {
+    name: "preapprovals"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.PreapprovedUser"
+    json_name: "preapprovals"
+  }
+}
+message_type {
+  name: "GetPreapprovalMetadataRequest"
+  field {
+    name: "approval_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "approvalId"
+  }
+}
+message_type {
+  name: "GetPreapprovalMetadataResponse"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "team_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamName"
+  }
+}
+message_type {
+  name: "RejectPreapprovalRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "approval_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "approvalId"
+  }
+}
+message_type {
+  name: "RejectPreapprovalResponse"
+}
+message_type {
+  name: "GetPreapprovalForUserRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetPreapprovalForUserResponse"
+  field {
+    name: "preapproval"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.PreapprovedUser"
+    json_name: "preapproval"
+  }
+  field {
+    name: "admin_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "adminName"
+  }
+  field {
+    name: "team_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamName"
+  }
+}
+message_type {
+  name: "RevokePreapprovalRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "approval_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "approvalId"
+  }
+}
+message_type {
+  name: "RevokePreapprovalResponse"
+}
+message_type {
+  name: "BillingUpdate"
+  field {
+    name: "amount_due_immediately"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "amountDueImmediately"
+  }
+  field {
+    name: "price_per_seat"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "pricePerSeat"
+  }
+  field {
+    name: "num_seats"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "numSeats"
+  }
+  field {
+    name: "sub_interval"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.seat_management_pb.SubInterval"
+    json_name: "subInterval"
+  }
+  field {
+    name: "amount_per_interval"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "amountPerInterval"
+  }
+  field {
+    name: "billing_start"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "billingStart"
+  }
+  field {
+    name: "billing_end"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "billingEnd"
+  }
+  field {
+    name: "unused_plan_refunded"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "unusedPlanRefunded"
+  }
+  field {
+    name: "has_sso_add_on"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hasSsoAddOn"
+  }
+}
+message_type {
+  name: "GetUserSubscriptionRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetUserSubscriptionResponse"
+  field {
+    name: "exists"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "exists"
+  }
+  field {
+    name: "newsletter"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "newsletter"
+  }
+  field {
+    name: "disabled_telemetry"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disabledTelemetry"
+  }
+  field {
+    name: "inbound_source"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inboundSource"
+  }
+  field {
+    name: "signup_stage"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "signupStage"
+  }
+  field {
+    name: "subscription"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserSettings"
+    json_name: "subscription"
+  }
+}
+message_type {
+  name: "IsUsernameAvailableRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "username"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "username"
+  }
+}
+message_type {
+  name: "IsUsernameAvailableResponse"
+  field {
+    name: "available"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "available"
+  }
+}
+message_type {
+  name: "UpdateUsernameRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "username"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "username"
+  }
+}
+message_type {
+  name: "UpdateUsernameResponse"
+}
+message_type {
+  name: "UpdateOccupationRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "occupation_company"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "occupationCompany"
+  }
+  field {
+    name: "occupation_role"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "occupationRole"
+  }
+  field {
+    name: "years_of_experience_min"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "yearsOfExperienceMin"
+  }
+  field {
+    name: "years_of_experience_max"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "yearsOfExperienceMax"
+  }
+}
+message_type {
+  name: "UpdateOccupationResponse"
+}
+message_type {
+  name: "UpdateProfileRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "new_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "newName"
+  }
+  field {
+    name: "new_email"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "newEmail"
+  }
+  field {
+    name: "new_bio"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "newBio"
+  }
+  field {
+    name: "otp_code"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "otpCode"
+  }
+}
+message_type {
+  name: "UpdateProfileResponse"
+}
+message_type {
+  name: "UpdateProfileVisibilityRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "public_profile_enabled"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "publicProfileEnabled"
+  }
+}
+message_type {
+  name: "UpdateProfileVisibilityResponse"
+}
+message_type {
+  name: "GetPublicProfileRequest"
+  field {
+    name: "username"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "username"
+  }
+}
+message_type {
+  name: "GetPublicProfileResponse"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "username"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "username"
+  }
+  field {
+    name: "preferred_time_zone"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "preferredTimeZone"
+  }
+  field {
+    name: "signup_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "signupTime"
+  }
+  field {
+    name: "bio"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "bio"
+  }
+  field {
+    name: "profile_picture_presigned_url"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "profilePicturePresignedUrl"
+  }
+}
+message_type {
+  name: "UpdateUserRolesRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "roles"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "roles"
+  }
+}
+message_type {
+  name: "UpdateUserRolesResponse"
+}
+message_type {
+  name: "BulkUpdateUserRolesRequest"
+  field {
+    name: "service_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceKey"
+  }
+  field {
+    name: "emails"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "emails"
+  }
+  field {
+    name: "role"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "group_name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupName"
+  }
+}
+message_type {
+  name: "BulkUpdateUserRolesResponse"
+  field {
+    name: "successful_emails"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "successfulEmails"
+  }
+  field {
+    name: "failed_emails"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "failedEmails"
+  }
+}
+message_type {
+  name: "GetSSOProviderRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetSSOProviderResponse"
+  field {
+    name: "saml_auth_provider"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.SAMLAuthProvider"
+    json_name: "samlAuthProvider"
+  }
+}
+message_type {
+  name: "SaveSSOProviderRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "saml_auth_provider"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.SAMLAuthProvider"
+    json_name: "samlAuthProvider"
+  }
+  field {
+    name: "is_test"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isTest"
+  }
+}
+message_type {
+  name: "SaveSSOProviderResponse"
+}
+message_type {
+  name: "SAMLAuthProvider"
+  field {
+    name: "sso_provider_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "ssoProviderId"
+  }
+  field {
+    name: "idp_entity_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "idpEntityId"
+  }
+  field {
+    name: "sso_url"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "ssoUrl"
+  }
+  field {
+    name: "x509_certificate"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "x509Certificate"
+  }
+  field {
+    name: "enabled"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enabled"
+  }
+}
+message_type {
+  name: "UserSSOLoginRedirectRequest"
+  field {
+    name: "email"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+}
+message_type {
+  name: "UserSSOLoginRedirectResponse"
+  field {
+    name: "should_redirect"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "shouldRedirect"
+  }
+  field {
+    name: "sso_provider_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "ssoProviderId"
+  }
+  field {
+    name: "disallow_enterprise_user_login"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disallowEnterpriseUserLogin"
+  }
+  field {
+    name: "redirect_url"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "redirectUrl"
+  }
+}
+message_type {
+  name: "EnterpriseLicenseConfig"
+  field {
+    name: "expiration_timestamp"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "expirationTimestamp"
+  }
+  field {
+    name: "seat_limit"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "seatLimit"
+  }
+  field {
+    name: "attribution_enabled"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "attributionEnabled"
+  }
+  field {
+    name: "audit_logs_enabled"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "auditLogsEnabled"
+  }
+  field {
+    name: "start_timestamp"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "startTimestamp"
+  }
+  field {
+    name: "mucs_total"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "mucsTotal"
+  }
+  field {
+    name: "mucs_enabled"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "mucsEnabled"
+  }
+  field {
+    name: "license_length_months"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "licenseLengthMonths"
+  }
+  field {
+    name: "enable_individual_user_analytics"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableIndividualUserAnalytics"
+  }
+}
+message_type {
+  name: "DeleteTeamRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "DeleteTeamResponse"
+}
+message_type {
+  name: "GetTeamsFeaturesRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetTeamsFeaturesResponse"
+  field {
+    name: "features"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.TeamsFeatures"
+    json_name: "features"
+  }
+}
+message_type {
+  name: "GetTeamsFeaturesInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+}
+message_type {
+  name: "GetTeamsFeaturesInternalResponse"
+  field {
+    name: "features"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.TeamsFeatures"
+    json_name: "features"
+  }
+}
+message_type {
+  name: "UpdateTeamsFeaturesInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "add_features"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.TeamsFeatures"
+    json_name: "addFeatures"
+  }
+  field {
+    name: "remove_features"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.TeamsFeatures"
+    json_name: "removeFeatures"
+  }
+}
+message_type {
+  name: "SetTeamsFeaturesRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "features"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.TeamsFeatures"
+    json_name: "features"
+  }
+}
+message_type {
+  name: "UpdateTeamsFeaturesInternalResponse"
+}
+message_type {
+  name: "SetTeamsFeaturesResponse"
+}
+message_type {
+  name: "UpdateUserFeaturesInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "api_keys"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "apiKeys"
+  }
+  field {
+    name: "features"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.UserFeatures"
+    json_name: "features"
+  }
+}
+message_type {
+  name: "UpdateUserFeaturesInternalResponse"
+}
+message_type {
+  name: "BulkEditUserApprovalsRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "emails"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "emails"
+  }
+  field {
+    name: "approval_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.seat_management_pb.UserTeamDetailsType"
+    json_name: "approvalType"
+  }
+  field {
+    name: "approve"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "approve"
+  }
+}
+message_type {
+  name: "UserTeamDetails"
+  field {
+    name: "auth_uid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authUid"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "has_cascade_seat"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hasCascadeSeat"
+  }
+}
+message_type {
+  name: "BulkEditUserApprovalsResponse"
+}
+message_type {
+  name: "BulkEditUserApprovalsInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamName"
+  }
+  field {
+    name: "emails"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "emails"
+  }
+  field {
+    name: "approval_type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.seat_management_pb.UserTeamDetailsType"
+    json_name: "approvalType"
+  }
+  field {
+    name: "approve"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "approve"
+  }
+}
+message_type {
+  name: "BulkEditUserApprovalsInternalResponse"
+}
+message_type {
+  name: "GetTeamSettingsRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetTeamSettingsResponse"
+  field {
+    name: "cascade_web_search_enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "cascadeWebSearchEnabled"
+  }
+  field {
+    name: "can_update_cascade_web_search_enabled"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "canUpdateCascadeWebSearchEnabled"
+  }
+}
+message_type {
+  name: "UpdateCascadeWebSearchEnabledRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "cascade_web_search_enabled"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "cascadeWebSearchEnabled"
+  }
+}
+message_type {
+  name: "UpdateCascadeWebSearchEnabledResponse"
+}
+message_type {
+  name: "GetGroupsRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "permission"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Permission"
+    json_name: "permission"
+  }
+}
+message_type {
+  name: "Group"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+}
+message_type {
+  name: "GetGroupsResponse"
+  field {
+    name: "groups"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.Group"
+    json_name: "groups"
+  }
+}
+message_type {
+  name: "CreateTeamApiSecretRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "role"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "group_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupId"
+  }
+}
+message_type {
+  name: "CreateTeamApiSecretResponse"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+}
+message_type {
+  name: "UpdateTeamApiSecretRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "service_key_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceKeyId"
+  }
+  field {
+    name: "name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "role"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "role"
+  }
+  field {
+    name: "group_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupId"
+  }
+}
+message_type {
+  name: "UpdateTeamApiSecretResponse"
+}
+message_type {
+  name: "GetAllTeamApiSecretsRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "TeamApiSecret"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "created_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdAt"
+  }
+  field {
+    name: "role_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "roleId"
+  }
+  field {
+    name: "group_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "groupId"
+  }
+}
+message_type {
+  name: "GetAllTeamApiSecretsResponse"
+  field {
+    name: "secrets"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.TeamApiSecret"
+    json_name: "secrets"
+  }
+}
+message_type {
+  name: "DeleteTeamApiSecretRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "secret_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secretId"
+  }
+}
+message_type {
+  name: "DeleteTeamApiSecretResponse"
+}
+message_type {
+  name: "GetUserNotificationsRequest"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+}
+message_type {
+  name: "GetUserNotificationsResponse"
+  field {
+    name: "team_preapproval_metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.GetUserNotificationsResponse.TeamPreapprovalMetadata"
+    json_name: "teamPreapprovalMetadata"
+  }
+  nested_type {
+    name: "TeamPreapprovalMetadata"
+    field {
+      name: "admin_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "adminName"
+    }
+    field {
+      name: "team_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "teamName"
+    }
+    field {
+      name: "created_at"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      json_name: "createdAt"
+    }
+  }
+}
+message_type {
+  name: "ConnectGithubAccountRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "github_refresh_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "githubRefreshToken"
+  }
+  field {
+    name: "github_refresh_token_expires_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "githubRefreshTokenExpiresAt"
+  }
+}
+message_type {
+  name: "ConnectGithubAccountResponse"
+  field {
+    name: "github_access_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "githubAccessToken"
+  }
+  field {
+    name: "github_access_token_expires_at"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "githubAccessTokenExpiresAt"
+  }
+}
+message_type {
+  name: "DisconnectGithubAccountRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "DisconnectGithubAccountResponse"
+}
+message_type {
+  name: "GetGitHubAccountStatusRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetGitHubAccountStatusResponse"
+  field {
+    name: "connected"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "connected"
+  }
+  field {
+    name: "username"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "username"
+  }
+  field {
+    name: "expires_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "expiresAt"
+  }
+}
+message_type {
+  name: "GetGitHubAccessTokenRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetGitHubAccessTokenResponse"
+  field {
+    name: "access_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "accessToken"
+  }
+  field {
+    name: "expires_at"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "expiresAt"
+  }
+}
+message_type {
+  name: "ConnectNetlifyAccountRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "netlify_access_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "netlifyAccessToken"
+  }
+  field {
+    name: "expires_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "expiresAt"
+  }
+  field {
+    name: "netlify_user_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "netlifyUserId"
+  }
+}
+message_type {
+  name: "ConnectNetlifyAccountResponse"
+}
+message_type {
+  name: "DisconnectNetlifyAccountRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "DisconnectNetlifyAccountResponse"
+}
+message_type {
+  name: "GetNetlifyAccountStatusRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetNetlifyAccountStatusResponse"
+  field {
+    name: "connected"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "connected"
+  }
+  field {
+    name: "netlify_user_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "netlifyUserId"
+  }
+  field {
+    name: "expires_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "expiresAt"
+  }
+}
+message_type {
+  name: "CreateRoleRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "permissions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Permission"
+    json_name: "permissions"
+  }
+}
+message_type {
+  name: "CreateRoleResponse"
+}
+message_type {
+  name: "DeleteRoleRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "role_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "roleId"
+  }
+}
+message_type {
+  name: "DeleteRoleResponse"
+}
+message_type {
+  name: "UpdateRoleRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "role_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "roleId"
+  }
+  field {
+    name: "permissions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Permission"
+    json_name: "permissions"
+  }
+}
+message_type {
+  name: "UpdateRoleResponse"
+}
+message_type {
+  name: "GetRolesRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "Role"
+  field {
+    name: "role_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "roleId"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "permissions"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.Permission"
+    json_name: "permissions"
+  }
+  field {
+    name: "mutable"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "mutable"
+  }
+}
+message_type {
+  name: "GetRolesResponse"
+  field {
+    name: "roles"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.Role"
+    json_name: "roles"
+  }
+}
+message_type {
+  name: "GetMucsInfoRequest"
+}
+message_type {
+  name: "MonthlyMucsMessage"
+  field {
+    name: "billing_months"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "billingMonths"
+  }
+  field {
+    name: "billing_years"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "billingYears"
+  }
+  field {
+    name: "mucs_charged"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "mucsCharged"
+  }
+  field {
+    name: "mucs_deducted"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "mucsDeducted"
+  }
+}
+message_type {
+  name: "GetMucsInfoResponse"
+  field {
+    name: "mucs_left"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "mucsLeft"
+  }
+  field {
+    name: "mucs_used"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "mucsUsed"
+  }
+  field {
+    name: "is_mucs_enabled"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isMucsEnabled"
+  }
+  field {
+    name: "start_date"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "startDate"
+  }
+  field {
+    name: "current_registered_users"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "currentRegisteredUsers"
+  }
+  field {
+    name: "current_high_watermark"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "currentHighWatermark"
+  }
+  field {
+    name: "mucs_table"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.MonthlyMucsMessage"
+    json_name: "mucsTable"
+  }
+}
+message_type {
+  name: "GetCascadeAnalyticsRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "start_timestamp"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "startTimestamp"
+  }
+  field {
+    name: "end_timestamp"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "endTimestamp"
+  }
+}
+message_type {
+  name: "GetCascadeAnalyticsResponse"
+  field {
+    name: "used_prompt_credits"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "usedPromptCredits"
+  }
+  field {
+    name: "used_flow_credits"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "usedFlowCredits"
+  }
+  field {
+    name: "estimated_monthly_prompts"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "estimatedMonthlyPrompts"
+  }
+  field {
+    name: "estimated_monthly_flows"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "estimatedMonthlyFlows"
+  }
+  field {
+    name: "purchased_credits"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "purchasedCredits"
+  }
+}
+message_type {
+  name: "GetPlanStatusRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetPlanStatusResponse"
+  field {
+    name: "plan_status"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.PlanStatus"
+    json_name: "planStatus"
+  }
+}
+message_type {
+  name: "Wrapped2024"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+  field {
+    name: "email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "total_minutes_coded"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "totalMinutesCoded"
+  }
+  field {
+    name: "coding_percentile"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "codingPercentile"
+  }
+  field {
+    name: "biggest_coding_day"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "biggestCodingDay"
+  }
+  field {
+    name: "minutes_coding_biggest_day"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "minutesCodingBiggestDay"
+  }
+  field {
+    name: "autocompletes_accepted"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "autocompletesAccepted"
+  }
+  field {
+    name: "cascade_messages_sent"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "cascadeMessagesSent"
+  }
+  field {
+    name: "cascade_lines_written"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "cascadeLinesWritten"
+  }
+  field {
+    name: "longest_streak"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "longestStreak"
+  }
+  field {
+    name: "most_productive_day"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "mostProductiveDay"
+  }
+}
+message_type {
+  name: "GetWrapped2024Request"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetWrapped2024Response"
+  field {
+    name: "wrapped_data"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.Wrapped2024"
+    json_name: "wrappedData"
+  }
+}
+message_type {
+  name: "FlexCreditChronicleEntry"
+  field {
+    name: "team_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "grant_date"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "grantDate"
+  }
+  field {
+    name: "num_credits"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "numCredits"
+  }
+  field {
+    name: "type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.seat_management_pb.FlexCreditChronicleType"
+    json_name: "type"
+  }
+  field {
+    name: "referral_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "referralId"
+  }
+  field {
+    name: "invoice_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "invoiceId"
+  }
+  field {
+    name: "referrer"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.ReferrerReason"
+    oneof_index: 0
+    json_name: "referrer"
+  }
+  field {
+    name: "avery"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.AveryReason"
+    oneof_index: 0
+    json_name: "avery"
+  }
+  field {
+    name: "purchase"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.PurchaseReason"
+    oneof_index: 0
+    json_name: "purchase"
+  }
+  oneof_decl {
+    name: "reason"
+  }
+}
+message_type {
+  name: "ReferrerReason"
+  field {
+    name: "user_email"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "userEmail"
+  }
+  field {
+    name: "avery_email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "averyEmail"
+  }
+}
+message_type {
+  name: "AveryReason"
+  field {
+    name: "user_email"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "userEmail"
+  }
+  field {
+    name: "referrer_email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "referrerEmail"
+  }
+}
+message_type {
+  name: "PurchaseReason"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.seat_management_pb.PurchaseReasonType"
+    json_name: "type"
+  }
+}
+message_type {
+  name: "GetTeamCreditEntriesRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetTeamCreditEntriesResponse"
+  field {
+    name: "entries"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.FlexCreditChronicleEntry"
+    json_name: "entries"
+  }
+}
+message_type {
+  name: "SendPhoneVerificationRequest"
+  field {
+    name: "phone_number"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "phoneNumber"
+  }
+  field {
+    name: "turnstile_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "turnstileToken"
+  }
+}
+message_type {
+  name: "SendPhoneVerificationResponse"
+}
+message_type {
+  name: "SendEmailVerificationRequest"
+  field {
+    name: "first_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "firstName"
+  }
+  field {
+    name: "email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "turnstile_token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "turnstileToken"
+  }
+}
+message_type {
+  name: "SendEmailVerificationResponse"
+}
+message_type {
+  name: "UpdateTeamConfigRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamName"
+  }
+  field {
+    name: "user_prompt_credit_cap"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "userPromptCreditCap"
+  }
+  field {
+    name: "user_flow_credit_cap"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "userFlowCreditCap"
+  }
+  field {
+    name: "disable_prompt_limit"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disablePromptLimit"
+  }
+  field {
+    name: "disable_flow_limit"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableFlowLimit"
+  }
+}
+message_type {
+  name: "UpdateTeamConfigResponse"
+}
+message_type {
+  name: "UpdateTeamConfigExternalRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "allow_auto_run_commands"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "allowAutoRunCommands"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_mcp_servers"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 1
+    json_name: "allowMcpServers"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_app_deployments"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 2
+    json_name: "allowAppDeployments"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_github_reviews"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 3
+    json_name: "allowGithubReviews"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_github_description_edits"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 4
+    json_name: "allowGithubDescriptionEdits"
+    proto3_optional: true
+  }
+  field {
+    name: "pull_request_review_guidelines"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 5
+    json_name: "pullRequestReviewGuidelines"
+    proto3_optional: true
+  }
+  field {
+    name: "pull_request_description_guidelines"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 6
+    json_name: "pullRequestDescriptionGuidelines"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_individual_level_analytics"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 7
+    json_name: "allowIndividualLevelAnalytics"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_conversation_sharing"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 8
+    json_name: "allowConversationSharing"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_sandbox_app_deployments"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 9
+    json_name: "allowSandboxAppDeployments"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_teams_app_deployments"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 10
+    json_name: "allowTeamsAppDeployments"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_attribution"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 11
+    json_name: "allowAttribution"
+    proto3_optional: true
+  }
+  field {
+    name: "allowed_mcp_servers"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 12
+    json_name: "allowedMcpServers"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_github_auto_reviews"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 13
+    json_name: "allowGithubAutoReviews"
+    proto3_optional: true
+  }
+  field {
+    name: "allow_browser_experimental_features"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 14
+    json_name: "allowBrowserExperimentalFeatures"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_allow_auto_run_commands"
+  }
+  oneof_decl {
+    name: "_allow_mcp_servers"
+  }
+  oneof_decl {
+    name: "_allow_app_deployments"
+  }
+  oneof_decl {
+    name: "_allow_github_reviews"
+  }
+  oneof_decl {
+    name: "_allow_github_description_edits"
+  }
+  oneof_decl {
+    name: "_pull_request_review_guidelines"
+  }
+  oneof_decl {
+    name: "_pull_request_description_guidelines"
+  }
+  oneof_decl {
+    name: "_allow_individual_level_analytics"
+  }
+  oneof_decl {
+    name: "_allow_conversation_sharing"
+  }
+  oneof_decl {
+    name: "_allow_sandbox_app_deployments"
+  }
+  oneof_decl {
+    name: "_allow_teams_app_deployments"
+  }
+  oneof_decl {
+    name: "_allow_attribution"
+  }
+  oneof_decl {
+    name: "_allowed_mcp_servers"
+  }
+  oneof_decl {
+    name: "_allow_github_auto_reviews"
+  }
+  oneof_decl {
+    name: "_allow_browser_experimental_features"
+  }
+}
+message_type {
+  name: "UpdateTeamConfigExternalResponse"
+}
+message_type {
+  name: "GetTeamConfigRecordRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetTeamConfigRecordResponse"
+  field {
+    name: "team_config"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.TeamConfig"
+    json_name: "teamConfig"
+  }
+}
+message_type {
+  name: "GetTeamInfoRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamName"
+  }
+}
+message_type {
+  name: "UserInfo"
+  field {
+    name: "api_key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiKey"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "email"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "signup_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "signupTime"
+  }
+  field {
+    name: "flows_used"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "flowsUsed"
+  }
+  field {
+    name: "prompts_used"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "promptsUsed"
+  }
+  field {
+    name: "num_acceptances"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "numAcceptances"
+  }
+  field {
+    name: "num_lines_accepted"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "numLinesAccepted"
+  }
+  field {
+    name: "last_update_time"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "lastUpdateTime"
+  }
+  field {
+    name: "first_antigravity_use_time"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "firstAntigravityUseTime"
+  }
+  field {
+    name: "team_status"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.UserTeamStatus"
+    json_name: "teamStatus"
+  }
+  field {
+    name: "has_cascade_seat"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hasCascadeSeat"
+  }
+}
+message_type {
+  name: "GetTeamInfoResponse"
+  field {
+    name: "team"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.Team"
+    json_name: "team"
+  }
+  field {
+    name: "users_with_cascade"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "usersWithCascade"
+  }
+  field {
+    name: "users_on_team"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "usersOnTeam"
+  }
+  field {
+    name: "user_infos"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.UserInfo"
+    json_name: "userInfos"
+  }
+  field {
+    name: "team_config"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.TeamConfig"
+    json_name: "teamConfig"
+  }
+}
+message_type {
+  name: "IsValidReferralCodeRequest"
+  field {
+    name: "referral_code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "referralCode"
+  }
+}
+message_type {
+  name: "IsValidReferralCodeResponse"
+  field {
+    name: "referrer_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "referrerName"
+  }
+}
+message_type {
+  name: "ProcessReferralCodeRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "referral_code"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "referralCode"
+  }
+}
+message_type {
+  name: "ProcessReferralCodeResponse"
+}
+message_type {
+  name: "UserCascadeDetails"
+  field {
+    name: "auth_uid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authUid"
+  }
+  field {
+    name: "used_prompt_credits"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "usedPromptCredits"
+  }
+  field {
+    name: "used_flow_credits"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "usedFlowCredits"
+  }
+  field {
+    name: "free_cascade_usage_month_start"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "freeCascadeUsageMonthStart"
+  }
+}
+message_type {
+  name: "AddExtraFlexCreditsInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "amount"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "amount"
+  }
+  field {
+    name: "type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.seat_management_pb.FlexCreditChronicleType"
+    json_name: "type"
+  }
+  field {
+    name: "email"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+}
+message_type {
+  name: "AddExtraFlexCreditsInternalResponse"
+  field {
+    name: "previous_flex_credits"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "previousFlexCredits"
+  }
+  field {
+    name: "new_flex_credits"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "newFlexCredits"
+  }
+}
+message_type {
+  name: "GetOneTimeAuthTokenRequest"
+  field {
+    name: "firebase_id_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "firebaseIdToken"
+  }
+}
+message_type {
+  name: "GetOneTimeAuthTokenResponse"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetSetUserApiProviderKeysRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "GetSetUserApiProviderKeysResponse"
+  field {
+    name: "providers"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.APIProvider"
+    json_name: "providers"
+  }
+}
+message_type {
+  name: "SetUserApiProviderKeyRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "provider"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.APIProvider"
+    json_name: "provider"
+  }
+  field {
+    name: "provider_api_key"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "providerApiKey"
+  }
+}
+message_type {
+  name: "SetUserApiProviderKeyResponse"
+}
+message_type {
+  name: "DeleteUserApiProviderKeyRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "provider"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.APIProvider"
+    json_name: "provider"
+  }
+}
+message_type {
+  name: "DeleteUserApiProviderKeyResponse"
+}
+message_type {
+  name: "DeleteApiKeyRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "key_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "keyId"
+  }
+}
+message_type {
+  name: "DeleteApiKeyResponse"
+}
+message_type {
+  name: "GetApiKeySummaryRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "ApiKeyForDisplay"
+  field {
+    name: "key_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "keyId"
+  }
+  field {
+    name: "key_for_display"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "keyForDisplay"
+  }
+  field {
+    name: "created_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdAt"
+  }
+  field {
+    name: "last_used_at"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "lastUsedAt"
+  }
+}
+message_type {
+  name: "GetApiKeySummaryResponse"
+  field {
+    name: "api_keys"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.ApiKeyForDisplay"
+    json_name: "apiKeys"
+  }
+}
+message_type {
+  name: "LogOutUserRequest"
+  field {
+    name: "uid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "uid"
+  }
+}
+message_type {
+  name: "LogOutUserResponse"
+}
+message_type {
+  name: "TeamDomain"
+  field {
+    name: "domain"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+  field {
+    name: "verified"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "verified"
+  }
+}
+message_type {
+  name: "AddTeamDomainRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "domain"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+}
+message_type {
+  name: "AddTeamDomainResponse"
+  field {
+    name: "verification_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "verificationToken"
+  }
+}
+message_type {
+  name: "ListTeamDomainsRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+}
+message_type {
+  name: "ListTeamDomainsResponse"
+  field {
+    name: "team_domains"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.TeamDomain"
+    json_name: "teamDomains"
+  }
+}
+message_type {
+  name: "VerifyTeamDomainRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "domain"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+}
+message_type {
+  name: "VerifyTeamDomainResponse"
+}
+message_type {
+  name: "DeleteTeamDomainRequest"
+  field {
+    name: "auth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authToken"
+  }
+  field {
+    name: "domain"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+}
+message_type {
+  name: "DeleteTeamDomainResponse"
+}
+message_type {
+  name: "AddTeamDomainInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "domain"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+}
+message_type {
+  name: "AddTeamDomainInternalResponse"
+}
+message_type {
+  name: "DeleteTeamDomainInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+  field {
+    name: "domain"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "domain"
+  }
+}
+message_type {
+  name: "DeleteTeamDomainInternalResponse"
+}
+message_type {
+  name: "ListTeamDomainsInternalRequest"
+  field {
+    name: "secret"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "secret"
+  }
+  field {
+    name: "team_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "teamId"
+  }
+}
+message_type {
+  name: "ListTeamDomainsInternalResponse"
+  field {
+    name: "team_domains"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.TeamDomain"
+    json_name: "teamDomains"
+  }
+}
+message_type {
+  name: "RegisterGdmUserRequest"
+}
+message_type {
+  name: "RegisterGdmUserResponse"
+  field {
+    name: "created"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "created"
+  }
+  field {
+    name: "user"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.seat_management_pb.User"
+    json_name: "user"
+  }
+}
+message_type {
+  name: "AcceptTermsOfServiceRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "version"
+  }
+}
+message_type {
+  name: "AcceptTermsOfServiceResponse"
+}
+message_type {
+  name: "GetTermsOfServiceRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    options {
+      deprecated: true
+    }
+    json_name: "metadata"
+  }
+}
+message_type {
+  name: "GetTermsOfServiceResponse"
+  field {
+    name: "terms_of_service_text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "termsOfServiceText"
+  }
+  field {
+    name: "version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "version"
+  }
+}
+message_type {
+  name: "UpdateUserAccountSettingsRequest"
+  field {
+    name: "user_account_settings"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.UserAccountSettings"
+    json_name: "userAccountSettings"
+  }
+}
+message_type {
+  name: "UpdateUserAccountSettingsResponse"
+}
+enum_type {
+  name: "PaymentPeriod"
+  value {
+    name: "PAYMENT_PERIOD_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PAYMENT_PERIOD_MONTH"
+    number: 1
+  }
+  value {
+    name: "PAYMENT_PERIOD_YEAR"
+    number: 2
+  }
+}
+enum_type {
+  name: "SubInterval"
+  value {
+    name: "SUB_INTERVAL_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "SUB_INTERVAL_MONTH"
+    number: 1
+  }
+  value {
+    name: "SUB_INTERVAL_YEAR"
+    number: 2
+  }
+}
+enum_type {
+  name: "StripePrice"
+  value {
+    name: "STRIPE_PRICE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "STRIPE_PRICE_TEAMS_MONTHLY"
+    number: 1
+  }
+  value {
+    name: "STRIPE_PRICE_TEAMS_YEARLY"
+    number: 2
+  }
+}
+enum_type {
+  name: "CascadeSeatType"
+  value {
+    name: "CASCADE_SEAT_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CASCADE_SEAT_TYPE_ENTRY"
+    number: 1
+  }
+  value {
+    name: "CASCADE_SEAT_TYPE_STANDARD"
+    number: 2
+  }
+}
+enum_type {
+  name: "UserTeamDetailsType"
+  value {
+    name: "USER_TEAM_DETAILS_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "USER_TEAM_DETAILS_TYPE_CASCADE_SEAT"
+    number: 1
+  }
+}
+enum_type {
+  name: "PendingTransactionType"
+  value {
+    name: "PENDING_TRANSACTION_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PENDING_TRANSACTION_TYPE_TOP_UP"
+    number: 1
+  }
+}
+enum_type {
+  name: "FlexCreditChronicleType"
+  value {
+    name: "FLEX_CREDIT_CHRONICLE_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "FLEX_CREDIT_CHRONICLE_TYPE_PURCHASE"
+    number: 1
+  }
+  value {
+    name: "FLEX_CREDIT_CHRONICLE_TYPE_REFERRER"
+    number: 2
+  }
+  value {
+    name: "FLEX_CREDIT_CHRONICLE_TYPE_AVERY"
+    number: 3
+  }
+  value {
+    name: "FLEX_CREDIT_CHRONICLE_TYPE_TOP_UP"
+    number: 4
+  }
+  value {
+    name: "FLEX_CREDIT_CHRONICLE_TYPE_SUPPORT"
+    number: 5
+  }
+  value {
+    name: "FLEX_CREDIT_CHRONICLE_TYPE_GTM"
+    number: 6
+  }
+}
+enum_type {
+  name: "PurchaseReasonType"
+  value {
+    name: "PURCHASE_REASON_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PURCHASE_REASON_TYPE_MANUAL"
+    number: 1
+  }
+  value {
+    name: "PURCHASE_REASON_TYPE_TOP_UP"
+    number: 2
+  }
+}
+service {
+  name: "SeatManagementService"
+  method {
+    name: "GetUserStatus"
+    input_type: ".exa.seat_management_pb.GetUserStatusRequest"
+    output_type: ".exa.seat_management_pb.GetUserStatusResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetUsers"
+    input_type: ".exa.seat_management_pb.GetUsersRequest"
+    output_type: ".exa.seat_management_pb.GetUsersResponse"
+    options {
+    }
+  }
+  method {
+    name: "RegisterGdmUser"
+    input_type: ".exa.seat_management_pb.RegisterGdmUserRequest"
+    output_type: ".exa.seat_management_pb.RegisterGdmUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetRolesForUser"
+    input_type: ".exa.seat_management_pb.GetRolesForUserRequest"
+    output_type: ".exa.seat_management_pb.GetRolesForUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "AddUserRole"
+    input_type: ".exa.seat_management_pb.AddUserRoleRequest"
+    output_type: ".exa.seat_management_pb.AddUserRoleResponse"
+    options {
+    }
+  }
+  method {
+    name: "RemoveUserRole"
+    input_type: ".exa.seat_management_pb.RemoveUserRoleRequest"
+    output_type: ".exa.seat_management_pb.RemoveUserRoleResponse"
+    options {
+    }
+  }
+  method {
+    name: "RegisterUser"
+    input_type: ".exa.seat_management_pb.RegisterUserRequest"
+    output_type: ".exa.seat_management_pb.RegisterUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "MigrateApiKey"
+    input_type: ".exa.seat_management_pb.MigrateApiKeyRequest"
+    output_type: ".exa.seat_management_pb.MigrateApiKeyResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetOneTimeAuthToken"
+    input_type: ".exa.seat_management_pb.GetOneTimeAuthTokenRequest"
+    output_type: ".exa.seat_management_pb.GetOneTimeAuthTokenResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateName"
+    input_type: ".exa.seat_management_pb.UpdateNameRequest"
+    output_type: ".exa.seat_management_pb.UpdateNameResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateInboundSource"
+    input_type: ".exa.seat_management_pb.UpdateInboundSourceRequest"
+    output_type: ".exa.seat_management_pb.UpdateInboundSourceResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetProfilePicturePresignedUploadUrl"
+    input_type: ".exa.seat_management_pb.GetProfilePicturePresignedUploadUrlRequest"
+    output_type: ".exa.seat_management_pb.GetProfilePicturePresignedUploadUrlResponse"
+    options {
+    }
+  }
+  method {
+    name: "ProfilePictureUploadComplete"
+    input_type: ".exa.seat_management_pb.ProfilePictureUploadCompleteRequest"
+    output_type: ".exa.seat_management_pb.ProfilePictureUploadCompleteResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetProfileData"
+    input_type: ".exa.seat_management_pb.GetProfileDataRequest"
+    output_type: ".exa.seat_management_pb.GetProfileDataResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteProfilePicture"
+    input_type: ".exa.seat_management_pb.DeleteProfilePictureRequest"
+    output_type: ".exa.seat_management_pb.DeleteProfilePictureResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteUser"
+    input_type: ".exa.seat_management_pb.DeleteUserRequest"
+    output_type: ".exa.seat_management_pb.DeleteUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetCurrentUser"
+    input_type: ".exa.seat_management_pb.GetCurrentUserRequest"
+    output_type: ".exa.seat_management_pb.GetCurrentUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "RequestTeamAccess"
+    input_type: ".exa.seat_management_pb.RequestTeamAccessRequest"
+    output_type: ".exa.seat_management_pb.RequestTeamAccessResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTeamMetadata"
+    input_type: ".exa.seat_management_pb.GetTeamMetadataRequest"
+    output_type: ".exa.seat_management_pb.GetTeamMetadataResponse"
+    options {
+    }
+  }
+  method {
+    name: "RemoveUserFromTeam"
+    input_type: ".exa.seat_management_pb.RemoveUserFromTeamRequest"
+    output_type: ".exa.seat_management_pb.RemoveUserFromTeamResponse"
+    options {
+    }
+  }
+  method {
+    name: "RefreshTeamInviteId"
+    input_type: ".exa.seat_management_pb.RefreshTeamInviteIdRequest"
+    output_type: ".exa.seat_management_pb.RefreshTeamInviteIdResponse"
+    options {
+    }
+  }
+  method {
+    name: "GrantPreapproval"
+    input_type: ".exa.seat_management_pb.GrantPreapprovalRequest"
+    output_type: ".exa.seat_management_pb.GrantPreapprovalResponse"
+    options {
+    }
+  }
+  method {
+    name: "RevokePreapproval"
+    input_type: ".exa.seat_management_pb.RevokePreapprovalRequest"
+    output_type: ".exa.seat_management_pb.RevokePreapprovalResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetPreapprovals"
+    input_type: ".exa.seat_management_pb.GetPreapprovalsRequest"
+    output_type: ".exa.seat_management_pb.GetPreapprovalsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetPreapprovalMetadata"
+    input_type: ".exa.seat_management_pb.GetPreapprovalMetadataRequest"
+    output_type: ".exa.seat_management_pb.GetPreapprovalMetadataResponse"
+    options {
+    }
+  }
+  method {
+    name: "RejectPreapproval"
+    input_type: ".exa.seat_management_pb.RejectPreapprovalRequest"
+    output_type: ".exa.seat_management_pb.RejectPreapprovalResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetPreapprovalForUser"
+    input_type: ".exa.seat_management_pb.GetPreapprovalForUserRequest"
+    output_type: ".exa.seat_management_pb.GetPreapprovalForUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetUserSubscription"
+    input_type: ".exa.seat_management_pb.GetUserSubscriptionRequest"
+    output_type: ".exa.seat_management_pb.GetUserSubscriptionResponse"
+    options {
+    }
+  }
+  method {
+    name: "IsUsernameAvailable"
+    input_type: ".exa.seat_management_pb.IsUsernameAvailableRequest"
+    output_type: ".exa.seat_management_pb.IsUsernameAvailableResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateUsername"
+    input_type: ".exa.seat_management_pb.UpdateUsernameRequest"
+    output_type: ".exa.seat_management_pb.UpdateUsernameResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateOccupation"
+    input_type: ".exa.seat_management_pb.UpdateOccupationRequest"
+    output_type: ".exa.seat_management_pb.UpdateOccupationResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateProfile"
+    input_type: ".exa.seat_management_pb.UpdateProfileRequest"
+    output_type: ".exa.seat_management_pb.UpdateProfileResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateProfileVisibility"
+    input_type: ".exa.seat_management_pb.UpdateProfileVisibilityRequest"
+    output_type: ".exa.seat_management_pb.UpdateProfileVisibilityResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetPublicProfile"
+    input_type: ".exa.seat_management_pb.GetPublicProfileRequest"
+    output_type: ".exa.seat_management_pb.GetPublicProfileResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetSSOProvider"
+    input_type: ".exa.seat_management_pb.GetSSOProviderRequest"
+    output_type: ".exa.seat_management_pb.GetSSOProviderResponse"
+    options {
+    }
+  }
+  method {
+    name: "SaveSSOProvider"
+    input_type: ".exa.seat_management_pb.SaveSSOProviderRequest"
+    output_type: ".exa.seat_management_pb.SaveSSOProviderResponse"
+    options {
+    }
+  }
+  method {
+    name: "UserSSOLoginRedirect"
+    input_type: ".exa.seat_management_pb.UserSSOLoginRedirectRequest"
+    output_type: ".exa.seat_management_pb.UserSSOLoginRedirectResponse"
+    options {
+    }
+  }
+  method {
+    name: "SendPhoneVerification"
+    input_type: ".exa.seat_management_pb.SendPhoneVerificationRequest"
+    output_type: ".exa.seat_management_pb.SendPhoneVerificationResponse"
+    options {
+    }
+  }
+  method {
+    name: "SendEmailVerification"
+    input_type: ".exa.seat_management_pb.SendEmailVerificationRequest"
+    output_type: ".exa.seat_management_pb.SendEmailVerificationResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteTeam"
+    input_type: ".exa.seat_management_pb.DeleteTeamRequest"
+    output_type: ".exa.seat_management_pb.DeleteTeamResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTeamsFeatures"
+    input_type: ".exa.seat_management_pb.GetTeamsFeaturesRequest"
+    output_type: ".exa.seat_management_pb.GetTeamsFeaturesResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetGroups"
+    input_type: ".exa.seat_management_pb.GetGroupsRequest"
+    output_type: ".exa.seat_management_pb.GetGroupsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetUserNotifications"
+    input_type: ".exa.seat_management_pb.GetUserNotificationsRequest"
+    output_type: ".exa.seat_management_pb.GetUserNotificationsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetCascadeAnalytics"
+    input_type: ".exa.seat_management_pb.GetCascadeAnalyticsRequest"
+    output_type: ".exa.seat_management_pb.GetCascadeAnalyticsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTeamCreditEntries"
+    input_type: ".exa.seat_management_pb.GetTeamCreditEntriesRequest"
+    output_type: ".exa.seat_management_pb.GetTeamCreditEntriesResponse"
+    options {
+    }
+  }
+  method {
+    name: "ConnectGithubAccount"
+    input_type: ".exa.seat_management_pb.ConnectGithubAccountRequest"
+    output_type: ".exa.seat_management_pb.ConnectGithubAccountResponse"
+    options {
+    }
+  }
+  method {
+    name: "DisconnectGithubAccount"
+    input_type: ".exa.seat_management_pb.DisconnectGithubAccountRequest"
+    output_type: ".exa.seat_management_pb.DisconnectGithubAccountResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetGitHubAccountStatus"
+    input_type: ".exa.seat_management_pb.GetGitHubAccountStatusRequest"
+    output_type: ".exa.seat_management_pb.GetGitHubAccountStatusResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetGitHubAccessToken"
+    input_type: ".exa.seat_management_pb.GetGitHubAccessTokenRequest"
+    output_type: ".exa.seat_management_pb.GetGitHubAccessTokenResponse"
+    options {
+    }
+  }
+  method {
+    name: "ConnectNetlifyAccount"
+    input_type: ".exa.seat_management_pb.ConnectNetlifyAccountRequest"
+    output_type: ".exa.seat_management_pb.ConnectNetlifyAccountResponse"
+    options {
+    }
+  }
+  method {
+    name: "DisconnectNetlifyAccount"
+    input_type: ".exa.seat_management_pb.DisconnectNetlifyAccountRequest"
+    output_type: ".exa.seat_management_pb.DisconnectNetlifyAccountResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetNetlifyAccountStatus"
+    input_type: ".exa.seat_management_pb.GetNetlifyAccountStatusRequest"
+    output_type: ".exa.seat_management_pb.GetNetlifyAccountStatusResponse"
+    options {
+    }
+  }
+  method {
+    name: "CreateTeamApiSecret"
+    input_type: ".exa.seat_management_pb.CreateTeamApiSecretRequest"
+    output_type: ".exa.seat_management_pb.CreateTeamApiSecretResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateTeamApiSecret"
+    input_type: ".exa.seat_management_pb.UpdateTeamApiSecretRequest"
+    output_type: ".exa.seat_management_pb.UpdateTeamApiSecretResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetAllTeamApiSecrets"
+    input_type: ".exa.seat_management_pb.GetAllTeamApiSecretsRequest"
+    output_type: ".exa.seat_management_pb.GetAllTeamApiSecretsResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteTeamApiSecret"
+    input_type: ".exa.seat_management_pb.DeleteTeamApiSecretRequest"
+    output_type: ".exa.seat_management_pb.DeleteTeamApiSecretResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetPlanStatus"
+    input_type: ".exa.seat_management_pb.GetPlanStatusRequest"
+    output_type: ".exa.seat_management_pb.GetPlanStatusResponse"
+    options {
+    }
+  }
+  method {
+    name: "CreateRole"
+    input_type: ".exa.seat_management_pb.CreateRoleRequest"
+    output_type: ".exa.seat_management_pb.CreateRoleResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteRole"
+    input_type: ".exa.seat_management_pb.DeleteRoleRequest"
+    output_type: ".exa.seat_management_pb.DeleteRoleResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateRole"
+    input_type: ".exa.seat_management_pb.UpdateRoleRequest"
+    output_type: ".exa.seat_management_pb.UpdateRoleResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetRoles"
+    input_type: ".exa.seat_management_pb.GetRolesRequest"
+    output_type: ".exa.seat_management_pb.GetRolesResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateUserRoles"
+    input_type: ".exa.seat_management_pb.UpdateUserRolesRequest"
+    output_type: ".exa.seat_management_pb.UpdateUserRolesResponse"
+    options {
+    }
+  }
+  method {
+    name: "BulkUpdateUserRoles"
+    input_type: ".exa.seat_management_pb.BulkUpdateUserRolesRequest"
+    output_type: ".exa.seat_management_pb.BulkUpdateUserRolesResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTeamsFeaturesInternal"
+    input_type: ".exa.seat_management_pb.GetTeamsFeaturesInternalRequest"
+    output_type: ".exa.seat_management_pb.GetTeamsFeaturesInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateTeamsFeaturesInternal"
+    input_type: ".exa.seat_management_pb.UpdateTeamsFeaturesInternalRequest"
+    output_type: ".exa.seat_management_pb.UpdateTeamsFeaturesInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "SetTeamsFeatures"
+    input_type: ".exa.seat_management_pb.SetTeamsFeaturesRequest"
+    output_type: ".exa.seat_management_pb.SetTeamsFeaturesResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateUserFeaturesInternal"
+    input_type: ".exa.seat_management_pb.UpdateUserFeaturesInternalRequest"
+    output_type: ".exa.seat_management_pb.UpdateUserFeaturesInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "BulkEditUserApprovals"
+    input_type: ".exa.seat_management_pb.BulkEditUserApprovalsRequest"
+    output_type: ".exa.seat_management_pb.BulkEditUserApprovalsResponse"
+    options {
+    }
+  }
+  method {
+    name: "BulkEditUserApprovalsInternal"
+    input_type: ".exa.seat_management_pb.BulkEditUserApprovalsInternalRequest"
+    output_type: ".exa.seat_management_pb.BulkEditUserApprovalsInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateTeamConfig"
+    input_type: ".exa.seat_management_pb.UpdateTeamConfigRequest"
+    output_type: ".exa.seat_management_pb.UpdateTeamConfigResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTeamInfo"
+    input_type: ".exa.seat_management_pb.GetTeamInfoRequest"
+    output_type: ".exa.seat_management_pb.GetTeamInfoResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateTeamConfigExternal"
+    input_type: ".exa.seat_management_pb.UpdateTeamConfigExternalRequest"
+    output_type: ".exa.seat_management_pb.UpdateTeamConfigExternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTeamConfigRecord"
+    input_type: ".exa.seat_management_pb.GetTeamConfigRecordRequest"
+    output_type: ".exa.seat_management_pb.GetTeamConfigRecordResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTeamSettings"
+    input_type: ".exa.seat_management_pb.GetTeamSettingsRequest"
+    output_type: ".exa.seat_management_pb.GetTeamSettingsResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateCascadeWebSearchEnabled"
+    input_type: ".exa.seat_management_pb.UpdateCascadeWebSearchEnabledRequest"
+    output_type: ".exa.seat_management_pb.UpdateCascadeWebSearchEnabledResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetMucsInfo"
+    input_type: ".exa.seat_management_pb.GetMucsInfoRequest"
+    output_type: ".exa.seat_management_pb.GetMucsInfoResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetWrapped2024"
+    input_type: ".exa.seat_management_pb.GetWrapped2024Request"
+    output_type: ".exa.seat_management_pb.GetWrapped2024Response"
+    options {
+    }
+  }
+  method {
+    name: "IsValidReferralCode"
+    input_type: ".exa.seat_management_pb.IsValidReferralCodeRequest"
+    output_type: ".exa.seat_management_pb.IsValidReferralCodeResponse"
+    options {
+    }
+  }
+  method {
+    name: "ProcessReferralCode"
+    input_type: ".exa.seat_management_pb.ProcessReferralCodeRequest"
+    output_type: ".exa.seat_management_pb.ProcessReferralCodeResponse"
+    options {
+    }
+  }
+  method {
+    name: "AddExtraFlexCreditsInternal"
+    input_type: ".exa.seat_management_pb.AddExtraFlexCreditsInternalRequest"
+    output_type: ".exa.seat_management_pb.AddExtraFlexCreditsInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetSetUserApiProviderKeys"
+    input_type: ".exa.seat_management_pb.GetSetUserApiProviderKeysRequest"
+    output_type: ".exa.seat_management_pb.GetSetUserApiProviderKeysResponse"
+    options {
+    }
+  }
+  method {
+    name: "SetUserApiProviderKey"
+    input_type: ".exa.seat_management_pb.SetUserApiProviderKeyRequest"
+    output_type: ".exa.seat_management_pb.SetUserApiProviderKeyResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteUserApiProviderKey"
+    input_type: ".exa.seat_management_pb.DeleteUserApiProviderKeyRequest"
+    output_type: ".exa.seat_management_pb.DeleteUserApiProviderKeyResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetApiKeySummary"
+    input_type: ".exa.seat_management_pb.GetApiKeySummaryRequest"
+    output_type: ".exa.seat_management_pb.GetApiKeySummaryResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteApiKey"
+    input_type: ".exa.seat_management_pb.DeleteApiKeyRequest"
+    output_type: ".exa.seat_management_pb.DeleteApiKeyResponse"
+    options {
+    }
+  }
+  method {
+    name: "LogOutUser"
+    input_type: ".exa.seat_management_pb.LogOutUserRequest"
+    output_type: ".exa.seat_management_pb.LogOutUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "AddTeamDomain"
+    input_type: ".exa.seat_management_pb.AddTeamDomainRequest"
+    output_type: ".exa.seat_management_pb.AddTeamDomainResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListTeamDomains"
+    input_type: ".exa.seat_management_pb.ListTeamDomainsRequest"
+    output_type: ".exa.seat_management_pb.ListTeamDomainsResponse"
+    options {
+    }
+  }
+  method {
+    name: "VerifyTeamDomain"
+    input_type: ".exa.seat_management_pb.VerifyTeamDomainRequest"
+    output_type: ".exa.seat_management_pb.VerifyTeamDomainResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteTeamDomain"
+    input_type: ".exa.seat_management_pb.DeleteTeamDomainRequest"
+    output_type: ".exa.seat_management_pb.DeleteTeamDomainResponse"
+    options {
+    }
+  }
+  method {
+    name: "AddTeamDomainInternal"
+    input_type: ".exa.seat_management_pb.AddTeamDomainInternalRequest"
+    output_type: ".exa.seat_management_pb.AddTeamDomainInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteTeamDomainInternal"
+    input_type: ".exa.seat_management_pb.DeleteTeamDomainInternalRequest"
+    output_type: ".exa.seat_management_pb.DeleteTeamDomainInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListTeamDomainsInternal"
+    input_type: ".exa.seat_management_pb.ListTeamDomainsInternalRequest"
+    output_type: ".exa.seat_management_pb.ListTeamDomainsInternalResponse"
+    options {
+    }
+  }
+  method {
+    name: "AcceptTermsOfService"
+    input_type: ".exa.seat_management_pb.AcceptTermsOfServiceRequest"
+    output_type: ".exa.seat_management_pb.AcceptTermsOfServiceResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetTermsOfService"
+    input_type: ".exa.seat_management_pb.GetTermsOfServiceRequest"
+    output_type: ".exa.seat_management_pb.GetTermsOfServiceResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateUserAccountSettings"
+    input_type: ".exa.seat_management_pb.UpdateUserAccountSettingsRequest"
+    output_type: ".exa.seat_management_pb.UpdateUserAccountSettingsResponse"
+    options {
+    }
+  }
+}
+options {
+}
+syntax: "proto3"

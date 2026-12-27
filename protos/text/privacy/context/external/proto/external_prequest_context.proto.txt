@@ -1,0 +1,24 @@
+name: "privacy/context/external/proto/external_prequest_context.proto"
+package: "privacy.context.external"
+message_type {
+  name: "ExternalPRequestContext"
+  field {
+    name: "origin_associated_product_id"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "originAssociatedProductId"
+  }
+  field {
+    name: "is_incognito"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isIncognito"
+  }
+}
+options {
+  java_outer_classname: "ExternalPRequestContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "PCEP"
+}

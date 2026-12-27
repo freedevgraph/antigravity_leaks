@@ -1,0 +1,1719 @@
+name: "devtools/jetski/boq/api/proto/api.proto"
+package: "devtools_jetski_boq_api_proto"
+dependency: "google/protobuf/field_mask.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/gemini_coder/proto/trajectory.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "RecordTrajectoryAnalyticsRequest"
+  field {
+    name: "trajectory"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.Trajectory"
+    json_name: "trajectory"
+  }
+  field {
+    name: "start_step_index"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "startStepIndex"
+  }
+  field {
+    name: "start_generator_metadata_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "startGeneratorMetadataIndex"
+  }
+  field {
+    name: "metadata"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Metadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "mendel_experiment_ids"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "mendelExperimentIds"
+  }
+}
+message_type {
+  name: "RecordTrajectoryAnalyticsResponse"
+}
+message_type {
+  name: "InstanceMetadata"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "version"
+  }
+  field {
+    name: "supports_chunking"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "supportsChunking"
+  }
+  field {
+    name: "webrtc_mesh_ready"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "webrtcMeshReady"
+  }
+}
+message_type {
+  name: "ConnectInstanceRequest"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.InstanceMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "payload"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "payload"
+  }
+  field {
+    name: "instance_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceId"
+  }
+}
+message_type {
+  name: "ConnectInstanceResponse"
+  field {
+    name: "instance_uuid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceUuid"
+  }
+  field {
+    name: "payload"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "payload"
+  }
+}
+message_type {
+  name: "ConnectInstanceRequestV2"
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.InstanceMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "instance_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceId"
+  }
+  field {
+    name: "proxy_response"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.ProxyResponseV2"
+    json_name: "proxyResponse"
+  }
+  field {
+    name: "supports_payload_text"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "supportsPayloadText"
+  }
+}
+message_type {
+  name: "ConnectInstanceResponseV2"
+  field {
+    name: "instance_uuid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceUuid"
+  }
+  field {
+    name: "proxy_request"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.ProxyRequestV2"
+    json_name: "proxyRequest"
+  }
+}
+message_type {
+  name: "ProxyRequestV2"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "requestId"
+  }
+  field {
+    name: "rpc_path"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "rpcPath"
+  }
+  field {
+    name: "headers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.ProxyRequestV2.HeadersEntry"
+    json_name: "headers"
+  }
+  field {
+    name: "payload"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "payload"
+  }
+  field {
+    name: "payload_text"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "payloadText"
+  }
+  field {
+    name: "is_final"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isFinal"
+  }
+  nested_type {
+    name: "HeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "body"
+  }
+}
+message_type {
+  name: "ProxyResponseV2"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "requestId"
+  }
+  field {
+    name: "status_code"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "statusCode"
+  }
+  field {
+    name: "headers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.ProxyResponseV2.HeadersEntry"
+    json_name: "headers"
+  }
+  field {
+    name: "is_final"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isFinal"
+  }
+  field {
+    name: "payload"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "payload"
+  }
+  field {
+    name: "payload_text"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "payloadText"
+  }
+  nested_type {
+    name: "HeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "body"
+  }
+}
+message_type {
+  name: "ListInstancesRequest"
+  field {
+    name: "project"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "project"
+  }
+}
+message_type {
+  name: "NotifyEvent"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "body"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "body"
+  }
+  field {
+    name: "cascade_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "cascadeId"
+  }
+  field {
+    name: "workspace_uri"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "workspaceUri"
+  }
+  field {
+    name: "type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+}
+message_type {
+  name: "NotifyUserRequest"
+  field {
+    name: "event"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.NotifyEvent"
+    json_name: "event"
+  }
+  field {
+    name: "instance_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceId"
+  }
+  field {
+    name: "delivery_channel"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools_jetski_boq_api_proto.NotifyUserRequest.DeliveryChannel"
+    json_name: "deliveryChannel"
+  }
+  field {
+    name: "surface"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools_jetski_boq_api_proto.NotifyUserRequest.Surface"
+    json_name: "surface"
+  }
+  enum_type {
+    name: "DeliveryChannel"
+    value {
+      name: "DELIVERY_CHANNEL_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FCM_WEB_PUSH"
+      number: 1
+    }
+    value {
+      name: "CHIME"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "Surface"
+    value {
+      name: "SURFACE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SURFACE_JETSKI"
+      number: 1
+    }
+    value {
+      name: "SURFACE_ANTIGRAVITY"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "NotifyUserResponse"
+}
+message_type {
+  name: "ListInstancesResponse"
+  field {
+    name: "instances"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.ListInstancesResponse.InstanceDetails"
+    json_name: "instances"
+  }
+  field {
+    name: "max_connected_instances"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "maxConnectedInstances"
+  }
+  nested_type {
+    name: "InstanceDetails"
+    field {
+      name: "uuid"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "uuid"
+    }
+    field {
+      name: "metadata"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools_jetski_boq_api_proto.InstanceMetadata"
+      json_name: "metadata"
+    }
+    field {
+      name: "status"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.InstanceStatus"
+      json_name: "status"
+    }
+    field {
+      name: "status_last_updated_at"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      json_name: "statusLastUpdatedAt"
+    }
+  }
+}
+message_type {
+  name: "UpdateInstanceRequest"
+  field {
+    name: "instance_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceId"
+  }
+  field {
+    name: "metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.InstanceMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "update_mask"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "updateMask"
+  }
+}
+message_type {
+  name: "UpdateInstanceResponse"
+}
+message_type {
+  name: "DeleteInstanceRequest"
+  field {
+    name: "instance_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceId"
+  }
+}
+message_type {
+  name: "DeleteInstanceResponse"
+}
+message_type {
+  name: "ProxyCommandRequest"
+  field {
+    name: "target_instance_uuid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "targetInstanceUuid"
+  }
+  field {
+    name: "rpc_path"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "rpcPath"
+  }
+  field {
+    name: "payload"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "payload"
+  }
+  field {
+    name: "headers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.ProxyCommandRequest.HeadersEntry"
+    json_name: "headers"
+  }
+  nested_type {
+    name: "HeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ProxyCommandResponse"
+  field {
+    name: "payload"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "payload"
+  }
+  field {
+    name: "headers"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.ProxyCommandResponse.HeadersEntry"
+    json_name: "headers"
+  }
+  nested_type {
+    name: "HeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "EvictInstanceRequest"
+  field {
+    name: "target_instance_uuid"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "targetInstanceUuid"
+  }
+  field {
+    name: "successor_connect_time"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "successorConnectTime"
+  }
+}
+message_type {
+  name: "EvictInstanceResponse"
+}
+message_type {
+  name: "RegisterWebPushRequest"
+  field {
+    name: "subscription_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "subscriptionId"
+  }
+  field {
+    name: "fcm_token"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "fcmToken"
+  }
+  field {
+    name: "user_agent"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "userAgent"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_name: "endpoint"
+  reserved_name: "p256dh"
+  reserved_name: "auth"
+}
+message_type {
+  name: "RegisterWebPushResponse"
+}
+message_type {
+  name: "RecordClientEventRequest"
+  field {
+    name: "event_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.EventType"
+    json_name: "eventType"
+  }
+  field {
+    name: "instance_uuid"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceUuid"
+  }
+  field {
+    name: "error_details"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "errorDetails"
+  }
+  field {
+    name: "duration_ms"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "durationMs"
+  }
+  field {
+    name: "command_count"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "commandCount"
+  }
+  field {
+    name: "webrtc_connection_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.ConnectionType"
+    json_name: "webrtcConnectionType"
+  }
+  field {
+    name: "webrtc_command_error_count"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "webrtcCommandErrorCount"
+  }
+  field {
+    name: "webrtc_attempt_index"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "webrtcAttemptIndex"
+  }
+  field {
+    name: "sobi_event"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent"
+    json_name: "sobiEvent"
+  }
+  field {
+    name: "instance_version"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "instanceVersion"
+  }
+  field {
+    name: "rpc_method"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "rpcMethod"
+  }
+  field {
+    name: "client_surface"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.ClientSurface"
+    json_name: "clientSurface"
+  }
+  field {
+    name: "instances_listed"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "instancesListed"
+  }
+  field {
+    name: "instances_attached"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "instancesAttached"
+  }
+  field {
+    name: "open_streams"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "openStreams"
+  }
+  nested_type {
+    name: "SobiClientEvent"
+    field {
+      name: "kind"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.Kind"
+      json_name: "kind"
+    }
+    field {
+      name: "env_mode"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.EnvMode"
+      json_name: "envMode"
+    }
+    field {
+      name: "turn_kind"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.TurnKind"
+      json_name: "turnKind"
+    }
+    field {
+      name: "turn_outcome"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.TurnOutcome"
+      json_name: "turnOutcome"
+    }
+    field {
+      name: "error_reason"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.ErrorReason"
+      json_name: "errorReason"
+    }
+    field {
+      name: "latency_phase"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.LatencyPhase"
+      json_name: "latencyPhase"
+    }
+    field {
+      name: "env_create_outcome"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.EnvCreateOutcome"
+      json_name: "envCreateOutcome"
+    }
+    field {
+      name: "audience"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".devtools_jetski_boq_api_proto.RecordClientEventRequest.SobiClientEvent.Audience"
+      json_name: "audience"
+    }
+    enum_type {
+      name: "Kind"
+      value {
+        name: "KIND_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "KIND_CONVERSATION_STARTED"
+        number: 1
+      }
+      value {
+        name: "KIND_TURN_FINISHED"
+        number: 2
+      }
+      value {
+        name: "KIND_FIRST_TURN_LATENCY"
+        number: 3
+      }
+      value {
+        name: "KIND_ENVIRONMENT_CREATED"
+        number: 4
+      }
+      value {
+        name: "KIND_ENVIRONMENT_PICKED"
+        number: 5
+      }
+    }
+    enum_type {
+      name: "EnvMode"
+      value {
+        name: "ENV_MODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "ENV_MODE_PERSISTENT"
+        number: 1
+      }
+      value {
+        name: "ENV_MODE_SANDBOX"
+        number: 2
+      }
+    }
+    enum_type {
+      name: "TurnKind"
+      value {
+        name: "TURN_KIND_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "TURN_KIND_FIRST"
+        number: 1
+      }
+      value {
+        name: "TURN_KIND_FOLLOW_UP"
+        number: 2
+      }
+    }
+    enum_type {
+      name: "TurnOutcome"
+      value {
+        name: "TURN_OUTCOME_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "TURN_OUTCOME_OK"
+        number: 1
+      }
+      value {
+        name: "TURN_OUTCOME_ERROR"
+        number: 2
+      }
+      value {
+        name: "TURN_OUTCOME_CANCELLED"
+        number: 3
+      }
+    }
+    enum_type {
+      name: "ErrorReason"
+      value {
+        name: "ERROR_REASON_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "ERROR_REASON_NONE"
+        number: 1
+      }
+      value {
+        name: "ERROR_REASON_CREATE_UNCONFIRMED"
+        number: 2
+      }
+      value {
+        name: "ERROR_REASON_AUTH_OR_PERMISSION"
+        number: 3
+      }
+      value {
+        name: "ERROR_REASON_INVALID_ARGUMENT"
+        number: 4
+      }
+      value {
+        name: "ERROR_REASON_QUOTA_EXHAUSTED"
+        number: 5
+      }
+      value {
+        name: "ERROR_REASON_STREAM_DISCONNECTED"
+        number: 6
+      }
+      value {
+        name: "ERROR_REASON_TASK_FAILED"
+        number: 7
+      }
+      value {
+        name: "ERROR_REASON_ENVIRONMENT_GONE"
+        number: 8
+      }
+      value {
+        name: "ERROR_REASON_ENVIRONMENT_CREATE_FAILED"
+        number: 9
+      }
+      value {
+        name: "ERROR_REASON_ATTACHMENT_WRITE_FAILED"
+        number: 10
+      }
+      value {
+        name: "ERROR_REASON_OTHER"
+        number: 11
+      }
+      value {
+        name: "ERROR_REASON_TASK_SUSPENDED"
+        number: 12
+      }
+    }
+    enum_type {
+      name: "LatencyPhase"
+      value {
+        name: "LATENCY_PHASE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "LATENCY_PHASE_TASK_CREATED"
+        number: 1
+      }
+      value {
+        name: "LATENCY_PHASE_FIRST_AGENT_STEP"
+        number: 2
+      }
+      value {
+        name: "LATENCY_PHASE_TURN_COMPLETED"
+        number: 3
+      }
+    }
+    enum_type {
+      name: "EnvCreateOutcome"
+      value {
+        name: "ENV_CREATE_OUTCOME_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "ENV_CREATE_OUTCOME_STARTED"
+        number: 1
+      }
+      value {
+        name: "ENV_CREATE_OUTCOME_SUCCEEDED"
+        number: 2
+      }
+      value {
+        name: "ENV_CREATE_OUTCOME_FAILED"
+        number: 3
+      }
+    }
+    enum_type {
+      name: "Audience"
+      value {
+        name: "AUDIENCE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "AUDIENCE_GOOGLER"
+        number: 1
+      }
+      value {
+        name: "AUDIENCE_EXTERNAL"
+        number: 2
+      }
+    }
+  }
+  enum_type {
+    name: "EventType"
+    value {
+      name: "EVENT_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "EVENT_TYPE_LOAD_SUCCESS"
+      number: 1
+    }
+    value {
+      name: "EVENT_TYPE_BLANK_SCREEN_TIMEOUT"
+      number: 2
+    }
+    value {
+      name: "EVENT_TYPE_TRANSPORT_HANDSHAKE_FAILED"
+      number: 3
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_ATTEMPT"
+      number: 4
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_CONNECTED"
+      number: 5
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_FALLBACK"
+      number: 6
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_DISCONNECTED"
+      number: 7
+    }
+    value {
+      name: "EVENT_TYPE_WEBRTC_HEARTBEAT"
+      number: 8
+    }
+    value {
+      name: "EVENT_TYPE_FPWAA_AUTH_SUCCESS"
+      number: 9
+    }
+    value {
+      name: "EVENT_TYPE_FPWAA_AUTH_FAILURE"
+      number: 10
+    }
+    value {
+      name: "EVENT_TYPE_FPWAA_AUTH_FALLBACK"
+      number: 11
+    }
+    value {
+      name: "EVENT_TYPE_FPWAA_CIRCUIT_OPEN"
+      number: 12
+    }
+    value {
+      name: "EVENT_TYPE_SOBI_CLIENT"
+      number: 13
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_ATTACH_SUCCESS"
+      number: 14
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_ATTACH_FAILED"
+      number: 15
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_ATTACH_TIMEOUT"
+      number: 16
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_CONVERSATION_OPEN"
+      number: 17
+    }
+    value {
+      name: "EVENT_TYPE_INSTANCE_TOO_OLD"
+      number: 18
+    }
+    value {
+      name: "EVENT_TYPE_METHOD_WITHOUT_RULE"
+      number: 19
+    }
+    value {
+      name: "EVENT_TYPE_IFRAME_FALLBACK"
+      number: 20
+    }
+    value {
+      name: "EVENT_TYPE_LINK_REDIRECT"
+      number: 21
+    }
+    value {
+      name: "EVENT_TYPE_REMOTE_PAGE_SAMPLE"
+      number: 22
+    }
+  }
+  enum_type {
+    name: "ConnectionType"
+    value {
+      name: "CONNECTION_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CONNECTION_TYPE_DIRECT"
+      number: 1
+    }
+    value {
+      name: "CONNECTION_TYPE_RELAY"
+      number: 2
+    }
+    value {
+      name: "CONNECTION_TYPE_UNKNOWN"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "ClientSurface"
+    value {
+      name: "CLIENT_SURFACE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CLIENT_SURFACE_IFRAME"
+      number: 1
+    }
+    value {
+      name: "CLIENT_SURFACE_REMOTE_PAGE"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "RecordClientEventResponse"
+}
+message_type {
+  name: "InitiateMeshSessionRequest"
+  field {
+    name: "target_instance_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "targetInstanceId"
+  }
+  field {
+    name: "client_instance_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientInstanceId"
+  }
+  field {
+    name: "web_crypto_pub_key"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "webCryptoPubKey"
+  }
+}
+message_type {
+  name: "InitiateMeshSessionResponse"
+  field {
+    name: "session_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sessionId"
+  }
+  field {
+    name: "stun_servers"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "stunServers"
+  }
+  field {
+    name: "turn_servers"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "turnServers"
+  }
+  field {
+    name: "signaling_timeout_ms"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "signalingTimeoutMs"
+  }
+}
+message_type {
+  name: "SendSignalingMessageRequest"
+  field {
+    name: "session_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sessionId"
+  }
+  field {
+    name: "payload"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "payload"
+  }
+  field {
+    name: "message_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "messageId"
+  }
+  field {
+    name: "sender_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "senderId"
+  }
+  field {
+    name: "recipient_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "recipientId"
+  }
+  field {
+    name: "payload_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "payloadType"
+  }
+}
+message_type {
+  name: "SendSignalingMessageResponse"
+}
+message_type {
+  name: "PollSignalingMessagesRequest"
+  field {
+    name: "session_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "sessionId"
+  }
+  field {
+    name: "instance_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "instanceId"
+  }
+  field {
+    name: "after_timestamp"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "afterTimestamp"
+  }
+  field {
+    name: "include_authorized_keys"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "includeAuthorizedKeys"
+  }
+  oneof_decl {
+    name: "poll_target"
+  }
+}
+message_type {
+  name: "SignalingMessageDetails"
+  field {
+    name: "session_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sessionId"
+  }
+  field {
+    name: "payload"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "payload"
+  }
+  field {
+    name: "created_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "createdAt"
+  }
+}
+message_type {
+  name: "AuthorizedKeyBundle"
+  field {
+    name: "web_crypto_pub_keys"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "webCryptoPubKeys"
+  }
+  field {
+    name: "delivered"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "delivered"
+  }
+}
+message_type {
+  name: "PollSignalingMessagesResponse"
+  field {
+    name: "messages"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.SignalingMessageDetails"
+    json_name: "messages"
+  }
+  field {
+    name: "authorized_key_bundle"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.AuthorizedKeyBundle"
+    json_name: "authorizedKeyBundle"
+  }
+}
+message_type {
+  name: "AuthorizedDevice"
+  field {
+    name: "client_instance_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientInstanceId"
+  }
+  field {
+    name: "target_instance_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "targetInstanceId"
+  }
+  field {
+    name: "created_at"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "createdAt"
+  }
+  field {
+    name: "last_used_at"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "lastUsedAt"
+  }
+}
+message_type {
+  name: "ListAuthorizedDevicesRequest"
+  field {
+    name: "target_instance_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "targetInstanceId"
+  }
+}
+message_type {
+  name: "ListAuthorizedDevicesResponse"
+  field {
+    name: "devices"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_jetski_boq_api_proto.AuthorizedDevice"
+    json_name: "devices"
+  }
+}
+message_type {
+  name: "RevokeAuthorizedDeviceRequest"
+  field {
+    name: "target_instance_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "targetInstanceId"
+  }
+  field {
+    name: "client_instance_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientInstanceId"
+  }
+  field {
+    name: "scope"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools_jetski_boq_api_proto.RevokeAuthorizedDeviceRequest.Scope"
+    options {
+    }
+    json_name: "scope"
+  }
+  field {
+    name: "reason"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "reason"
+  }
+  enum_type {
+    name: "Scope"
+    value {
+      name: "SCOPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SCOPE_THIS_INSTANCE"
+      number: 1
+    }
+    value {
+      name: "SCOPE_ALL_INSTANCES"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "RevokeAuthorizedDeviceResponse"
+}
+enum_type {
+  name: "InstanceStatus"
+  value {
+    name: "INSTANCE_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "INSTANCE_STATUS_CONNECTED"
+    number: 1
+  }
+  value {
+    name: "INSTANCE_STATUS_DISCONNECTED"
+    number: 2
+  }
+  value {
+    name: "INSTANCE_STATUS_IDLE"
+    number: 3
+  }
+}
+service {
+  name: "ApiService"
+  method {
+    name: "RecordClientEvent"
+    input_type: ".devtools_jetski_boq_api_proto.RecordClientEventRequest"
+    output_type: ".devtools_jetski_boq_api_proto.RecordClientEventResponse"
+    options {
+    }
+  }
+  method {
+    name: "RecordTrajectoryAnalytics"
+    input_type: ".devtools_jetski_boq_api_proto.RecordTrajectoryAnalyticsRequest"
+    output_type: ".devtools_jetski_boq_api_proto.RecordTrajectoryAnalyticsResponse"
+    options {
+    }
+  }
+  method {
+    name: "RegisterWebPush"
+    input_type: ".devtools_jetski_boq_api_proto.RegisterWebPushRequest"
+    output_type: ".devtools_jetski_boq_api_proto.RegisterWebPushResponse"
+    options {
+    }
+  }
+  method {
+    name: "NotifyUser"
+    input_type: ".devtools_jetski_boq_api_proto.NotifyUserRequest"
+    output_type: ".devtools_jetski_boq_api_proto.NotifyUserResponse"
+    options {
+    }
+  }
+  method {
+    name: "ConnectInstance"
+    input_type: ".devtools_jetski_boq_api_proto.ConnectInstanceRequest"
+    output_type: ".devtools_jetski_boq_api_proto.ConnectInstanceResponse"
+    options {
+    }
+    client_streaming: true
+    server_streaming: true
+  }
+  method {
+    name: "ConnectInstanceV2"
+    input_type: ".devtools_jetski_boq_api_proto.ConnectInstanceRequestV2"
+    output_type: ".devtools_jetski_boq_api_proto.ConnectInstanceResponseV2"
+    options {
+    }
+    client_streaming: true
+    server_streaming: true
+  }
+  method {
+    name: "ListInstances"
+    input_type: ".devtools_jetski_boq_api_proto.ListInstancesRequest"
+    output_type: ".devtools_jetski_boq_api_proto.ListInstancesResponse"
+    options {
+    }
+  }
+  method {
+    name: "UpdateInstance"
+    input_type: ".devtools_jetski_boq_api_proto.UpdateInstanceRequest"
+    output_type: ".devtools_jetski_boq_api_proto.UpdateInstanceResponse"
+    options {
+    }
+  }
+  method {
+    name: "DeleteInstance"
+    input_type: ".devtools_jetski_boq_api_proto.DeleteInstanceRequest"
+    output_type: ".devtools_jetski_boq_api_proto.DeleteInstanceResponse"
+    options {
+    }
+  }
+  method {
+    name: "ProxyCommand"
+    input_type: ".devtools_jetski_boq_api_proto.ProxyCommandRequest"
+    output_type: ".devtools_jetski_boq_api_proto.ProxyCommandResponse"
+    options {
+    }
+  }
+  method {
+    name: "StreamProxyCommand"
+    input_type: ".devtools_jetski_boq_api_proto.ProxyCommandRequest"
+    output_type: ".devtools_jetski_boq_api_proto.ProxyCommandResponse"
+    options {
+    }
+    server_streaming: true
+  }
+  method {
+    name: "ForwardProxyCommand"
+    input_type: ".devtools_jetski_boq_api_proto.ProxyCommandRequest"
+    output_type: ".devtools_jetski_boq_api_proto.ProxyCommandResponse"
+  }
+  method {
+    name: "ForwardStreamProxyCommand"
+    input_type: ".devtools_jetski_boq_api_proto.ProxyCommandRequest"
+    output_type: ".devtools_jetski_boq_api_proto.ProxyCommandResponse"
+    server_streaming: true
+  }
+  method {
+    name: "EvictInstance"
+    input_type: ".devtools_jetski_boq_api_proto.EvictInstanceRequest"
+    output_type: ".devtools_jetski_boq_api_proto.EvictInstanceResponse"
+    options {
+    }
+  }
+  method {
+    name: "InitiateMeshSession"
+    input_type: ".devtools_jetski_boq_api_proto.InitiateMeshSessionRequest"
+    output_type: ".devtools_jetski_boq_api_proto.InitiateMeshSessionResponse"
+    options {
+    }
+  }
+  method {
+    name: "SendSignalingMessage"
+    input_type: ".devtools_jetski_boq_api_proto.SendSignalingMessageRequest"
+    output_type: ".devtools_jetski_boq_api_proto.SendSignalingMessageResponse"
+    options {
+    }
+  }
+  method {
+    name: "PollSignalingMessages"
+    input_type: ".devtools_jetski_boq_api_proto.PollSignalingMessagesRequest"
+    output_type: ".devtools_jetski_boq_api_proto.PollSignalingMessagesResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListAuthorizedDevices"
+    input_type: ".devtools_jetski_boq_api_proto.ListAuthorizedDevicesRequest"
+    output_type: ".devtools_jetski_boq_api_proto.ListAuthorizedDevicesResponse"
+    options {
+    }
+  }
+  method {
+    name: "RevokeAuthorizedDevice"
+    input_type: ".devtools_jetski_boq_api_proto.RevokeAuthorizedDeviceRequest"
+    output_type: ".devtools_jetski_boq_api_proto.RevokeAuthorizedDeviceResponse"
+    options {
+    }
+  }
+}
+options {
+  java_outer_classname: "Api"
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024
+option_dependency: "google/api/annotations.proto"
+option_dependency: "google/api/field_behavior.proto"

@@ -1,0 +1,28 @@
+b'identity.tmpl' [('0x50e6245', '0x1450e7445')]
+b'system_prompts/identity.tmpl' [('0x50e6236', '0x1450e7436')]
+b'templates/system_prompts/identity.tmpl' [('0x50e622c', '0x1450e742c')]
+b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/identity.tmpl' [('0x50e61f8', '0x1450e73f8')]
+b'async_termination_rule.tmpl' [('0x50fcfb6', '0x1450fe1b6')]
+b'SKILL.md' [('0x157cb4a', '0x14157d54a'), ('0x1a46b30', '0x141a47530'), ('0x28b6611', '0x1428b7011'), ('0x28b6c2d', '0x1428b762d'), ('0x4e1a1e0', '0x144e1b3e0'), ('0x4e33612', '0x144e34812'), ('0x4fe0571', '0x144fe1771'), ('0x4ff2163', '0x144ff3363'), ('0x4ffacfe', '0x144ffbefe'), ('0x4ffad22', '0x144ffbf22'), ('0x5002d69', '0x145003f69'), ('0x501afc8', '0x14501c1c8'), ('0x501aff0', '0x14501c1f0'), ('0x502a0a2', '0x14502b2a2'), ('0x502a0f6', '0x14502b2f6'), ('0x5031af6', '0x145032cf6'), ('0x5031b21', '0x145032d21'), ('0x5038c34', '0x145039e34'), ('0x503f515', '0x145040715'), ('0x504c79c', '0x14504d99c'), ('0x505888a', '0x145059a8a'), ('0x50588ec', '0x145059aec'), ('0x505894e', '0x145059b4e'), ('0x505e2ae', '0x14505f4ae'), ('0x505e2e0', '0x14505f4e0'), ('0x5063e17', '0x145065017'), ('0x5063e4a', '0x14506504a'), ('0x50739e6', '0x145074be6'), ('0x50790be', '0x14507a2be'), ('0x51266b7', '0x1451278b7'), ('0x514709e', '0x14514829e'), ('0x514717c', '0x14514837c'), ('0x51703d0', '0x1451715d0'), ('0x5170505', '0x145171705'), ('0x517059c', '0x14517179c'), ('0x518b26f', '0x14518c46f'), ('0x5192418', '0x145193618'), ('0x5192571', '0x145193771'), ('0x5198917', '0x145199b17'), ('0x5210f9e', '0x14521219e'), ('0x521111b', '0x14521231b'), ('0x521112c', '0x14521232c'), ('0x5211567', '0x145212767'), ('0x52115d2', '0x1452127d2'), ('0x528a995', '0x14528bb95'), ('0x52bd10e', '0x1452be30e'), ('0x52bd7af', '0x1452be9af'), ('0x52c31a1', '0x1452c43a1'), ('0x52c96f9', '0x1452ca8f9'), ('0x52c9815', '0x1452caa15'), ('0x52c9839', '0x1452caa39'), ('0x52c9f51', '0x1452cb151'), ('0x52ca15a', '0x1452cb35a'), ('0x52ca1f4', '0x1452cb3f4'), ('0x52ca291', '0x1452cb491'), ('0x52ca32b', '0x1452cb52b'), ('0x52ca43e', '0x1452cb63e'), ('0x52ca5d5', '0x1452cb7d5'), ('0x52ca6ab', '0x1452cb8ab'), ('0x52caa61', '0x1452cbc61'), ('0x52cac9b', '0x1452cbe9b'), ('0x52cad34', '0x1452cbf34'), ('0x52cad80', '0x1452cbf80'), ('0x52d7bba', '0x1452d8dba'), ('0x5347605', '0x145348805'), ('0x53476ab', '0x1453488ab'), ('0x5348ab9', '0x145349cb9'), ('0x5348b61', '0x145349d61'), ('0x53a9bd6', '0x1453aadd6'), ('0x546eada', '0x14546fcda'), ('0x546fb40', '0x145470d40'), ('0x5470664', '0x145471864'), ('0x5471d5a', '0x145472f5a'), ('0x5471dcf', '0x145472fcf'), ('0x547809a', '0x14547929a'), ('0x550b7f9', '0x14550c9f9')]
+b'voice_system_instruction.tmpl' [('0x507538d', '0x14507658d')]
+tmpl regex hits 38
+scanning .rdata
+scanning .data
+candidates 17
+0x58a72f0 name='SKILL.md' datalen=16 hashlen=16 dataoff=82697262 snippet=b'CreateCredentialDeleteCredentialUpdateCredentialGetAgentTemplate-httptest.serve=diff --git %s %snew '
+0x598c118 name='composite_prompts/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x598c148 name='composite_prompts/voice/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x598c178 name='composite_prompts/voice/tools/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x59acb38 name='mixed_tape_prompts/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x59acb68 name='mixed_tape_prompts/voice/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x5a1cf88 name='google3/third_party/jetski/prompt/template_provider/templates/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x5a1cfb8 name='google3/third_party/jetski/prompt/template_provider/templates/helpers/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x5a1cfe8 name='google3/third_party/jetski/prompt/template_provider/templates/step_strings/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x5a1d018 name='google3/third_party/jetski/prompt/template_provider/templates/system_prompts/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x5a1d078 name='google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x5a1d258 name='google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/' datalen=0 hashlen=0 dataoff=None snippet=b''
+0x5a60500 name='./docs/templates/plugin.rb' datalen=17 hashlen=9 dataoff=82814478 snippet=b'./tools/testSetupdocs/Templates.mdParallelObjectiveParticleLogLikeli</EmbeddResource><ApplicationIco'
+0x5a605f0 name='/server/templates/' datalen=15 hashlen=1 dataoff=82652833 snippet=b'/yard/rubygems/obj.NvfuncTerms</AllowGlobals></AssemblyName><Configuration><EnableAsserts><PropertyG'
+0x5a9bae0 name='php/smarty/blob/master/demo/templates/header.tpl' datalen=47 hashlen=6 dataoff=84207933 snippet=b'php/smarty/blob/master/demo/templates/index.tplmOrGkCBIUIROEIEiKICmCpAiSTiAqJhAT/Rfevu/BwUZGlvthird_'
+0x5a9baf0 name='php/smarty/blob/master/demo/templates/index.tpl' datalen=6 hashlen=4 dataoff=81790381 snippet=b'rdelimCityIdcityIdcontigAPLResSTEAM_VotingbAlivehTimeriFlagsjumpedmyinfooldmapsErrorsInputshavitn_do'
+0xdb12110 name='SKILL.md' datalen=0 hashlen=1 dataoff=None snippet=b''

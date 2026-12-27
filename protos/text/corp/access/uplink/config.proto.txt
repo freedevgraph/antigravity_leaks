@@ -1,0 +1,93 @@
+name: "corp/access/uplink/config.proto"
+package: "uplink"
+message_type {
+  name: "Credential"
+  field {
+    name: "provider"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "provider"
+  }
+  field {
+    name: "option"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".uplink.Credential.OptionEntry"
+    json_name: "option"
+  }
+  nested_type {
+    name: "OptionEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "UplinkProxyConfig"
+  field {
+    name: "port"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "port"
+  }
+  field {
+    name: "reload_secs"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "reloadSecs"
+  }
+  field {
+    name: "dev_mode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "devMode"
+  }
+  field {
+    name: "policy_path"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "policyPath"
+  }
+  field {
+    name: "acl_path"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "aclPath"
+  }
+  field {
+    name: "credential"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".uplink.Credential"
+    json_name: "credential"
+  }
+}
+options {
+  features {
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2026

@@ -1,0 +1,400 @@
+name: "third_party/jetski/prompt_pb/prompt.proto"
+package: "exa.prompt_pb"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/gemini_coder/proto/trajectory.proto"
+dependency: "third_party/jetski/chat_pb/chat.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+dependency: "third_party/jetski/context_module_pb/context_module.proto"
+dependency: "third_party/jetski/cortex_pb/cortex.proto"
+message_type {
+  name: "PendingCommand"
+  field {
+    name: "instruction"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "instruction"
+  }
+  field {
+    name: "completion"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "completion"
+  }
+}
+message_type {
+  name: "CommandIntentInfo"
+  field {
+    name: "selection"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selection"
+  }
+  field {
+    name: "instruction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "instruction"
+  }
+  field {
+    name: "input_document"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Document"
+    json_name: "inputDocument"
+  }
+  field {
+    name: "selection_start_line"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "selectionStartLine"
+  }
+  field {
+    name: "selection_end_line"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "selectionEndLine"
+  }
+  field {
+    name: "terminal_command_data"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.TerminalCommandData"
+    json_name: "terminalCommandData"
+  }
+  field {
+    name: "previous_commands"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.TerminalShellCommand"
+    json_name: "previousCommands"
+  }
+  field {
+    name: "pending_commands"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.prompt_pb.PendingCommand"
+    json_name: "pendingCommands"
+  }
+  field {
+    name: "request_source"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.CommandRequestSource"
+    options {
+    }
+    json_name: "requestSource"
+  }
+  field {
+    name: "intellisense_prompt"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.IntellisenseSuggestion"
+    json_name: "intellisensePrompt"
+  }
+  field {
+    name: "diagnostics_prompt"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CodeDiagnostic"
+    json_name: "diagnosticsPrompt"
+  }
+}
+message_type {
+  name: "UnifiedPromptComponents"
+  field {
+    name: "context_module_result"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.context_module_pb.ContextModuleResult"
+    json_name: "contextModuleResult"
+  }
+  field {
+    name: "cortex_trajectory"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gemini_coder.Trajectory"
+    json_name: "cortexTrajectory"
+  }
+  field {
+    name: "command_intent_info"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.prompt_pb.CommandIntentInfo"
+    json_name: "commandIntentInfo"
+  }
+  field {
+    name: "chat_messages"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.chat_pb.ChatMessage"
+    json_name: "chatMessages"
+  }
+  field {
+    name: "code_diagnostics"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CodeDiagnostic"
+    json_name: "codeDiagnostics"
+  }
+  field {
+    name: "knowledge_base_groups"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.KnowledgeBaseGroup"
+    json_name: "knowledgeBaseGroups"
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_name: "knowledge_base_result"
+  reserved_name: "knowledge_base_items"
+}
+message_type {
+  name: "SystemPromptConstructionConfig"
+  field {
+    name: "element_separator"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "elementSeparator"
+  }
+}
+message_type {
+  name: "CommandPromptCacheConfig"
+  field {
+    name: "max_tracked_files"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "maxTrackedFiles"
+  }
+  field {
+    name: "max_cache_age_seconds"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "maxCacheAgeSeconds"
+  }
+}
+message_type {
+  name: "CumulativePromptConfig"
+  field {
+    name: "persistent_context_multiplier"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "persistentContextMultiplier"
+  }
+  field {
+    name: "persistent_active_document_multiplier"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "persistentActiveDocumentMultiplier"
+  }
+  field {
+    name: "persistent_open_docs_multiplier"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "persistentOpenDocsMultiplier"
+  }
+  field {
+    name: "persistent_max_tokens_per_open_doc"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "persistentMaxTokensPerOpenDoc"
+  }
+  field {
+    name: "persistent_max_ccis_considered"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "persistentMaxCcisConsidered"
+  }
+  field {
+    name: "persistent_document_suffix_frac"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "persistentDocumentSuffixFrac"
+  }
+  field {
+    name: "trajectory_context_multiplier"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "trajectoryContextMultiplier"
+  }
+  field {
+    name: "trajectory_refresh_threshold_multiplier"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "trajectoryRefreshThresholdMultiplier"
+  }
+  field {
+    name: "trajectory_truncation_multiplier"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "trajectoryTruncationMultiplier"
+  }
+  field {
+    name: "ephemeral_context_multiplier"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "ephemeralContextMultiplier"
+  }
+  field {
+    name: "intent_reservation_tokens"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "intentReservationTokens"
+  }
+  field {
+    name: "ephemeral_active_document_multiplier"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "ephemeralActiveDocumentMultiplier"
+  }
+  field {
+    name: "ephemeral_max_ccis_considered"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "ephemeralMaxCcisConsidered"
+  }
+  field {
+    name: "ephemeral_document_suffix_frac"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "ephemeralDocumentSuffixFrac"
+  }
+  field {
+    name: "allowed_cascade_step_types"
+    number: 18
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".exa.cortex_pb.CortexStepType"
+    json_name: "allowedCascadeStepTypes"
+  }
+  field {
+    name: "allowed_implicit_step_types"
+    number: 22
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.prompt_pb.CumulativePromptConfig.AllowedImplicitStepTypesEntry"
+    json_name: "allowedImplicitStepTypes"
+  }
+  field {
+    name: "disable_custom_step_id"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableCustomStepId"
+  }
+  field {
+    name: "trajectory_start_index"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    oneof_index: 0
+    json_name: "trajectoryStartIndex"
+    proto3_optional: true
+  }
+  field {
+    name: "trajectory_index_increment"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "trajectoryIndexIncrement"
+  }
+  nested_type {
+    name: "AllowedImplicitStepTypesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "_trajectory_start_index"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+  reserved_name: "active_document_context_multiplier"
+  reserved_name: "context_item_context_multiplier"
+  reserved_name: "cache_context_multiplier"
+  reserved_name: "max_ccis_considered"
+}
+options {
+}
+syntax: "proto3"

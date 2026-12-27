@@ -1,0 +1,199 @@
+name: "google/ai/generativelanguage/v1main/partner_debug_metadata.proto"
+package: "google.ai.generativelanguage.v1main"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/migration.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "RequestTokensChunk"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.RequestTokensChunk.TextTokens"
+    options {
+    }
+    oneof_index: 0
+    json_name: "text"
+  }
+  field {
+    name: "image"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.RequestTokensChunk.ImageTokens"
+    options {
+    }
+    oneof_index: 0
+    json_name: "image"
+  }
+  field {
+    name: "audio"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.RequestTokensChunk.AudioTokens"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  nested_type {
+    name: "TextTokens"
+    field {
+      name: "token_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "tokenIds"
+    }
+  }
+  nested_type {
+    name: "ImageTokens"
+    field {
+      name: "token_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "tokenIds"
+    }
+  }
+  nested_type {
+    name: "AudioTokens"
+    field {
+      name: "token_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "tokenIds"
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "modality"
+  }
+}
+message_type {
+  name: "ResponseTokensChunk"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ResponseTokensChunk.TextTokens"
+    options {
+    }
+    oneof_index: 0
+    json_name: "text"
+  }
+  field {
+    name: "image"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ResponseTokensChunk.ImageTokens"
+    options {
+    }
+    oneof_index: 0
+    json_name: "image"
+  }
+  field {
+    name: "audio"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ResponseTokensChunk.AudioTokens"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  nested_type {
+    name: "TextTokens"
+    field {
+      name: "token_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "tokenIds"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "ImageTokens"
+    field {
+      name: "token_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "tokenIds"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "AudioTokens"
+    field {
+      name: "token_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "tokenIds"
+    }
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "modality"
+  }
+}
+message_type {
+  name: "PartnerDebugMetadata"
+  field {
+    name: "request_token_chunks"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.RequestTokensChunk"
+    options {
+    }
+    json_name: "requestTokenChunks"
+  }
+  field {
+    name: "response_token_chunks"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.ResponseTokensChunk"
+    options {
+    }
+    json_name: "responseTokenChunks"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.ai.generativelanguage.v1main"
+  java_outer_classname: "PartnerDebugMetadataProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

@@ -1,0 +1,140 @@
+
+== template_provider_templates at 0x5a1ce98 mt ==
+ stop at index 27 off 0x5a1d3a8 (invalid entry)
+ entries=27
+  google3/third_party/jetski/prompt/template_provider/templates/helpers/errors.tmpl  315 bytes  sha256=5d37ed29f71d.. HASHOK
+  google3/third_party/jetski/prompt/template_provider/templates/step_strings/run_command.tmpl  4966 bytes  sha256=ec20c317cc5a.. 
+  google3/third_party/jetski/prompt/template_provider/templates/step_strings/send_command_input.tmpl  1169 bytes  sha256=cb5061e890d4.. 
+  google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/default_status_output_string.tmpl  1848 bytes  sha256=0cda6db312d7.. 
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/artifacts.tmpl  6720 bytes  sha256=22c117600914.. 
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/communication_style.tmpl  2443 bytes  sha256=8f2b92552fcf.. 
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/conversation_transcript.tmpl  571 bytes  sha256=170a19257a00.. HASHOK
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/ephemeral_message.tmpl  271 bytes  sha256=d4ced5dc63c1.. HASHOK
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/function_call.tmpl  605 bytes  sha256=959cde80246a.. HASHOK
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/guidelines.tmpl  2079 bytes  sha256=f4ede326caaa.. 
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/identity.tmpl  1133 bytes  sha256=bd8957e589c9.. 
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/persistent_context.tmpl  3695 bytes  sha256=9d707bc64142.. 
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/skills.tmpl  968 bytes  sha256=1af287308b28.. HASHOK
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/slash_commands.tmpl  483 bytes  sha256=8b58388d0643.. HASHOK
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/test_funcmap.tmpl  140 bytes  sha256=07623bcaa7fb.. HASHOK
+  google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/async_termination_rule.tmpl  764 bytes  sha256=1314701504f2.. HASHOK
+
+== composite_prompts at 0x598c118 mt ==
+ stop at index 7 off 0x598c268 (invalid entry)
+ entries=7
+  composite_prompts/voice/tools/call_thinker_agent.tmpl  1357 bytes  sha256=acad11e34a86.. 
+  composite_prompts/voice/tools/cancel_thinker_agent.tmpl  540 bytes  sha256=a2d7299c4659.. HASHOK
+  composite_prompts/voice/tools/hang_up.tmpl  341 bytes  sha256=f7648d5ccb7b.. HASHOK
+  Ctrl  0 bytes  sha256=e3b0c44298fc.. 
+
+== mixed_tape_prompts at 0x59acb38 mt ==
+ stop at index 11 off 0x59acd48 (invalid entry)
+ entries=11
+  mixed_tape_prompts/voice/connection_to_voice.tmpl  625 bytes  sha256=529073a14f4b.. HASHOK
+  mixed_tape_prompts/voice/idle_to_voice.tmpl  435 bytes  sha256=a5973b92c0b7.. HASHOK
+  mixed_tape_prompts/voice/jetski_answer_to_voice.tmpl  12 bytes  sha256=706045f33caa.. HASHOK
+  mixed_tape_prompts/voice/jetski_cancel_to_voice.tmpl  172 bytes  sha256=977c831d833d.. HASHOK
+  mixed_tape_prompts/voice/jetski_needs_input_to_voice.tmpl  1386 bytes  sha256=f882fafae2d8.. 
+  mixed_tape_prompts/voice/jetski_progress_updates_to_voice.tmpl  543 bytes  sha256=c02e3d3f03b1.. HASHOK
+  mixed_tape_prompts/voice/user_typed_to_voice.tmpl  498 bytes  sha256=2d7d366f9fb3.. HASHOK
+  mixed_tape_prompts/voice/voice_handoff_to_jetski.tmpl  2042 bytes  sha256=77a13e7848d3.. 
+  mixed_tape_prompts/voice/voice_system_instruction.tmpl  4563 bytes  sha256=827e90ffb4d2.. 
+
+== assets at 0x5b74ef8 mt ==
+ stop at index 88 off 0x5b75f78 (invalid entry)
+ entries=88
+  assets/external/keep.txt  0 bytes  sha256=e3b0c44298fc.. HASHOK
+  assets/external/skills/agy-customizations/SKILL.md  5598 bytes  sha256=1d1811ded358.. 
+  assets/external/skills/agy-customizations/docs/hooks.md  18974 bytes  sha256=e68155616f4a.. 
+  assets/external/skills/agy-customizations/docs/json_configs.md  5704 bytes  sha256=dc0c0a47794f.. 
+  assets/external/skills/agy-customizations/docs/mcp_servers.md  3378 bytes  sha256=7e34d5924e35.. 
+  assets/external/skills/agy-customizations/docs/plugins.md  4714 bytes  sha256=6dc3064ac519.. 
+  assets/external/skills/agy-customizations/docs/rules.md  1849 bytes  sha256=3e34f2c4f7f3.. 
+  assets/external/skills/agy-customizations/docs/skills.md  2650 bytes  sha256=c4eba3bc9a87.. 
+  assets/external/skills/antigravity_guide/SKILL.md  8863 bytes  sha256=6d1180a356d8.. 
+  assets/external/skills/antigravity_guide/references/app.md  5523 bytes  sha256=e9d65f5e42ae.. 
+  assets/external/skills/antigravity_guide/references/cli.md  2633 bytes  sha256=a5d13012fa6c.. 
+  assets/external/skills/antigravity_guide/references/ide.md  3980 bytes  sha256=83636b7ddecc.. 
+  assets/external/skills/antigravity_guide/references/plans-and-billing.md  13525 bytes  sha256=d40934a33fae.. 
+  assets/external/skills/antigravity_guide/references/sdk.md  3427 bytes  sha256=0557c2c64f08.. 
+  assets/external/skills/conversations/SKILL.md  7559 bytes  sha256=a2c580b26b4d.. 
+  assets/external/skills/mcp-app-development/SKILL.md  15120 bytes  sha256=7d9a41d3d708.. 
+  assets/external/skills/migrate-agent-settings/SKILL.md  10447 bytes  sha256=8fe7bd2a9fde.. 
+  assets/shared/keep.txt  0 bytes  sha256=e3b0c44298fc.. HASHOK
+  assets/shared/plugins/swarm/README.md  15 bytes  sha256=c68343f0d00d.. HASHOK
+  assets/shared/plugins/swarm/plugin.json  131 bytes  sha256=376e9002b623.. HASHOK
+  assets/shared/plugins/swarm/assets/logo.svg  9427 bytes  sha256=424d3cd0c676.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/README.md  25714 bytes  sha256=4aa9ebf2f246.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/app.js  162255 bytes  sha256=3f05fc9e8419.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/board_cache.mjs  35598 bytes  sha256=d37f15926bc5.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/channels.mjs  10421 bytes  sha256=30d0a8f646ef.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/gif.js  17527 bytes  sha256=ee8000859d39.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/hive.css  45076 bytes  sha256=8631a0609bd2.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/hive.js  114471 bytes  sha256=37a072948e77.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/index.html  17578 bytes  sha256=1b91d4a62ce5.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/main.mjs  78848 bytes  sha256=28dc9f7837cd.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js  6593 bytes  sha256=1a31f8c2f623.. 
+  assets/shared/plugins/swarm/sidecars/swarm_board/package.json  117 bytes  sha256=3fd619df4245.. HASHOK
+  assets/shared/plugins/swarm/sidecars/swarm_board/sidecar.json  686 bytes  sha256=025741e4fcff.. HASHOK
+  assets/shared/plugins/swarm/sidecars/swarm_board/styles.css  44366 bytes  sha256=4b1686c2e3ca.. 
+  assets/shared/skills/automation/SKILL.md  32835 bytes  sha256=a4eec8a7e502.. 
+  assets/shared/skills/automation/references/verifying_delivery.md  14027 bytes  sha256=ff22169d0f19.. 
+  assets/shared/skills/document_deliverables/SKILL.md  575 bytes  sha256=60b64caf64cb.. HASHOK
+  assets/shared/skills/generative_ui/SKILL.md  7999 bytes  sha256=850e8f6cfff6.. 
+  assets/shared/skills/memory/SKILL.md  427 bytes  sha256=daacef5cd552.. HASHOK
+  assets/shared/skills/migrate-workflows/SKILL.md  6039 bytes  sha256=ee8b18d875bb.. 
+  assets/shared/skills/native_swarm/SKILL.md  20946 bytes  sha256=7d958ec8aea2.. 
+  assets/shared/skills/native_swarm/logo.svg  9427 bytes  sha256=424d3cd0c676.. 
+  assets/shared/skills/native_swarm_coordination/SKILL.md  21145 bytes  sha256=6f9391fd6fbb.. 
+  assets/shared/skills/native_swarm_coordination/logo.svg  9427 bytes  sha256=424d3cd0c676.. 
+  assets/shared/skills/native_swarm_sizing/SKILL.md  21405 bytes  sha256=ee665e3eeb4a.. 
+  assets/shared/skills/native_swarm_sizing/logo.svg  9427 bytes  sha256=424d3cd0c676.. 
+  assets/shared/skills/permissioned-github/SKILL.md  8293 bytes  sha256=5779716732c7.. 
+  assets/shared/skills/plugin/SKILL.md  22372 bytes  sha256=494220012c9c.. 
+  assets/shared/skills/run-workflow/SKILL.md  14140 bytes  sha256=6f475d976cd9.. 
+  assets/shared/skills/swarm_monitor/SKILL.md  5897 bytes  sha256=462cd202225c.. 
+  assets/shared/skills/swarm_narrator/SKILL.md  11674 bytes  sha256=beb1c6b476ca.. 
+  assets/shared/skills/swarm_pane/SKILL.md  2066 bytes  sha256=64d9281a62c2.. 
+  assets/shared/skills/theme/SKILL.md  7489 bytes  sha256=e90138998692.. 
+  assets/shared/skills/ui-plugin-navigation/SKILL.md  3753 bytes  sha256=b7ca882ae6c7.. 
+
+== metaschemas at 0x5aa6638 mt ==
+ stop at index 48 off 0x5aa6f38 (invalid entry)
+ entries=48
+  metaschemas/draft-04/schema  3251 bytes  sha256=5e4a46b43380.. 
+  metaschemas/draft-06/schema  3195 bytes  sha256=bf7460259b94.. 
+  metaschemas/draft-07/schema  3656 bytes  sha256=943da3dc9a29.. 
+  metaschemas/draft/2019-09/schema  1529 bytes  sha256=9591bb2cf00a.. 
+  metaschemas/draft/2019-09/meta/applicator  1511 bytes  sha256=c18c9d888029.. 
+  metaschemas/draft/2019-09/meta/content  464 bytes  sha256=03d8e2595525.. HASHOK
+  metaschemas/draft/2019-09/meta/core  1146 bytes  sha256=a3dfd7891bc6.. 
+  metaschemas/draft/2019-09/meta/format  363 bytes  sha256=708bad3c6cee.. HASHOK
+  metaschemas/draft/2019-09/meta/meta-data  689 bytes  sha256=a72a0fbc2272.. HASHOK
+  metaschemas/draft/2019-09/meta/validation  2107 bytes  sha256=e1a3128accd9.. 
+  metaschemas/draft/2019_09/schema  1529 bytes  sha256=9591bb2cf00a.. 
+  metaschemas/draft/2019_09/meta/applicator  1511 bytes  sha256=c18c9d888029.. 
+  metaschemas/draft/2019_09/meta/content  464 bytes  sha256=03d8e2595525.. HASHOK
+  metaschemas/draft/2019_09/meta/core  1146 bytes  sha256=a3dfd7891bc6.. 
+  metaschemas/draft/2019_09/meta/format  363 bytes  sha256=708bad3c6cee.. HASHOK
+  metaschemas/draft/2019_09/meta/meta-data  689 bytes  sha256=a72a0fbc2272.. HASHOK
+  metaschemas/draft/2019_09/meta/validation  2107 bytes  sha256=e1a3128accd9.. 
+  metaschemas/draft/2020-12/schema  2076 bytes  sha256=0080fa14a942.. 
+  metaschemas/draft/2020-12/meta/applicator  1427 bytes  sha256=3b4baccc1213.. 
+  metaschemas/draft/2020-12/meta/content  479 bytes  sha256=3be161f2e963.. HASHOK
+  metaschemas/draft/2020-12/meta/core  1302 bytes  sha256=ea945e11e766.. 
+  metaschemas/draft/2020-12/meta/format-annotation  419 bytes  sha256=59cb0d1d59c4.. HASHOK
+  metaschemas/draft/2020-12/meta/format-assertion  416 bytes  sha256=4c45dfbf72b0.. HASHOK
+  metaschemas/draft/2020-12/meta/meta-data  722 bytes  sha256=e070588fd8fa.. HASHOK
+  metaschemas/draft/2020-12/meta/unevaluated  472 bytes  sha256=cd2e94b6154c.. HASHOK
+  metaschemas/draft/2020-12/meta/validation  2202 bytes  sha256=000831f2fffd.. 
+  metaschemas/draft/2020_12/schema  2076 bytes  sha256=0080fa14a942.. 
+  metaschemas/draft/2020_12/meta/applicator  1427 bytes  sha256=3b4baccc1213.. 
+  metaschemas/draft/2020_12/meta/content  479 bytes  sha256=3be161f2e963.. HASHOK
+  metaschemas/draft/2020_12/meta/core  1302 bytes  sha256=ea945e11e766.. 
+  metaschemas/draft/2020_12/meta/format-annotation  419 bytes  sha256=59cb0d1d59c4.. HASHOK
+  metaschemas/draft/2020_12/meta/format-assertion  416 bytes  sha256=4c45dfbf72b0.. HASHOK
+  metaschemas/draft/2020_12/meta/meta-data  722 bytes  sha256=e070588fd8fa.. HASHOK
+  metaschemas/draft/2020_12/meta/unevaluated  472 bytes  sha256=cd2e94b6154c.. HASHOK
+  metaschemas/draft/2020_12/meta/validation  2202 bytes  sha256=000831f2fffd.. 
+
+total manifest entries 181

@@ -1,0 +1,102 @@
+name: "google/cloud/aiplatform/v1beta1/task_router_channel_type.proto"
+package: "google.cloud.aiplatform.v1beta1"
+enum_type {
+  name: "ChannelType"
+  value {
+    name: "CHANNEL_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CHANNEL_TYPE_UNKNOWN"
+    number: 1
+  }
+  value {
+    name: "CHANNEL_TYPE_GMAIL"
+    number: 2
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_CHAT"
+    number: 3
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_DRIVE"
+    number: 4
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_VOICE"
+    number: 5
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_DOCS_COMMENTS"
+    number: 6
+  }
+  value {
+    name: "CHANNEL_TYPE_AUTO_CLOUD"
+    number: 7
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_MEET"
+    number: 8
+  }
+  value {
+    name: "CHANNEL_TYPE_SLACK"
+    number: 9
+  }
+  value {
+    name: "CHANNEL_TYPE_WHATSAPP_AGENT"
+    number: 10
+  }
+  value {
+    name: "CHANNEL_TYPE_STUDIO_SKILL_CANVAS"
+    number: 11
+  }
+  value {
+    name: "CHANNEL_TYPE_GEMINI_ENTERPRISE"
+    number: 12
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_DRIVE_COMMENTS"
+    number: 13
+  }
+  value {
+    name: "CHANNEL_TYPE_STUDIO_ASK_MCP_STEPS"
+    number: 14
+  }
+  value {
+    name: "CHANNEL_TYPE_STUDIO_AGENT_STEPS"
+    number: 15
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_SHEETS_COMMENTS"
+    number: 16
+  }
+  value {
+    name: "CHANNEL_TYPE_ENTERPRISE_DATA"
+    number: 17
+  }
+  value {
+    name: "CHANNEL_TYPE_GECX_GATEWAY"
+    number: 18
+  }
+  value {
+    name: "CHANNEL_TYPE_PROBE"
+    number: 19
+  }
+  value {
+    name: "CHANNEL_TYPE_SCIENCE_WORKBENCH"
+    number: 20
+  }
+  value {
+    name: "CHANNEL_TYPE_GOOGLE_SLIDES_COMMENTS"
+    number: 21
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.v1beta1"
+  java_outer_classname: "TaskRouterChannelTypeProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.V1Beta1"
+  php_namespace: "Google\\Cloud\\AIPlatform\\V1beta1"
+  ruby_package: "Google::Cloud::AIPlatform::V1beta1"
+}
+syntax: "proto3"

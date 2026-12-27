@@ -1,0 +1,287 @@
+name: "google/cloud/aiplatform/master/types.proto"
+package: "google.cloud.aiplatform.master"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "BoolArray"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_BOOL
+    options {
+      packed: true
+    }
+    json_name: "values"
+  }
+  options {
+  }
+}
+message_type {
+  name: "DoubleArray"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_DOUBLE
+    options {
+      packed: true
+    }
+    json_name: "values"
+  }
+  options {
+  }
+}
+message_type {
+  name: "FloatArray"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_FLOAT
+    options {
+      packed: true
+    }
+    json_name: "values"
+  }
+  options {
+  }
+}
+message_type {
+  name: "Int32Array"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    options {
+      packed: true
+    }
+    json_name: "values"
+  }
+  options {
+  }
+}
+message_type {
+  name: "Int64Array"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_INT64
+    options {
+      packed: true
+    }
+    json_name: "values"
+  }
+  options {
+  }
+}
+message_type {
+  name: "StringArray"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "values"
+  }
+  options {
+  }
+}
+message_type {
+  name: "Tensor"
+  field {
+    name: "dtype"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.Tensor.DataType"
+    json_name: "dtype"
+  }
+  field {
+    name: "shape"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_INT64
+    json_name: "shape"
+  }
+  field {
+    name: "bool_val"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_BOOL
+    json_name: "boolVal"
+  }
+  field {
+    name: "string_val"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "stringVal"
+  }
+  field {
+    name: "bytes_val"
+    number: 15
+    label: LABEL_REPEATED
+    type: TYPE_BYTES
+    json_name: "bytesVal"
+  }
+  field {
+    name: "float_val"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_FLOAT
+    json_name: "floatVal"
+  }
+  field {
+    name: "double_val"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_DOUBLE
+    json_name: "doubleVal"
+  }
+  field {
+    name: "int_val"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "intVal"
+  }
+  field {
+    name: "int64_val"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_INT64
+    json_name: "int64Val"
+  }
+  field {
+    name: "uint_val"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_UINT32
+    json_name: "uintVal"
+  }
+  field {
+    name: "uint64_val"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_UINT64
+    json_name: "uint64Val"
+  }
+  field {
+    name: "list_val"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tensor"
+    json_name: "listVal"
+  }
+  field {
+    name: "struct_val"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Tensor.StructValEntry"
+    json_name: "structVal"
+  }
+  field {
+    name: "tensor_val"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "tensorVal"
+  }
+  nested_type {
+    name: "StructValEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.Tensor"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "DataType"
+    value {
+      name: "DATA_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BOOL"
+      number: 1
+    }
+    value {
+      name: "STRING"
+      number: 2
+    }
+    value {
+      name: "FLOAT"
+      number: 3
+    }
+    value {
+      name: "DOUBLE"
+      number: 4
+    }
+    value {
+      name: "INT8"
+      number: 5
+    }
+    value {
+      name: "INT16"
+      number: 6
+    }
+    value {
+      name: "INT32"
+      number: 7
+    }
+    value {
+      name: "INT64"
+      number: 8
+    }
+    value {
+      name: "UINT8"
+      number: 9
+    }
+    value {
+      name: "UINT16"
+      number: 10
+    }
+    value {
+      name: "UINT32"
+      number: 11
+    }
+    value {
+      name: "UINT64"
+      number: 12
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.master"
+  java_outer_classname: "TypesProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.Master"
+  php_namespace: "Google\\Cloud\\AIPlatform\\Master"
+  ruby_package: "Google::Cloud::AIPlatform::Master"
+}
+syntax: "proto3"

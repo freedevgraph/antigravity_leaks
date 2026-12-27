@@ -1,0 +1,28 @@
+name: "third_party/protobuf/cpp_file_options.proto"
+package: "pb.file"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "CppFileOptions"
+  field {
+    name: "namespace"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+  }
+  visibility: VISIBILITY_LOCAL
+}
+extension {
+  name: "cpp"
+  extendee: ".proto2.FileOptions"
+  number: 990
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".pb.file.CppFileOptions"
+  options {
+    feature_support {
+      edition_introduced: EDITION_2026
+    }
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

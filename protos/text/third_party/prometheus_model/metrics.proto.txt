@@ -1,0 +1,440 @@
+name: "third_party/prometheus_model/metrics.proto"
+package: "io.prometheus.client"
+dependency: "google/protobuf/timestamp.proto"
+message_type {
+  name: "LabelPair"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "value"
+  }
+}
+message_type {
+  name: "Gauge"
+  field {
+    name: "value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "value"
+  }
+}
+message_type {
+  name: "Counter"
+  field {
+    name: "value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "value"
+  }
+  field {
+    name: "exemplar"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Exemplar"
+    json_name: "exemplar"
+  }
+  field {
+    name: "created_timestamp"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdTimestamp"
+  }
+}
+message_type {
+  name: "Quantile"
+  field {
+    name: "quantile"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "quantile"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "value"
+  }
+}
+message_type {
+  name: "Summary"
+  field {
+    name: "sample_count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "sampleCount"
+  }
+  field {
+    name: "sample_sum"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "sampleSum"
+  }
+  field {
+    name: "quantile"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Quantile"
+    json_name: "quantile"
+  }
+  field {
+    name: "created_timestamp"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdTimestamp"
+  }
+}
+message_type {
+  name: "Untyped"
+  field {
+    name: "value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "value"
+  }
+}
+message_type {
+  name: "Histogram"
+  field {
+    name: "sample_count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "sampleCount"
+  }
+  field {
+    name: "sample_count_float"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "sampleCountFloat"
+  }
+  field {
+    name: "sample_sum"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "sampleSum"
+  }
+  field {
+    name: "bucket"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Bucket"
+    json_name: "bucket"
+  }
+  field {
+    name: "created_timestamp"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createdTimestamp"
+  }
+  field {
+    name: "schema"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_SINT32
+    json_name: "schema"
+  }
+  field {
+    name: "zero_threshold"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "zeroThreshold"
+  }
+  field {
+    name: "zero_count"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "zeroCount"
+  }
+  field {
+    name: "zero_count_float"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "zeroCountFloat"
+  }
+  field {
+    name: "negative_span"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.BucketSpan"
+    json_name: "negativeSpan"
+  }
+  field {
+    name: "negative_delta"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_SINT64
+    json_name: "negativeDelta"
+  }
+  field {
+    name: "negative_count"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_DOUBLE
+    json_name: "negativeCount"
+  }
+  field {
+    name: "positive_span"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.BucketSpan"
+    json_name: "positiveSpan"
+  }
+  field {
+    name: "positive_delta"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_SINT64
+    json_name: "positiveDelta"
+  }
+  field {
+    name: "positive_count"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_DOUBLE
+    json_name: "positiveCount"
+  }
+  field {
+    name: "exemplars"
+    number: 16
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Exemplar"
+    json_name: "exemplars"
+  }
+}
+message_type {
+  name: "Bucket"
+  field {
+    name: "cumulative_count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "cumulativeCount"
+  }
+  field {
+    name: "cumulative_count_float"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "cumulativeCountFloat"
+  }
+  field {
+    name: "upper_bound"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "upperBound"
+  }
+  field {
+    name: "exemplar"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Exemplar"
+    json_name: "exemplar"
+  }
+}
+message_type {
+  name: "BucketSpan"
+  field {
+    name: "offset"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_SINT32
+    json_name: "offset"
+  }
+  field {
+    name: "length"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "length"
+  }
+}
+message_type {
+  name: "Exemplar"
+  field {
+    name: "label"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.LabelPair"
+    json_name: "label"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "value"
+  }
+  field {
+    name: "timestamp"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "timestamp"
+  }
+}
+message_type {
+  name: "Metric"
+  field {
+    name: "label"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.LabelPair"
+    json_name: "label"
+  }
+  field {
+    name: "gauge"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Gauge"
+    json_name: "gauge"
+  }
+  field {
+    name: "counter"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Counter"
+    json_name: "counter"
+  }
+  field {
+    name: "summary"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Summary"
+    json_name: "summary"
+  }
+  field {
+    name: "untyped"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Untyped"
+    json_name: "untyped"
+  }
+  field {
+    name: "histogram"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Histogram"
+    json_name: "histogram"
+  }
+  field {
+    name: "timestamp_ms"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "timestampMs"
+  }
+}
+message_type {
+  name: "MetricFamily"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "help"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "help"
+  }
+  field {
+    name: "type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".io.prometheus.client.MetricType"
+    json_name: "type"
+  }
+  field {
+    name: "metric"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".io.prometheus.client.Metric"
+    json_name: "metric"
+  }
+  field {
+    name: "unit"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "unit"
+  }
+}
+enum_type {
+  name: "MetricType"
+  value {
+    name: "COUNTER"
+    number: 0
+  }
+  value {
+    name: "GAUGE"
+    number: 1
+  }
+  value {
+    name: "SUMMARY"
+    number: 2
+  }
+  value {
+    name: "UNTYPED"
+    number: 3
+  }
+  value {
+    name: "HISTOGRAM"
+    number: 4
+  }
+  value {
+    name: "GAUGE_HISTOGRAM"
+    number: 5
+  }
+}
+options {
+  java_package: "io.prometheus.client"
+  go_package: "github.com/prometheus/client_model/go;io_prometheus_client"
+}

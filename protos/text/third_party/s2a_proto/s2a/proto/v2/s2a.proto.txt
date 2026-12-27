@@ -1,0 +1,849 @@
+name: "third_party/s2a_proto/s2a/proto/v2/s2a.proto"
+package: "s2a.proto.v2"
+dependency: "third_party/golang/protobuf/v2/src/google/protobuf/go_features.proto"
+dependency: "third_party/s2a_proto/s2a/proto/v2/common.proto"
+dependency: "third_party/s2a_proto/s2a/proto/v2/s2a_context.proto"
+message_type {
+  name: "AlpnPolicy"
+  field {
+    name: "enable_alpn_negotiation"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableAlpnNegotiation"
+  }
+  field {
+    name: "alpn_protocols"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.AlpnProtocol"
+    json_name: "alpnProtocols"
+  }
+}
+message_type {
+  name: "AuthenticationMechanism"
+  field {
+    name: "identity"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.Identity"
+    json_name: "identity"
+  }
+  field {
+    name: "token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "token"
+  }
+  oneof_decl {
+    name: "mechanism_oneof"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "Status"
+  field {
+    name: "code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT32
+    json_name: "code"
+  }
+  field {
+    name: "details"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "details"
+  }
+}
+message_type {
+  name: "GetTlsConfigurationReq"
+  field {
+    name: "connection_side"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.ConnectionSide"
+    json_name: "connectionSide"
+  }
+  field {
+    name: "sni"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "sni"
+  }
+  field {
+    name: "client_hello"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "clientHello"
+  }
+  field {
+    name: "tls_version"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.TLSVersion"
+    json_name: "tlsVersion"
+  }
+  field {
+    name: "random"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "random"
+  }
+  field {
+    name: "session_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "sessionId"
+  }
+  field {
+    name: "cipher_suites"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "cipherSuites"
+  }
+  field {
+    name: "compression_methods"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "compressionMethods"
+  }
+  field {
+    name: "tls_extensions"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "tlsExtensions"
+  }
+}
+message_type {
+  name: "GetTlsConfigurationResp"
+  field {
+    name: "client_tls_configuration"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.GetTlsConfigurationResp.ClientTlsConfiguration"
+    oneof_index: 0
+    json_name: "clientTlsConfiguration"
+  }
+  field {
+    name: "server_tls_configuration"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.GetTlsConfigurationResp.ServerTlsConfiguration"
+    oneof_index: 0
+    json_name: "serverTlsConfiguration"
+  }
+  nested_type {
+    name: "ClientTlsConfiguration"
+    field {
+      name: "certificate_chain"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "certificateChain"
+    }
+    field {
+      name: "min_tls_version"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".s2a.proto.v2.TLSVersion"
+      json_name: "minTlsVersion"
+    }
+    field {
+      name: "max_tls_version"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".s2a.proto.v2.TLSVersion"
+      json_name: "maxTlsVersion"
+    }
+    field {
+      name: "ciphersuites"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".s2a.proto.v2.Ciphersuite"
+      json_name: "ciphersuites"
+    }
+    field {
+      name: "alpn_policy"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".s2a.proto.v2.AlpnPolicy"
+      json_name: "alpnPolicy"
+    }
+    field {
+      name: "sni"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "sni"
+    }
+    reserved_range {
+      start: 4
+      end: 5
+    }
+    reserved_range {
+      start: 5
+      end: 6
+    }
+  }
+  nested_type {
+    name: "ServerTlsConfiguration"
+    field {
+      name: "certificate_chain"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "certificateChain"
+    }
+    field {
+      name: "min_tls_version"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".s2a.proto.v2.TLSVersion"
+      json_name: "minTlsVersion"
+    }
+    field {
+      name: "max_tls_version"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".s2a.proto.v2.TLSVersion"
+      json_name: "maxTlsVersion"
+    }
+    field {
+      name: "ciphersuites"
+      number: 10
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".s2a.proto.v2.Ciphersuite"
+      json_name: "ciphersuites"
+    }
+    field {
+      name: "tls_resumption_enabled"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "tlsResumptionEnabled"
+    }
+    field {
+      name: "request_client_certificate"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".s2a.proto.v2.GetTlsConfigurationResp.ServerTlsConfiguration.RequestClientCertificate"
+      json_name: "requestClientCertificate"
+    }
+    field {
+      name: "max_overhead_of_ticket_aead"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      json_name: "maxOverheadOfTicketAead"
+    }
+    field {
+      name: "alpn_policy"
+      number: 11
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".s2a.proto.v2.AlpnPolicy"
+      json_name: "alpnPolicy"
+    }
+    enum_type {
+      name: "RequestClientCertificate"
+      value {
+        name: "UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "DONT_REQUEST_CLIENT_CERTIFICATE"
+        number: 1
+      }
+      value {
+        name: "REQUEST_CLIENT_CERTIFICATE_BUT_DONT_VERIFY"
+        number: 2
+      }
+      value {
+        name: "REQUEST_CLIENT_CERTIFICATE_AND_VERIFY"
+        number: 3
+      }
+      value {
+        name: "REQUEST_AND_REQUIRE_CLIENT_CERTIFICATE_BUT_DONT_VERIFY"
+        number: 4
+      }
+      value {
+        name: "REQUEST_AND_REQUIRE_CLIENT_CERTIFICATE_AND_VERIFY"
+        number: 5
+      }
+    }
+    reserved_range {
+      start: 4
+      end: 5
+    }
+    reserved_range {
+      start: 5
+      end: 6
+    }
+  }
+  oneof_decl {
+    name: "tls_configuration"
+  }
+}
+message_type {
+  name: "OffloadPrivateKeyOperationReq"
+  field {
+    name: "operation"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.OffloadPrivateKeyOperationReq.PrivateKeyOperation"
+    json_name: "operation"
+  }
+  field {
+    name: "signature_algorithm"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.SignatureAlgorithm"
+    json_name: "signatureAlgorithm"
+  }
+  field {
+    name: "raw_bytes"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "rawBytes"
+  }
+  field {
+    name: "sha256_digest"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "sha256Digest"
+  }
+  field {
+    name: "sha384_digest"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "sha384Digest"
+  }
+  field {
+    name: "sha512_digest"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "sha512Digest"
+  }
+  enum_type {
+    name: "PrivateKeyOperation"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SIGN"
+      number: 1
+    }
+    value {
+      name: "DECRYPT"
+      number: 2
+    }
+  }
+  oneof_decl {
+    name: "in_bytes"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+message_type {
+  name: "OffloadPrivateKeyOperationResp"
+  field {
+    name: "out_bytes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "outBytes"
+  }
+}
+message_type {
+  name: "OffloadResumptionKeyOperationReq"
+  field {
+    name: "operation"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.OffloadResumptionKeyOperationReq.ResumptionKeyOperation"
+    json_name: "operation"
+  }
+  field {
+    name: "in_bytes"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "inBytes"
+  }
+  enum_type {
+    name: "ResumptionKeyOperation"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ENCRYPT"
+      number: 1
+    }
+    value {
+      name: "DECRYPT"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "OffloadResumptionKeyOperationResp"
+  field {
+    name: "out_bytes"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "outBytes"
+  }
+}
+message_type {
+  name: "ValidatePeerCertificateChainReq"
+  field {
+    name: "mode"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.ValidatePeerCertificateChainReq.VerificationMode"
+    json_name: "mode"
+  }
+  field {
+    name: "client_peer"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.ValidatePeerCertificateChainReq.ClientPeer"
+    oneof_index: 0
+    json_name: "clientPeer"
+  }
+  field {
+    name: "server_peer"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.ValidatePeerCertificateChainReq.ServerPeer"
+    oneof_index: 0
+    json_name: "serverPeer"
+  }
+  nested_type {
+    name: "ClientPeer"
+    field {
+      name: "certificate_chain"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_BYTES
+      json_name: "certificateChain"
+    }
+  }
+  nested_type {
+    name: "ServerPeer"
+    field {
+      name: "certificate_chain"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_BYTES
+      json_name: "certificateChain"
+    }
+    field {
+      name: "server_hostname"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "serverHostname"
+    }
+    field {
+      name: "serialized_unrestricted_client_policy"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      json_name: "serializedUnrestrictedClientPolicy"
+    }
+    field {
+      name: "raw_target_name"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "rawTargetName"
+    }
+  }
+  enum_type {
+    name: "VerificationMode"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SPIFFE"
+      number: 1
+    }
+    value {
+      name: "CONNECT_TO_GOOGLE"
+      number: 2
+    }
+    value {
+      name: "INSECURE"
+      number: 3
+    }
+    value {
+      name: "VERIFY_SELF_SIGNED"
+      number: 4
+    }
+    value {
+      name: "TPC_PARTNER_SPACE"
+      number: 5
+    }
+    value {
+      name: "ENROLLZ_CERTIFICATE"
+      number: 6
+    }
+    value {
+      name: "CONNECT_FROM_GOOGLE"
+      number: 7
+    }
+  }
+  oneof_decl {
+    name: "peer_oneof"
+  }
+}
+message_type {
+  name: "ValidatePeerCertificateChainResp"
+  field {
+    name: "validation_result"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.ValidatePeerCertificateChainResp.ValidationResult"
+    json_name: "validationResult"
+  }
+  field {
+    name: "validation_details"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "validationDetails"
+  }
+  field {
+    name: "context"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.S2AContext"
+    json_name: "context"
+  }
+  field {
+    name: "validation_failure_reason"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".s2a.proto.v2.ValidatePeerCertificateChainResp.ValidationFailureReason"
+    json_name: "validationFailureReason"
+  }
+  enum_type {
+    name: "ValidationResult"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SUCCESS"
+      number: 1
+    }
+    value {
+      name: "FAILURE"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "ValidationFailureReason"
+    value {
+      name: "UNKNOWN_ERROR"
+      number: 0
+    }
+    value {
+      name: "VALIDATION_FAILURE"
+      number: 1
+    }
+    value {
+      name: "VALIDATION_NOT_PERFORMED"
+      number: 2
+    }
+    value {
+      name: "CERT_CHAIN_LENGTH_LIMIT_EXCEEDED"
+      number: 3
+    }
+    value {
+      name: "UNSUPPORTED_KEY_ALGORITHM"
+      number: 4
+    }
+    value {
+      name: "INVALID_RSA_KEY_SIZE"
+      number: 5
+    }
+    value {
+      name: "UNSUPPORTED_ELLIPTIC_CURVE_KEY"
+      number: 6
+    }
+    value {
+      name: "PKI_TOO_LARGE"
+      number: 7
+    }
+    value {
+      name: "VALIDATION_TIMED_OUT"
+      number: 8
+    }
+    value {
+      name: "VALIDATION_SEARCH_LIMIT_EXCEEDED"
+      number: 9
+    }
+    value {
+      name: "CLIENT_CERT_CHAIN_PARSE_FAILURE"
+      number: 10
+    }
+    value {
+      name: "MAX_NAME_CONSTRAINTS_EXCEEDED"
+      number: 11
+    }
+    value {
+      name: "CLIENT_CERT_CHAIN_INVALID_EKU"
+      number: 12
+    }
+    value {
+      name: "CONFIGURATION_RESOLVER_RESOLUTION_FAILURE"
+      number: 13
+    }
+  }
+}
+message_type {
+  name: "SessionReq"
+  field {
+    name: "local_identity"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.Identity"
+    json_name: "localIdentity"
+  }
+  field {
+    name: "authentication_mechanisms"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.AuthenticationMechanism"
+    json_name: "authenticationMechanisms"
+  }
+  field {
+    name: "get_tls_configuration_req"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.GetTlsConfigurationReq"
+    oneof_index: 0
+    json_name: "getTlsConfigurationReq"
+  }
+  field {
+    name: "offload_private_key_operation_req"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.OffloadPrivateKeyOperationReq"
+    oneof_index: 0
+    json_name: "offloadPrivateKeyOperationReq"
+  }
+  field {
+    name: "offload_resumption_key_operation_req"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.OffloadResumptionKeyOperationReq"
+    oneof_index: 0
+    json_name: "offloadResumptionKeyOperationReq"
+  }
+  field {
+    name: "validate_peer_certificate_chain_req"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.ValidatePeerCertificateChainReq"
+    oneof_index: 0
+    json_name: "validatePeerCertificateChainReq"
+  }
+  oneof_decl {
+    name: "req_oneof"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "SessionResp"
+  field {
+    name: "status"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.Status"
+    json_name: "status"
+  }
+  field {
+    name: "get_tls_configuration_resp"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.GetTlsConfigurationResp"
+    oneof_index: 0
+    json_name: "getTlsConfigurationResp"
+  }
+  field {
+    name: "offload_private_key_operation_resp"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.OffloadPrivateKeyOperationResp"
+    oneof_index: 0
+    json_name: "offloadPrivateKeyOperationResp"
+  }
+  field {
+    name: "offload_resumption_key_operation_resp"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.OffloadResumptionKeyOperationResp"
+    oneof_index: 0
+    json_name: "offloadResumptionKeyOperationResp"
+  }
+  field {
+    name: "validate_peer_certificate_chain_resp"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".s2a.proto.v2.ValidatePeerCertificateChainResp"
+    oneof_index: 0
+    json_name: "validatePeerCertificateChainResp"
+  }
+  oneof_decl {
+    name: "resp_oneof"
+  }
+}
+enum_type {
+  name: "SignatureAlgorithm"
+  value {
+    name: "S2A_SSL_SIGN_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PKCS1_SHA256"
+    number: 1
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PKCS1_SHA384"
+    number: 2
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PKCS1_SHA512"
+    number: 3
+  }
+  value {
+    name: "S2A_SSL_SIGN_ECDSA_SECP256R1_SHA256"
+    number: 4
+  }
+  value {
+    name: "S2A_SSL_SIGN_ECDSA_SECP384R1_SHA384"
+    number: 5
+  }
+  value {
+    name: "S2A_SSL_SIGN_ECDSA_SECP521R1_SHA512"
+    number: 6
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PSS_RSAE_SHA256"
+    number: 7
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PSS_RSAE_SHA384"
+    number: 8
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PSS_RSAE_SHA512"
+    number: 9
+  }
+  value {
+    name: "S2A_SSL_SIGN_ED25519"
+    number: 10
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PKCS1_SHA1"
+    number: 11
+  }
+  value {
+    name: "S2A_SSL_SIGN_RSA_PKCS1_MD5_SHA1"
+    number: 12
+  }
+  value {
+    name: "S2A_SSL_SIGN_ECDSA_SHA1"
+    number: 13
+  }
+}
+service {
+  name: "S2AService"
+  method {
+    name: "SetUpSession"
+    input_type: ".s2a.proto.v2.SessionReq"
+    output_type: ".s2a.proto.v2.SessionResp"
+    options {
+    }
+    client_streaming: true
+    server_streaming: true
+  }
+}
+options {
+  java_package: "com.google.s2a.proto.v2"
+  java_outer_classname: "S2AProto"
+  java_multiple_files: true
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

@@ -1,0 +1,52 @@
+name: "google/api/label.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "LabelDescriptor"
+  field {
+    name: "key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "key"
+  }
+  field {
+    name: "value_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.LabelDescriptor.ValueType"
+    json_name: "valueType"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  enum_type {
+    name: "ValueType"
+    value {
+      name: "STRING"
+      number: 0
+    }
+    value {
+      name: "BOOL"
+      number: 1
+    }
+    value {
+      name: "INT64"
+      number: 2
+    }
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "LabelProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/label;label"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

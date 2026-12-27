@@ -1,0 +1,83 @@
+name: "storage/datapol/annotations/proto/retention_annotations.proto"
+package: "datapol"
+message_type {
+  name: "RetentionSpec"
+  field {
+    name: "desired_retention"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".datapol.RetentionTag"
+    default_value: "RT_DEFAULT"
+    json_name: "desiredRetention"
+  }
+  field {
+    name: "context"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    default_value: "*"
+    json_name: "context"
+  }
+}
+enum_type {
+  name: "RetentionTag"
+  value {
+    name: "RT_DEFAULT"
+    number: 0
+  }
+  value {
+    name: "RT_OBSOLETE"
+    number: 1
+  }
+  value {
+    name: "RT_WEEK"
+    number: 10
+  }
+  value {
+    name: "RT_MONTH"
+    number: 20
+  }
+  value {
+    name: "RT_5_WEEKS"
+    number: 21
+  }
+  value {
+    name: "RT_QUARTER"
+    number: 30
+  }
+  value {
+    name: "RT_HALF_A_YEAR"
+    number: 40
+  }
+  value {
+    name: "RT_YEAR"
+    number: 50
+  }
+  value {
+    name: "RT_16_MONTHS"
+    number: 58
+  }
+  value {
+    name: "RT_YEAR_AND_A_HALF"
+    number: 60
+  }
+  value {
+    name: "RT_2_YEARS"
+    number: 70
+  }
+  value {
+    name: "RT_3_YEARS"
+    number: 80
+  }
+  value {
+    name: "RT_ARCHIVAL"
+    number: 1000
+  }
+}
+options {
+  java_package: "com.google.protos.datapol"
+  java_outer_classname: "RetentionAnnotations"
+  cc_enable_arenas: true
+  objc_class_prefix: "GCDP"
+}

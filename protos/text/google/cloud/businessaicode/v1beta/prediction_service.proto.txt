@@ -1,0 +1,774 @@
+name: "google/cloud/businessaicode/v1beta/prediction_service.proto"
+package: "google.cloud.businessaicode.v1beta"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/cloud/businessaicode/v1main/content.proto"
+dependency: "google/cloud/businessaicode/v1main/entitlement.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "GenerateContentRequest"
+  field {
+    name: "model"
+    number: 1000
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "model"
+  }
+  field {
+    name: "aicode"
+    number: 1001
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.AiCodeConfig"
+    options {
+    }
+    oneof_index: 0
+    json_name: "aicode"
+  }
+  field {
+    name: "parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parent"
+  }
+  field {
+    name: "contents"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Content"
+    options {
+    }
+    json_name: "contents"
+  }
+  field {
+    name: "system_instruction"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Content"
+    options {
+    }
+    json_name: "systemInstruction"
+  }
+  field {
+    name: "tools"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Tool"
+    options {
+    }
+    json_name: "tools"
+  }
+  field {
+    name: "tool_config"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.ToolConfig"
+    options {
+    }
+    json_name: "toolConfig"
+  }
+  field {
+    name: "labels"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.GenerateContentRequest.LabelsEntry"
+    options {
+    }
+    json_name: "labels"
+  }
+  field {
+    name: "safety_settings"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.SafetySetting"
+    options {
+    }
+    json_name: "safetySettings"
+  }
+  field {
+    name: "generation_config"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.GenerationConfig"
+    options {
+    }
+    json_name: "generationConfig"
+  }
+  field {
+    name: "entitlement"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Entitlement"
+    options {
+    }
+    json_name: "entitlement"
+  }
+  nested_type {
+    name: "LabelsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "inference"
+  }
+}
+message_type {
+  name: "GenerateContentResponse"
+  field {
+    name: "candidates"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Candidate"
+    json_name: "candidates"
+  }
+  field {
+    name: "prompt_feedback"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.GenerateContentResponse.PromptFeedback"
+    json_name: "promptFeedback"
+  }
+  field {
+    name: "usage_metadata"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.GenerateContentResponse.UsageMetadata"
+    json_name: "usageMetadata"
+  }
+  field {
+    name: "model_version"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelVersion"
+  }
+  field {
+    name: "response_id"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "responseId"
+  }
+  nested_type {
+    name: "PromptFeedback"
+    field {
+      name: "block_reason"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.businessaicode.v1beta.GenerateContentResponse.PromptFeedback.BlockReason"
+      json_name: "blockReason"
+    }
+    field {
+      name: "safety_ratings"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1main.SafetyRating"
+      json_name: "safetyRatings"
+    }
+    field {
+      name: "block_reason_message"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "blockReasonMessage"
+    }
+    enum_type {
+      name: "BlockReason"
+      value {
+        name: "BLOCK_REASON_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "SAFETY"
+        number: 1
+      }
+      value {
+        name: "OTHER"
+        number: 2
+      }
+      value {
+        name: "BLOCKLIST"
+        number: 3
+      }
+      value {
+        name: "PROHIBITED_CONTENT"
+        number: 4
+      }
+      value {
+        name: "IMAGE_SAFETY"
+        number: 5
+      }
+    }
+  }
+  nested_type {
+    name: "UsageMetadata"
+    field {
+      name: "prompt_token_count"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "promptTokenCount"
+    }
+    field {
+      name: "candidates_token_count"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "candidatesTokenCount"
+    }
+    field {
+      name: "total_token_count"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "totalTokenCount"
+    }
+    field {
+      name: "thoughts_token_count"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "thoughtsTokenCount"
+    }
+    field {
+      name: "cached_content_token_count"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "cachedContentTokenCount"
+    }
+    field {
+      name: "prompt_tokens_details"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1main.ModalityTokenCount"
+      options {
+      }
+      json_name: "promptTokensDetails"
+    }
+    field {
+      name: "cache_tokens_details"
+      number: 7
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1main.ModalityTokenCount"
+      options {
+      }
+      json_name: "cacheTokensDetails"
+    }
+    field {
+      name: "candidates_tokens_details"
+      number: 8
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1main.ModalityTokenCount"
+      options {
+      }
+      json_name: "candidatesTokensDetails"
+    }
+    field {
+      name: "tool_use_prompt_tokens_details"
+      number: 9
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.businessaicode.v1main.ModalityTokenCount"
+      options {
+      }
+      json_name: "toolUsePromptTokensDetails"
+    }
+  }
+}
+message_type {
+  name: "FetchQuotaStatusRequest"
+  field {
+    name: "parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parent"
+  }
+  field {
+    name: "entitlement"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Entitlement"
+    options {
+    }
+    json_name: "entitlement"
+  }
+}
+message_type {
+  name: "FetchQuotaStatusResponse"
+  field {
+    name: "groups"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.QuotaSummaryGroup"
+    options {
+    }
+    json_name: "groups"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "overage_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.OverageInfo"
+    options {
+    }
+    json_name: "overageInfo"
+  }
+}
+message_type {
+  name: "OverageInfo"
+  field {
+    name: "enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "enabled"
+  }
+  field {
+    name: "prepaid_balance_state"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.businessaicode.v1beta.OverageInfo.PrepaidBalanceState"
+    options {
+    }
+    json_name: "prepaidBalanceState"
+  }
+  enum_type {
+    name: "PrepaidBalanceState"
+    value {
+      name: "PREPAID_BALANCE_STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "AVAILABLE"
+      number: 1
+    }
+    value {
+      name: "EXHAUSTED"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "QuotaSummaryGroup"
+  field {
+    name: "display_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "buckets"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.QuotaSummaryBucket"
+    options {
+    }
+    json_name: "buckets"
+  }
+}
+message_type {
+  name: "QuotaSummaryBucket"
+  field {
+    name: "remaining_fraction"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    oneof_index: 0
+    json_name: "remainingFraction"
+  }
+  field {
+    name: "remaining_amount"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    oneof_index: 0
+    json_name: "remainingAmount"
+  }
+  field {
+    name: "bucket_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bucketId"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "window"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "window"
+  }
+  field {
+    name: "disabled"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "disabled"
+  }
+  field {
+    name: "reset_time"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "resetTime"
+  }
+  oneof_decl {
+    name: "remaining"
+  }
+}
+message_type {
+  name: "BidiGenerateContentRequest"
+  field {
+    name: "setup"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.DictationSetup"
+    oneof_index: 0
+    json_name: "setup"
+  }
+  field {
+    name: "realtime_input"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.DictationRealtimeInput"
+    oneof_index: 0
+    json_name: "realtimeInput"
+  }
+  field {
+    name: "parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "parent"
+  }
+  field {
+    name: "entitlement"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Entitlement"
+    options {
+    }
+    json_name: "entitlement"
+  }
+  oneof_decl {
+    name: "message_type"
+  }
+}
+message_type {
+  name: "BidiGenerateContentResponse"
+  field {
+    name: "setup_complete"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.DictationSetupComplete"
+    oneof_index: 0
+    json_name: "setupComplete"
+  }
+  field {
+    name: "server_content"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.DictationServerContent"
+    oneof_index: 0
+    json_name: "serverContent"
+  }
+  field {
+    name: "go_away"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.DictationGoAway"
+    oneof_index: 0
+    json_name: "goAway"
+  }
+  oneof_decl {
+    name: "message_type"
+  }
+}
+message_type {
+  name: "DictationSetup"
+  field {
+    name: "language_codes"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "languageCodes"
+  }
+  field {
+    name: "phrases"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "phrases"
+  }
+  field {
+    name: "manual_activity"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "manualActivity"
+  }
+  field {
+    name: "silence_duration"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "silenceDuration"
+  }
+  field {
+    name: "model"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "model"
+  }
+}
+message_type {
+  name: "DictationRealtimeInput"
+  field {
+    name: "audio"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1main.Blob"
+    options {
+    }
+    json_name: "audio"
+  }
+  field {
+    name: "audio_stream_end"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "audioStreamEnd"
+  }
+  field {
+    name: "activity_start"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.DictationRealtimeInput.ActivityStart"
+    options {
+    }
+    json_name: "activityStart"
+  }
+  field {
+    name: "activity_end"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.businessaicode.v1beta.DictationRealtimeInput.ActivityEnd"
+    options {
+    }
+    json_name: "activityEnd"
+  }
+  nested_type {
+    name: "ActivityStart"
+  }
+  nested_type {
+    name: "ActivityEnd"
+  }
+}
+message_type {
+  name: "DictationSetupComplete"
+}
+message_type {
+  name: "DictationServerContent"
+  field {
+    name: "input_transcription"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "inputTranscription"
+  }
+  field {
+    name: "undecided_input_transcription"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "undecidedInputTranscription"
+  }
+}
+message_type {
+  name: "DictationGoAway"
+  field {
+    name: "time_left"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "timeLeft"
+  }
+}
+service {
+  name: "PredictionService"
+  method {
+    name: "StreamGenerateContent"
+    input_type: ".google.cloud.businessaicode.v1beta.GenerateContentRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.GenerateContentResponse"
+    options {
+    }
+    server_streaming: true
+  }
+  method {
+    name: "GenerateContent"
+    input_type: ".google.cloud.businessaicode.v1beta.GenerateContentRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.GenerateContentResponse"
+    options {
+    }
+  }
+  method {
+    name: "FetchQuotaStatus"
+    input_type: ".google.cloud.businessaicode.v1beta.FetchQuotaStatusRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.FetchQuotaStatusResponse"
+    options {
+    }
+  }
+  method {
+    name: "BidiGenerateContent"
+    input_type: ".google.cloud.businessaicode.v1beta.BidiGenerateContentRequest"
+    output_type: ".google.cloud.businessaicode.v1beta.BidiGenerateContentResponse"
+    options {
+    }
+    client_streaming: true
+    server_streaming: true
+  }
+}
+options {
+  java_package: "com.google.cloud.businessaicode.v1beta"
+  java_outer_classname: "PredictionServiceProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

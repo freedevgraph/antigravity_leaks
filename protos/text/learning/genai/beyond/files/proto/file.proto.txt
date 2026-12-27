@@ -1,0 +1,88 @@
+name: "learning/genai/beyond/files/proto/file.proto"
+package: "beyond.files"
+dependency: "learning/genai/beyond/files/proto/extended_file_metadata.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "File"
+  field {
+    name: "guri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "guri"
+  }
+  field {
+    name: "data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "data"
+  }
+  field {
+    name: "metadata"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".beyond.files.FileMetadata"
+    json_name: "metadata"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "FileMetadata"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "mimeType"
+  }
+  field {
+    name: "source_guri"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sourceGuri"
+  }
+  field {
+    name: "extended_metadata"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".beyond.files.ExtendedFileMetadata"
+    json_name: "extendedMetadata"
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+options {
+  java_package: "com.google.learning.genai.beyond.files.proto"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

@@ -1,0 +1,11 @@
+Section    Address      Size
+-------    -------      ----
+text       0x140001000  0x49a4650
+types      0x14ad92250  0x1ad42e0
+itablinks  0x0          0x0
+pclntab    0x148c71370  0x18e1538
+functab    0x148c71370  0x4253a
+noptrdata  0x14c9bf580  0x10d4601
+data       0x14da93ba0  0x11cee2
+bss        0x14dbc49c0  0x70558
+noptrbss   0x14dc34f20  0x15568

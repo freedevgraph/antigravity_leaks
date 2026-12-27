@@ -1,0 +1,652 @@
+name: "third_party/jetski/project_pb/project.proto"
+package: "exa.project_pb"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "Resource"
+  field {
+    name: "folder_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "folderUri"
+  }
+  field {
+    name: "google3"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.Google3"
+    oneof_index: 0
+    json_name: "google3"
+  }
+  field {
+    name: "git_folder"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.GitFolder"
+    oneof_index: 0
+    json_name: "gitFolder"
+  }
+  field {
+    name: "remote_resource"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.RemoteResource"
+    oneof_index: 0
+    json_name: "remoteResource"
+  }
+  oneof_decl {
+    name: "type"
+  }
+}
+message_type {
+  name: "Google3"
+  field {
+    name: "fork_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.project_pb.Google3.ForkType"
+    json_name: "forkType"
+  }
+  enum_type {
+    name: "ForkType"
+    value {
+      name: "FORK_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FORK_TYPE_PIPER"
+      number: 1
+    }
+    value {
+      name: "FORK_TYPE_JJ"
+      number: 2
+    }
+    value {
+      name: "FORK_TYPE_FIG"
+      number: 3
+    }
+  }
+}
+message_type {
+  name: "GitFolder"
+  field {
+    name: "folder_uri"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "folderUri"
+  }
+  field {
+    name: "default_branch"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "defaultBranch"
+  }
+  field {
+    name: "allow_write"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "allowWrite"
+  }
+  reserved_range {
+    start: 4
+    end: 8
+  }
+  reserved_name: "icon_url"
+  reserved_name: "display_name"
+  reserved_name: "resource_type"
+  reserved_name: "resource_id"
+}
+message_type {
+  name: "RemoteResource"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  field {
+    name: "resource_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resourceId"
+  }
+  field {
+    name: "display_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  field {
+    name: "icon_url"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "iconUrl"
+  }
+  field {
+    name: "url"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "url"
+  }
+  field {
+    name: "is_private"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "isPrivate"
+    proto3_optional: true
+  }
+  field {
+    name: "default_branch"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "defaultBranch"
+  }
+  oneof_decl {
+    name: "_is_private"
+  }
+}
+message_type {
+  name: "ConversationIds"
+  field {
+    name: "ids"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "ids"
+  }
+}
+message_type {
+  name: "ProjectConversation"
+  field {
+    name: "conversation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "conversationId"
+  }
+  field {
+    name: "environment_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "environmentId"
+  }
+}
+message_type {
+  name: "ProjectConversations"
+  field {
+    name: "conversations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.ProjectConversation"
+    json_name: "conversations"
+  }
+}
+message_type {
+  name: "Resources"
+  field {
+    name: "resources"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.Resource"
+    json_name: "resources"
+  }
+}
+message_type {
+  name: "Environment"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "resources"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.Resources"
+    json_name: "resources"
+  }
+}
+message_type {
+  name: "Environments"
+  field {
+    name: "environments"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.Environment"
+    json_name: "environments"
+  }
+}
+message_type {
+  name: "PermissionGrants"
+  field {
+    name: "permission_grants"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.PermissionGrantsConfig"
+    json_name: "permissionGrants"
+  }
+  field {
+    name: "v2_migrated"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "v2Migrated"
+  }
+  field {
+    name: "v2_ge_cleanup_done"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "v2GeCleanupDone"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "SecurityPluginSettings"
+  field {
+    name: "cli"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.SecurityPluginSettings.Cli"
+    json_name: "cli"
+  }
+  field {
+    name: "vetted"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.SecurityPluginSettings.Vetted"
+    json_name: "vetted"
+  }
+  nested_type {
+    name: "Cli"
+    field {
+      name: "enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "enabled"
+    }
+  }
+  nested_type {
+    name: "Vetted"
+    field {
+      name: "enabled"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "enabled"
+    }
+  }
+}
+message_type {
+  name: "ProjectSettings"
+  field {
+    name: "file_access_policy"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.AgentSettingPolicy"
+    json_name: "fileAccessPolicy"
+  }
+  field {
+    name: "internet_policy"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.AgentSettingPolicy"
+    json_name: "internetPolicy"
+  }
+  field {
+    name: "sandbox_mode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "sandboxMode"
+    proto3_optional: true
+  }
+  field {
+    name: "auto_execution_policy"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.CascadeCommandsAutoExecution"
+    json_name: "autoExecutionPolicy"
+  }
+  field {
+    name: "artifact_review_mode"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ArtifactReviewMode"
+    json_name: "artifactReviewMode"
+  }
+  field {
+    name: "enable_permissioned_github"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "enablePermissionedGithub"
+  }
+  field {
+    name: "shell_setup_script"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 1
+    json_name: "shellSetupScript"
+    proto3_optional: true
+  }
+  field {
+    name: "permission_preset"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.AgentPermissionPreset"
+    json_name: "permissionPreset"
+  }
+  field {
+    name: "security_plugins"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.ProjectSettings.SecurityPluginsEntry"
+    json_name: "securityPlugins"
+  }
+  nested_type {
+    name: "SecurityPluginsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.project_pb.SecurityPluginSettings"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "_sandbox_mode"
+  }
+  oneof_decl {
+    name: "_shell_setup_script"
+  }
+}
+message_type {
+  name: "Project"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "project_conversations"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.ProjectConversations"
+    options {
+      deprecated: true
+    }
+    json_name: "projectConversations"
+  }
+  field {
+    name: "project_resources"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.Resources"
+    json_name: "projectResources"
+  }
+  field {
+    name: "environments"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.Environments"
+    json_name: "environments"
+  }
+  field {
+    name: "permission_grants"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.PermissionGrants"
+    json_name: "permissionGrants"
+  }
+  field {
+    name: "settings"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.ProjectSettings"
+    json_name: "settings"
+  }
+  field {
+    name: "updated_at"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+      deprecated: true
+    }
+    json_name: "updatedAt"
+  }
+  field {
+    name: "is_workspace_only"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "isWorkspaceOnly"
+    proto3_optional: true
+  }
+  field {
+    name: "archived"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 1
+    json_name: "archived"
+    proto3_optional: true
+  }
+  field {
+    name: "backend_type"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.project_pb.BackendType"
+    json_name: "backendType"
+  }
+  field {
+    name: "coordinator"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.CoordinatorConfig"
+    json_name: "coordinator"
+  }
+  field {
+    name: "sidecar"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.project_pb.SidecarProjectConfig"
+    json_name: "sidecar"
+  }
+  oneof_decl {
+    name: "_is_workspace_only"
+  }
+  oneof_decl {
+    name: "_archived"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "SidecarProjectConfig"
+  field {
+    name: "sidecar_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "sidecarId"
+  }
+}
+message_type {
+  name: "CoordinatorConfig"
+  field {
+    name: "goal"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "goal"
+  }
+  field {
+    name: "icon"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "icon"
+  }
+  field {
+    name: "color"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "color"
+  }
+  field {
+    name: "instructions"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "instructions"
+  }
+}
+enum_type {
+  name: "FolderType"
+  value {
+    name: "FOLDER_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "FOLDER_TYPE_NORMAL_FOLDER"
+    number: 1
+  }
+  value {
+    name: "FOLDER_TYPE_GIT_FOLDER"
+    number: 2
+  }
+  value {
+    name: "FOLDER_TYPE_GOOGLE3_FOLDER"
+    number: 3
+  }
+  value {
+    name: "FOLDER_TYPE_NON_EXISTENT"
+    number: 4
+  }
+}
+enum_type {
+  name: "BackendType"
+  value {
+    name: "BACKEND_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "BACKEND_TYPE_LOCAL"
+    number: 1
+  }
+  value {
+    name: "BACKEND_TYPE_REMOTE_AICODE"
+    number: 2
+  }
+  value {
+    name: "BACKEND_TYPE_REMOTE_ENTERPRISE"
+    number: 3
+  }
+  value {
+    name: "BACKEND_TYPE_REMOTE_CONTROL"
+    number: 4
+  }
+}
+syntax: "proto3"

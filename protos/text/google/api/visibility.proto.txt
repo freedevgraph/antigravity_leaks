@@ -1,0 +1,120 @@
+name: "google/api/visibility.proto"
+package: "google.api"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Visibility"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.VisibilityRule"
+    json_name: "rules"
+  }
+}
+message_type {
+  name: "VisibilityRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "restriction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "restriction"
+  }
+  field {
+    name: "failure_mode"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.VisibilityRule.FailureMode"
+    json_name: "failureMode"
+  }
+  enum_type {
+    name: "FailureMode"
+    value {
+      name: "FAILURE_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FALLBACK_PUBLIC"
+      number: 1
+    }
+    value {
+      name: "FAIL_CLOSED"
+      number: 2
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+extension {
+  name: "api_visibility"
+  extendee: ".proto2.ServiceOptions"
+  number: 72295727
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VisibilityRule"
+  json_name: "apiVisibility"
+}
+extension {
+  name: "method_visibility"
+  extendee: ".proto2.MethodOptions"
+  number: 72295727
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VisibilityRule"
+  json_name: "methodVisibility"
+}
+extension {
+  name: "message_visibility"
+  extendee: ".proto2.MessageOptions"
+  number: 72295727
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VisibilityRule"
+  json_name: "messageVisibility"
+}
+extension {
+  name: "field_visibility"
+  extendee: ".proto2.FieldOptions"
+  number: 72295727
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VisibilityRule"
+  json_name: "fieldVisibility"
+}
+extension {
+  name: "enum_visibility"
+  extendee: ".proto2.EnumOptions"
+  number: 72295727
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VisibilityRule"
+  json_name: "enumVisibility"
+}
+extension {
+  name: "value_visibility"
+  extendee: ".proto2.EnumValueOptions"
+  number: 72295727
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.VisibilityRule"
+  json_name: "valueVisibility"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "VisibilityProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/visibility;visibility"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

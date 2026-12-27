@@ -1,0 +1,27 @@
+name: "privacy/context/external/proto/external_privacy_context.proto"
+package: "privacy.context.external"
+dependency: "privacy/context/external/proto/external_prequest_context.proto"
+dependency: "privacy/context/external/proto/external_sot_mappings.proto"
+message_type {
+  name: "ExternalPrivacyContext"
+  field {
+    name: "prequest"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.context.external.ExternalPRequestContext"
+    json_name: "prequest"
+  }
+  field {
+    name: "sot"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.context.external.ExternalSotMappings"
+    json_name: "sot"
+  }
+}
+options {
+  java_multiple_files: true
+  objc_class_prefix: "PCEP"
+}

@@ -1,0 +1,35 @@
+name: "google/type/date.proto"
+package: "google.type"
+message_type {
+  name: "Date"
+  field {
+    name: "year"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "year"
+  }
+  field {
+    name: "month"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "month"
+  }
+  field {
+    name: "day"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "day"
+  }
+}
+options {
+  java_package: "com.google.type.proto1api"
+  java_outer_classname: "DateProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/type/date;date"
+  cc_enable_arenas: true
+  objc_class_prefix: "GTP"
+}
+syntax: "proto3"

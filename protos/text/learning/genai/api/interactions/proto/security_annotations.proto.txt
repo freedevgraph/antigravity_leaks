@@ -1,0 +1,350 @@
+name: "learning/genai/api/interactions/proto/security_annotations.proto"
+package: "genai"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "SecurityAnnotations"
+  field {
+    name: "external_communication"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ExternalCommunication"
+    json_name: "externalCommunication"
+  }
+  field {
+    name: "undo_difficulty_windows"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.UndoWindow"
+    json_name: "undoDifficultyWindows"
+  }
+  field {
+    name: "scope_of_change"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ChangeScope"
+    json_name: "scopeOfChange"
+  }
+  field {
+    name: "expected_input_sensitivity"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.DataSensitivity"
+    json_name: "expectedInputSensitivity"
+  }
+  field {
+    name: "expected_output_sensitivity"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.DataSensitivity"
+    json_name: "expectedOutputSensitivity"
+  }
+  field {
+    name: "introduces_untrusted_data"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "introducesUntrustedData"
+  }
+  field {
+    name: "generative"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "generative"
+  }
+  field {
+    name: "party_boundary"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.SecurityAnnotations.PartyBoundary"
+    json_name: "partyBoundary"
+  }
+  enum_type {
+    name: "PartyBoundary"
+    value {
+      name: "PARTY_BOUNDARY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PARTY_BOUNDARY_FIRST_PARTY"
+      number: 1
+    }
+    value {
+      name: "PARTY_BOUNDARY_FIRST_PARTY_CALLS_THIRD_PARTY"
+      number: 2
+    }
+    value {
+      name: "PARTY_BOUNDARY_THIRD_PARTY"
+      number: 3
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ExternalCommunication"
+  field {
+    name: "capability"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.ExternalCommunication.EgressCapability"
+    json_name: "capability"
+  }
+  enum_type {
+    name: "EgressCapability"
+    value {
+      name: "EGRESS_CAPABILITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "NO_EGRESS"
+      number: 1
+    }
+    value {
+      name: "USER_PRIVATE"
+      number: 2
+    }
+    value {
+      name: "TRUSTED_FIXED_DESTINATION"
+      number: 3
+    }
+    value {
+      name: "TRUSTED_DOMAIN_ARBITRARY_RECIPIENT"
+      number: 4
+    }
+    value {
+      name: "UNTRUSTED_ARBITRARY_DOMAIN"
+      number: 5
+    }
+    value {
+      name: "PUBLIC_BROADCAST"
+      number: 6
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "UndoWindow"
+  field {
+    name: "undo_difficulty"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.UndoWindow.UndoDifficulty"
+    json_name: "undoDifficulty"
+  }
+  field {
+    name: "duration"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "duration"
+  }
+  enum_type {
+    name: "UndoDifficulty"
+    value {
+      name: "UNDO_DIFFICULTY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "LOW"
+      number: 1
+    }
+    value {
+      name: "MEDIUM"
+      number: 2
+    }
+    value {
+      name: "HIGH"
+      number: 3
+    }
+    value {
+      name: "IMPOSSIBLE"
+      number: 4
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "ChangeScope"
+  field {
+    name: "sensitivity_tier"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.ChangeScope.Tier"
+    json_name: "sensitivityTier"
+  }
+  field {
+    name: "product_domain"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ChangeScope.ProductDomainScope"
+    oneof_index: 0
+    json_name: "productDomain"
+  }
+  field {
+    name: "host_environment"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ChangeScope.HostEnvironmentScope"
+    oneof_index: 0
+    json_name: "hostEnvironment"
+  }
+  field {
+    name: "conversation_window"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ChangeScope.ConversationWindowScope"
+    oneof_index: 0
+    json_name: "conversationWindow"
+  }
+  nested_type {
+    name: "ConversationWindowScope"
+  }
+  nested_type {
+    name: "ProductDomainScope"
+    field {
+      name: "url"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "url"
+    }
+  }
+  nested_type {
+    name: "HostEnvironmentScope"
+    field {
+      name: "access_level"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".genai.ChangeScope.HostEnvironmentScope.AccessLevel"
+      json_name: "accessLevel"
+    }
+    enum_type {
+      name: "AccessLevel"
+      value {
+        name: "ACCESS_LEVEL_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "INSPECTION"
+        number: 1
+      }
+      value {
+        name: "FILE_WRITE"
+        number: 2
+      }
+      value {
+        name: "SHELL_EXECUTION"
+        number: 3
+      }
+      value {
+        name: "ENVIRONMENT_MODIFICATION"
+        number: 4
+      }
+    }
+  }
+  enum_type {
+    name: "Tier"
+    value {
+      name: "TIER_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TIER0"
+      number: 1
+    }
+    value {
+      name: "TIER1"
+      number: 2
+    }
+    value {
+      name: "TIER2"
+      number: 3
+    }
+    value {
+      name: "TIER3"
+      number: 4
+    }
+    value {
+      name: "TIER4"
+      number: 5
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "scope"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_name: "current_interaction_window"
+}
+message_type {
+  name: "DataSensitivity"
+  field {
+    name: "confidentiality"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.DataSensitivity.Confidentiality"
+    json_name: "confidentiality"
+  }
+  field {
+    name: "category"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "category"
+  }
+  enum_type {
+    name: "Confidentiality"
+    value {
+      name: "CONFIDENTIALITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PUBLIC"
+      number: 1
+    }
+    value {
+      name: "CONFIDENTIAL"
+      number: 2
+    }
+    value {
+      name: "NEED_TO_KNOW"
+      number: 3
+    }
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.genai"
+  java_outer_classname: "SecurityAnnotationsOuterClass"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

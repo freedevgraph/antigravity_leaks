@@ -1,0 +1,44 @@
+name: "google/api/experimental/codegen.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "Codegen"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.CodegenRule"
+    json_name: "rules"
+  }
+}
+message_type {
+  name: "CodegenRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "json_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "jsonName"
+  }
+  field {
+    name: "resource_reference"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "resourceReference"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "CodegenProto"
+  java_multiple_files: true
+  objc_class_prefix: "GAPI"
+}

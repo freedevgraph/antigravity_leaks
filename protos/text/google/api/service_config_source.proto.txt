@@ -1,0 +1,57 @@
+name: "google/api/service_config_source.proto"
+package: "google.api"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/service.proto"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "ServiceConfigSource"
+  field {
+    name: "experiments"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "experiments"
+  }
+  field {
+    name: "file_descriptor_set"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FileDescriptorSet"
+    options {
+    }
+    json_name: "fileDescriptorSet"
+  }
+  field {
+    name: "raw_service_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Service"
+    options {
+    }
+    json_name: "rawServiceConfig"
+  }
+  field {
+    name: "api_root_directories"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "apiRootDirectories"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ServiceConfigSourceProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

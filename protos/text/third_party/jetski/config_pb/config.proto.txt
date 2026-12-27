@@ -1,0 +1,528 @@
+name: "third_party/jetski/config_pb/config.proto"
+package: "exa.config_pb"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "third_party/jetski/cortex_pb/cortex.proto"
+dependency: "third_party/jetski/jetbox_state_pb/jetbox_state.proto"
+message_type {
+  name: "UserConfig"
+  field {
+    name: "sidecars"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.UserConfig.SidecarsEntry"
+    json_name: "sidecars"
+  }
+  field {
+    name: "user_settings"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".jetbox_state_pb.UserSettings"
+    json_name: "userSettings"
+  }
+  field {
+    name: "plugins"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.UserConfig.PluginsEntry"
+    json_name: "plugins"
+  }
+  field {
+    name: "conversation_groups"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.ConversationGroupRegistry"
+    oneof_index: 0
+    json_name: "conversationGroups"
+    proto3_optional: true
+  }
+  field {
+    name: "skills"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.UserConfig.SkillsEntry"
+    json_name: "skills"
+  }
+  field {
+    name: "marketplaces"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.UserConfig.MarketplacesEntry"
+    json_name: "marketplaces"
+  }
+  nested_type {
+    name: "SidecarsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.cortex_pb.SidecarUserConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "PluginsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.config_pb.PluginUserConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "SkillsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.config_pb.SkillUserConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "MarketplacesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.config_pb.CustomMarketplaceConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "_conversation_groups"
+  }
+}
+message_type {
+  name: "ConversationGroupRegistry"
+  field {
+    name: "groups"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.ConversationGroupRegistry.GroupsEntry"
+    json_name: "groups"
+  }
+  nested_type {
+    name: "GroupsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.config_pb.ConversationGroupConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "ConversationGroupConfig"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "name"
+    proto3_optional: true
+  }
+  field {
+    name: "sort_order"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    oneof_index: 1
+    json_name: "sortOrder"
+    proto3_optional: true
+  }
+  field {
+    name: "sort_mode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.config_pb.ConversationGroupSortMode"
+    oneof_index: 2
+    json_name: "sortMode"
+    proto3_optional: true
+  }
+  field {
+    name: "conversation_ids"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "conversationIds"
+  }
+  oneof_decl {
+    name: "_name"
+  }
+  oneof_decl {
+    name: "_sort_order"
+  }
+  oneof_decl {
+    name: "_sort_mode"
+  }
+}
+message_type {
+  name: "PluginBundleUserConfig"
+  field {
+    name: "excluded_plugins"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.PluginBundleUserConfig.ExcludedPluginsEntry"
+    json_name: "excludedPlugins"
+  }
+  nested_type {
+    name: "ExcludedPluginsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "InstallProvenance"
+  field {
+    name: "installed_at"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    oneof_index: 0
+    json_name: "installedAt"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_installed_at"
+  }
+}
+message_type {
+  name: "PluginUserConfig"
+  field {
+    name: "enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "enabled"
+    proto3_optional: true
+  }
+  field {
+    name: "installed_from"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cortex_pb.MarketplaceInstall"
+    oneof_index: 1
+    json_name: "installedFrom"
+    proto3_optional: true
+  }
+  field {
+    name: "mcp"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.PluginUserConfig.McpEntry"
+    json_name: "mcp"
+  }
+  field {
+    name: "bundle"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.PluginBundleUserConfig"
+    oneof_index: 2
+    json_name: "bundle"
+    proto3_optional: true
+  }
+  field {
+    name: "install_dir"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 3
+    json_name: "installDir"
+    proto3_optional: true
+  }
+  field {
+    name: "install_provenance"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.InstallProvenance"
+    oneof_index: 4
+    json_name: "installProvenance"
+    proto3_optional: true
+  }
+  field {
+    name: "disabled_for_review"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 5
+    json_name: "disabledForReview"
+    proto3_optional: true
+  }
+  nested_type {
+    name: "McpEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.config_pb.PluginMcpUserConfig"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  oneof_decl {
+    name: "_enabled"
+  }
+  oneof_decl {
+    name: "_installed_from"
+  }
+  oneof_decl {
+    name: "_bundle"
+  }
+  oneof_decl {
+    name: "_install_dir"
+  }
+  oneof_decl {
+    name: "_install_provenance"
+  }
+  oneof_decl {
+    name: "_disabled_for_review"
+  }
+}
+message_type {
+  name: "PluginMcpUserConfig"
+  field {
+    name: "variables"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.config_pb.PluginMcpUserConfig.VariablesEntry"
+    json_name: "variables"
+  }
+  nested_type {
+    name: "VariablesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "SkillUserConfig"
+  field {
+    name: "installed_from"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.cortex_pb.MarketplaceInstall"
+    oneof_index: 0
+    json_name: "installedFrom"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_installed_from"
+  }
+}
+message_type {
+  name: "CustomMarketplaceConfig"
+  field {
+    name: "source"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      debug_redact: true
+    }
+    json_name: "source"
+  }
+  field {
+    name: "git_ref"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "gitRef"
+  }
+  field {
+    name: "sparse_paths"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "sparsePaths"
+  }
+  field {
+    name: "auto_sync"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "autoSync"
+  }
+  field {
+    name: "display_name"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  field {
+    name: "last_synced_commit"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "lastSyncedCommit"
+  }
+  field {
+    name: "last_synced_at"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    oneof_index: 0
+    json_name: "lastSyncedAt"
+    proto3_optional: true
+  }
+  field {
+    name: "description"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "owner"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "owner"
+  }
+  oneof_decl {
+    name: "_last_synced_at"
+  }
+}
+enum_type {
+  name: "ConversationGroupSortMode"
+  value {
+    name: "CONVERSATION_GROUP_SORT_MODE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "CONVERSATION_GROUP_SORT_MODE_CUSTOM"
+    number: 1
+  }
+  value {
+    name: "CONVERSATION_GROUP_SORT_MODE_LAST_UPDATED"
+    number: 2
+  }
+  value {
+    name: "CONVERSATION_GROUP_SORT_MODE_DATE_CREATED"
+    number: 3
+  }
+  value {
+    name: "CONVERSATION_GROUP_SORT_MODE_LAST_USER_PROMPT"
+    number: 4
+  }
+}
+options {
+  java_package: "com.exafunction.codeium.config"
+  java_multiple_files: true
+}
+syntax: "proto3"

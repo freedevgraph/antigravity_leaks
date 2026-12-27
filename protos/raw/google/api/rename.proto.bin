@@ -1,0 +1,9 @@
+
+google/api/rename.proto
+google.apigoogle/api/inclusion.protogoogle/api/visibility.proto"^
+
+RenameRule
+selector (	Rselector
+	rename_to (	RrenameTo:˙“‰ìGOOGLE_INTERNALBòä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBRenameProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

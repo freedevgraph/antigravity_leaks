@@ -1,0 +1,67 @@
+name: "third_party/jetski/jetbox_summaries_pb/jetbox_summaries.proto"
+package: "jetbox_summaries_pb"
+dependency: "third_party/jetski/jetski_cortex_pb/jetski_cortex.proto"
+message_type {
+  name: "SummariesState"
+  field {
+    name: "summaries"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".jetbox_summaries_pb.SummariesState.SummariesEntry"
+    json_name: "summaries"
+  }
+  field {
+    name: "file_mod_times"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".jetbox_summaries_pb.SummariesState.FileModTimesEntry"
+    json_name: "fileModTimes"
+  }
+  nested_type {
+    name: "SummariesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".exa.jetski_cortex_pb.CascadeTrajectorySummary"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "FileModTimesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+options {
+  go_package: "google3/third_party/jetski/jetbox_summaries_pb"
+}
+syntax: "proto3"

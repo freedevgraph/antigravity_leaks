@@ -1,0 +1,48 @@
+name: "third_party/dart/rpc_client/annotation.proto"
+package: "third_party.dart.rpc_client"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "cacheable"
+  extendee: ".proto2.MethodOptions"
+  number: 232937735
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  default_value: "false"
+  json_name: "cacheable"
+}
+extension {
+  name: "bucket_type"
+  extendee: ".proto2.MethodOptions"
+  number: 255581305
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "bucketType"
+}
+extension {
+  name: "dependent_entity"
+  extendee: ".proto2.MethodOptions"
+  number: 232562672
+  label: LABEL_REPEATED
+  type: TYPE_STRING
+  json_name: "dependentEntity"
+}
+extension {
+  name: "invalidate_entity"
+  extendee: ".proto2.MethodOptions"
+  number: 232356889
+  label: LABEL_REPEATED
+  type: TYPE_STRING
+  json_name: "invalidateEntity"
+}
+extension {
+  name: "dart_package"
+  extendee: ".proto2.FileOptions"
+  number: 467767332
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "dartPackage"
+}
+options {
+  java_package: "com.google.thirdparty.dart.rpcclient"
+  java_outer_classname: "Annotation"
+}

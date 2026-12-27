@@ -1,0 +1,18 @@
+
+*google/api/experimental/experimental.proto
+google.api5google/api/experimental/advanced_service_config.proto2google/api/experimental/authorization_config.proto%google/api/experimental/codegen.proto.google/api/experimental/mediation_config.proto*google/api/experimental/provisioning.proto4google/api/experimental/service_control_config.proto7google/api/experimental/service_management_config.protogoogle/api/inclusion.protogoogle/api/visibility.proto"¡
+ExperimentalJ
+codegen (2.google.api.CodegenB˙“‰ìGOOGLE_EXPERIMENTALRcodegenZ
+advanced (2!.google.api.AdvancedServiceConfigB˙“‰ìGOOGLE_EXPERIMENTALRadvancedf
+service_control (2 .google.api.ServiceControlConfigB˙“‰ìGOOGLE_EXPERIMENTALRserviceControlo
+service_management (2#.google.api.ServiceManagementConfigB˙“‰ìGOOGLE_EXPERIMENTALRserviceManagementE
+authorization (2.google.api.AuthorizationConfigRauthorizationY
+provisioning	 (2.google.api.ProvisioningB˙“‰ìGOOGLE_EXPERIMENTALRprovisioningR
+	mediation
+ (2.google.api.MediationConfigB˙“‰ìGOOGLE_INTERNALR	mediationU
+cargo_container_prefixes (	B˙“‰ìGOOGLE_EXPERIMENTALRcargoContainerPrefixesI
+api_root_directories (	B˙“‰ìGOOGLE_INTERNALRapiRootDirectories;
+boq_local_env (B˙“‰ìGOOGLE_INTERNALRboqLocalEnvC
+boq_testrealm_env (B˙“‰ìGOOGLE_INTERNALRboqTestrealmEnvJJJJBWä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBExperimentalProtoP¢GAPIbproto3

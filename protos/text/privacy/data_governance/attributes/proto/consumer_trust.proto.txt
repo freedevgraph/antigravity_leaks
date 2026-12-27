@@ -1,0 +1,42 @@
+name: "privacy/data_governance/attributes/proto/consumer_trust.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+message_type {
+  name: "ConsumerTrust"
+  nested_type {
+    name: "Storage"
+    field {
+      name: "policy_enforcement_state"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.ConsumerTrust.Storage.PolicyEnforcementState"
+      options {
+      }
+      json_name: "policyEnforcementState"
+    }
+    enum_type {
+      name: "PolicyEnforcementState"
+      value {
+        name: "ENFORCEMENT_UNKNOWN"
+        number: 0
+      }
+      value {
+        name: "ENFORCEMENT_VIA_SALSA"
+        number: 1
+        options {
+        }
+      }
+      options {
+      }
+    }
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

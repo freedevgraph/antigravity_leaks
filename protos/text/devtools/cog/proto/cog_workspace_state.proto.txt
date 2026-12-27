@@ -1,0 +1,241 @@
+name: "devtools/cog/proto/cog_workspace_state.proto"
+package: "devtools_cog"
+message_type {
+  name: "CogCommit"
+  field {
+    name: "commit_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "commitId"
+  }
+  field {
+    name: "commit_hash"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "commitHash"
+  }
+  field {
+    name: "last_published_commit_cloud_hash"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "lastPublishedCommitCloudHash"
+  }
+  field {
+    name: "change_number"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "changeNumber"
+  }
+  field {
+    name: "patchset_number"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "patchsetNumber"
+  }
+  field {
+    name: "contains_conflicts"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "containsConflicts"
+  }
+  field {
+    name: "theirs_commit_hash"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "theirsCommitHash"
+  }
+  field {
+    name: "ours_commit_hash"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "oursCommitHash"
+  }
+  field {
+    name: "last_revision_without_conflicts"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "lastRevisionWithoutConflicts"
+  }
+  field {
+    name: "commit_cloud_hash"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "commitCloudHash"
+  }
+  field {
+    name: "commit_cloud_parent_hashes"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "commitCloudParentHashes"
+  }
+  field {
+    name: "is_root"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isRoot"
+  }
+  field {
+    name: "has_pending_changes"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hasPendingChanges"
+  }
+}
+message_type {
+  name: "CogRepoState"
+  field {
+    name: "gob_repo_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "gobRepoName"
+  }
+  field {
+    name: "nearest_published_commit"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nearestPublishedCommit"
+  }
+  field {
+    name: "target_branch"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "targetBranch"
+  }
+  field {
+    name: "commits"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_cog.CogCommit"
+    json_name: "commits"
+  }
+  field {
+    name: "checked_out_index"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "checkedOutIndex"
+  }
+  field {
+    name: "jj_initialized"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "jjInitialized"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_range {
+    start: 9
+    end: 10
+  }
+  reserved_range {
+    start: 13
+    end: 14
+  }
+  reserved_range {
+    start: 14
+    end: 15
+  }
+  reserved_range {
+    start: 15
+    end: 16
+  }
+}
+message_type {
+  name: "CogWorkspaceState"
+  field {
+    name: "repos"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".devtools_cog.CogWorkspaceState.ReposEntry"
+    json_name: "repos"
+  }
+  nested_type {
+    name: "ReposEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".devtools_cog.CogRepoState"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+options {
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/protobuf/cpp_features.proto"

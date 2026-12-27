@@ -1,0 +1,500 @@
+name: "google/cloud/speech/v1p1beta1/resource.proto"
+package: "google.cloud.speech.v1p1beta1"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "CustomClass"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "custom_class_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "customClassId"
+  }
+  field {
+    name: "items"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.CustomClass.ClassItem"
+    json_name: "items"
+  }
+  field {
+    name: "create_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "createTime"
+  }
+  field {
+    name: "update_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "updateTime"
+  }
+  field {
+    name: "kms_key_name"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "kmsKeyName"
+  }
+  field {
+    name: "kms_key_version_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "kmsKeyVersionName"
+  }
+  field {
+    name: "uid"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uid"
+  }
+  field {
+    name: "display_name"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "state"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.speech.v1p1beta1.CustomClass.State"
+    options {
+    }
+    json_name: "state"
+  }
+  field {
+    name: "delete_time"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "deleteTime"
+  }
+  field {
+    name: "expire_time"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "expireTime"
+  }
+  field {
+    name: "annotations"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.CustomClass.AnnotationsEntry"
+    options {
+    }
+    json_name: "annotations"
+  }
+  field {
+    name: "etag"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "etag"
+  }
+  field {
+    name: "reconciling"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "reconciling"
+  }
+  nested_type {
+    name: "ClassItem"
+    field {
+      name: "value"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+  }
+  nested_type {
+    name: "AnnotationsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "State"
+    value {
+      name: "STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ACTIVE"
+      number: 2
+    }
+    value {
+      name: "DELETED"
+      number: 4
+    }
+    reserved_range {
+      start: 1
+      end: 1
+    }
+    reserved_range {
+      start: 3
+      end: 3
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "PhraseSet"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "phrases"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.PhraseSet.Phrase"
+    json_name: "phrases"
+  }
+  field {
+    name: "boost"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "boost"
+  }
+  field {
+    name: "create_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "createTime"
+  }
+  field {
+    name: "update_time"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "updateTime"
+  }
+  field {
+    name: "kms_key_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "kmsKeyName"
+  }
+  field {
+    name: "kms_key_version_name"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "kmsKeyVersionName"
+  }
+  field {
+    name: "uid"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "uid"
+  }
+  field {
+    name: "display_name"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "state"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.speech.v1p1beta1.PhraseSet.State"
+    options {
+    }
+    json_name: "state"
+  }
+  field {
+    name: "delete_time"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "deleteTime"
+  }
+  field {
+    name: "expire_time"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "expireTime"
+  }
+  field {
+    name: "annotations"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.PhraseSet.AnnotationsEntry"
+    options {
+    }
+    json_name: "annotations"
+  }
+  field {
+    name: "etag"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "etag"
+  }
+  field {
+    name: "reconciling"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "reconciling"
+  }
+  nested_type {
+    name: "Phrase"
+    field {
+      name: "value"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    field {
+      name: "boost"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      json_name: "boost"
+    }
+  }
+  nested_type {
+    name: "AnnotationsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  enum_type {
+    name: "State"
+    value {
+      name: "STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ACTIVE"
+      number: 2
+    }
+    value {
+      name: "DELETED"
+      number: 4
+    }
+    reserved_range {
+      start: 1
+      end: 1
+    }
+    reserved_range {
+      start: 3
+      end: 3
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "SpeechAdaptation"
+  field {
+    name: "phrase_sets"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.PhraseSet"
+    json_name: "phraseSets"
+  }
+  field {
+    name: "phrase_set_references"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "phraseSetReferences"
+  }
+  field {
+    name: "custom_classes"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.CustomClass"
+    json_name: "customClasses"
+  }
+  field {
+    name: "abnf_grammar"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.SpeechAdaptation.ABNFGrammar"
+    json_name: "abnfGrammar"
+  }
+  nested_type {
+    name: "ABNFGrammar"
+    field {
+      name: "abnf_strings"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "abnfStrings"
+    }
+  }
+}
+message_type {
+  name: "TranscriptNormalization"
+  field {
+    name: "entries"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.speech.v1p1beta1.TranscriptNormalization.Entry"
+    options {
+    }
+    json_name: "entries"
+  }
+  nested_type {
+    name: "Entry"
+    field {
+      name: "search"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "search"
+    }
+    field {
+      name: "replace"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "replace"
+    }
+    field {
+      name: "case_sensitive"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "caseSensitive"
+    }
+  }
+}
+options {
+  java_package: "com.google.cloud.speech.v1p1beta1"
+  java_outer_classname: "SpeechResourceProto"
+  java_multiple_files: true
+  objc_class_prefix: "GCS"
+}
+syntax: "proto3"

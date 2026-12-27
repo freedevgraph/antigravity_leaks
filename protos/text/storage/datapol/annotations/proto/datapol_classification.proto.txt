@@ -1,0 +1,36 @@
+name: "storage/datapol/annotations/proto/datapol_classification.proto"
+package: "datapol.classification"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Options"
+  field {
+    name: "implies"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "implies"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "default_semantic_context"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "defaultSemanticContext"
+  }
+}
+extension {
+  name: "options"
+  extendee: ".proto2.EnumValueOptions"
+  number: 268862122
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.classification.Options"
+  json_name: "options"
+}

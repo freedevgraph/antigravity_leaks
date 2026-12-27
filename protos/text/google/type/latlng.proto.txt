@@ -1,0 +1,27 @@
+name: "google/type/latlng.proto"
+package: "google.type"
+message_type {
+  name: "LatLng"
+  field {
+    name: "latitude"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "latitude"
+  }
+  field {
+    name: "longitude"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "longitude"
+  }
+}
+options {
+  java_package: "com.google.type.proto1api"
+  java_outer_classname: "LatLngProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/type/latlng;latlng"
+  objc_class_prefix: "GTP"
+}
+syntax: "proto3"

@@ -1,0 +1,127 @@
+name: "learning/deepmind/goodall/proto/evergreen/gdm_labs_config.proto"
+package: "deepmind_goodall_proto_evergreen"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "google/protobuf/field_mask.proto"
+message_type {
+  name: "GdmLabsConfig"
+  field {
+    name: "default_log_mode"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".deepmind_goodall_proto_evergreen.GdmLabsConfig.LogMode"
+    json_name: "defaultLogMode"
+  }
+  field {
+    name: "default_generate_configs"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "defaultGenerateConfigs"
+  }
+  field {
+    name: "supported_config_fields"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "supportedConfigFields"
+  }
+  field {
+    name: "private_inference_enabled"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "privateInferenceEnabled"
+  }
+  field {
+    name: "support_info"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind_goodall_proto_evergreen.SupportInfo"
+    json_name: "supportInfo"
+  }
+  field {
+    name: "tags"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "tags"
+  }
+  enum_type {
+    name: "LogMode"
+    value {
+      name: "LOG_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "LOG_MODE_INCOGNITO"
+      number: 1
+    }
+    value {
+      name: "LOG_MODE_DOGFOOD"
+      number: 2
+    }
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+}
+message_type {
+  name: "Link"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "text"
+  }
+  field {
+    name: "url"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "url"
+  }
+}
+message_type {
+  name: "SupportInfo"
+  field {
+    name: "owner"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind_goodall_proto_evergreen.Link"
+    json_name: "owner"
+  }
+  field {
+    name: "chat_room_link"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".deepmind_goodall_proto_evergreen.Link"
+    json_name: "chatRoomLink"
+  }
+}
+message_type {
+  name: "ChunkRedactionMetadata"
+  field {
+    name: "redacted_reason"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "redactedReason"
+  }
+}
+options {
+}
+syntax: "editions"
+edition: EDITION_2023

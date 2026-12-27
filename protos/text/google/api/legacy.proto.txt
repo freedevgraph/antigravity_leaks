@@ -1,0 +1,465 @@
+name: "google/api/legacy.proto"
+package: "google.api"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Legacy"
+  field {
+    name: "email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "email"
+  }
+  field {
+    name: "oncall"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "oncall"
+  }
+  field {
+    name: "mdb"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "mdb"
+  }
+  field {
+    name: "support"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "support"
+  }
+  field {
+    name: "api_v1_name"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiV1Name"
+  }
+  field {
+    name: "devconsole"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Devconsole"
+    json_name: "devconsole"
+  }
+  field {
+    name: "excluded_versions_in_package_path"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "excludedVersionsInPackagePath"
+  }
+  field {
+    name: "control_plane_migration"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ControlPlaneMigration"
+    options {
+      deprecated: true
+    }
+    json_name: "controlPlaneMigration"
+  }
+  field {
+    name: "hidden_from_list"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hiddenFromList"
+  }
+  field {
+    name: "bug_id"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "bugId"
+  }
+  field {
+    name: "restricted_quota_bucket_trusted_testers"
+    number: 17
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Legacy.RestrictedQuotaBucketTrustedTestersEntry"
+    json_name: "restrictedQuotaBucketTrustedTesters"
+  }
+  field {
+    name: "uses_apiary_proxy"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "usesApiaryProxy"
+  }
+  field {
+    name: "do_not_send_quota_overrides_to_quotaserver"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "doNotSendQuotaOverridesToQuotaserver"
+  }
+  field {
+    name: "rules"
+    number: 20
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.LegacyRule"
+    json_name: "rules"
+  }
+  field {
+    name: "enable_direct_path_for_grpc"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableDirectPathForGrpc"
+  }
+  field {
+    name: "disable_quota_project_override"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableQuotaProjectOverride"
+  }
+  field {
+    name: "forward_jwt_known_issuers"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "forwardJwtKnownIssuers"
+  }
+  field {
+    name: "enable_org_quota_for_all_consumers"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableOrgQuotaForAllConsumers"
+  }
+  field {
+    name: "use_loas_project_with_projectless_credentials"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useLoasProjectWithProjectlessCredentials"
+  }
+  field {
+    name: "gwslog"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ESFGwsLogConfig"
+    json_name: "gwslog"
+  }
+  field {
+    name: "healthz"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "healthz"
+  }
+  field {
+    name: "bug_component_id"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "bugComponentId"
+  }
+  field {
+    name: "taxonomy_id"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "taxonomyId"
+  }
+  field {
+    name: "include_debug_tracking_id"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "includeDebugTrackingId"
+  }
+  field {
+    name: "boq_settings"
+    number: 32
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Legacy.BoqSettings"
+    json_name: "boqSettings"
+  }
+  field {
+    name: "origin_product_id"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "originProductId"
+  }
+  field {
+    name: "strict_service_matching_mode"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.Legacy.StrictServiceMatchingMode"
+    options {
+    }
+    json_name: "strictServiceMatchingMode"
+  }
+  nested_type {
+    name: "RestrictedQuotaBucketTrustedTestersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.Legacy.TrustedTesterList"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "TrustedTesterList"
+    field {
+      name: "gaia_group_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT64
+      json_name: "gaiaGroupIds"
+    }
+  }
+  nested_type {
+    name: "BoqSettings"
+    field {
+      name: "control_plane_config"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "controlPlaneConfig"
+    }
+  }
+  enum_type {
+    name: "StrictServiceMatchingMode"
+    value {
+      name: "STRICT_SERVICE_MATCHING_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ENFORCED_EXCEPT_STUBBY"
+      number: 1
+    }
+    value {
+      name: "ENFORCED"
+      number: 2
+    }
+    value {
+      name: "DISABLED"
+      number: 3
+    }
+  }
+  options {
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 10
+    end: 11
+  }
+  reserved_range {
+    start: 12
+    end: 13
+  }
+  reserved_range {
+    start: 14
+    end: 15
+  }
+}
+message_type {
+  name: "ESFGwsLogConfig"
+  field {
+    name: "disable_granted_scope"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableGrantedScope"
+  }
+  field {
+    name: "log_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "logType"
+  }
+  field {
+    name: "enable_log_task_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableLogTaskInfo"
+  }
+  field {
+    name: "enable_log_grpc_autobahn_stream_close_latency"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableLogGrpcAutobahnStreamCloseLatency"
+  }
+  field {
+    name: "enable_log_frontline_tls_protocol_negotiation"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableLogFrontlineTlsProtocolNegotiation"
+  }
+  field {
+    name: "enable_log_error_only"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableLogErrorOnly"
+  }
+}
+message_type {
+  name: "Devconsole"
+  field {
+    name: "example_url"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "exampleUrl"
+  }
+  field {
+    name: "learnmore_url"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "learnmoreUrl"
+  }
+  field {
+    name: "request_quota_url"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "requestQuotaUrl"
+  }
+  field {
+    name: "pricing_link"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pricingLink"
+  }
+  field {
+    name: "console_api"
+    number: 1000
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.Devconsole.ConsoleApi"
+    json_name: "consoleApi"
+  }
+  enum_type {
+    name: "ConsoleApi"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "LEGACY"
+      number: 1
+    }
+    value {
+      name: "NEW"
+      number: 2
+    }
+    value {
+      name: "NEW_GOOGLERS_ONLY"
+      number: 3
+    }
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "LegacyRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "enable_esf_sherlog"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableEsfSherlog"
+  }
+  field {
+    name: "enable_esf_fast_path"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "enableEsfFastPath"
+  }
+  field {
+    name: "enable_esf_checksum"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enableEsfChecksum"
+  }
+  field {
+    name: "disable_esf_user_agent_detection"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "disableEsfUserAgentDetection"
+  }
+}
+message_type {
+  name: "ControlPlaneMigration"
+  field {
+    name: "migrating"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "migrating"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "LegacyProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

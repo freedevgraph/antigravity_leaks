@@ -1,0 +1,597 @@
+name: "learning/genai/api/interactions/proto/external_events.proto"
+package: "genai"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "learning/genai/api/genai_versioning.proto"
+dependency: "learning/genai/api/interactions/proto/events.proto"
+dependency: "learning/genai/api/interactions/proto/hooks.proto"
+dependency: "learning/genai/api/interactions/proto/interaction.proto"
+dependency: "learning/genai/api/interactions/proto/interaction_config_update.proto"
+dependency: "learning/genai/api/interactions/proto/media_stream_steps.proto"
+dependency: "learning/genai/api/interactions/proto/sse_events.proto"
+dependency: "learning/genai/api/interactions/proto/state_update.proto"
+dependency: "learning/genai/api/interactions/proto/user_action_input.proto"
+dependency: "learning/genai/api/parsing/genai_json_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ExternalClientEvent"
+  field {
+    name: "create_interaction"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CreateInteractionEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "createInteraction"
+  }
+  field {
+    name: "reconnect_interaction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ReconnectInteractionEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "reconnectInteraction"
+  }
+  field {
+    name: "complete_interaction"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CompleteInteractionEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "completeInteraction"
+  }
+  field {
+    name: "cancel_interaction"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CancelInteractionEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "cancelInteraction"
+  }
+  field {
+    name: "disconnect"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.DisconnectEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "disconnect"
+  }
+  field {
+    name: "input"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InputEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "input"
+  }
+  field {
+    name: "media_stream_start"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.MediaStreamStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "mediaStreamStart"
+  }
+  field {
+    name: "media_stream_append"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.MediaStreamAppend"
+    options {
+    }
+    oneof_index: 0
+    json_name: "mediaStreamAppend"
+  }
+  field {
+    name: "media_stream_stop"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.MediaStreamStop"
+    options {
+    }
+    oneof_index: 0
+    json_name: "mediaStreamStop"
+  }
+  field {
+    name: "audio_activity_start"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioActivityStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audioActivityStart"
+  }
+  field {
+    name: "audio_activity_end"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioActivityEnd"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audioActivityEnd"
+  }
+  field {
+    name: "input_commit"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InputCommitEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "inputCommit"
+  }
+  field {
+    name: "call_hook_response"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CallHookResponse"
+    options {
+    }
+    oneof_index: 0
+    json_name: "callHookResponse"
+  }
+  field {
+    name: "user_action"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.UserActionInput"
+    options {
+    }
+    oneof_index: 0
+    json_name: "userAction"
+  }
+  field {
+    name: "world_setup"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.WorldSetupEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "worldSetup"
+  }
+  field {
+    name: "function_result"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FunctionResultEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "functionResult"
+  }
+  field {
+    name: "elicitation_result"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ElicitationResultEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "elicitationResult"
+  }
+  field {
+    name: "interaction_config_update"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionConfigUpdate"
+    options {
+    }
+    oneof_index: 0
+    json_name: "interactionConfigUpdate"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 7
+    end: 8
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_name: "event"
+  reserved_name: "step"
+}
+message_type {
+  name: "ExternalClientEventList"
+  field {
+    name: "events"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.ExternalClientEvent"
+    json_name: "events"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ExternalClientEventBatch"
+  field {
+    name: "event"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ExternalClientEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "event"
+  }
+  field {
+    name: "event_list"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ExternalClientEventList"
+    options {
+    }
+    oneof_index: 0
+    json_name: "eventList"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+}
+message_type {
+  name: "ExternalServerEvent"
+  field {
+    name: "interaction_created"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionCreatedEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "interactionCreated"
+  }
+  field {
+    name: "interaction_reconnected"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionReconnectedEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "interactionReconnected"
+  }
+  field {
+    name: "interaction_completed"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionCompletedEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "interactionCompleted"
+  }
+  field {
+    name: "step_start"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.StepStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "stepStart"
+  }
+  field {
+    name: "step_delta"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.StepDelta"
+    options {
+    }
+    oneof_index: 0
+    json_name: "stepDelta"
+  }
+  field {
+    name: "step_stop"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.StepStop"
+    options {
+    }
+    oneof_index: 0
+    json_name: "stepStop"
+  }
+  field {
+    name: "error"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ErrorEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "error"
+  }
+  field {
+    name: "state_update"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.StateUpdate"
+    options {
+    }
+    oneof_index: 0
+    json_name: "stateUpdate"
+  }
+  field {
+    name: "usage_update"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Interaction.Usage"
+    options {
+    }
+    oneof_index: 0
+    json_name: "usageUpdate"
+  }
+  field {
+    name: "function_invocation"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FunctionInvocation"
+    options {
+    }
+    oneof_index: 0
+    json_name: "functionInvocation"
+  }
+  field {
+    name: "call_hook_request"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CallHookRequest"
+    options {
+    }
+    oneof_index: 0
+    json_name: "callHookRequest"
+  }
+  field {
+    name: "interaction_cancelled"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionCancelledEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "interactionCancelled"
+  }
+  field {
+    name: "output_media_stream_start"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputMediaStreamStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "outputMediaStreamStart"
+  }
+  field {
+    name: "output_media_stream_append"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputMediaStreamAppend"
+    options {
+    }
+    oneof_index: 0
+    json_name: "outputMediaStreamAppend"
+  }
+  field {
+    name: "output_media_stream_stop"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputMediaStreamStop"
+    options {
+    }
+    oneof_index: 0
+    json_name: "outputMediaStreamStop"
+  }
+  field {
+    name: "transcript_start"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.TranscriptEventStart"
+    options {
+    }
+    oneof_index: 0
+    json_name: "transcriptStart"
+  }
+  field {
+    name: "transcript_delta"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.TranscriptEventDelta"
+    options {
+    }
+    oneof_index: 0
+    json_name: "transcriptDelta"
+  }
+  field {
+    name: "transcript_stop"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.TranscriptEventStop"
+    options {
+    }
+    oneof_index: 0
+    json_name: "transcriptStop"
+  }
+  field {
+    name: "interaction_status_update"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.InteractionStatusUpdate"
+    options {
+    }
+    oneof_index: 0
+    json_name: "interactionStatusUpdate"
+  }
+  field {
+    name: "output_interrupted"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.OutputInterruptedEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "outputInterrupted"
+  }
+  field {
+    name: "reconnection_required"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ReconnectionRequiredEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "reconnectionRequired"
+  }
+  field {
+    name: "media_standby"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.MediaStandbyEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "mediaStandby"
+  }
+  field {
+    name: "media_active"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.MediaActiveEvent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "mediaActive"
+  }
+  field {
+    name: "usage"
+    number: 50
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Interaction.Usage"
+    options {
+    }
+    json_name: "usage"
+  }
+  field {
+    name: "sub_interaction_id"
+    number: 51
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "subInteractionId"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event_type"
+    options {
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_name: "event"
+}
+message_type {
+  name: "InteractionCancelledEvent"
+  field {
+    name: "usage"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.Interaction.Usage"
+    json_name: "usage"
+  }
+  options {
+  }
+  reserved_name: "event_type"
+}
+options {
+  java_package: "com.google.genai"
+  features {
+    field_presence: IMPLICIT
+    enum_type: OPEN
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

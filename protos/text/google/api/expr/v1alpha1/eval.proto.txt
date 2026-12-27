@@ -1,0 +1,101 @@
+name: "google/api/expr/v1alpha1/eval.proto"
+package: "google.api.expr.v1alpha1"
+dependency: "google/api/expr/v1alpha1/value.proto"
+dependency: "google/rpc/status.proto"
+message_type {
+  name: "EvalState"
+  field {
+    name: "values"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.ExprValue"
+    json_name: "values"
+  }
+  field {
+    name: "results"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.EvalState.Result"
+    json_name: "results"
+  }
+  nested_type {
+    name: "Result"
+    field {
+      name: "expr"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "expr"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "value"
+    }
+  }
+}
+message_type {
+  name: "ExprValue"
+  field {
+    name: "value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Value"
+    oneof_index: 0
+    json_name: "value"
+  }
+  field {
+    name: "error"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.ErrorSet"
+    oneof_index: 0
+    json_name: "error"
+  }
+  field {
+    name: "unknown"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.UnknownSet"
+    oneof_index: 0
+    json_name: "unknown"
+  }
+  oneof_decl {
+    name: "kind"
+  }
+}
+message_type {
+  name: "ErrorSet"
+  field {
+    name: "errors"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.Status"
+    json_name: "errors"
+  }
+}
+message_type {
+  name: "UnknownSet"
+  field {
+    name: "exprs"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_INT64
+    json_name: "exprs"
+  }
+}
+options {
+  java_package: "com.google.api.expr.v1alpha1"
+  java_outer_classname: "EvalProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/expr/v1alpha1;expr"
+}
+syntax: "proto3"

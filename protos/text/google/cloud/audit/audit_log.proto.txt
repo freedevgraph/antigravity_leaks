@@ -1,0 +1,897 @@
+name: "google/cloud/audit/audit_log.proto"
+package: "google.cloud.audit"
+dependency: "google/cloud/audit/policy_violation_info.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/cloud/audit/authorization_logging_options.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "google/rpc/context/attribute_context.proto"
+dependency: "google/rpc/status.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "AuditLog"
+  field {
+    name: "api_version_identifier"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersionIdentifier"
+  }
+  field {
+    name: "service_name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceName"
+  }
+  field {
+    name: "method_name"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "methodName"
+  }
+  field {
+    name: "resource_name"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resourceName"
+  }
+  field {
+    name: "resource_location"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.ResourceLocation"
+    json_name: "resourceLocation"
+  }
+  field {
+    name: "resource_original_state"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "resourceOriginalState"
+  }
+  field {
+    name: "num_response_items"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "numResponseItems"
+  }
+  field {
+    name: "status"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.Status"
+    json_name: "status"
+  }
+  field {
+    name: "authentication_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.AuthenticationInfo"
+    json_name: "authenticationInfo"
+  }
+  field {
+    name: "authorization_info"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.AuthorizationInfo"
+    json_name: "authorizationInfo"
+  }
+  field {
+    name: "policy_violation_info"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.PolicyViolationInfo"
+    json_name: "policyViolationInfo"
+  }
+  field {
+    name: "policy_violations"
+    number: 26
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.PolicyViolationInfo"
+    options {
+    }
+    json_name: "policyViolations"
+  }
+  field {
+    name: "request_metadata"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.RequestMetadata"
+    json_name: "requestMetadata"
+  }
+  field {
+    name: "request"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "request"
+  }
+  field {
+    name: "response"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "response"
+  }
+  field {
+    name: "metadata"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "metadata"
+  }
+  field {
+    name: "service_data"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    options {
+      deprecated: true
+    }
+    json_name: "serviceData"
+  }
+  field {
+    name: "audit_loggable_mint"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "auditLoggableMint"
+  }
+  field {
+    name: "loggable_ubermint"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "loggableUbermint"
+  }
+  field {
+    name: "audit_loggable_service_control_token"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "auditLoggableServiceControlToken"
+  }
+  field {
+    name: "redactions"
+    number: 23
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.Redaction"
+    options {
+    }
+    json_name: "redactions"
+  }
+  field {
+    name: "caller_agent"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.CallerAgent"
+    json_name: "callerAgent"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 10
+    end: 11
+  }
+  reserved_range {
+    start: 13
+    end: 14
+  }
+  reserved_range {
+    start: 14
+    end: 15
+  }
+}
+message_type {
+  name: "AuthenticationInfo"
+  field {
+    name: "principal_email"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "principalEmail"
+  }
+  field {
+    name: "principal"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "principal"
+  }
+  field {
+    name: "authority_selector"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "authoritySelector"
+  }
+  field {
+    name: "third_party_principal"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "thirdPartyPrincipal"
+  }
+  field {
+    name: "service_account_key_name"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceAccountKeyName"
+  }
+  field {
+    name: "service_account_delegation_info"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.ServiceAccountDelegationInfo"
+    json_name: "serviceAccountDelegationInfo"
+  }
+  field {
+    name: "service_account_delegation_session_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "serviceAccountDelegationSessionId"
+  }
+  field {
+    name: "principal_subject"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "principalSubject"
+  }
+  field {
+    name: "service_delegation_history"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.ServiceDelegationHistory"
+    json_name: "serviceDelegationHistory"
+  }
+  field {
+    name: "loggable_short_lived_credential"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Struct"
+    json_name: "loggableShortLivedCredential"
+  }
+  field {
+    name: "short_term_credential"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.ShortTermCredential"
+    options {
+    }
+    json_name: "shortTermCredential"
+  }
+  field {
+    name: "oauth_info"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.OAuthInfo"
+    json_name: "oauthInfo"
+  }
+}
+message_type {
+  name: "AuthorizationInfo"
+  field {
+    name: "resource"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "resource"
+  }
+  field {
+    name: "permission"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "permission"
+  }
+  field {
+    name: "granted"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "granted"
+    proto3_optional: true
+  }
+  field {
+    name: "authorization_logging_options"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.AuthorizationLoggingOptions"
+    options {
+    }
+    json_name: "authorizationLoggingOptions"
+  }
+  field {
+    name: "resource_attributes"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.context.AttributeContext.Resource"
+    json_name: "resourceAttributes"
+  }
+  field {
+    name: "admin_access_control_authorization_info"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "adminAccessControlAuthorizationInfo"
+  }
+  field {
+    name: "permission_type"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.audit.AuthorizationInfo.PermissionType"
+    json_name: "permissionType"
+  }
+  field {
+    name: "direct_auth"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 1
+    json_name: "directAuth"
+    proto3_optional: true
+  }
+  field {
+    name: "impersonation_peer_borg_role"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 2
+    json_name: "impersonationPeerBorgRole"
+    proto3_optional: true
+  }
+  field {
+    name: "privileged_access_manager_metadata"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.AuthorizationInfo.PrivilegedAccessManagerMetadata"
+    options {
+    }
+    json_name: "privilegedAccessManagerMetadata"
+  }
+  nested_type {
+    name: "PrivilegedAccessManagerMetadata"
+    field {
+      name: "pam_binding_ids"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.audit.AuditPamBindingId"
+      options {
+      }
+      json_name: "pamBindingIds"
+    }
+  }
+  enum_type {
+    name: "PermissionType"
+    value {
+      name: "PERMISSION_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ADMIN_READ"
+      number: 1
+    }
+    value {
+      name: "ADMIN_WRITE"
+      number: 2
+    }
+    value {
+      name: "DATA_READ"
+      number: 3
+    }
+    value {
+      name: "DATA_WRITE"
+      number: 4
+    }
+  }
+  oneof_decl {
+    name: "_granted"
+  }
+  oneof_decl {
+    name: "_direct_auth"
+  }
+  oneof_decl {
+    name: "_impersonation_peer_borg_role"
+  }
+}
+message_type {
+  name: "RequestMetadata"
+  field {
+    name: "caller_ip"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "callerIp"
+  }
+  field {
+    name: "caller_supplied_user_agent"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "callerSuppliedUserAgent"
+  }
+  field {
+    name: "caller_network"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "callerNetwork"
+  }
+  field {
+    name: "caller_location"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "callerLocation"
+  }
+  field {
+    name: "caller_region_code"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "callerRegionCode"
+  }
+  field {
+    name: "caller_internal_gce_vnid"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "callerInternalGceVnid"
+  }
+  field {
+    name: "caller_gce_network_project_number"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "callerGceNetworkProjectNumber"
+  }
+  field {
+    name: "caller_is_gce_client"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "callerIsGceClient"
+  }
+  field {
+    name: "request_attributes"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.context.AttributeContext.Request"
+    json_name: "requestAttributes"
+  }
+  field {
+    name: "destination_attributes"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.context.AttributeContext.Peer"
+    json_name: "destinationAttributes"
+  }
+}
+message_type {
+  name: "ResourceLocation"
+  field {
+    name: "current_locations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "currentLocations"
+  }
+  field {
+    name: "original_locations"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "originalLocations"
+  }
+}
+message_type {
+  name: "ServiceAccountDelegationInfo"
+  field {
+    name: "principal_subject"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "principalSubject"
+  }
+  field {
+    name: "first_party_principal"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.ServiceAccountDelegationInfo.FirstPartyPrincipal"
+    oneof_index: 0
+    json_name: "firstPartyPrincipal"
+  }
+  field {
+    name: "third_party_principal"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.ServiceAccountDelegationInfo.ThirdPartyPrincipal"
+    oneof_index: 0
+    json_name: "thirdPartyPrincipal"
+  }
+  nested_type {
+    name: "FirstPartyPrincipal"
+    field {
+      name: "principal_email"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "principalEmail"
+    }
+    field {
+      name: "service_metadata"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Struct"
+      json_name: "serviceMetadata"
+    }
+  }
+  nested_type {
+    name: "ThirdPartyPrincipal"
+    field {
+      name: "third_party_claims"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Struct"
+      json_name: "thirdPartyClaims"
+    }
+  }
+  oneof_decl {
+    name: "Authority"
+  }
+}
+message_type {
+  name: "ShortTermCredential"
+  field {
+    name: "oauth_token"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.OauthToken"
+    options {
+    }
+    oneof_index: 0
+    json_name: "oauthToken"
+  }
+  field {
+    name: "signed_jwt"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.SignedJwt"
+    options {
+    }
+    oneof_index: 0
+    json_name: "signedJwt"
+  }
+  oneof_decl {
+    name: "short_lived_token"
+  }
+}
+message_type {
+  name: "OauthToken"
+  field {
+    name: "token_prefix"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "tokenPrefix"
+  }
+}
+message_type {
+  name: "SignedJwt"
+  field {
+    name: "subject"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "subject"
+  }
+  field {
+    name: "scope"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "scope"
+  }
+  field {
+    name: "issuer"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "issuer"
+  }
+  field {
+    name: "expire_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "expireTime"
+  }
+}
+message_type {
+  name: "OAuthInfo"
+  field {
+    name: "oauth_client_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "oauthClientId"
+  }
+}
+message_type {
+  name: "ServiceDelegationHistory"
+  field {
+    name: "original_principal"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "originalPrincipal"
+  }
+  field {
+    name: "service_metadata"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.audit.ServiceDelegationHistory.ServiceMetadata"
+    json_name: "serviceMetadata"
+  }
+  nested_type {
+    name: "ServiceMetadata"
+    field {
+      name: "principal_subject"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "principalSubject"
+      proto3_optional: true
+    }
+    field {
+      name: "service_domain"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 1
+      json_name: "serviceDomain"
+      proto3_optional: true
+    }
+    field {
+      name: "job_metadata"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Struct"
+      json_name: "jobMetadata"
+    }
+    oneof_decl {
+      name: "_principal_subject"
+    }
+    oneof_decl {
+      name: "_service_domain"
+    }
+  }
+}
+message_type {
+  name: "Redaction"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.audit.Redaction.RedactionType"
+    json_name: "type"
+  }
+  field {
+    name: "field"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "field"
+  }
+  field {
+    name: "reason"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reason"
+  }
+  enum_type {
+    name: "RedactionType"
+    value {
+      name: "REDACTION_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CLEARED"
+      number: 1
+    }
+    value {
+      name: "REPLACED"
+      number: 2
+    }
+    value {
+      name: "FAILED_TO_PROVIDE"
+      number: 3
+    }
+    value {
+      name: "NOT_REQUIRED"
+      number: 4
+    }
+    value {
+      name: "PARTIAL"
+      number: 5
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "AuditPamBindingId"
+  field {
+    name: "container"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "container"
+  }
+  field {
+    name: "grant_uuid"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "grantUuid"
+  }
+}
+message_type {
+  name: "CallerAgent"
+  field {
+    name: "authority"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.audit.CallerAgent.AuthorityType"
+    options {
+    }
+    json_name: "authority"
+  }
+  field {
+    name: "id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  enum_type {
+    name: "AuthorityType"
+    value {
+      name: "AUTHORITY_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "SELF"
+      number: 1
+    }
+    value {
+      name: "ON_BEHALF_OF"
+      number: 2
+    }
+  }
+}
+options {
+  java_package: "com.google.cloud.audit"
+  java_outer_classname: "AuditLogProto"
+  java_multiple_files: true
+  cc_enable_arenas: true
+}
+public_dependency: 0
+syntax: "proto3"

@@ -1,0 +1,74 @@
+name: "privacy/pattributes/public/proto/wipeout/wipeout_service.proto"
+package: "pattributes.wipeout"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+message_type {
+  name: "WipeoutService"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "environment"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".pattributes.wipeout.WipeoutService.WipeoutServiceEnvironment"
+    json_name: "environment"
+  }
+  field {
+    name: "mode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".pattributes.wipeout.WipeoutService.WipeoutDeletionMode"
+    options {
+    }
+    json_name: "mode"
+  }
+  field {
+    name: "additional_guris_covered_by_monitoring"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "additionalGurisCoveredByMonitoring"
+  }
+  enum_type {
+    name: "WipeoutServiceEnvironment"
+    value {
+      name: "WIPEOUT_SERVICE_ENV_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "WIPEOUT_SERVICE_ENV_PROD"
+      number: 1
+    }
+    value {
+      name: "WIPEOUT_SERVICE_ENV_DEV"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "WipeoutDeletionMode"
+    value {
+      name: "WIPEOUT_DELETION_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "WIPEOUT_DELETION_MODE_SCAN_ONLY"
+      number: 1
+      options {
+      }
+    }
+  }
+}
+options {
+  java_package: "com.google.privacy.pattributes.wipeout"
+  java_multiple_files: true
+}
+syntax: "proto3"

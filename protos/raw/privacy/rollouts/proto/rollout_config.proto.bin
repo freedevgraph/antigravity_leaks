@@ -1,0 +1,45 @@
+
++privacy/rollouts/proto/rollout_config.protoptoken.policy_rolloutsgoogle/api/inclusion.proto1privacy/ptoken/public/client/integration_id.proto4privacy/ptoken/public/proto/policies/policy_id.proto'privacy/rollouts/proto/launchable.protoDprivacy/rollouts/proto/request_context_enforceable_mode_config.proto+privacy/rollouts/proto/rollout_signal.proto"‰
+RolloutThresholds
+aom_percent (R
+aomPercentI
+!hard_enforcement_bucket_threshold (RhardEnforcementBucketThresholdV
+(online_hard_enforcement_bucket_threshold (R$onlineHardEnforcementBucketThresholdX
+)offline_hard_enforcement_bucket_threshold (R%offlineHardEnforcementBucketThresholdV
+&task_hard_enforcement_bucket_threshold (BR"taskHardEnforcementBucketThreshold"¯
+PerPolicyRolloutConfig2
+	policy_id (2.ptoken.PolicyId.EnumRpolicyIdm
+mode (2Y.ptoken.policy_rollouts.RequestContextEnforceableModeConfig.RequestContextEnforceableModeRmodeI
+
+thresholds (2).ptoken.policy_rollouts.RolloutThresholdsR
+thresholds'
+template_info (	BRtemplateInfo"¸
+AttributesDarkLaunchConfigC
+dark_launch_sampling_permyriad (RdarkLaunchSamplingPermyriadU
+(row_level_dark_launch_sampling_permyriad (R#rowLevelDarkLaunchSamplingPermyriad"ž
+PerLaunchGroupRolloutConfigE
+launch_group (2".privacy.rollouts.LaunchGroup.EnumRlaunchGroupm
+mode (2Y.ptoken.policy_rollouts.RequestContextEnforceableModeConfig.RequestContextEnforceableModeRmodeI
+
+thresholds (2).ptoken.policy_rollouts.RolloutThresholdsR
+thresholds"”
+PerLaunchableRolloutConfig<
+
+launchable (2.privacy.rollouts.LaunchableR
+launchablem
+mode (2Y.ptoken.policy_rollouts.RequestContextEnforceableModeConfig.RequestContextEnforceableModeRmodeI
+
+thresholds (2).ptoken.policy_rollouts.RolloutThresholdsR
+thresholds"œ
+RolloutConfigA
+integration_id (2.ptoken.IntegrationId.EnumRintegrationIdk
+per_policy_rollout_configs (2..ptoken.policy_rollouts.PerPolicyRolloutConfigRperPolicyRolloutConfigsu
+attributes_dark_launch_config (22.ptoken.policy_rollouts.AttributesDarkLaunchConfigRattributesDarkLaunchConfig{
+ per_launch_group_rollout_configs (23.ptoken.policy_rollouts.PerLaunchGroupRolloutConfigRperLaunchGroupRolloutConfigsw
+per_launchable_rollout_configs (22.ptoken.policy_rollouts.PerLaunchableRolloutConfigRperLaunchableRolloutConfigsn
+downstream_rollout_control (20.ptoken.policy_rollouts.DownstreamRolloutControlRdownstreamRolloutControl"Õ
+DownstreamRolloutControlb
+/add_rollout_enforcement_mode_in_request_context (R)addRolloutEnforcementModeInRequestContextU
+(add_rollout_enforcement_mode_in_defaults (R#addRolloutEnforcementModeInDefaultsByŠÕÛÒG
+Eproto_file:privacy/data_governance/attributes/proto/annotations.proto
+(com.google.privacy.ptoken.policyrolloutsPbeditionspè

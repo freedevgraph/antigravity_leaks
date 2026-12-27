@@ -1,0 +1,20 @@
+name: "google/rpc/error_extension.proto"
+package: "google.rpc"
+dependency: "google/rpc/status.proto"
+dependency: "net/proto2/bridge/proto/message_set.proto"
+extension {
+  name: "error_details_ext"
+  extendee: ".proto2.bridge.MessageSet"
+  number: 82012934
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.rpc.Status"
+  json_name: "errorDetailsExt"
+}
+options {
+  java_package: "com.google.rpc"
+  java_outer_classname: "ErrorExtensionProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/rpc/errextension;errextension"
+  objc_class_prefix: "RPC"
+}

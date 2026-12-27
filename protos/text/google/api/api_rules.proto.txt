@@ -1,0 +1,29 @@
+name: "google/api/api_rules.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "ApiRules"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "excluded"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "excluded"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ApiRulesProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/apirules;apirules"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

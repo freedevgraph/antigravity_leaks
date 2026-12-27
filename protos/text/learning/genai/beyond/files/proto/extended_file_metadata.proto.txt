@@ -1,0 +1,26 @@
+name: "learning/genai/beyond/files/proto/extended_file_metadata.proto"
+package: "beyond.files"
+message_type {
+  name: "ExtendedFileMetadata"
+  extension_range {
+    start: 1001
+    end: 1010
+  }
+  extension_range {
+    start: 1011
+    end: 536870912
+  }
+  reserved_range {
+    start: 1000
+    end: 1001
+  }
+  reserved_range {
+    start: 1010
+    end: 1011
+  }
+}
+options {
+  java_package: "com.google.learning.genai.beyond.files.proto"
+}
+syntax: "editions"
+edition: EDITION_2023

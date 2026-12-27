@@ -1,0 +1,13 @@
+
+google/api/context.proto
+google.apigoogle/api/inclusion.protogoogle/api/policy.proto"C
+Context8
+rules (2.google.api.ContextRuleB	ÂöŒÜ€Rrules"÷
+ContextRule%
+selector (	B	ÂöŒÜ€Rselector'
+	requested (	B	ÂöŒÜ€R	requested
+provided (	Rprovided<
+allowed_request_extensions (	RallowedRequestExtensions>
+allowed_response_extensions (	RallowedResponseExtensionsB™ŠÕÛÒ%
+#proto_file:google/api/service.proto
+com.google.apiBContextProtoPZEgoogle.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig¢GAPIbproto3

@@ -1,0 +1,89 @@
+name: "devtools/jetski/telemetry/extensions/completions_metadata.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "CompletionsMetadata"
+  field {
+    name: "completions_with_latency_info"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.CompletionWithLatencyInfo"
+    json_name: "completionsWithLatencyInfo"
+  }
+  field {
+    name: "prompt_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "promptId"
+  }
+  field {
+    name: "prompt_length"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    options {
+    }
+    json_name: "promptLength"
+  }
+  field {
+    name: "provider_source"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ProviderSource"
+    options {
+      features {
+      }
+    }
+    json_name: "providerSource"
+  }
+  field {
+    name: "relative_path_or_absolute_path"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "relativePathOrAbsolutePath"
+  }
+  field {
+    name: "repository"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.Repository"
+    options {
+      deprecated: true
+    }
+    json_name: "repository"
+  }
+  field {
+    name: "model_tag"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "modelTag"
+  }
+  options {
+    features {
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "CompletionsMetadataOuterClass"
+  features {
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/java/protobuf/java_features.proto"
+option_dependency: "third_party/protobuf/cpp_features.proto"

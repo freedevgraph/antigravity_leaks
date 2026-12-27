@@ -1,0 +1,33 @@
+name: "google/type/interval.proto"
+package: "google.type"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Interval"
+  field {
+    name: "start_time"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "startTime"
+  }
+  field {
+    name: "end_time"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "endTime"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.type"
+  java_outer_classname: "IntervalProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/type/interval;interval"
+  objc_class_prefix: "GTP"
+}
+syntax: "proto3"

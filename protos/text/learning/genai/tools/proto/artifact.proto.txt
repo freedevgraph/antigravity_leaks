@@ -1,0 +1,124 @@
+name: "learning/genai/tools/proto/artifact.proto"
+package: "genai.tools"
+dependency: "learning/genai/api/interactions/proto/content.proto"
+dependency: "learning/genai/beyond/files/proto/file.proto"
+dependency: "learning/genai/tools/proto/artifact_data.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/cortex_pb/custom_extensions.proto"
+dependency: "third_party/jetski_prod/actor/proto/custom_extensions.proto"
+message_type {
+  name: "Artifact"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "inline_data"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.tools.ArtifactData"
+    options {
+    }
+    oneof_index: 0
+    json_name: "inlineData"
+  }
+  field {
+    name: "file"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".beyond.files.File"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "file"
+  }
+  field {
+    name: "image"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.ImageContent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "image"
+  }
+  field {
+    name: "audio"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.AudioContent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "audio"
+  }
+  field {
+    name: "video"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.VideoContent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "video"
+  }
+  field {
+    name: "document"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.DocumentContent"
+    options {
+    }
+    oneof_index: 0
+    json_name: "document"
+  }
+  oneof_decl {
+    name: "data"
+  }
+}
+message_type {
+  name: "Artifacts"
+  field {
+    name: "artifacts"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.tools.Artifact"
+    json_name: "artifacts"
+  }
+  extension {
+    name: "artifacts_ext"
+    extendee: ".agency.CustomExtensions"
+    number: 113
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.tools.Artifacts"
+    json_name: "artifactsExt"
+  }
+  extension {
+    name: "jetski_ext"
+    extendee: ".exa.cortex_pb.CustomExtensions"
+    number: 108
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.tools.Artifacts"
+    json_name: "jetskiExt"
+  }
+}
+options {
+  java_package: "com.google.learning.genai.tools"
+}
+syntax: "editions"
+edition: EDITION_2024

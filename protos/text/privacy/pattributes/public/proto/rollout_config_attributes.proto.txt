@@ -1,0 +1,63 @@
+name: "privacy/pattributes/public/proto/rollout_config_attributes.proto"
+package: "pgraph.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "privacy/rollouts/proto/rollout_config.proto"
+message_type {
+  name: "ScopedRolloutConfig"
+  field {
+    name: "per_policy_rollout_configs"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.PerPolicyRolloutConfig"
+    json_name: "perPolicyRolloutConfigs"
+  }
+  field {
+    name: "allow_enforcement_mode_downgrade"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowEnforcementModeDowngrade"
+  }
+}
+message_type {
+  name: "EntityRolloutConfig"
+  field {
+    name: "per_policy_rollout_configs"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.PerPolicyRolloutConfig"
+    json_name: "perPolicyRolloutConfigs"
+  }
+  field {
+    name: "attributes_dark_launch_config"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".ptoken.policy_rollouts.AttributesDarkLaunchConfig"
+    json_name: "attributesDarkLaunchConfig"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+}
+options {
+  java_package: "com.google.privacy.pgraph.attributes"
+  java_multiple_files: true
+}
+syntax: "editions"
+edition: EDITION_2023

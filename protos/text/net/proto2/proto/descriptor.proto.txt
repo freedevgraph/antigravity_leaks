@@ -1,0 +1,2954 @@
+name: "net/proto2/proto/descriptor.proto"
+package: "proto2"
+message_type {
+  name: "FileDescriptorSet"
+  field {
+    name: "file"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FileDescriptorProto"
+    json_name: "file"
+  }
+  extension_range {
+    start: 536000000
+    end: 536000001
+  }
+}
+message_type {
+  name: "FileDescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "package"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "package"
+  }
+  field {
+    name: "dependency"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "dependency"
+  }
+  field {
+    name: "public_dependency"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "publicDependency"
+  }
+  field {
+    name: "weak_dependency"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "weakDependency"
+  }
+  field {
+    name: "option_dependency"
+    number: 15
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "optionDependency"
+  }
+  field {
+    name: "message_type"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.DescriptorProto"
+    json_name: "messageType"
+  }
+  field {
+    name: "enum_type"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.EnumDescriptorProto"
+    json_name: "enumType"
+  }
+  field {
+    name: "service"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.ServiceDescriptorProto"
+    json_name: "service"
+  }
+  field {
+    name: "extension"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldDescriptorProto"
+    json_name: "extension"
+  }
+  field {
+    name: "options"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FileOptions"
+    json_name: "options"
+  }
+  field {
+    name: "source_code_info"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.SourceCodeInfo"
+    json_name: "sourceCodeInfo"
+  }
+  field {
+    name: "syntax"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "syntax"
+  }
+  field {
+    name: "edition"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.Edition"
+    json_name: "edition"
+  }
+  field {
+    name: "edition_deprecated"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "editionDeprecated"
+  }
+}
+message_type {
+  name: "DescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "field"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldDescriptorProto"
+    json_name: "field"
+  }
+  field {
+    name: "extension"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldDescriptorProto"
+    json_name: "extension"
+  }
+  field {
+    name: "nested_type"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.DescriptorProto"
+    json_name: "nestedType"
+  }
+  field {
+    name: "enum_type"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.EnumDescriptorProto"
+    json_name: "enumType"
+  }
+  field {
+    name: "extension_range"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.DescriptorProto.ExtensionRange"
+    json_name: "extensionRange"
+  }
+  field {
+    name: "oneof_decl"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.OneofDescriptorProto"
+    json_name: "oneofDecl"
+  }
+  field {
+    name: "options"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.MessageOptions"
+    json_name: "options"
+  }
+  field {
+    name: "reserved_range"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.DescriptorProto.ReservedRange"
+    json_name: "reservedRange"
+  }
+  field {
+    name: "reserved_name"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "reservedName"
+  }
+  field {
+    name: "visibility"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.SymbolVisibility"
+    json_name: "visibility"
+  }
+  nested_type {
+    name: "ExtensionRange"
+    field {
+      name: "start"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "start"
+    }
+    field {
+      name: "end"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "end"
+    }
+    field {
+      name: "options"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".proto2.ExtensionRangeOptions"
+      json_name: "options"
+    }
+  }
+  nested_type {
+    name: "ReservedRange"
+    field {
+      name: "start"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "start"
+    }
+    field {
+      name: "end"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "end"
+    }
+  }
+}
+message_type {
+  name: "ExtensionRangeOptions"
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  field {
+    name: "metadata"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.ExtensionRangeOptions.Metadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "declaration"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.ExtensionRangeOptions.Declaration"
+    options {
+      retention: RETENTION_SOURCE
+    }
+    json_name: "declaration"
+  }
+  field {
+    name: "features"
+    number: 50
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "verification"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.ExtensionRangeOptions.VerificationState"
+    default_value: "UNVERIFIED"
+    options {
+      retention: RETENTION_SOURCE
+    }
+    json_name: "verification"
+  }
+  nested_type {
+    name: "Metadata"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "name"
+    }
+    field {
+      name: "type"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "type"
+    }
+    field {
+      name: "is_repeated"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isRepeated"
+    }
+    field {
+      name: "full_name"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "fullName"
+    }
+  }
+  nested_type {
+    name: "Declaration"
+    field {
+      name: "number"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "number"
+    }
+    field {
+      name: "full_name"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "fullName"
+    }
+    field {
+      name: "type"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "type"
+    }
+    field {
+      name: "reserved"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "reserved"
+    }
+    field {
+      name: "repeated"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "repeated"
+    }
+    reserved_range {
+      start: 4
+      end: 5
+    }
+  }
+  enum_type {
+    name: "VerificationState"
+    value {
+      name: "DECLARATION"
+      number: 0
+    }
+    value {
+      name: "UNVERIFIED"
+      number: 1
+    }
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+}
+message_type {
+  name: "FieldDescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "number"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "number"
+  }
+  field {
+    name: "label"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FieldDescriptorProto.Label"
+    json_name: "label"
+  }
+  field {
+    name: "type"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FieldDescriptorProto.Type"
+    json_name: "type"
+  }
+  field {
+    name: "type_name"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "typeName"
+  }
+  field {
+    name: "extendee"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "extendee"
+  }
+  field {
+    name: "default_value"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "defaultValue"
+  }
+  field {
+    name: "oneof_index"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "oneofIndex"
+  }
+  field {
+    name: "json_name"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "jsonName"
+  }
+  field {
+    name: "options"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldOptions"
+    json_name: "options"
+  }
+  field {
+    name: "proto3_optional"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "proto3Optional"
+  }
+  enum_type {
+    name: "Type"
+    value {
+      name: "TYPE_DOUBLE"
+      number: 1
+    }
+    value {
+      name: "TYPE_FLOAT"
+      number: 2
+    }
+    value {
+      name: "TYPE_INT64"
+      number: 3
+    }
+    value {
+      name: "TYPE_UINT64"
+      number: 4
+    }
+    value {
+      name: "TYPE_INT32"
+      number: 5
+    }
+    value {
+      name: "TYPE_FIXED64"
+      number: 6
+    }
+    value {
+      name: "TYPE_FIXED32"
+      number: 7
+    }
+    value {
+      name: "TYPE_BOOL"
+      number: 8
+    }
+    value {
+      name: "TYPE_STRING"
+      number: 9
+    }
+    value {
+      name: "TYPE_GROUP"
+      number: 10
+    }
+    value {
+      name: "TYPE_MESSAGE"
+      number: 11
+    }
+    value {
+      name: "TYPE_BYTES"
+      number: 12
+    }
+    value {
+      name: "TYPE_UINT32"
+      number: 13
+    }
+    value {
+      name: "TYPE_ENUM"
+      number: 14
+    }
+    value {
+      name: "TYPE_SFIXED32"
+      number: 15
+    }
+    value {
+      name: "TYPE_SFIXED64"
+      number: 16
+    }
+    value {
+      name: "TYPE_SINT32"
+      number: 17
+    }
+    value {
+      name: "TYPE_SINT64"
+      number: 18
+    }
+  }
+  enum_type {
+    name: "Label"
+    value {
+      name: "LABEL_OPTIONAL"
+      number: 1
+    }
+    value {
+      name: "LABEL_REPEATED"
+      number: 3
+    }
+    value {
+      name: "LABEL_REQUIRED"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "OneofDescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "options"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.OneofOptions"
+    json_name: "options"
+  }
+}
+message_type {
+  name: "EnumDescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.EnumValueDescriptorProto"
+    json_name: "value"
+  }
+  field {
+    name: "options"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.EnumOptions"
+    json_name: "options"
+  }
+  field {
+    name: "reserved_range"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.EnumDescriptorProto.EnumReservedRange"
+    json_name: "reservedRange"
+  }
+  field {
+    name: "reserved_name"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "reservedName"
+  }
+  field {
+    name: "visibility"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.SymbolVisibility"
+    json_name: "visibility"
+  }
+  nested_type {
+    name: "EnumReservedRange"
+    field {
+      name: "start"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "start"
+    }
+    field {
+      name: "end"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "end"
+    }
+  }
+}
+message_type {
+  name: "EnumValueDescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "number"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "number"
+  }
+  field {
+    name: "options"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.EnumValueOptions"
+    json_name: "options"
+  }
+}
+message_type {
+  name: "ServiceDescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "method"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.MethodDescriptorProto"
+    json_name: "method"
+  }
+  field {
+    name: "options"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.ServiceOptions"
+    json_name: "options"
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_name: "stream"
+}
+message_type {
+  name: "MethodDescriptorProto"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "input_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "inputType"
+  }
+  field {
+    name: "output_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "outputType"
+  }
+  field {
+    name: "options"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.MethodOptions"
+    json_name: "options"
+  }
+  field {
+    name: "client_streaming"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "clientStreaming"
+  }
+  field {
+    name: "server_streaming"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "serverStreaming"
+  }
+}
+message_type {
+  name: "FileOptions"
+  field {
+    name: "cc_api_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "2"
+    options {
+      feature_support {
+        edition_removed: EDITION_2026
+        removal_error: "cc_api_version=2 is the default in every edition and overrides are ignored.This option is removed in editions 2026 and above."
+      }
+    }
+    json_name: "ccApiVersion"
+  }
+  field {
+    name: "cc_utf8_verification"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    options {
+      feature_support {
+        edition_removed: EDITION_2026
+        removal_error: "This behavior is controlled by utf8_validation feature in edition 2023 and above. Setting this option is no longer allowed as of edition 2026 and above."
+      }
+    }
+    json_name: "ccUtf8Verification"
+  }
+  field {
+    name: "java_package"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "javaPackage"
+  }
+  field {
+    name: "java_api_version"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "2"
+    options {
+      deprecated: true
+    }
+    json_name: "javaApiVersion"
+  }
+  field {
+    name: "java_use_javaproto2"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    options {
+      deprecated: true
+    }
+    json_name: "javaUseJavaproto2"
+  }
+  field {
+    name: "java_java5_enums"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    options {
+      deprecated: true
+    }
+    json_name: "javaJava5Enums"
+  }
+  field {
+    name: "java_alt_api_package"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "javaAltApiPackage"
+  }
+  field {
+    name: "java_enable_dual_generate_mutable_api"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "javaEnableDualGenerateMutableApi"
+  }
+  field {
+    name: "java_outer_classname"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "javaOuterClassname"
+  }
+  field {
+    name: "java_outer_classname_proto1"
+    number: 51
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "javaOuterClassnameProto1"
+  }
+  field {
+    name: "java_multiple_files"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    options {
+      feature_support {
+        edition_introduced: EDITION_PROTO2
+        edition_removed: EDITION_2024
+        removal_error: "This behavior is enabled by default in editions 2024 and above. To disable it, you can set `features.(pb.java).nest_in_file_class = YES` on individual messages, enums, or services."
+      }
+    }
+    json_name: "javaMultipleFiles"
+  }
+  field {
+    name: "java_string_check_utf8"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "javaStringCheckUtf8"
+  }
+  field {
+    name: "java_mutable_api"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    options {
+      deprecated: true
+    }
+    json_name: "javaMutableApi"
+  }
+  field {
+    name: "java_multiple_files_mutable_package"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "javaMultipleFilesMutablePackage"
+  }
+  field {
+    name: "optimize_for"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FileOptions.OptimizeMode"
+    default_value: "SPEED"
+    json_name: "optimizeFor"
+  }
+  field {
+    name: "go_package"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "goPackage"
+  }
+  field {
+    name: "go_api_flag"
+    number: 46
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "goApiFlag"
+  }
+  field {
+    name: "javascript_package"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "javascriptPackage"
+  }
+  field {
+    name: "szl_api_version"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    default_value: "2"
+    json_name: "szlApiVersion"
+  }
+  field {
+    name: "cc_generic_services"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "ccGenericServices"
+  }
+  field {
+    name: "java_generic_services"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "javaGenericServices"
+  }
+  field {
+    name: "py_generic_services"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "pyGenericServices"
+  }
+  field {
+    name: "deprecated"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecated"
+  }
+  field {
+    name: "cc_enable_arenas"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    options {
+      feature_support {
+        edition_removed: EDITION_2026
+        removal_error: "cc_enable_arenas is enabled by default in every edition and overrides are ignored.This option is removed in editions 2026 and above."
+      }
+    }
+    json_name: "ccEnableArenas"
+  }
+  field {
+    name: "objc_class_prefix"
+    number: 36
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "objcClassPrefix"
+  }
+  field {
+    name: "csharp_namespace"
+    number: 37
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "csharpNamespace"
+  }
+  field {
+    name: "swift_prefix"
+    number: 39
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "swiftPrefix"
+  }
+  field {
+    name: "php_class_prefix"
+    number: 40
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "phpClassPrefix"
+  }
+  field {
+    name: "php_namespace"
+    number: 41
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "phpNamespace"
+  }
+  field {
+    name: "php_metadata_namespace"
+    number: 44
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "phpMetadataNamespace"
+  }
+  field {
+    name: "ruby_package"
+    number: 45
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "rubyPackage"
+  }
+  field {
+    name: "use_java_stubby_library"
+    number: 47
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    json_name: "useJavaStubbyLibrary"
+  }
+  field {
+    name: "jspb_use_correct_proto2_semantics"
+    number: 48
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    json_name: "jspbUseCorrectProto2Semantics"
+  }
+  field {
+    name: "py_legacy_stubby_symbols"
+    number: 52
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    json_name: "pyLegacyStubbySymbols"
+  }
+  field {
+    name: "features"
+    number: 50
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  enum_type {
+    name: "OptimizeMode"
+    value {
+      name: "SPEED"
+      number: 1
+    }
+    value {
+      name: "CODE_SIZE"
+      number: 2
+    }
+    value {
+      name: "LITE_RUNTIME"
+      number: 3
+    }
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+  reserved_range {
+    start: 15
+    end: 16
+  }
+  reserved_range {
+    start: 22
+    end: 23
+  }
+  reserved_range {
+    start: 25
+    end: 26
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 13
+    end: 14
+  }
+  reserved_range {
+    start: 21
+    end: 22
+  }
+  reserved_range {
+    start: 42
+    end: 43
+  }
+  reserved_range {
+    start: 32
+    end: 33
+  }
+  reserved_range {
+    start: 33
+    end: 34
+  }
+  reserved_range {
+    start: 34
+    end: 35
+  }
+  reserved_range {
+    start: 35
+    end: 36
+  }
+  reserved_range {
+    start: 49
+    end: 50
+  }
+  reserved_range {
+    start: 38
+    end: 39
+  }
+  reserved_name: "php_generic_services"
+}
+message_type {
+  name: "MessageOptions"
+  field {
+    name: "message_set_wire_format"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "messageSetWireFormat"
+  }
+  field {
+    name: "no_standard_descriptor_accessor"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "noStandardDescriptorAccessor"
+  }
+  field {
+    name: "deprecated"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecated"
+  }
+  field {
+    name: "map_entry"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "mapEntry"
+  }
+  field {
+    name: "go_api_flag"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "goApiFlag"
+  }
+  field {
+    name: "deprecated_legacy_json_field_conflicts"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "deprecatedLegacyJsonFieldConflicts"
+  }
+  field {
+    name: "features"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_range {
+    start: 9
+    end: 10
+  }
+}
+message_type {
+  name: "FieldOptions"
+  field {
+    name: "ctype"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FieldOptions.CType"
+    default_value: "STRING"
+    json_name: "ctype"
+  }
+  field {
+    name: "packed"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "packed"
+  }
+  field {
+    name: "jstype"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FieldOptions.JSType"
+    default_value: "JS_NORMAL"
+    json_name: "jstype"
+  }
+  field {
+    name: "lazy"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "lazy"
+  }
+  field {
+    name: "unverified_lazy"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "unverifiedLazy"
+  }
+  field {
+    name: "deprecated"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecated"
+  }
+  field {
+    name: "weak"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    options {
+      deprecated: true
+    }
+    json_name: "weak"
+  }
+  field {
+    name: "upgraded_option"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldOptions.UpgradedOption"
+    json_name: "upgradedOption"
+  }
+  field {
+    name: "deprecated_raw_message"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecatedRawMessage"
+  }
+  field {
+    name: "enforce_utf8"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    json_name: "enforceUtf8"
+  }
+  field {
+    name: "cc_open_enum"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    options {
+      feature_support {
+        edition_introduced: EDITION_PROTO2
+        edition_removed: EDITION_2023
+        removal_error: "This behavior is enabled by default in edition 2023 and above. To disable it, you can set `features.enum_type = CLOSED` to disable this behavior for all languages."
+      }
+    }
+    json_name: "ccOpenEnum"
+  }
+  field {
+    name: "debug_redact"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "debugRedact"
+  }
+  field {
+    name: "retention"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FieldOptions.OptionRetention"
+    json_name: "retention"
+  }
+  field {
+    name: "targets"
+    number: 19
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".proto2.FieldOptions.OptionTargetType"
+    json_name: "targets"
+  }
+  field {
+    name: "edition_defaults"
+    number: 20
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldOptions.EditionDefault"
+    json_name: "editionDefaults"
+  }
+  field {
+    name: "features"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "feature_support"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldOptions.FeatureSupport"
+    json_name: "featureSupport"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  nested_type {
+    name: "UpgradedOption"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "name"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+  }
+  nested_type {
+    name: "EditionDefault"
+    field {
+      name: "edition"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".proto2.Edition"
+      json_name: "edition"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    field {
+      name: "edition_enum"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".proto2.Edition"
+      options {
+        deprecated: true
+      }
+      json_name: "editionEnum"
+    }
+    field {
+      name: "edition_deprecated"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+        deprecated: true
+      }
+      json_name: "editionDeprecated"
+    }
+  }
+  nested_type {
+    name: "FeatureSupport"
+    field {
+      name: "edition_introduced"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".proto2.Edition"
+      json_name: "editionIntroduced"
+    }
+    field {
+      name: "edition_deprecated"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".proto2.Edition"
+      json_name: "editionDeprecated"
+    }
+    field {
+      name: "deprecation_warning"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "deprecationWarning"
+    }
+    field {
+      name: "edition_removed"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".proto2.Edition"
+      json_name: "editionRemoved"
+    }
+    field {
+      name: "removal_error"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "removalError"
+    }
+  }
+  enum_type {
+    name: "CType"
+    value {
+      name: "STRING"
+      number: 0
+    }
+    value {
+      name: "CORD"
+      number: 1
+    }
+    value {
+      name: "STRING_PIECE"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "JSType"
+    value {
+      name: "JS_NORMAL"
+      number: 0
+    }
+    value {
+      name: "JS_STRING"
+      number: 1
+    }
+    value {
+      name: "JS_NUMBER"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "OptionRetention"
+    value {
+      name: "RETENTION_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "RETENTION_RUNTIME"
+      number: 1
+    }
+    value {
+      name: "RETENTION_SOURCE"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "OptionTargetType"
+    value {
+      name: "TARGET_TYPE_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "TARGET_TYPE_FILE"
+      number: 1
+    }
+    value {
+      name: "TARGET_TYPE_EXTENSION_RANGE"
+      number: 2
+    }
+    value {
+      name: "TARGET_TYPE_MESSAGE"
+      number: 3
+    }
+    value {
+      name: "TARGET_TYPE_FIELD"
+      number: 4
+    }
+    value {
+      name: "TARGET_TYPE_ONEOF"
+      number: 5
+    }
+    value {
+      name: "TARGET_TYPE_ENUM"
+      number: 6
+    }
+    value {
+      name: "TARGET_TYPE_ENUM_ENTRY"
+      number: 7
+    }
+    value {
+      name: "TARGET_TYPE_SERVICE"
+      number: 8
+    }
+    value {
+      name: "TARGET_TYPE_METHOD"
+      number: 9
+    }
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 18
+    end: 19
+  }
+}
+message_type {
+  name: "OneofOptions"
+  field {
+    name: "features"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+}
+message_type {
+  name: "EnumOptions"
+  field {
+    name: "proto1_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "proto1Name"
+  }
+  field {
+    name: "allow_alias"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowAlias"
+  }
+  field {
+    name: "deprecated"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecated"
+  }
+  field {
+    name: "deprecated_legacy_json_field_conflicts"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "deprecatedLegacyJsonFieldConflicts"
+  }
+  field {
+    name: "features"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "EnumValueOptions"
+  field {
+    name: "deprecated"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecated"
+  }
+  field {
+    name: "features"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "debug_redact"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "debugRedact"
+  }
+  field {
+    name: "feature_support"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FieldOptions.FeatureSupport"
+    json_name: "featureSupport"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+}
+message_type {
+  name: "ServiceOptions"
+  field {
+    name: "multicast_stub"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "multicastStub"
+  }
+  field {
+    name: "failure_detection_delay"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    default_value: "-1"
+    json_name: "failureDetectionDelay"
+  }
+  field {
+    name: "features"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "deprecated"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecated"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+  reserved_range {
+    start: 17
+    end: 18
+  }
+}
+message_type {
+  name: "MethodOptions"
+  field {
+    name: "protocol"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.Protocol"
+    default_value: "TCP"
+    json_name: "protocol"
+  }
+  field {
+    name: "deadline"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    default_value: "-1"
+    json_name: "deadline"
+  }
+  field {
+    name: "duplicate_suppression"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "duplicateSuppression"
+  }
+  field {
+    name: "fail_fast"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "failFast"
+  }
+  field {
+    name: "end_user_creds_requested"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "endUserCredsRequested"
+  }
+  field {
+    name: "client_logging"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_SINT32
+    default_value: "256"
+    json_name: "clientLogging"
+  }
+  field {
+    name: "server_logging"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_SINT32
+    default_value: "256"
+    json_name: "serverLogging"
+  }
+  field {
+    name: "security_level"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.SecurityLevel"
+    default_value: "NONE"
+    json_name: "securityLevel"
+  }
+  field {
+    name: "server_required_security_level"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.SecurityLevel"
+    default_value: "STRONG_PRIVACY_AND_INTEGRITY"
+    json_name: "serverRequiredSecurityLevel"
+  }
+  field {
+    name: "response_format"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.Format"
+    default_value: "UNCOMPRESSED"
+    json_name: "responseFormat"
+  }
+  field {
+    name: "request_format"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.Format"
+    default_value: "UNCOMPRESSED"
+    json_name: "requestFormat"
+  }
+  field {
+    name: "security_label"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "securityLabel"
+  }
+  field {
+    name: "client_streaming"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "clientStreaming"
+  }
+  field {
+    name: "server_streaming"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "serverStreaming"
+  }
+  field {
+    name: "legacy_stream_type"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "legacyStreamType"
+  }
+  field {
+    name: "legacy_result_type"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "legacyResultType"
+  }
+  field {
+    name: "go_legacy_channel_api"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "goLegacyChannelApi"
+  }
+  field {
+    name: "legacy_client_initial_tokens"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "-1"
+    json_name: "legacyClientInitialTokens"
+  }
+  field {
+    name: "legacy_server_initial_tokens"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "-1"
+    json_name: "legacyServerInitialTokens"
+  }
+  field {
+    name: "client_max_tokens"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "16000000"
+    json_name: "clientMaxTokens"
+  }
+  field {
+    name: "server_max_tokens"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    default_value: "16000000"
+    json_name: "serverMaxTokens"
+  }
+  field {
+    name: "legacy_token_unit"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.TokenUnit"
+    default_value: "BYTEGRACE"
+    json_name: "legacyTokenUnit"
+  }
+  field {
+    name: "log_level"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.LogLevel"
+    default_value: "LOG_HEADER_AND_NON_PRIVATE_PAYLOAD_INTERNAL"
+    json_name: "logLevel"
+  }
+  field {
+    name: "deprecated"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "deprecated"
+  }
+  field {
+    name: "idempotency_level"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.MethodOptions.IdempotencyLevel"
+    default_value: "IDEMPOTENCY_UNKNOWN"
+    json_name: "idempotencyLevel"
+  }
+  field {
+    name: "features"
+    number: 35
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSet"
+    json_name: "features"
+  }
+  field {
+    name: "uninterpreted_option"
+    number: 999
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption"
+    json_name: "uninterpretedOption"
+  }
+  enum_type {
+    name: "Protocol"
+    value {
+      name: "TCP"
+      number: 0
+    }
+    value {
+      name: "UDP"
+      number: 1
+    }
+  }
+  enum_type {
+    name: "SecurityLevel"
+    value {
+      name: "NONE"
+      number: 0
+    }
+    value {
+      name: "INTEGRITY"
+      number: 1
+    }
+    value {
+      name: "PRIVACY_AND_INTEGRITY"
+      number: 2
+    }
+    value {
+      name: "STRONG_PRIVACY_AND_INTEGRITY"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "Format"
+    value {
+      name: "UNCOMPRESSED"
+      number: 0
+    }
+    value {
+      name: "ZIPPY_COMPRESSED"
+      number: 1
+    }
+    value {
+      name: "GIPFELI_COMPRESSED"
+      number: 2
+    }
+    value {
+      name: "BROTLI_COMPRESSED"
+      number: 3
+    }
+    value {
+      name: "ZSTD_COMPRESSED"
+      number: 4
+    }
+  }
+  enum_type {
+    name: "LogLevel"
+    value {
+      name: "LOG_NONE"
+      number: 0
+    }
+    value {
+      name: "LOG_HEADER_ONLY"
+      number: 1
+    }
+    value {
+      name: "LOG_HEADER_AND_NON_PRIVATE_PAYLOAD_INTERNAL"
+      number: 2
+    }
+    value {
+      name: "LOG_HEADER_AND_FILTERED_PAYLOAD"
+      number: 3
+    }
+    value {
+      name: "LOG_HEADER_AND_PAYLOAD"
+      number: 4
+    }
+  }
+  enum_type {
+    name: "TokenUnit"
+    value {
+      name: "MESSAGE"
+      number: 0
+    }
+    value {
+      name: "BYTE"
+      number: 1
+    }
+    value {
+      name: "BYTEGRACE"
+      number: 2
+    }
+    value {
+      name: "AUTOMATIC"
+      number: 3
+      options {
+        deprecated: true
+      }
+    }
+  }
+  enum_type {
+    name: "IdempotencyLevel"
+    value {
+      name: "IDEMPOTENCY_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "NO_SIDE_EFFECTS"
+      number: 1
+    }
+    value {
+      name: "IDEMPOTENT"
+      number: 2
+    }
+  }
+  extension_range {
+    start: 990
+    end: 999
+  }
+  extension_range {
+    start: 1000
+    end: 536870912
+  }
+  reserved_range {
+    start: 18
+    end: 19
+  }
+}
+message_type {
+  name: "UninterpretedOption"
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.UninterpretedOption.NamePart"
+    json_name: "name"
+  }
+  field {
+    name: "identifier_value"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "identifierValue"
+  }
+  field {
+    name: "positive_int_value"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "positiveIntValue"
+  }
+  field {
+    name: "negative_int_value"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "negativeIntValue"
+  }
+  field {
+    name: "double_value"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "doubleValue"
+  }
+  field {
+    name: "string_value"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "stringValue"
+  }
+  field {
+    name: "aggregate_value"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "aggregateValue"
+  }
+  nested_type {
+    name: "NamePart"
+    field {
+      name: "name_part"
+      number: 1
+      label: LABEL_REQUIRED
+      type: TYPE_STRING
+      json_name: "namePart"
+    }
+    field {
+      name: "is_extension"
+      number: 2
+      label: LABEL_REQUIRED
+      type: TYPE_BOOL
+      json_name: "isExtension"
+    }
+  }
+}
+message_type {
+  name: "FeatureSet"
+  field {
+    name: "field_presence"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.FieldPresence"
+    options {
+      retention: RETENTION_RUNTIME
+      targets: TARGET_TYPE_FIELD
+      targets: TARGET_TYPE_FILE
+      edition_defaults {
+        value: "EXPLICIT"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "IMPLICIT"
+        edition: EDITION_PROTO3
+      }
+      edition_defaults {
+        value: "EXPLICIT"
+        edition: EDITION_2023
+      }
+      feature_support {
+        edition_introduced: EDITION_2023
+      }
+    }
+    json_name: "fieldPresence"
+  }
+  field {
+    name: "enum_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.EnumType"
+    options {
+      retention: RETENTION_RUNTIME
+      targets: TARGET_TYPE_ENUM
+      targets: TARGET_TYPE_FILE
+      edition_defaults {
+        value: "CLOSED"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "OPEN"
+        edition: EDITION_PROTO3
+      }
+      feature_support {
+        edition_introduced: EDITION_2023
+      }
+    }
+    json_name: "enumType"
+  }
+  field {
+    name: "repeated_field_encoding"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.RepeatedFieldEncoding"
+    options {
+      retention: RETENTION_RUNTIME
+      targets: TARGET_TYPE_FIELD
+      targets: TARGET_TYPE_FILE
+      edition_defaults {
+        value: "EXPANDED"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "PACKED"
+        edition: EDITION_PROTO3
+      }
+      feature_support {
+        edition_introduced: EDITION_2023
+      }
+    }
+    json_name: "repeatedFieldEncoding"
+  }
+  field {
+    name: "utf8_validation"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.Utf8Validation"
+    options {
+      retention: RETENTION_RUNTIME
+      targets: TARGET_TYPE_FIELD
+      targets: TARGET_TYPE_FILE
+      edition_defaults {
+        value: "NONE"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "VERIFY"
+        edition: EDITION_PROTO3
+      }
+      feature_support {
+        edition_introduced: EDITION_2023
+      }
+    }
+    json_name: "utf8Validation"
+  }
+  field {
+    name: "message_encoding"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.MessageEncoding"
+    options {
+      retention: RETENTION_RUNTIME
+      targets: TARGET_TYPE_FIELD
+      targets: TARGET_TYPE_FILE
+      edition_defaults {
+        value: "LENGTH_PREFIXED"
+        edition: EDITION_LEGACY
+      }
+      feature_support {
+        edition_introduced: EDITION_2023
+      }
+    }
+    json_name: "messageEncoding"
+  }
+  field {
+    name: "json_format"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.JsonFormat"
+    options {
+      retention: RETENTION_RUNTIME
+      targets: TARGET_TYPE_MESSAGE
+      targets: TARGET_TYPE_ENUM
+      targets: TARGET_TYPE_FILE
+      edition_defaults {
+        value: "LEGACY_BEST_EFFORT"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "ALLOW"
+        edition: EDITION_PROTO3
+      }
+      feature_support {
+        edition_introduced: EDITION_2023
+      }
+    }
+    json_name: "jsonFormat"
+  }
+  field {
+    name: "enforce_naming_style"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.EnforceNamingStyle"
+    options {
+      retention: RETENTION_SOURCE
+      targets: TARGET_TYPE_FILE
+      targets: TARGET_TYPE_EXTENSION_RANGE
+      targets: TARGET_TYPE_MESSAGE
+      targets: TARGET_TYPE_FIELD
+      targets: TARGET_TYPE_ONEOF
+      targets: TARGET_TYPE_ENUM
+      targets: TARGET_TYPE_ENUM_ENTRY
+      targets: TARGET_TYPE_SERVICE
+      targets: TARGET_TYPE_METHOD
+      edition_defaults {
+        value: "STYLE_LEGACY"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "STYLE2024"
+        edition: EDITION_2024
+      }
+      edition_defaults {
+        value: "STYLE2026"
+        edition: EDITION_2026
+      }
+      feature_support {
+        edition_introduced: EDITION_2024
+      }
+    }
+    json_name: "enforceNamingStyle"
+  }
+  field {
+    name: "default_symbol_visibility"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.VisibilityFeature.DefaultSymbolVisibility"
+    options {
+      retention: RETENTION_SOURCE
+      targets: TARGET_TYPE_FILE
+      edition_defaults {
+        value: "EXPORT_ALL"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "EXPORT_TOP_LEVEL"
+        edition: EDITION_2024
+      }
+      edition_defaults {
+        value: "STRICT"
+        edition: EDITION_2026
+      }
+      feature_support {
+        edition_introduced: EDITION_2024
+      }
+    }
+    json_name: "defaultSymbolVisibility"
+  }
+  field {
+    name: "enforce_proto_limits"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits"
+    options {
+      retention: RETENTION_SOURCE
+      targets: TARGET_TYPE_ENUM
+      targets: TARGET_TYPE_MESSAGE
+      targets: TARGET_TYPE_FIELD
+      targets: TARGET_TYPE_ONEOF
+      edition_defaults {
+        value: "LEGACY_NO_EXPLICIT_LIMITS"
+        edition: EDITION_LEGACY
+      }
+      edition_defaults {
+        value: "PROTO_LIMITS2026"
+        edition: EDITION_2026
+      }
+      feature_support {
+        edition_introduced: EDITION_2026
+      }
+    }
+    json_name: "enforceProtoLimits"
+  }
+  nested_type {
+    name: "VisibilityFeature"
+    enum_type {
+      name: "DefaultSymbolVisibility"
+      value {
+        name: "DEFAULT_SYMBOL_VISIBILITY_UNKNOWN"
+        number: 0
+      }
+      value {
+        name: "EXPORT_ALL"
+        number: 1
+      }
+      value {
+        name: "EXPORT_TOP_LEVEL"
+        number: 2
+      }
+      value {
+        name: "LOCAL_ALL"
+        number: 3
+      }
+      value {
+        name: "STRICT"
+        number: 4
+      }
+    }
+    reserved_range {
+      start: 1
+      end: 536870912
+    }
+  }
+  nested_type {
+    name: "ProtoLimitsFeature"
+    enum_type {
+      name: "EnforceProtoLimits"
+      value {
+        name: "PROTO_LIMITS_UNKNOWN"
+        number: 0
+      }
+      value {
+        name: "LEGACY_NO_EXPLICIT_LIMITS"
+        number: 1
+      }
+      value {
+        name: "PROTO_LIMITS2026"
+        number: 2
+      }
+    }
+  }
+  enum_type {
+    name: "FieldPresence"
+    value {
+      name: "FIELD_PRESENCE_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "EXPLICIT"
+      number: 1
+    }
+    value {
+      name: "IMPLICIT"
+      number: 2
+    }
+    value {
+      name: "LEGACY_REQUIRED"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "EnumType"
+    value {
+      name: "ENUM_TYPE_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "OPEN"
+      number: 1
+    }
+    value {
+      name: "CLOSED"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "RepeatedFieldEncoding"
+    value {
+      name: "REPEATED_FIELD_ENCODING_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "PACKED"
+      number: 1
+    }
+    value {
+      name: "EXPANDED"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "Utf8Validation"
+    value {
+      name: "UTF8_VALIDATION_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "UNVERIFIED"
+      number: 1
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "VERIFY"
+      number: 2
+    }
+    value {
+      name: "NONE"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "MessageEncoding"
+    value {
+      name: "MESSAGE_ENCODING_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "LENGTH_PREFIXED"
+      number: 1
+    }
+    value {
+      name: "DELIMITED"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "JsonFormat"
+    value {
+      name: "JSON_FORMAT_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "ALLOW"
+      number: 1
+    }
+    value {
+      name: "LEGACY_BEST_EFFORT"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "EnforceNamingStyle"
+    value {
+      name: "ENFORCE_NAMING_STYLE_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "STYLE2024"
+      number: 1
+    }
+    value {
+      name: "STYLE_LEGACY"
+      number: 2
+    }
+    value {
+      name: "STYLE2026"
+      number: 3
+    }
+  }
+  extension_range {
+    start: 1000
+    end: 9995
+  }
+  extension_range {
+    start: 9995
+    end: 10000
+  }
+  extension_range {
+    start: 10000
+    end: 10001
+  }
+  reserved_range {
+    start: 999
+    end: 1000
+  }
+}
+message_type {
+  name: "FeatureSetDefaults"
+  field {
+    name: "defaults"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FeatureSetDefaults.FeatureSetEditionDefault"
+    json_name: "defaults"
+  }
+  field {
+    name: "minimum_edition_deprecated"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "minimumEditionDeprecated"
+  }
+  field {
+    name: "maximum_edition_deprecated"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "maximumEditionDeprecated"
+  }
+  field {
+    name: "minimum_edition"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.Edition"
+    json_name: "minimumEdition"
+  }
+  field {
+    name: "maximum_edition"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".proto2.Edition"
+    json_name: "maximumEdition"
+  }
+  nested_type {
+    name: "FeatureSetEditionDefault"
+    field {
+      name: "edition"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".proto2.Edition"
+      json_name: "edition"
+    }
+    field {
+      name: "overridable_features"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".proto2.FeatureSet"
+      json_name: "overridableFeatures"
+    }
+    field {
+      name: "fixed_features"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".proto2.FeatureSet"
+      json_name: "fixedFeatures"
+    }
+    field {
+      name: "features"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".proto2.FeatureSet"
+      options {
+        deprecated: true
+      }
+      json_name: "features"
+    }
+    field {
+      name: "edition_deprecated"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+        deprecated: true
+      }
+      json_name: "editionDeprecated"
+    }
+  }
+}
+message_type {
+  name: "SourceCodeInfo"
+  field {
+    name: "location"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.SourceCodeInfo.Location"
+    json_name: "location"
+  }
+  nested_type {
+    name: "Location"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+        packed: true
+      }
+      json_name: "path"
+    }
+    field {
+      name: "span"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+        packed: true
+      }
+      json_name: "span"
+    }
+    field {
+      name: "leading_comments"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "leadingComments"
+    }
+    field {
+      name: "trailing_comments"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "trailingComments"
+    }
+    field {
+      name: "leading_detached_comments"
+      number: 6
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "leadingDetachedComments"
+    }
+  }
+  extension_range {
+    start: 536000000
+    end: 536000001
+  }
+}
+message_type {
+  name: "GeneratedCodeInfo"
+  field {
+    name: "annotation"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".proto2.GeneratedCodeInfo.Annotation"
+    json_name: "annotation"
+  }
+  nested_type {
+    name: "Annotation"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      options {
+        packed: true
+      }
+      json_name: "path"
+    }
+    field {
+      name: "source_file"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "sourceFile"
+    }
+    field {
+      name: "begin"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "begin"
+    }
+    field {
+      name: "end"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "end"
+    }
+    field {
+      name: "semantic"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".proto2.GeneratedCodeInfo.Annotation.Semantic"
+      json_name: "semantic"
+    }
+    enum_type {
+      name: "Semantic"
+      value {
+        name: "NONE"
+        number: 0
+      }
+      value {
+        name: "SET"
+        number: 1
+      }
+      value {
+        name: "ALIAS"
+        number: 2
+      }
+    }
+  }
+}
+enum_type {
+  name: "Edition"
+  value {
+    name: "EDITION_UNKNOWN"
+    number: 0
+  }
+  value {
+    name: "EDITION_LEGACY"
+    number: 900
+  }
+  value {
+    name: "EDITION_PROTO2"
+    number: 998
+  }
+  value {
+    name: "EDITION_PROTO3"
+    number: 999
+  }
+  value {
+    name: "EDITION_2023"
+    number: 1000
+  }
+  value {
+    name: "EDITION_2024"
+    number: 1001
+  }
+  value {
+    name: "EDITION_2026"
+    number: 1002
+  }
+  value {
+    name: "EDITION_UNSTABLE"
+    number: 9999
+  }
+  value {
+    name: "EDITION_1_TEST_ONLY"
+    number: 1
+  }
+  value {
+    name: "EDITION_2_TEST_ONLY"
+    number: 2
+  }
+  value {
+    name: "EDITION_99997_TEST_ONLY"
+    number: 99997
+  }
+  value {
+    name: "EDITION_99998_TEST_ONLY"
+    number: 99998
+  }
+  value {
+    name: "EDITION_99999_TEST_ONLY"
+    number: 99999
+  }
+  value {
+    name: "EDITION_MAX"
+    number: 2147483647
+  }
+}
+enum_type {
+  name: "SymbolVisibility"
+  value {
+    name: "VISIBILITY_UNSET"
+    number: 0
+  }
+  value {
+    name: "VISIBILITY_LOCAL"
+    number: 1
+  }
+  value {
+    name: "VISIBILITY_EXPORT"
+    number: 2
+  }
+}
+options {
+  java_package: "com.google.protobuf"
+  java_outer_classname: "DescriptorProtos"
+  optimize_for: SPEED
+  go_package: "google.golang.org/protobuf/types/descriptorpb"
+  cc_enable_arenas: true
+  objc_class_prefix: "GPB"
+  csharp_namespace: "Google.Protobuf.Reflection"
+}

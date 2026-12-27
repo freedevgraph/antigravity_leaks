@@ -1,0 +1,128 @@
+name: "logs/proto/wireless/performance/mobile/trace_context.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "logs/proto/wireless/performance/mobile/android/trace_record.proto"
+dependency: "logs/proto/wireless/performance/mobile/extension_metric.proto"
+dependency: "logs/proto/wireless/performance/mobile/tracing.proto"
+dependency: "privacy/pattributes/annotations/proto_field.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "TraceContext"
+  field {
+    name: "trace"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Trace"
+    options {
+    }
+    oneof_index: 0
+    json_name: "trace"
+  }
+  field {
+    name: "tiktok_trace_record"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.android.TraceRecord"
+    options {
+    }
+    oneof_index: 0
+    json_name: "tiktokTraceRecord"
+  }
+  field {
+    name: "trace_metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.TraceMetadata"
+    options {
+    }
+    json_name: "traceMetadata"
+  }
+  oneof_decl {
+    name: "trace_type"
+  }
+}
+message_type {
+  name: "TraceMetadata"
+  field {
+    name: "entries"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.TraceMetadata.Entry"
+    json_name: "entries"
+  }
+  field {
+    name: "time_since_boot"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "timeSinceBoot"
+  }
+  field {
+    name: "is_partial_trace"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isPartialTrace"
+  }
+  nested_type {
+    name: "Entry"
+    field {
+      name: "entity_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      options {
+      }
+      json_name: "entityId"
+    }
+    field {
+      name: "metric_extension"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".logs.proto.wireless.performance.mobile.MetricExtension"
+      json_name: "metricExtension"
+    }
+    field {
+      name: "is_dominant_span"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isDominantSpan"
+    }
+    field {
+      name: "is_ui_thread"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isUiThread"
+    }
+    field {
+      name: "is_synthetic_entity"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "isSyntheticEntity"
+    }
+    field {
+      name: "original_parent_id"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      options {
+      }
+      json_name: "originalParentId"
+    }
+  }
+}
+options {
+  java_package: "logs.proto.wireless.performance.mobile"
+  java_multiple_files: true
+  objc_class_prefix: "PRMS"
+}

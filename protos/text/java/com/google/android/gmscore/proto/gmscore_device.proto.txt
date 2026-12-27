@@ -1,0 +1,34 @@
+name: "java/com/google/android/gmscore/proto/gmscore_device.proto"
+package: "com.google.android.gmscore.proto"
+dependency: "gmscore/platform/proto/device_types.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+message_type {
+  name: "GmsCoreDeviceInfo"
+  field {
+    name: "device_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".gms.platform.DeviceType"
+    json_name: "deviceType"
+  }
+  field {
+    name: "gms_apex_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "gmsApexVersion"
+  }
+  field {
+    name: "device_sub_type"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".gms.platform.DeviceSubType"
+    json_name: "deviceSubType"
+  }
+}
+options {
+  java_package: "com.google.android.gmscore.proto"
+}

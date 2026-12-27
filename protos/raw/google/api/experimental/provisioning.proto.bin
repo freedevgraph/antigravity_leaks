@@ -1,0 +1,8 @@
+
+*google/api/experimental/provisioning.proto
+google.apigoogle/api/inclusion.protogoogle/protobuf/struct.proto"_
+Provisioning
+provider (	Rprovider3
+settings (2.google.protobuf.StructRsettingsBWä’€“%
+#proto_file:google/api/service.proto
+com.google.apiBProvisioningProtoP¢GAPIbproto3

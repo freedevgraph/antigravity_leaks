@@ -1,0 +1,172 @@
+name: "google/gdm/evergreen/evergreen.proto"
+package: "evergreen.v2"
+dependency: "google/api/inclusion.proto"
+dependency: "google/gdm/evergreen/chunk.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Node"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "child_ids"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "childIds"
+  }
+  field {
+    name: "chunk"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Chunk"
+    oneof_index: 0
+    json_name: "chunk"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_chunk"
+  }
+}
+message_type {
+  name: "NodeFragment"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "seq"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "seq"
+  }
+  field {
+    name: "continued"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "continued"
+  }
+  field {
+    name: "child_ids"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "childIds"
+  }
+  field {
+    name: "chunk_fragment"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.Chunk"
+    oneof_index: 0
+    json_name: "chunkFragment"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_chunk_fragment"
+  }
+}
+message_type {
+  name: "NamedParameter"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+}
+message_type {
+  name: "TargetSpec"
+  field {
+    name: "id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "id"
+  }
+  field {
+    name: "signature"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "signature"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+message_type {
+  name: "Action"
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "inputs"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.NamedParameter"
+    json_name: "inputs"
+  }
+  field {
+    name: "outputs"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.NamedParameter"
+    json_name: "outputs"
+  }
+  field {
+    name: "configs"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "configs"
+  }
+  field {
+    name: "target_spec"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".evergreen.v2.TargetSpec"
+    json_name: "targetSpec"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+options {
+  java_package: "com.google.evergreen.v2"
+  java_multiple_files: true
+}
+public_dependency: 1
+syntax: "proto3"

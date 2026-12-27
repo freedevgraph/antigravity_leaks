@@ -1,0 +1,325 @@
+== template_provider dir array area 0x5a1cf88 ==
+[0] at 0x5a1cf88 (va 0x145a1e188)
+  s0 ptr=0x14509c935 len=62 off=84522805 data=b'google3/third_party/jetski/prompt/template_provider/templates/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[1] at 0x5a1cfb8 (va 0x145a1e1b8)
+  s0 ptr=0x1450bbed7 len=70 off=84651223 data=b'google3/third_party/jetski/prompt/template_provider/templates/helpers/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[2] at 0x5a1cfe8 (va 0x145a1e1e8)
+  s0 ptr=0x1450cb4ff len=75 off=84714239 data=b'google3/third_party/jetski/prompt/template_provider/templates/step_strings/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[3] at 0x5a1d018 (va 0x145a1e218)
+  s0 ptr=0x1450d012b len=77 off=84733739 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[4] at 0x5a1d048 (va 0x145a1e248)
+  s0 ptr=0x1450d9421 len=81 off=84771361 data=b'google3/third_party/jetski/prompt/template_provider/templates/helpers/errors.tmpl'
+  s1 ptr=0x145143937 len=315 off=85206839 data=b'{{- /*\nGlobal error handling helpers for templates\n*/ -}}\n\n{{- /*\ntemplateError outputs a standardized error token with '
+  s2 ptr=0xa88d1df729ed37a2 len=13284984613981793935 off=None data=b''
+[5] at 0x5a1d078 (va 0x145a1e278)
+  s0 ptr=0x1450dcc94 len=83 off=84785812 data=b'google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[6] at 0x5a1d0a8 (va 0x145a1e2a8)
+  s0 ptr=0x1450e865b len=91 off=84833371 data=b'google3/third_party/jetski/prompt/template_provider/templates/step_strings/run_command.tmpl'
+  s1 ptr=0x1452a1e4d len=4966 off=86641741 data=b'{{- /*\nTemplate for RunCommandStringConverter.ToOutputString\nData: StepStringData with Step field\n*/ -}}\n{{- $step := .S'
+  s2 ptr=0x61c57d054b457078 len=17059906867494914552 off=None data=b''
+[7] at 0x5a1d0d8 (va 0x145a1e2d8)
+  s0 ptr=0x1450f10c1 len=98 off=84868801 data=b'google3/third_party/jetski/prompt/template_provider/templates/step_strings/send_command_input.tmpl'
+  s1 ptr=0x1451a888a len=1169 off=85620362 data=b'{{- /*\nTemplate for SendCommandInputStringConverter.ToOutputString\nData: StepStringData with Step field\n*/ -}}\n{{- $step'
+  s2 ptr=0x534e41a62c7b5f41 len=18140509736170924474 off=None data=b''
+[8] at 0x5a1d108 (va 0x145a1e308)
+  s0 ptr=0x1451019a6 len=116 off=84936614 data=b'google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/default_status_output_string.tmpl'
+  s1 ptr=0x1451dbe07 len=1848 off=85830663 data=b'{{- /*\nTemplate for defaultStatusOutputString function\nReturns a status string based on step status, or empty string if '
+  s2 ptr=0x4c4d5853ec6ef1b4 len=14272705759538312493 off=None data=b''
+[9] at 0x5a1d138 (va 0x145a1e338)
+  s0 ptr=0x1450e86b6 len=91 off=84833462 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/artifacts.tmpl'
+  s1 ptr=0x1452e8094 len=6720 off=86929044 data=b'Artifacts are special markdown (.md) documents that you can create to present structured information to the user.\nAll ar'
+  s2 ptr=0xcae9facd6c902cf5 len=13707613867942096638 off=None data=b''
+[10] at 0x5a1d168 (va 0x145a1e368)
+  s0 ptr=0x1450f42fb len=101 off=84881659 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/communication_style.tmpl'
+  s1 ptr=0x145206cd4 len=2443 off=86006484 data=b'{{- /* LINT.IfChange(communication_style) */ -}}\n{{- /*\nThis template file is used to specify the Communication system p'
+  s2 ptr=0x2e62c980ad1db6de len=9462110472858352600 off=None data=b''
+[11] at 0x5a1d198 (va 0x145a1e398)
+  s0 ptr=0x1450f7686 len=105 off=84894854 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/conversation_transcript.tmpl'
+  s1 ptr=0x145167480 len=571 off=85353088 data=b'Transcripts are located directly at `{{ SystemGeneratedLogsPath }}/transcript.jsonl` (and `transcript_full.jsonl`).\n- St'
+  s2 ptr=0xe112007a25190ae8 len=15689129876185280154 off=None data=b''
+[12] at 0x5a1d1c8 (va 0x145a1e3c8)
+  s0 ptr=0x1450f1d12 len=99 off=84871954 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/ephemeral_message.tmpl'
+  s1 ptr=0x14513b14b len=271 off=85172043 data=b'There will be an <EPHEMERAL_MESSAGE> appearing in the conversation at times. This is not coming from the user, but inste'
+  s2 ptr=0xadfac163dcd5ce2b len=3451359973391589210 off=None data=b''
+[13] at 0x5a1d1f8 (va 0x145a1e3f8)
+  s0 ptr=0x1450edd11 len=95 off=84855569 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/function_call.tmpl'
+  s1 ptr=0x14516a94f len=605 off=85366607 data=b'{{- /*\nThis template file is used to specify the Batch Function Calling system prompt section.\n*/ -}}\nYou support batch '
+  s2 ptr=0xb7356a2480de9c6a len=6243624894261766916 off=None data=b''
+[14] at 0x5a1d228 (va 0x145a1e428)
+  s0 ptr=0x1450e9f0b len=92 off=84839691 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/guidelines.tmpl'
+  s1 ptr=0x1451ecc20 len=2079 off=85899808 data=b'{{- /*\nThis template file specifies behavioral guidelines for the model.\nThese are guidelines that may apply to a curren'
+  s2 ptr=0x57d970516e476765 len=8818033295737910117 off=None data=b''
+[15] at 0x5a1d258 (va 0x145a1e458)
+  s0 ptr=0x1450e02ca len=85 off=84799690 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[16] at 0x5a1d288 (va 0x145a1e488)
+  s0 ptr=0x1450e73f8 len=90 off=84828664 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/identity.tmpl'
+  s1 ptr=0x1451a528f len=1133 off=85606543 data=b'{{- /* LINT.IfChange(antigravity_identity) */ -}}\n{{if .ExperimentEnabled "generic-system-prompt"}}You are Antigravity, '
+  s2 ptr=0x97502b29ae4d74b5 len=10993371064509826525 off=None data=b''
+[17] at 0x5a1d2b8 (va 0x145a1e4b8)
+  s0 ptr=0x1450f3021 len=100 off=84876833 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/persistent_context.tmpl'
+  s1 ptr=0x145255b4d len=3695 off=86329677 data=b'# Persistent Context\n\nYou can retrieve information from past conversations via two mechanisms:\n\n1. **Knowledge Items (KI'
+  s2 ptr=0xfc7bff395fd82f6 len=7595122727027798272 off=None data=b''
+[18] at 0x5a1d2e8 (va 0x145a1e4e8)
+  s0 ptr=0x1450e45b1 len=88 off=84816817 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/skills.tmpl'
+  s1 ptr=0x145193587 len=968 off=85533575 data=b'{{if .Data}}\n{{- if .Data.PreloadedSkills}}\nCertain skills have been preloaded due to their importance to the current ta'
+  s2 ptr=0xf3ac288b3087f2e5 len=6994097196480825915 off=None data=b''
+[19] at 0x5a1d318 (va 0x145a1e518)
+  s0 ptr=0x1450eecbf len=96 off=84859583 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/slash_commands.tmpl'
+  s1 ptr=0x14515c195 len=483 off=85307285 data=b'{{- /* LINT.IfChange(slash_commands_preamble) */ -}}\nSlash commands are user-only chat shortcuts: you cannot run them yo'
+  s2 ptr=0xdabd43068d385874 len=8325174348301614089 off=None data=b''
+[20] at 0x5a1d348 (va 0x145a1e548)
+  s0 ptr=0x1450ec806 len=94 off=84850182 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/test_funcmap.tmpl'
+  s1 ptr=0x145111248 len=140 off=85000264 data=b'Knowledge: {{KnowledgeDirectoryPath}}\nLogs: {{SystemGeneratedLogsPath}}\nArtifacts: {{ArtifactDirectoryPath}}\nMetadata: {'
+  s2 ptr=0xa548fba7ca3b62f8 len=8105292130976123561 off=None data=b''
+[21] at 0x5a1d378 (va 0x145a1e578)
+  s0 ptr=0x1450fe161 len=112 off=84922209 data=b'google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/async_termination_rule.tmpl'
+  s1 ptr=0x14517d5f3 len=764 off=85443571 data=b'{{- /*\nThis helper template appends async termination guidance for background tasks (e.g. run_command).\n*/ -}}\n{{- if .I'
+  s2 ptr=0x52b4f204157014ec len=16552703565407773406 off=None data=b''
+[22] at 0x5a1d3a8 (va 0x145a1e5a8)
+  s0 ptr=0xc013342a66dbd72c len=13840212198749807969 off=None data=b''
+  s1 ptr=0xc0145ac083126e98 len=13841567751838349004 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+[23] at 0x5a1d3d8 (va 0x145a1e5d8)
+  s0 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13841567751838349004 off=None data=b''
+  s2 ptr=0xc013bce6c093d966 len=13842804678986805193 off=None data=b''
+[24] at 0x5a1d408 (va 0x145a1e608)
+  s0 ptr=0xc00896fb8f57f738 len=13837475862281713464 off=None data=b''
+  s1 ptr=0xc0172088d6d3b6cc len=13842804678986805193 off=None data=b''
+  s2 ptr=0xc015f9f2ba9d1f60 len=13842804678986805193 off=None data=b''
+[25] at 0x5a1d438 (va 0x145a1e638)
+  s0 ptr=0xc015f9f2ba9d1f60 len=13841243850701348704 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13840006922426992608 off=None data=b''
+  s2 ptr=0xc015f9f2ba9d1f60 len=13838891361658994520 off=None data=b''
+[26] at 0x5a1d468 (va 0x145a1e668)
+  s0 ptr=0xc01b8583621fafc9 len=13840463436558620460 off=None data=b''
+  s1 ptr=0xc0145ac083126e98 len=13839539163932995120 off=None data=b''
+  s2 ptr=0xc006b2dba4d6e47e len=13837856587587012111 off=None data=b''
+[27] at 0x5a1d498 (va 0x145a1e698)
+  s0 ptr=0xc0172088d6d3b6cc len=13839539163932995120 off=None data=b''
+  s1 ptr=0xc00b923897204296 len=13840212198749807969 off=None data=b''
+  s2 ptr=0xc00627f4dbdf8f47 len=13840104889229686799 off=None data=b''
+[28] at 0x5a1d4c8 (va 0x145a1e6c8)
+  s0 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13841567751838349004 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+[29] at 0x5a1d4f8 (va 0x145a1e6f8)
+  s0 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s1 ptr=0xc010f71e6cd29132 len=13842804678986805193 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13840992612892536214 off=None data=b''
+[30] at 0x5a1d528 (va 0x145a1e728)
+  s0 ptr=0xc01b8583621fafc9 len=13838891361658994520 off=None data=b''
+  s1 ptr=0xc0172088d6d3b6cc len=13842024264844076948 off=None data=b''
+  s2 ptr=0xc0172088d6d3b6cc len=13842804678986805193 off=None data=b''
+[31] at 0x5a1d558 (va 0x145a1e758)
+  s0 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13838465226558653097 off=None data=b''
+  s2 ptr=0xc015f9f2ba9d1f60 len=13840613779099081062 off=None data=b''
+[32] at 0x5a1d588 (va 0x145a1e788)
+  s0 ptr=0xc013bce6c093d966 len=13841567751838349004 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13842024264844076948 off=None data=b''
+[33] at 0x5a1d5b8 (va 0x145a1e7b8)
+  s0 ptr=0xc01b8583621fafc9 len=13838174269252927012 off=None data=b''
+  s1 ptr=0xc013bce6c093d966 len=13842024264844076948 off=None data=b''
+  s2 ptr=0xc0172088d6d3b6cc len=13842804678986805193 off=None data=b''
+[34] at 0x5a1d5e8 (va 0x145a1e7e8)
+  s0 ptr=0xc01b8583621fafc9 len=13840992612892536214 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13842024264844076948 off=None data=b''
+  s2 ptr=0xc018bfbb0e5e6794 len=13842024264844076948 off=None data=b''
+[35] at 0x5a1d618 (va 0x145a1e818)
+  s0 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13841243850701348704 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+[36] at 0x5a1d648 (va 0x145a1e848)
+  s0 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s1 ptr=0xc018bfbb0e5e6794 len=13842804678986805193 off=None data=b''
+  s2 ptr=0xc015f9f2ba9d1f60 len=13842024264844076948 off=None data=b''
+[37] at 0x5a1d678 (va 0x145a1e878)
+  s0 ptr=0xc01b8583621fafc9 len=13842024264844076948 off=None data=b''
+  s1 ptr=0xc00b122e1ac57e24 len=13842804678986805193 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+[38] at 0x5a1d6a8 (va 0x145a1e8a8)
+  s0 ptr=0xc01b8583621fafc9 len=13840463436558620460 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13840104889229686799 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13842024264844076948 off=None data=b''
+[39] at 0x5a1d6d8 (va 0x145a1e8d8)
+  s0 ptr=0xc0151572de43ed96 len=13842804678986805193 off=None data=b''
+  s1 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+  s2 ptr=0xc01b8583621fafc9 len=13842804678986805193 off=None data=b''
+
+== composite_prompts 0x598c118 ==
+[0] at 0x598c118 (va 0x14598d318)
+  s0 ptr=0x144f0653b len=18 off=82858811 data=b'composite_prompts/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[1] at 0x598c148 (va 0x14598d348)
+  s0 ptr=0x144f75efe len=24 off=83315966 data=b'composite_prompts/voice/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[2] at 0x598c178 (va 0x14598d378)
+  s0 ptr=0x144fc3517 len=30 off=83632919 data=b'composite_prompts/voice/tools/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[3] at 0x598c1a8 (va 0x14598d3a8)
+  s0 ptr=0x145071240 len=53 off=84344896 data=b'composite_prompts/voice/tools/call_thinker_agent.tmpl'
+  s1 ptr=0x1451b7cfe len=1357 off=85682942 data=b'{{define "description"}}Tool for code, files, profile/desk, calendar/reminders, docs/chat, pricing, weather, web, accoun'
+  s2 ptr=0xf51ce82926d01131 len=11948765375283567421 off=None data=b''
+[4] at 0x598c1d8 (va 0x14598d3d8)
+  s0 ptr=0x14507b955 len=55 off=84387669 data=b'composite_prompts/voice/tools/cancel_thinker_agent.tmpl'
+  s1 ptr=0x14516310f len=540 off=85335823 data=b'{{define "description"}}Cancels the active task. Call immediately silently with zero words beforehand only to cancel, dr'
+  s2 ptr=0x298b59469c29d75d len=9146429470332156808 off=None data=b''
+[5] at 0x598c208 (va 0x14598d408)
+  s0 ptr=0x14502d22a len=42 off=84066346 data=b'composite_prompts/voice/tools/hang_up.tmpl'
+  s1 ptr=0x145147a54 len=341 off=85223508 data=b'{{define "description"}}Ends the voice call and hangs up. Call with no arguments only on explicit hang-up requests, clea'
+  s2 ptr=0xd1d17bcb5c8d6408 len=14119029295528719570 off=None data=b''
+[6] at 0x598c238 (va 0x14598d438)
+  s0 ptr=0x144ddb849 len=4 off=81634889 data=b'Ctrl'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[7] at 0x598c268 (va 0x14598d468)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[8] at 0x598c298 (va 0x14598d498)
+  s0 ptr=0x0 len=5450348621 off=None data=b''
+  s1 ptr=0x4 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[9] at 0x598c2c8 (va 0x14598d4c8)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[10] at 0x598c2f8 (va 0x14598d4f8)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x144de5ffd len=5 off=81677821 data=b'Elems'
+  s2 ptr=0x0 len=0 off=None data=b''
+[11] at 0x598c328 (va 0x14598d528)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[12] at 0x598c358 (va 0x14598d558)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=5461554824 off=None data=b''
+  s2 ptr=0x1 len=0 off=None data=b''
+[13] at 0x598c388 (va 0x14598d588)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[14] at 0x598c3b8 (va 0x14598d5b8)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x14588b1b8 len=1 off=92839864 data=b'U'
+[15] at 0x598c3e8 (va 0x14598d5e8)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[16] at 0x598c418 (va 0x14598d618)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=5461557952 off=None data=b''
+[17] at 0x598c448 (va 0x14598d648)
+  s0 ptr=0x1 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[18] at 0x598c478 (va 0x14598d678)
+  s0 ptr=0x0 len=0 off=None data=b''
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[19] at 0x598c4a8 (va 0x14598d6a8)
+  s0 ptr=0x0 len=5451227279 off=None data=b''
+  s1 ptr=0xe len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+
+== mixed_tape 0x59acb38 ==
+[0] at 0x59acb38 (va 0x1459add38)
+  s0 ptr=0x144f196bd len=19 off=82937021 data=b'mixed_tape_prompts/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[1] at 0x59acb68 (va 0x1459add68)
+  s0 ptr=0x144f8437b len=25 off=83374459 data=b'mixed_tape_prompts/voice/'
+  s1 ptr=0x0 len=0 off=None data=b''
+  s2 ptr=0x0 len=0 off=None data=b''
+[2] at 0x59acb98 (va 0x1459add98)
+  s0 ptr=0x14505b52d len=49 off=84255533 data=b'mixed_tape_prompts/voice/connection_to_voice.tmpl'
+  s1 ptr=0x14516d201 len=625 off=85377025 data=b'[connection]{{if .Seconds}} You were disconnected for {{.Seconds}}s.{{else if .Ack}} You got briefly disconnected.{{end}'
+  s2 ptr=0x156f4b4fa17390ad len=13376511632826360874 off=None data=b''
+[3] at 0x59acbc8 (va 0x1459addc8)
+  s0 ptr=0x14503498c len=43 off=84096908 data=b'mixed_tape_prompts/voice/idle_to_voice.tmpl'
+  s1 ptr=0x145155070 len=435 off=85278320 data=b"{{if .HangUp}}[idle] Still nothing from the user. Say one short, friendly goodbye in your own words: you haven't heard f"
+  s2 ptr=0x5e78b7c0923b975a len=4697416443181356415 off=None data=b''
+[4] at 0x59acbf8 (va 0x1459addf8)
+  s0 ptr=0x14506be98 len=52 off=84323480 data=b'mixed_tape_prompts/voice/jetski_answer_to_voice.tmpl'
+  s1 ptr=0x144e8352e len=12 off=82322222 data=b'{{.Answer}}\n'
+  s2 ptr=0x3338aa3cf345608f len=16150002468149510715 off=None data=b''
+[5] at 0x59acc28 (va 0x1459ade28)
+  s0 ptr=0x14506becc len=52 off=84323532 data=b'mixed_tape_prompts/voice/jetski_cancel_to_voice.tmpl'
+  s1 ptr=0x14511d6db len=172 off=85050587 data=b'{{if .Failed}}[stop failed] Stopping failed; the task may still be running. Tell the user briefly.{{else}}[stopped] The '
+  s2 ptr=0x3c013d831d837c68 len=14152977159911043550 off=None data=b''
+[6] at 0x59acc58 (va 0x1459ade58)
+  s0 ptr=0x1450853c0 len=57 off=84427200 data=b'mixed_tape_prompts/voice/jetski_needs_input_to_voice.tmpl'
+  s1 ptr=0x1451b925d len=1386 off=85688413 data=b'{{range .Steps}}[waiting on the user] {{with .Target}}{{.}}{{else}}{{.Verb}}{{end}}{{with .Artifact}} (on screen: {{.}})'
+  s2 ptr=0xe1caeaded94de8a6 len=1009803810228145205 off=None data=b''
+[7] at 0x59acc88 (va 0x1459ade88)
+  s0 ptr=0x14509c555 len=62 off=84521813 data=b'mixed_tape_prompts/voice/jetski_progress_updates_to_voice.tmpl'
+  s1 ptr=0x145163548 len=543 off=85336904 data=b'{{$gist := gistSteps .Steps}}{{if $gist}}[task progress \xe2\x80\x94 still working, final answer not ready yet; give one brief, n'
+  s2 ptr=0x5909b1033f3d2e3f len=10998310705931970314 off=None data=b''
+[8] at 0x59accb8 (va 0x1459adeb8)
+  s0 ptr=0x14505b55e len=49 off=84255582 data=b'mixed_tape_prompts/voice/user_typed_to_voice.tmpl'
+  s1 ptr=0x14515dc42 len=498 off=85314114 data=b'[The user just sent in chat{{with .Text}}: {{.}}{{end}}]{{with .Attachments}} (+ {{.}} attachment{{if gt . 1}}s{{end}}){'
+  s2 ptr=0x1147b39f6f367dd2 len=9259030574859929646 off=None data=b''
+[9] at 0x59acce8 (va 0x1459adee8)
+  s0 ptr=0x145071275 len=53 off=84344949 data=b'mixed_tape_prompts/voice/voice_handoff_to_jetski.tmpl'
+  s1 ptr=0x1451e7b99 len=2042 off=85879193 data=b'{{if .First}}<voice_instructions>\nWith <talker_agent_context>, a full-duplex live voice handles casual chat, narrates li'
+  s2 ptr=0x19564d64cc85d5c8 len=6576753027545154808 off=None data=b''
+[10] at 0x59acd18 (va 0x1459adf18)
+  s0 ptr=0x145076574 len=54 off=84366196 data=b'mixed_tape_prompts/voice/voice_system_instruction.tmpl'
+  s1 ptr=0x1452881c1 len=4563 off=86536129 data=b"{{- if .CustomPersona -}}\nYou are {{if .AgentName}}the user's assistant (display name in <agent_name>{{.AgentName}}</age"
+  s2 ptr=0x30e92f3ddcb639e len=13176314345841453865 off=None data=b''
+[11] at 0x59acd48 (va 0x1459adf48)
+  s0 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13835484221907702527 off=None data=b''
+  s2 ptr=0xc0018398a65492ff len=13839713839422242405 off=None data=b''
+[12] at 0x59acd78 (va 0x1459adf78)
+  s0 ptr=0xc01350318b934699 len=13839713839422242405 off=None data=b''
+  s1 ptr=0xbffbcbdcad14a0a1 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+[13] at 0x59acda8 (va 0x1459adfa8)
+  s0 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+[14] at 0x59acdd8 (va 0x1459adfd8)
+  s0 ptr=0xc0108a6937d1fe65 len=13840494253564970649 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+[15] at 0x59ace08 (va 0x1459ae008)
+  s0 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+[16] at 0x59ace38 (va 0x1459ae038)
+  s0 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+[17] at 0x59ace68 (va 0x1459ae068)
+  s0 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+[18] at 0x59ace98 (va 0x1459ae098)
+  s0 ptr=0xc01350318b934699 len=13838305193397694300 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+[19] at 0x59acec8 (va 0x1459ae0c8)
+  s0 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s1 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''
+  s2 ptr=0xc01350318b934699 len=13840494253564970649 off=None data=b''

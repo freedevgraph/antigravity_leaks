@@ -1,0 +1,1417 @@
+name: "google/cloud/aiplatform/v1beta1/agent.proto"
+package: "google.cloud.aiplatform.v1beta1"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/resource.proto"
+dependency: "google/api/versioning.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/cloud/aiplatform/common/proto_field_options.proto"
+dependency: "google/cloud/aiplatform/v1beta1/encryption_spec.proto"
+dependency: "google/cloud/aiplatform/v1beta1/memory_write_mode.proto"
+dependency: "google/cloud/automl/common/proto_field_options.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "learning/genai/api/interactions/proto/environment.proto"
+dependency: "net/proto2/contrib/validator/annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Agent"
+  field {
+    name: "base_environment"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Value"
+    options {
+    }
+    oneof_index: 0
+    json_name: "base_environment"
+  }
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  field {
+    name: "created"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "created"
+  }
+  field {
+    name: "updated"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "updated"
+  }
+  field {
+    name: "object"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "object"
+  }
+  field {
+    name: "effective_identity"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "effectiveIdentity"
+  }
+  field {
+    name: "persona"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Persona"
+    options {
+    }
+    json_name: "persona"
+  }
+  field {
+    name: "agent_identity"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentIdentity"
+    options {
+    }
+    json_name: "agentIdentity"
+  }
+  field {
+    name: "owner"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Principal"
+    options {
+    }
+    json_name: "owner"
+  }
+  field {
+    name: "memory_config"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryConfig"
+    options {
+    }
+    json_name: "memoryConfig"
+  }
+  field {
+    name: "status"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentStatus"
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "base_agent"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "base_agent"
+  }
+  field {
+    name: "metadata"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Agent.MetadataEntry"
+    options {
+    }
+    json_name: "metadata"
+  }
+  field {
+    name: "description"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "system_instruction"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "system_instruction"
+  }
+  field {
+    name: "tools"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentTool"
+    options {
+    }
+    json_name: "tools"
+  }
+  field {
+    name: "allowed_teammates"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AllowedTeammates"
+    options {
+    }
+    json_name: "allowedTeammates"
+  }
+  field {
+    name: "observability_config"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.ObservabilityConfig"
+    options {
+    }
+    json_name: "observabilityConfig"
+  }
+  field {
+    name: "encryption_spec"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.EncryptionSpec"
+    options {
+    }
+    json_name: "encryptionSpec"
+  }
+  field {
+    name: "ai_application"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "aiApplication"
+  }
+  field {
+    name: "model_config"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Agent.ModelConfig"
+    options {
+    }
+    json_name: "modelConfig"
+  }
+  nested_type {
+    name: "ModelConfig"
+    field {
+      name: "model"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "model"
+    }
+    field {
+      name: "temperature"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      options {
+      }
+      json_name: "temperature"
+    }
+  }
+  nested_type {
+    name: "MetadataEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "environment"
+  }
+  reserved_range {
+    start: 15
+    end: 16
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_name: "agent_type"
+}
+message_type {
+  name: "ObservabilityConfig"
+  field {
+    name: "observability_enabled"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "observabilityEnabled"
+  }
+  field {
+    name: "sensitive_logging_enabled"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "sensitiveLoggingEnabled"
+  }
+  field {
+    name: "artifact_gcs_bucket"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "artifactGcsBucket"
+  }
+}
+message_type {
+  name: "AllowedTeammates"
+  field {
+    name: "teammates"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Teammate"
+    options {
+    }
+    json_name: "teammates"
+  }
+}
+message_type {
+  name: "Teammate"
+  field {
+    name: "email"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "email"
+  }
+  field {
+    name: "gaia_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "gaiaId"
+  }
+  field {
+    name: "expansion_mode"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Teammate.ExpansionMode"
+    options {
+    }
+    json_name: "expansionMode"
+  }
+  enum_type {
+    name: "ExpansionMode"
+    value {
+      name: "EXPANSION_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "INFER"
+      number: 1
+    }
+    value {
+      name: "EXPANDED"
+      number: 2
+    }
+    value {
+      name: "NON_EXPANDED"
+      number: 3
+    }
+  }
+}
+message_type {
+  name: "AgentTool"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "url"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "url"
+  }
+  field {
+    name: "headers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentTool.HeadersEntry"
+    options {
+    }
+    json_name: "headers"
+  }
+  nested_type {
+    name: "HeadersEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "AgentMemoryConfig"
+  field {
+    name: "disable_memory"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "disableMemory"
+  }
+  field {
+    name: "write_mode"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.MemoryWriteMode"
+    options {
+    }
+    json_name: "writeMode"
+  }
+}
+message_type {
+  name: "Persona"
+  field {
+    name: "display_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "displayName"
+  }
+  field {
+    name: "role"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "role"
+  }
+  field {
+    name: "avatar_url"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "avatarUrl"
+  }
+  field {
+    name: "personality"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "personality"
+  }
+  field {
+    name: "voice_name"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "voiceName"
+  }
+}
+message_type {
+  name: "AgentIdentity"
+  field {
+    name: "gaia_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "gaiaId"
+  }
+  field {
+    name: "email"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "email"
+  }
+  field {
+    name: "tenant"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.Tenant"
+    options {
+    }
+    json_name: "tenant"
+  }
+}
+message_type {
+  name: "Tenant"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Tenant.Type"
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  enum_type {
+    name: "Type"
+    value {
+      name: "TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "WORKSPACE_CUSTOMER"
+      number: 1
+    }
+  }
+}
+message_type {
+  name: "Principal"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.Principal.Type"
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "id"
+  }
+  enum_type {
+    name: "Type"
+    value {
+      name: "TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "USER"
+      number: 1
+    }
+  }
+}
+message_type {
+  name: "AgentStatus"
+  field {
+    name: "state"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentStatus.State"
+    options {
+    }
+    json_name: "state"
+  }
+  field {
+    name: "suspension_reason"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentStatus.SuspensionReason"
+    options {
+    }
+    json_name: "suspensionReason"
+  }
+  field {
+    name: "delete_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "deleteTime"
+  }
+  nested_type {
+    name: "SuspensionReason"
+    field {
+      name: "reason"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.AgentStatus.SuspensionReason.Reason"
+      options {
+      }
+      json_name: "reason"
+    }
+    field {
+      name: "suspension_time"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Timestamp"
+      options {
+      }
+      json_name: "suspensionTime"
+    }
+    enum_type {
+      name: "Reason"
+      value {
+        name: "REASON_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "ABUSE"
+        number: 1
+      }
+      value {
+        name: "ADMIN"
+        number: 2
+      }
+      value {
+        name: "USER_INITIATED"
+        number: 3
+      }
+    }
+  }
+  enum_type {
+    name: "State"
+    value {
+      name: "STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ACTIVE"
+      number: 1
+    }
+    value {
+      name: "SUSPENDED"
+      number: 2
+    }
+    value {
+      name: "ARCHIVED"
+      number: 3
+    }
+    value {
+      name: "DELETED"
+      number: 4
+    }
+    value {
+      name: "PROVISIONING"
+      number: 5
+    }
+  }
+}
+message_type {
+  name: "AgentMemory"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "category"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "category"
+  }
+  field {
+    name: "path"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "path"
+  }
+  field {
+    name: "title"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "summary"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "summary"
+  }
+  field {
+    name: "memory_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "memoryType"
+  }
+  field {
+    name: "content"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryContent"
+    options {
+    }
+    json_name: "content"
+  }
+  field {
+    name: "create_time"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "createTime"
+  }
+  field {
+    name: "update_time"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "updateTime"
+  }
+  field {
+    name: "etag"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "etag"
+  }
+  field {
+    name: "delete_time"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "deleteTime"
+  }
+  field {
+    name: "purge_time"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "purgeTime"
+  }
+  field {
+    name: "provenance"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance"
+    options {
+    }
+    json_name: "provenance"
+  }
+  field {
+    name: "observed_provenance"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryObservedProvenance"
+    options {
+    }
+    json_name: "observedProvenance"
+  }
+  options {
+  }
+}
+message_type {
+  name: "AgentMemoryProvenance"
+  field {
+    name: "schema_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "schemaVersion"
+  }
+  field {
+    name: "identity_attribution"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance.IdentityAttribution"
+    options {
+    }
+    json_name: "identityAttribution"
+  }
+  field {
+    name: "sources"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance.Source"
+    options {
+    }
+    json_name: "sources"
+  }
+  field {
+    name: "sources_elided"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "sourcesElided"
+  }
+  field {
+    name: "execution_context"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance.ExecutionContext"
+    options {
+    }
+    json_name: "executionContext"
+  }
+  field {
+    name: "tags"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "tags"
+  }
+  field {
+    name: "assert_time"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "assertTime"
+  }
+  field {
+    name: "trust_class"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance.TrustClass"
+    options {
+    }
+    json_name: "trustClass"
+  }
+  nested_type {
+    name: "IdentityAttribution"
+    field {
+      name: "agent_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "agentId"
+    }
+    field {
+      name: "invoker_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "invokerId"
+    }
+    field {
+      name: "principal"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "principal"
+    }
+    field {
+      name: "task_id"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "taskId"
+    }
+    field {
+      name: "session_id"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "sessionId"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Source"
+    field {
+      name: "uri"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      oneof_index: 0
+      json_name: "uri"
+    }
+    field {
+      name: "entry"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance.MemoryEntrySource"
+      options {
+      }
+      oneof_index: 0
+      json_name: "entry"
+    }
+    field {
+      name: "trust_class"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance.TrustClass"
+      options {
+      }
+      json_name: "trustClass"
+    }
+    field {
+      name: "title"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "title"
+    }
+    field {
+      name: "footnote_key"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "footnoteKey"
+    }
+    options {
+    }
+    oneof_decl {
+      name: "source"
+    }
+  }
+  nested_type {
+    name: "MemoryEntrySource"
+    field {
+      name: "memory"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "memory"
+    }
+    field {
+      name: "path"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "path"
+    }
+    field {
+      name: "etag"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "etag"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "ExecutionContext"
+    field {
+      name: "attributes"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance.ExecutionContext.AttributesEntry"
+      options {
+      }
+      json_name: "attributes"
+    }
+    nested_type {
+      name: "AttributesEntry"
+      field {
+        name: "key"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "key"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "value"
+      }
+      options {
+        map_entry: true
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "TrustClass"
+    value {
+      name: "TRUST_CLASS_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "TRUSTED_SYSTEM"
+      number: 1
+    }
+    value {
+      name: "VERIFIED_USER_INPUT"
+      number: 2
+    }
+    value {
+      name: "INTERNAL_TOOL_OUTPUT"
+      number: 3
+    }
+    value {
+      name: "UNTRUSTED_EXTERNAL"
+      number: 4
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "AgentMemoryObservedProvenance"
+  field {
+    name: "caller"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryObservedProvenance.Principal"
+    options {
+    }
+    json_name: "caller"
+  }
+  field {
+    name: "end_user"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryObservedProvenance.Principal"
+    options {
+    }
+    json_name: "endUser"
+  }
+  field {
+    name: "record_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "recordTime"
+  }
+  field {
+    name: "operation"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryObservedProvenance.Operation"
+    options {
+    }
+    json_name: "operation"
+  }
+  field {
+    name: "last_revision"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "lastRevision"
+  }
+  field {
+    name: "current_revision"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "currentRevision"
+  }
+  nested_type {
+    name: "Principal"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "name"
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "Operation"
+    value {
+      name: "OPERATION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CREATE"
+      number: 1
+    }
+    value {
+      name: "UPDATE"
+      number: 2
+    }
+    value {
+      name: "REMOVE"
+      number: 3
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "AgentMemoryRevision"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "create_time"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "createTime"
+  }
+  field {
+    name: "provenance"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryProvenance"
+    options {
+    }
+    json_name: "provenance"
+  }
+  field {
+    name: "observed_provenance"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryObservedProvenance"
+    options {
+    }
+    json_name: "observedProvenance"
+  }
+  field {
+    name: "content_diff"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryContentDiff"
+    options {
+    }
+    json_name: "contentDiff"
+  }
+  options {
+  }
+}
+message_type {
+  name: "AgentMemoryContentDiff"
+  field {
+    name: "state"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.v1beta1.AgentMemoryContentDiff.State"
+    options {
+    }
+    json_name: "state"
+  }
+  field {
+    name: "hunks"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "hunks"
+  }
+  field {
+    name: "truncated"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "truncated"
+  }
+  field {
+    name: "coarse"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "coarse"
+  }
+  enum_type {
+    name: "State"
+    value {
+      name: "STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "COMPUTED"
+      number: 1
+    }
+    value {
+      name: "REVISION_NOT_KEPT"
+      number: 2
+    }
+    value {
+      name: "TOO_LARGE"
+      number: 3
+    }
+    value {
+      name: "NOT_TEXT"
+      number: 4
+    }
+    options {
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "AgentMemoryContent"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "text"
+  }
+  field {
+    name: "mime_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "mimeType"
+  }
+  options {
+  }
+  oneof_decl {
+    name: "content"
+  }
+}
+enum_type {
+  name: "AgentMemoryRevisionView"
+  value {
+    name: "AGENT_MEMORY_REVISION_VIEW_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "AGENT_MEMORY_REVISION_VIEW_BASIC"
+    number: 1
+  }
+  value {
+    name: "AGENT_MEMORY_REVISION_VIEW_CONTENT_DIFF"
+    number: 2
+  }
+  options {
+  }
+}
+enum_type {
+  name: "AgentMemoryView"
+  value {
+    name: "AGENT_MEMORY_VIEW_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "AGENT_MEMORY_VIEW_BASIC"
+    number: 1
+  }
+  value {
+    name: "AGENT_MEMORY_VIEW_FULL"
+    number: 2
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.v1beta1"
+  java_outer_classname: "AgentProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.V1Beta1"
+  php_namespace: "Google\\Cloud\\AIPlatform\\V1beta1"
+  ruby_package: "Google::Cloud::AIPlatform::V1beta1"
+}
+syntax: "proto3"

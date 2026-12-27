@@ -1,0 +1,1067 @@
+name: "google/api/api_versioning.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ApiVersioning"
+  field {
+    name: "enabled"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "enabled"
+    proto3_optional: true
+  }
+  field {
+    name: "controls"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersioningControls"
+    json_name: "controls"
+  }
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionsRule"
+    json_name: "rules"
+  }
+  field {
+    name: "api_versions"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersion"
+    json_name: "apiVersions"
+  }
+  field {
+    name: "bundles"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Bundle"
+    json_name: "bundles"
+  }
+  field {
+    name: "dark_launch_mode"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ApiVersioning.DarkLaunchMode"
+    json_name: "darkLaunchMode"
+  }
+  field {
+    name: "api_versioning_options"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersioningOptions"
+    json_name: "apiVersioningOptions"
+  }
+  field {
+    name: "channels"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersioningChannel"
+    json_name: "channels"
+  }
+  field {
+    name: "behaviors"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BehaviorsRule"
+    json_name: "behaviors"
+  }
+  enum_type {
+    name: "DarkLaunchMode"
+    value {
+      name: "DARK_LAUNCH_MODE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "NONE"
+      number: 1
+    }
+    value {
+      name: "LOGS"
+      number: 2
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_enabled"
+  }
+}
+message_type {
+  name: "BehaviorsRule"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "selector"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "restriction"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "restriction"
+  }
+}
+message_type {
+  name: "ApiVersioningChannel"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "screen"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Screen"
+    json_name: "screen"
+  }
+}
+message_type {
+  name: "ApiVersioningOptions"
+  field {
+    name: "retain_key_when_null_value_map"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "retainKeyWhenNullValueMap"
+  }
+  field {
+    name: "client_overrides"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionClientOverrideRule"
+    json_name: "clientOverrides"
+  }
+}
+message_type {
+  name: "ApiVersionClientOverrideRule"
+  field {
+    name: "client_project_number"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "clientProjectNumber"
+  }
+  field {
+    name: "ignored_versions"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "ignoredVersions"
+  }
+}
+message_type {
+  name: "ApiVersioningControls"
+  field {
+    name: "overrides"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionOverride"
+    json_name: "overrides"
+  }
+  field {
+    name: "default_groups"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.DefaultGroups"
+    json_name: "defaultGroups"
+  }
+  field {
+    name: "default_constraints"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionConstraint"
+    json_name: "defaultConstraints"
+  }
+  field {
+    name: "proto_packages"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "protoPackages"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ApiVersionOverride"
+  field {
+    name: "matches"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionOverrideMatch"
+    json_name: "matches"
+  }
+  field {
+    name: "parents"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionParent"
+    json_name: "parents"
+  }
+  field {
+    name: "no_parents"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "noParents"
+  }
+  field {
+    name: "constraints"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionConstraint"
+    json_name: "constraints"
+  }
+  field {
+    name: "no_constraints"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "noConstraints"
+  }
+  field {
+    name: "default_api_version"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "defaultApiVersion"
+    proto3_optional: true
+  }
+  field {
+    name: "screen_generate"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ScreenGenerate"
+    oneof_index: 1
+    json_name: "screenGenerate"
+    proto3_optional: true
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_default_api_version"
+  }
+  oneof_decl {
+    name: "_screen_generate"
+  }
+}
+message_type {
+  name: "ApiVersionOverrideMatch"
+  field {
+    name: "api"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "api"
+  }
+  field {
+    name: "api_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersion"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ApiVersionsRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "restriction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "restriction"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ApiVersion"
+  field {
+    name: "api"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "api"
+  }
+  field {
+    name: "api_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersion"
+  }
+  field {
+    name: "parents"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionParent"
+    json_name: "parents"
+  }
+  field {
+    name: "constraints"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionConstraint"
+    json_name: "constraints"
+  }
+  field {
+    name: "screen"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Screen"
+    json_name: "screen"
+  }
+  field {
+    name: "notes"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionNote"
+    json_name: "notes"
+  }
+  field {
+    name: "effective_screen"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Screen"
+    json_name: "effectiveScreen"
+  }
+  field {
+    name: "default_api_version"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "defaultApiVersion"
+  }
+  field {
+    name: "controls"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionControls"
+    json_name: "controls"
+  }
+  field {
+    name: "behaviors"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "behaviors"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ApiVersionControls"
+  field {
+    name: "screen_generate"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ScreenGenerate"
+    json_name: "screenGenerate"
+  }
+  field {
+    name: "screen_content_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ScreenContentType"
+    json_name: "screenContentType"
+  }
+}
+message_type {
+  name: "ApiVersionRef"
+  field {
+    name: "api"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "api"
+  }
+  field {
+    name: "api_version"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersion"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ApiVersionParent"
+  field {
+    name: "api_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "apiVersion"
+  }
+}
+message_type {
+  name: "ApiVersionConstraint"
+  field {
+    name: "all_true"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionAllOfConstraint"
+    oneof_index: 0
+    json_name: "allTrue"
+  }
+  field {
+    name: "any_true"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionAnyOfConstraint"
+    oneof_index: 0
+    json_name: "anyTrue"
+  }
+  field {
+    name: "visibility"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "visibility"
+  }
+  field {
+    name: "capability"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "capability"
+  }
+  field {
+    name: "client_project_number"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    oneof_index: 0
+    json_name: "clientProjectNumber"
+  }
+  oneof_decl {
+    name: "constraint"
+  }
+}
+message_type {
+  name: "ApiVersionAllOfConstraint"
+  field {
+    name: "constraints"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionConstraint"
+    json_name: "constraints"
+  }
+}
+message_type {
+  name: "ApiVersionAnyOfConstraint"
+  field {
+    name: "constraints"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionConstraint"
+    json_name: "constraints"
+  }
+}
+message_type {
+  name: "ApiVersionNote"
+  field {
+    name: "description"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "description"
+  }
+  field {
+    name: "fix"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "fix"
+  }
+  field {
+    name: "new_feature"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "newFeature"
+  }
+  field {
+    name: "breaking"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "breaking"
+  }
+  field {
+    name: "link"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "link"
+  }
+  oneof_decl {
+    name: "note"
+  }
+}
+message_type {
+  name: "Screen"
+  field {
+    name: "content_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ScreenContentType"
+    json_name: "contentType"
+  }
+  field {
+    name: "packages"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenPackage"
+    json_name: "packages"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ScreenPackage"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "removed"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+  field {
+    name: "services"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenService"
+    json_name: "services"
+  }
+  field {
+    name: "messages"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenMessage"
+    json_name: "messages"
+  }
+  field {
+    name: "enums"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenEnum"
+    json_name: "enums"
+  }
+}
+message_type {
+  name: "ScreenService"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "removed"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+  field {
+    name: "methods"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenMethod"
+    json_name: "methods"
+  }
+}
+message_type {
+  name: "ScreenMethod"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "removed"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+}
+message_type {
+  name: "ScreenMessage"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "removed"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+  field {
+    name: "fields"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenField"
+    json_name: "fields"
+  }
+  field {
+    name: "messages"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenMessage"
+    json_name: "messages"
+  }
+  field {
+    name: "enums"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenEnum"
+    json_name: "enums"
+  }
+}
+message_type {
+  name: "ScreenField"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "number"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "number"
+  }
+  field {
+    name: "removed"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+  field {
+    name: "references"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenFieldReference"
+    json_name: "references"
+  }
+}
+message_type {
+  name: "ScreenFieldReference"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "name"
+  }
+  field {
+    name: "removed"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+}
+message_type {
+  name: "ScreenEnum"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "removed"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+  field {
+    name: "values"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ScreenEnumValue"
+    json_name: "values"
+  }
+}
+message_type {
+  name: "ScreenEnumValue"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "number"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "number"
+  }
+  field {
+    name: "removed"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "removed"
+  }
+}
+message_type {
+  name: "Bundle"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "includes"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BundleInclude"
+    json_name: "includes"
+  }
+  field {
+    name: "apis"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionRef"
+    json_name: "apis"
+  }
+  field {
+    name: "type"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.BundleType"
+    json_name: "type"
+  }
+  field {
+    name: "effective_apis"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ApiVersionRef"
+    json_name: "effectiveApis"
+  }
+  field {
+    name: "service_version"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceVersion"
+  }
+  field {
+    name: "default_api_version_behavior"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.DefaultApiVersionBehavior"
+    json_name: "defaultApiVersionBehavior"
+  }
+  options {
+  }
+}
+message_type {
+  name: "BundleInclude"
+  field {
+    name: "bundle"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "bundle"
+  }
+}
+enum_type {
+  name: "DefaultGroups"
+  value {
+    name: "DEFAULT_GROUPS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "DEFAULT_GROUPS_PER_PACKAGE"
+    number: 1
+  }
+  value {
+    name: "DEFAULT_GROUPS_PER_INTERFACE"
+    number: 2
+  }
+  options {
+  }
+}
+enum_type {
+  name: "ScreenGenerate"
+  value {
+    name: "SCREEN_GENERATE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "GENERATE_FROM_PROTOS"
+    number: 1
+  }
+  value {
+    name: "GENERATE_FROM_PARENTS"
+    number: 2
+  }
+  value {
+    name: "GENERATE_LOCKED"
+    number: 4
+  }
+}
+enum_type {
+  name: "BundleType"
+  value {
+    name: "BUNDLE_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "BUNDLE_TYPE_FULL"
+    number: 1
+  }
+  value {
+    name: "BUNDLE_TYPE_GROUPING_ONLY"
+    number: 2
+  }
+}
+enum_type {
+  name: "ScreenContentType"
+  value {
+    name: "SCREEN_CONTENT_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "DIFFERENCE"
+    number: 1
+  }
+  value {
+    name: "COMPLETE"
+    number: 2
+  }
+}
+enum_type {
+  name: "DefaultApiVersionBehavior"
+  value {
+    name: "DEFAULT_API_VERSION_BEHAVIOR_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "HIDE_API_VERSION_IF_DEFAULT"
+    number: 1
+  }
+  value {
+    name: "ALWAYS_SHOW_API_VERSION"
+    number: 2
+  }
+  value {
+    name: "ONLY_ALLOW_DEFAULT_API_VERSION"
+    number: 3
+  }
+}
+extension {
+  name: "api_versions"
+  extendee: ".proto2.ServiceOptions"
+  number: 525000000
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ApiVersionsRule"
+  json_name: "apiVersions"
+}
+extension {
+  name: "versioning_behaviors"
+  extendee: ".proto2.ServiceOptions"
+  number: 525000013
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".google.api.BehaviorsRule"
+  json_name: "versioningBehaviors"
+}
+extension {
+  name: "method_api_versions"
+  extendee: ".proto2.MethodOptions"
+  number: 525000004
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ApiVersionsRule"
+  json_name: "methodApiVersions"
+}
+extension {
+  name: "method_versioning_behaviors"
+  extendee: ".proto2.MethodOptions"
+  number: 525000044
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".google.api.BehaviorsRule"
+  json_name: "methodVersioningBehaviors"
+}
+extension {
+  name: "message_api_versions"
+  extendee: ".proto2.MessageOptions"
+  number: 525000020
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ApiVersionsRule"
+  json_name: "messageApiVersions"
+}
+extension {
+  name: "message_versioning_behaviors"
+  extendee: ".proto2.MessageOptions"
+  number: 525000038
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".google.api.BehaviorsRule"
+  json_name: "messageVersioningBehaviors"
+}
+extension {
+  name: "field_api_versions"
+  extendee: ".proto2.FieldOptions"
+  number: 525000037
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ApiVersionsRule"
+  json_name: "fieldApiVersions"
+}
+extension {
+  name: "enum_api_versions"
+  extendee: ".proto2.EnumOptions"
+  number: 525000018
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ApiVersionsRule"
+  json_name: "enumApiVersions"
+}
+extension {
+  name: "enum_versioning_behaviors"
+  extendee: ".proto2.EnumOptions"
+  number: 525000064
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".google.api.BehaviorsRule"
+  json_name: "enumVersioningBehaviors"
+}
+extension {
+  name: "enum_value_api_versions"
+  extendee: ".proto2.EnumValueOptions"
+  number: 525000123
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ApiVersionsRule"
+  json_name: "enumValueApiVersions"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ApiVersioningProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/api_versioning;api_versioning"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

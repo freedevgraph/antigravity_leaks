@@ -1,0 +1,22 @@
+name: "net/proto2/go/annotation/go_annotation.proto"
+package: "go_annotation"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "track_message_field_use"
+  extendee: ".proto2.FileOptions"
+  number: 288987817
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "trackMessageFieldUse"
+}
+extension {
+  name: "track_field_use"
+  extendee: ".proto2.MessageOptions"
+  number: 37383685
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "trackFieldUse"
+}
+options {
+  cc_enable_arenas: true
+}

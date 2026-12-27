@@ -1,0 +1,124 @@
+name: "learning/genai/api/interactions/proto/user_action_input.proto"
+package: "genai"
+dependency: "google/api/inclusion.proto"
+dependency: "learning/genai/api/genai_versioning.proto"
+dependency: "learning/genai/api/parsing/genai_json_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "UserActionInput"
+  field {
+    name: "action"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.UserActionInput.Action"
+    json_name: "action"
+  }
+  field {
+    name: "key"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".genai.UserActionInput.Key"
+    oneof_index: 0
+    json_name: "key"
+  }
+  enum_type {
+    name: "Action"
+    value {
+      name: "ACTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "KEY_DOWN"
+      number: 1
+    }
+    value {
+      name: "KEY_UP"
+      number: 2
+    }
+    value {
+      name: "KEY_CLICK"
+      number: 3
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "Key"
+    value {
+      name: "KEY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ARROW_DOWN"
+      number: 3
+    }
+    value {
+      name: "ARROW_LEFT"
+      number: 4
+    }
+    value {
+      name: "ARROW_RIGHT"
+      number: 5
+    }
+    value {
+      name: "ARROW_UP"
+      number: 6
+    }
+    value {
+      name: "KEY_A"
+      number: 44
+      options {
+      }
+    }
+    value {
+      name: "KEY_D"
+      number: 47
+      options {
+      }
+    }
+    value {
+      name: "KEY_E"
+      number: 48
+      options {
+      }
+    }
+    value {
+      name: "KEY_S"
+      number: 62
+      options {
+      }
+    }
+    value {
+      name: "KEY_W"
+      number: 66
+      options {
+      }
+    }
+    value {
+      name: "SPACE"
+      number: 95
+    }
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "input"
+    options {
+    }
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_name: "event_type"
+  reserved_name: "key_down"
+}
+options {
+  java_package: "com.google.genai"
+}
+syntax: "editions"
+edition: EDITION_2024

@@ -1,0 +1,21 @@
+
+=security/context/proto/policy/dataaccessscope_assertion.protosecurity.contextgoogle/api/inclusion.proto5identity/accesscontrol/proto/data_access_scopes.proto"ã
+DataAccessScopeAssertione
+accepted_authorized_scopes (2'.identity_accesscontrol.DataAccessScopeRacceptedAuthorizedScopesŽ
+legacy_allow_missing_verdict (2M.security.context.DataAccessScopeAssertion.LegacyAllowMissingVerdictAssertionRlegacyAllowMissingVerdictÎ
+"LegacyAllowMissingVerdictAssertion/
+original_requesters (	RoriginalRequesters&
+loas_and_uptick (RloasAndUptick+
+all_impersonation (RallImpersonation"
+all_non_oauth (RallNonOauthB³ŠÕÛÒÚ
+,package:google/api/serviceconsumermanagement
+$package:google/api/servicemanagement
+package:google/api/serviceusage
+&package:google/cloud/servicenetworking
+<package:google/corp/production/resources/frontend/graphql/v1
+-package:google/internal/api/servicemanagement
+(package:google/internal/cloud/apigateway
+'package:google/internal/cloud/clientapi
+:package:java/com/google/prod/resources/frontend/boq/server
+?package:java/com/google/developers/console/testing/fakebackends
+/com.google.security.context.credentialassertionBDataAccessScopeAssertionProtoPbeditionspè

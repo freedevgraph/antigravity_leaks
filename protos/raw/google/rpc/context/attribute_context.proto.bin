@@ -1,0 +1,89 @@
+
+*google/rpc/context/attribute_context.protogoogle.rpc.contextgoogle/protobuf/any.protogoogle/protobuf/duration.protogoogle/protobuf/struct.protogoogle/protobuf/timestamp.proto"Ã
+AttributeContextA
+origin (2).google.rpc.context.AttributeContext.PeerRoriginA
+source (2).google.rpc.context.AttributeContext.PeerRsourceK
+destination (2).google.rpc.context.AttributeContext.PeerRdestinationF
+request (2,.google.rpc.context.AttributeContext.RequestRrequestI
+response (2-.google.rpc.context.AttributeContext.ResponseRresponseI
+resource (2-.google.rpc.context.AttributeContext.ResourceRresource:
+api (2(.google.rpc.context.AttributeContext.ApiRapi4
+
+extensions (2.google.protobuf.AnyR
+extensions…
+Peer
+ip (	Rip
+port (RportM
+labels (25.google.rpc.context.AttributeContext.Peer.LabelsEntryRlabels
+	principal (	R	principal
+region_code (	R
+regionCode9
+LabelsEntry
+key (	Rkey
+value (	Rvalue:8JJJs
+Api
+service (	Rservice
+	operation (	R	operation
+protocol (	Rprotocol
+version (	RversionÈ
+Auth
+	principal (	R	principal
+	audiences (	R	audiences
+	presenter (	R	presenter/
+claims (2.google.protobuf.StructRclaims#
+access_levels (	RaccessLevels#
+credential_id (	RcredentialIdE
+oauth (2/.google.rpc.context.AttributeContext.Auth.OauthRoauth$
+Oauth
+	client_id (	RclientIdí
+Request
+id (	Rid
+method (	RmethodS
+headers (29.google.rpc.context.AttributeContext.Request.HeadersEntryRheaders
+path (	Rpath
+host (	Rhost
+scheme (	Rscheme
+query (	Rquery.
+time	 (2.google.protobuf.TimestampRtime
+size
+ (Rsize
+protocol (	Rprotocol
+reason (	Rreason=
+auth (2).google.rpc.context.AttributeContext.AuthRauth
+origin (	Rorigin:
+HeadersEntry
+key (	Rkey
+value (	Rvalue:8J	¸
+Response
+code (Rcode
+size (RsizeT
+headers (2:.google.rpc.context.AttributeContext.Response.HeadersEntryRheaders.
+time (2.google.protobuf.TimestampRtimeB
+backend_latency (2.google.protobuf.DurationRbackendLatency:
+HeadersEntry
+key (	Rkey
+value (	Rvalue:8˜
+Resource
+service (	Rservice
+name (	Rname
+type (	RtypeQ
+labels (29.google.rpc.context.AttributeContext.Resource.LabelsEntryRlabels
+uid (	Ruid`
+annotations (2>.google.rpc.context.AttributeContext.Resource.AnnotationsEntryRannotations!
+display_name (	RdisplayName;
+create_time (2.google.protobuf.TimestampR
+createTime;
+update_time	 (2.google.protobuf.TimestampR
+updateTime;
+delete_time
+ (2.google.protobuf.TimestampR
+deleteTime
+etag (	Retag
+location (	Rlocation9
+LabelsEntry
+key (	Rkey
+value (	Rvalue:8>
+AnnotationsEntry
+key (	Rkey
+value (	Rvalue:8B‹
+com.google.rpc.contextBAttributeContextProtoPZUgoogle.golang.org/genproto/googleapis/rpc/context/attribute_context;attribute_contextøbproto3

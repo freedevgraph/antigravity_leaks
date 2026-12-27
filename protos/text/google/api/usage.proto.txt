@@ -1,0 +1,284 @@
+name: "google/api/usage.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/policy.proto"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Usage"
+  field {
+    name: "service_access"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.Usage.ServiceAccess"
+    options {
+    }
+    json_name: "serviceAccess"
+  }
+  field {
+    name: "requirements"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "requirements"
+  }
+  field {
+    name: "depends_on_services"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "dependsOnServices"
+  }
+  field {
+    name: "activation_hooks"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "activationHooks"
+  }
+  field {
+    name: "deactivation_hooks"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "deactivationHooks"
+  }
+  field {
+    name: "rules"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UsageRule"
+    options {
+    }
+    json_name: "rules"
+  }
+  field {
+    name: "producer_notification_channel"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "producerNotificationChannel"
+  }
+  field {
+    name: "service_identity"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ServiceIdentity"
+    options {
+    }
+    json_name: "serviceIdentity"
+  }
+  field {
+    name: "sharing"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.Usage.ResourceBasedSharing"
+    options {
+    }
+    json_name: "sharing"
+  }
+  field {
+    name: "groups"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Group"
+    options {
+    }
+    json_name: "groups"
+  }
+  enum_type {
+    name: "ServiceAccess"
+    value {
+      name: "RESTRICTED"
+      number: 0
+    }
+    value {
+      name: "PUBLIC"
+      number: 1
+    }
+    value {
+      name: "ORG_RESTRICTED"
+      number: 2
+    }
+    value {
+      name: "ORG_PUBLIC"
+      number: 3
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "ResourceBasedSharing"
+    value {
+      name: "RESOURCE_BASED_SHARING_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BY_POLICY"
+      number: 1
+    }
+    value {
+      name: "ALWAYS"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "UsageRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "selector"
+  }
+  field {
+    name: "allow_unregistered_calls"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "allowUnregisteredCalls"
+  }
+  field {
+    name: "skip_service_control"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "skipServiceControl"
+  }
+  field {
+    name: "skip_service_control_for_stubby"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "skipServiceControlForStubby"
+  }
+  field {
+    name: "default_api_key"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "defaultApiKey"
+  }
+  field {
+    name: "skip_streaming_api_metrics"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "skipStreamingApiMetrics"
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "ServiceIdentity"
+  field {
+    name: "service_account_parent"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "serviceAccountParent"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+}
+message_type {
+  name: "Group"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "display_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayName"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "members"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.MemberInfo"
+    json_name: "members"
+  }
+}
+message_type {
+  name: "MemberInfo"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "reason"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "reason"
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "UsageProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

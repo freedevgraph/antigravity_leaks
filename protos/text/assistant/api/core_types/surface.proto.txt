@@ -1,0 +1,290 @@
+name: "assistant/api/core_types/surface.proto"
+package: "assistant.api.core_types"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+message_type {
+  name: "Surface"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".assistant.api.core_types.Surface.Type"
+    json_name: "type"
+  }
+  enum_type {
+    name: "Type"
+    value {
+      name: "UNKNOWN_TYPE"
+      number: 0
+    }
+    value {
+      name: "ACCL"
+      number: 13
+    }
+    value {
+      name: "AGSA"
+      number: 12
+    }
+    value {
+      name: "ANDROID"
+      number: 8
+    }
+    value {
+      name: "ANDROID_AUTO"
+      number: 16
+    }
+    value {
+      name: "ANDROID_LITE"
+      number: 17
+    }
+    value {
+      name: "ANDROID_PHONE"
+      number: 18
+    }
+    value {
+      name: "ANDROID_SCREENLESS"
+      number: 19
+    }
+    value {
+      name: "ANDROID_SMART_DISPLAY"
+      number: 20
+    }
+    value {
+      name: "ANDROID_SMART_DISPLAY_COSMOS"
+      number: 64
+    }
+    value {
+      name: "ANDROID_TABLET"
+      number: 21
+    }
+    value {
+      name: "ANDROID_THINGS"
+      number: 22
+    }
+    value {
+      name: "ANDROID_THINGS_CUBE"
+      number: 23
+    }
+    value {
+      name: "ANDROID_THINGS_JASPER"
+      number: 24
+    }
+    value {
+      name: "ANDROID_TV"
+      number: 25
+    }
+    value {
+      name: "ANDROID_WEAR"
+      number: 26
+    }
+    value {
+      name: "ASSISTANT_KIT"
+      number: 15
+    }
+    value {
+      name: "ASSISTANT_SDK"
+      number: 27
+    }
+    value {
+      name: "AUTO"
+      number: 7
+    }
+    value {
+      name: "CAST_OS"
+      number: 11
+    }
+    value {
+      name: "CHROME_OS"
+      number: 29
+    }
+    value {
+      name: "CHROMECAST_MANHATTAN"
+      number: 28
+    }
+    value {
+      name: "CLOUD_DEVICE"
+      number: 30
+    }
+    value {
+      name: "CROS"
+      number: 31
+    }
+    value {
+      name: "FITBIT_OS_WATCH"
+      number: 50
+    }
+    value {
+      name: "FITBIT_OS_WATCH_ANDROID"
+      number: 51
+    }
+    value {
+      name: "FITBIT_OS_WATCH_IOS"
+      number: 52
+    }
+    value {
+      name: "GOOGLE_HOME"
+      number: 32
+    }
+    value {
+      name: "GOOGLE_HOME_APP"
+      number: 63
+    }
+    value {
+      name: "HEADPHONE"
+      number: 43
+    }
+    value {
+      name: "HEADPHONE_ANDROID"
+      number: 47
+    }
+    value {
+      name: "HEADPHONE_ANDROID_SCREENLESS"
+      number: 59
+    }
+    value {
+      name: "HEADPHONE_IOS"
+      number: 48
+    }
+    value {
+      name: "IOPA"
+      number: 33
+    }
+    value {
+      name: "IOS"
+      number: 9
+    }
+    value {
+      name: "IOS_SCREENLESS"
+      number: 34
+    }
+    value {
+      name: "IPAD"
+      number: 40
+    }
+    value {
+      name: "IPHONE"
+      number: 41
+    }
+    value {
+      name: "KAI_OS"
+      number: 10
+    }
+    value {
+      name: "KAI_OS_AMA"
+      number: 35
+    }
+    value {
+      name: "LIBASSISTANT"
+      number: 14
+    }
+    value {
+      name: "MATTER"
+      number: 61
+    }
+    value {
+      name: "PHONE"
+      number: 1
+    }
+    value {
+      name: "PIXEL"
+      number: 37
+    }
+    value {
+      name: "PIXEL5"
+      number: 38
+    }
+    value {
+      name: "PIXEL6"
+      number: 39
+    }
+    value {
+      name: "PIXEL7"
+      number: 42
+    }
+    value {
+      name: "PIXEL8"
+      number: 58
+    }
+    value {
+      name: "PIXEL9"
+      number: 62
+    }
+    value {
+      name: "PIXEL_BUDS"
+      number: 49
+    }
+    value {
+      name: "PIXEL_BUDS_SCREENLESS"
+      number: 60
+    }
+    value {
+      name: "PIXEL_TABLET"
+      number: 55
+    }
+    value {
+      name: "PIXEL_TABLET_HUB_MODE"
+      number: 56
+    }
+    value {
+      name: "PIXEL_TABLET_PERSONAL_MODE"
+      number: 57
+    }
+    value {
+      name: "PIXEL_WATCH"
+      number: 54
+    }
+    value {
+      name: "SCREENLESS"
+      number: 6
+    }
+    value {
+      name: "SMART_DISPLAY"
+      number: 5
+    }
+    value {
+      name: "SPEAKER"
+      number: 3
+    }
+    value {
+      name: "TABLET"
+      number: 2
+    }
+    value {
+      name: "TELEPHONE"
+      number: 36
+    }
+    value {
+      name: "THING"
+      number: 4
+    }
+    value {
+      name: "THIRD_PARTY_PARTNER_APP"
+      number: 65
+    }
+    value {
+      name: "WATCH"
+      number: 44
+    }
+    value {
+      name: "WEAR_OS"
+      number: 45
+    }
+    value {
+      name: "WEAR_OS_WATCH"
+      number: 53
+    }
+    options {
+      features {
+        enum_type: CLOSED
+      }
+    }
+  }
+}
+options {
+  java_package: "com.google.assistant.api.proto"
+  cc_enable_arenas: true
+  objc_class_prefix: "ASTCT"
+}
+syntax: "editions"
+edition: EDITION_2023

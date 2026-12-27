@@ -1,0 +1,76 @@
+name: "tech/iam/proto/logging.proto"
+package: "tech.iam"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "FieldLogOption"
+  field {
+    name: "handle_option"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".tech.iam.FieldLogOption.HandleOption"
+    json_name: "handleOption"
+  }
+  field {
+    name: "type_url"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "typeUrl"
+  }
+  enum_type {
+    name: "HandleOption"
+    value {
+      name: "NORMAL"
+      number: 0
+    }
+    value {
+      name: "NOT_LOGGED"
+      number: 1
+    }
+    value {
+      name: "SPECIAL_HANDLING"
+      number: 2
+    }
+    value {
+      name: "IGNORE_MISSING_DST_FIELDS"
+      number: 3
+    }
+    value {
+      name: "UNPACK_ANY"
+      number: 4
+    }
+  }
+}
+message_type {
+  name: "MethodLogOption"
+  field {
+    name: "logged"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "logged"
+  }
+}
+extension {
+  name: "log_option"
+  extendee: ".proto2.FieldOptions"
+  number: 139642647
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".tech.iam.FieldLogOption"
+  json_name: "logOption"
+}
+extension {
+  name: "method_log_option"
+  extendee: ".proto2.MethodOptions"
+  number: 139642647
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".tech.iam.MethodLogOption"
+  json_name: "methodLogOption"
+}
+options {
+}
+syntax: "proto3"

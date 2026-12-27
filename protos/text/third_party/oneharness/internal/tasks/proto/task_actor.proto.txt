@@ -1,0 +1,366 @@
+name: "third_party/oneharness/internal/tasks/proto/task_actor.proto"
+package: "oneharness.internal.tasks"
+dependency: "google/protobuf/any.proto"
+dependency: "google/rpc/status.proto"
+message_type {
+  name: "TaskResult"
+  field {
+    name: "output"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "output"
+  }
+  field {
+    name: "payload"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "payload"
+  }
+  field {
+    name: "render_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "renderInfo"
+  }
+  field {
+    name: "tool_result_step"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "toolResultStep"
+  }
+  field {
+    name: "result_value"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "resultValue"
+  }
+  field {
+    name: "media"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "media"
+  }
+  field {
+    name: "metadata"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskResult.MetadataEntry"
+    json_name: "metadata"
+  }
+  nested_type {
+    name: "MetadataEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "TaskBackgroundInfo"
+  field {
+    name: "title"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "is_daemon"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isDaemon"
+  }
+  field {
+    name: "suppress_completion_notification"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "suppressCompletionNotification"
+  }
+  field {
+    name: "initial_result"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskResult"
+    json_name: "initialResult"
+  }
+  field {
+    name: "initial_progress"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "initialProgress"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "TaskStepUpdate"
+  field {
+    name: "result"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskResult"
+    json_name: "result"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "TaskProgressLog"
+  field {
+    name: "content"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "content"
+  }
+  field {
+    name: "overwrite"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "overwrite"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "TaskNotification"
+  field {
+    name: "content"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "content"
+  }
+  field {
+    name: "summary"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "summary"
+  }
+  field {
+    name: "priority"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".oneharness.internal.tasks.TaskNotification.Priority"
+    json_name: "priority"
+  }
+  enum_type {
+    name: "Priority"
+    value {
+      name: "PRIORITY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "PRIORITY_HIGH"
+      number: 1
+    }
+    value {
+      name: "PRIORITY_NORMAL"
+      number: 2
+    }
+    value {
+      name: "PRIORITY_LOW"
+      number: 3
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "TaskCompleted"
+  field {
+    name: "result"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskResult"
+    json_name: "result"
+  }
+  field {
+    name: "error"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.Status"
+    json_name: "error"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "TaskEvent"
+  field {
+    name: "started"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskBackgroundInfo"
+    oneof_index: 0
+    json_name: "started"
+  }
+  field {
+    name: "step_update"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskStepUpdate"
+    oneof_index: 0
+    json_name: "stepUpdate"
+  }
+  field {
+    name: "notification"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskNotification"
+    oneof_index: 0
+    json_name: "notification"
+  }
+  field {
+    name: "completed"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskCompleted"
+    oneof_index: 0
+    json_name: "completed"
+  }
+  field {
+    name: "progress_log"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskProgressLog"
+    oneof_index: 0
+    json_name: "progressLog"
+  }
+  oneof_decl {
+    name: "event"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "TaskCommand"
+  field {
+    name: "cancel"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskCommand.Cancel"
+    oneof_index: 0
+    json_name: "cancel"
+  }
+  field {
+    name: "conversation_message"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskCommand.ConversationMessage"
+    oneof_index: 0
+    json_name: "conversationMessage"
+  }
+  field {
+    name: "input"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskCommand.Input"
+    oneof_index: 0
+    json_name: "input"
+  }
+  field {
+    name: "background_ack"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".oneharness.internal.tasks.TaskCommand.BackgroundAck"
+    oneof_index: 0
+    json_name: "backgroundAck"
+  }
+  nested_type {
+    name: "Cancel"
+  }
+  nested_type {
+    name: "ConversationMessage"
+    field {
+      name: "sender_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "senderId"
+    }
+  }
+  nested_type {
+    name: "Input"
+    field {
+      name: "content"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "content"
+    }
+  }
+  nested_type {
+    name: "BackgroundAck"
+    field {
+      name: "backgrounded"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "backgrounded"
+    }
+    field {
+      name: "task_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "taskId"
+    }
+  }
+  oneof_decl {
+    name: "command"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

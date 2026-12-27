@@ -1,0 +1,84 @@
+name: "third_party/protobuf/internal_options.proto"
+package: "pb"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "InternalOptionsForce"
+  enum_type {
+    name: "Enum"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FORCE_ON"
+      number: 1
+    }
+    value {
+      name: "FORCE_OFF"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "InternalFieldOptionsCpp"
+  field {
+    name: "micro_string"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".pb.InternalFieldOptionsCpp.MicroString"
+  }
+  field {
+    name: "inlined_string"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".pb.InternalFieldOptionsCpp.InlinedString"
+  }
+  nested_type {
+    name: "MicroString"
+    field {
+      name: "force"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".pb.InternalOptionsForce.Enum"
+    }
+    field {
+      name: "sso_size"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+    }
+  }
+  nested_type {
+    name: "InlinedString"
+    field {
+      name: "force"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".pb.InternalOptionsForce.Enum"
+    }
+  }
+}
+message_type {
+  name: "InternalFieldOptions"
+  field {
+    name: "cpp"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".pb.InternalFieldOptionsCpp"
+  }
+}
+extension {
+  name: "internal_field_options"
+  extendee: ".proto2.FieldOptions"
+  number: 535801550
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".pb.InternalFieldOptions"
+}
+syntax: "editions"
+edition: EDITION_2026

@@ -1,0 +1,1847 @@
+name: "storage/datapol/annotations/proto/semantic_annotations.proto"
+package: "datapol"
+dependency: "storage/datapol/annotations/proto/retention_annotations.proto"
+dependency: "storage/datapol/annotations/proto/datapol_classification.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Qualifier"
+  field {
+    name: "is_public"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isPublic"
+  }
+  field {
+    name: "is_google"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isGoogle"
+  }
+  field {
+    name: "other_user"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "otherUser"
+  }
+  field {
+    name: "is_partner"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isPartner"
+  }
+  field {
+    name: "is_publisher"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isPublisher"
+  }
+  field {
+    name: "has_explicit_consent"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "hasExplicitConsent"
+  }
+  field {
+    name: "is_encrypted"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isEncrypted"
+  }
+  field {
+    name: "related_field"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "relatedField"
+  }
+  field {
+    name: "non_user_location"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "nonUserLocation"
+  }
+  field {
+    name: "limited_access"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "limitedAccess"
+  }
+  field {
+    name: "auto_tombstone"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "autoTombstone"
+  }
+  field {
+    name: "auto_delete_within_wipeout"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "autoDeleteWithinWipeout"
+  }
+  field {
+    name: "auto_delete_within_180_days"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "autoDeleteWithin180Days"
+  }
+  field {
+    name: "is_access_target"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isAccessTarget"
+  }
+  field {
+    name: "is_user_visible"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isUserVisible"
+  }
+  field {
+    name: "is_access_grantee"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isAccessGrantee"
+  }
+  field {
+    name: "is_actor"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isActor"
+  }
+  field {
+    name: "is_action_target"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isActionTarget"
+  }
+  field {
+    name: "is_action_time"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isActionTime"
+  }
+  field {
+    name: "is_internal_only"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isInternalOnly"
+  }
+  field {
+    name: "is_quasi_identifier"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "isQuasiIdentifier"
+  }
+}
+message_type {
+  name: "LocationQualifier"
+  field {
+    name: "non_user_location"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "nonUserLocation"
+  }
+  field {
+    name: "user_indirect_location"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "userIndirectLocation"
+  }
+  field {
+    name: "user_place_of_interest"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "userPlaceOfInterest"
+  }
+  field {
+    name: "precise_location"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "preciseLocation"
+  }
+  field {
+    name: "country_level_location"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "false"
+    json_name: "countryLevelLocation"
+  }
+}
+message_type {
+  name: "FieldDetails"
+  field {
+    name: "semantic_type"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".datapol.SemanticType"
+    json_name: "semanticType"
+  }
+  field {
+    name: "key_annotations"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".datapol.AnnotationsDetails"
+    json_name: "keyAnnotations"
+  }
+  field {
+    name: "value_annotations"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".datapol.AnnotationsDetails"
+    json_name: "valueAnnotations"
+  }
+}
+message_type {
+  name: "MessageDetails"
+  field {
+    name: "semantic_type"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".datapol.SemanticType"
+    json_name: "semanticType"
+  }
+}
+message_type {
+  name: "AnnotationsDetails"
+  field {
+    name: "semantic_type"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".datapol.SemanticType"
+    options {
+      packed: true
+    }
+    json_name: "semanticType"
+  }
+  field {
+    name: "qualifier"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".datapol.Qualifier"
+    json_name: "qualifier"
+  }
+}
+message_type {
+  name: "EnumDetails"
+  field {
+    name: "annotations"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".datapol.AnnotationsDetails"
+    json_name: "annotations"
+  }
+}
+enum_type {
+  name: "SemanticType"
+  value {
+    name: "ST_NOT_SPECIFIED"
+    number: 0
+  }
+  value {
+    name: "ST_NOT_REQUIRED"
+    number: 999
+  }
+  value {
+    name: "ST_PSEUDONYMOUS_ID"
+    number: 1000
+    options {
+    }
+  }
+  value {
+    name: "ST_ISOLATED_PSEUDONYMOUS_ID"
+    number: 1914
+    options {
+    }
+  }
+  value {
+    name: "ST_ISOLATED_REVERSIBLE_PSEUDONYMOUS_ID"
+    number: 1915
+    options {
+    }
+  }
+  value {
+    name: "ST_ISOLATED_IRREVERSIBLE_PSEUDONYMOUS_ID"
+    number: 1916
+    options {
+    }
+  }
+  value {
+    name: "ST_ZWIEBACK_ID"
+    number: 1001
+    options {
+    }
+  }
+  value {
+    name: "ST_PREF_ID"
+    number: 1002
+    options {
+    }
+  }
+  value {
+    name: "ST_BISCOTTI_ID"
+    number: 1003
+    options {
+    }
+  }
+  value {
+    name: "ST_ANALYTICS_ID"
+    number: 1004
+    options {
+    }
+  }
+  value {
+    name: "ST_MANDELBREAD_ID"
+    number: 1005
+    options {
+    }
+  }
+  value {
+    name: "ST_ANDROID_LOGGING_ID2"
+    number: 1006
+    options {
+    }
+  }
+  value {
+    name: "ST_ACSA_ID"
+    number: 1007
+    options {
+    }
+  }
+  value {
+    name: "ST_HERREVAD_ID"
+    number: 1008
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_VISITOR_ID"
+    number: 1009
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_RESOURCE_NAME_PSEUDONYMOUS"
+    number: 1010
+    options {
+    }
+  }
+  value {
+    name: "ST_IDENTIFYING_ID"
+    number: 1100
+    options {
+    }
+  }
+  value {
+    name: "ST_EMAIL_ID"
+    number: 1102
+    options {
+    }
+  }
+  value {
+    name: "ST_NAME"
+    number: 1103
+    options {
+    }
+  }
+  value {
+    name: "ST_PHONE_NUMBER"
+    number: 1104
+    options {
+    }
+  }
+  value {
+    name: "ST_GAIA_ID"
+    number: 1105
+    options {
+    }
+  }
+  value {
+    name: "ST_USERNAME"
+    number: 1106
+    options {
+    }
+  }
+  value {
+    name: "ST_GSERVICES_ANDROID_ID"
+    number: 1107
+    options {
+    }
+  }
+  value {
+    name: "ST_ARES_ID"
+    number: 1108
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_MEDICAL_RECORD_NUMBER"
+    number: 1109
+    options {
+    }
+  }
+  value {
+    name: "ST_PAYMENTS_RISK_DATA"
+    number: 1110
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_PROJECT_ID"
+    number: 1111
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_PRINCIPAL_ID"
+    number: 1112
+    options {
+    }
+  }
+  value {
+    name: "ST_FITBIT_ID"
+    number: 1113
+    options {
+    }
+  }
+  value {
+    name: "ST_DUSI_ID"
+    number: 1114
+    options {
+    }
+  }
+  value {
+    name: "ST_FIREBASE_INSTALLATION_ID"
+    number: 1127
+    options {
+    }
+  }
+  value {
+    name: "ST_HOME_STRUCTURE_ID"
+    number: 1128
+    options {
+    }
+  }
+  value {
+    name: "ST_ADS_SAFETY_ID"
+    number: 1129
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_WAZE_ID"
+    number: 1130
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_RESOURCE_NAME"
+    number: 1119
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_USER_ID"
+    number: 14001
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_VIDEO_ID"
+    number: 14002
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_VIDEO_DOC_ID"
+    number: 14003
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_VIDEO_CONTENT_ID"
+    number: 14004
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_VIDEO_RAW_ID"
+    number: 14005
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_PLAYLIST_ID"
+    number: 14006
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_CHANNEL_ID"
+    number: 14007
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_OWNERSHIP_SNAPSHOT_ID"
+    number: 14008
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_OWNERSHIP_FINGERPRINT"
+    number: 14009
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_BROWSE_ID"
+    number: 14010
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_OFFER_SHORT_ID"
+    number: 14011
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_VANITY_ID"
+    number: 14012
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_POST_ID"
+    number: 14013
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_POST_COMMENT_ID"
+    number: 14014
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_COMMENT_ID"
+    number: 14015
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_CLAIM_ID"
+    number: 14016
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_IMAGE_ID"
+    number: 14017
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_ARTIST_ID"
+    number: 14018
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EFFECT_ID"
+    number: 14030
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_OBJECT_ID"
+    number: 12031
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_PHOTOS_EVENT_ID"
+    number: 13003
+    options {
+    }
+  }
+  value {
+    name: "ST_FIFE_URL"
+    number: 1115
+    options {
+    }
+  }
+  value {
+    name: "ST_BLOBSTORE_ID"
+    number: 1117
+    options {
+    }
+  }
+  value {
+    name: "ST_WORKSPACE_OBJECT_ID"
+    number: 12001
+    options {
+    }
+  }
+  value {
+    name: "ST_DYNAMITE_SPACE_ID"
+    number: 13001
+    options {
+    }
+  }
+  value {
+    name: "ST_EDU_COURSE_ID"
+    number: 13002
+    options {
+    }
+  }
+  value {
+    name: "ST_ORG_UNIT_ID"
+    number: 1120
+    options {
+    }
+  }
+  value {
+    name: "ST_SYSTEM_RESOURCE_IDENTIFIER"
+    number: 12015
+    options {
+    }
+  }
+  value {
+    name: "ST_BIGSTORE_PATH"
+    number: 1116
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_FILE_PATH"
+    number: 1118
+    options {
+    }
+  }
+  value {
+    name: "ST_PROD_GROUP"
+    number: 1121
+    options {
+    }
+  }
+  value {
+    name: "ST_SPII_ID"
+    number: 1200
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_GOVERNMENT_ID_NUMBER"
+    number: 1201
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_HEALTHCARE_INFO"
+    number: 1203
+    options {
+    }
+  }
+  value {
+    name: "ST_FAROE_MBD_HFALD"
+    number: 1210
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_SENSITIVE_BACKGROUND_INFO"
+    number: 1204
+    options {
+    }
+  }
+  value {
+    name: "ST_RACE_ETHNICITY"
+    number: 1205
+    options {
+    }
+  }
+  value {
+    name: "ST_POLITICAL_BELIEFS"
+    number: 1206
+    options {
+    }
+  }
+  value {
+    name: "ST_RELIGIOUS_BELIEFS"
+    number: 1207
+    options {
+    }
+  }
+  value {
+    name: "ST_GENDER_IDENTITY"
+    number: 1208
+    options {
+    }
+  }
+  value {
+    name: "ST_AGE"
+    number: 1209
+    options {
+    }
+  }
+  value {
+    name: "ST_CARDHOLDER_DATA"
+    number: 1202
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_CHD_PAN"
+    number: 1211
+    options {
+    }
+  }
+  value {
+    name: "ST_CHD_INFO"
+    number: 1212
+    options {
+    }
+  }
+  value {
+    name: "ST_PAYMENTS_INFO"
+    number: 1220
+    options {
+    }
+  }
+  value {
+    name: "ST_CRITICAL_PAYMENT_INFO"
+    number: 1221
+    options {
+    }
+  }
+  value {
+    name: "ST_PAYMENT_ID"
+    number: 1222
+    options {
+    }
+  }
+  value {
+    name: "ST_LIMITED_USE_PAYMENTS_INFO"
+    number: 1223
+    options {
+    }
+  }
+  value {
+    name: "ST_PAYMENTS_INFERRED_REAL_IDENTITY"
+    number: 1224
+    options {
+    }
+  }
+  value {
+    name: "ST_GPAY_ACTOR_ID"
+    number: 1225
+    options {
+    }
+  }
+  value {
+    name: "ST_PAYMENTS_TRANSACTION_INFO"
+    number: 1240
+    options {
+    }
+  }
+  value {
+    name: "ST_NETWORK_ENDPOINT"
+    number: 1300
+    options {
+    }
+  }
+  value {
+    name: "ST_IP_ADDRESS"
+    number: 1301
+    options {
+    }
+  }
+  value {
+    name: "ST_CHIME_REPRESENTATIVE_TARGET_ID"
+    number: 1302
+    options {
+    }
+  }
+  value {
+    name: "ST_HARDWARE_INFO"
+    number: 1402
+    options {
+    }
+  }
+  value {
+    name: "ST_HARDWARE_ID"
+    number: 1400
+    options {
+    }
+  }
+  value {
+    name: "ST_ANDROID_LOGGING_ID"
+    number: 1401
+    options {
+    }
+  }
+  value {
+    name: "ST_SOFTWARE_ID"
+    number: 1500
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_AGENT"
+    number: 1501
+    options {
+    }
+  }
+  value {
+    name: "ST_CLIENT_TAG"
+    number: 1502
+    options {
+    }
+  }
+  value {
+    name: "ST_ANDROID_APP"
+    number: 1503
+    options {
+    }
+  }
+  value {
+    name: "ST_FIREBASE_APP_ID"
+    number: 1504
+    options {
+    }
+  }
+  value {
+    name: "ST_PLAY_APP_ID"
+    number: 1505
+    options {
+    }
+  }
+  value {
+    name: "ST_ANONYMOUS_DATA"
+    number: 1600
+    options {
+    }
+  }
+  value {
+    name: "ST_DEMOGRAPHIC_INFO"
+    number: 1601
+    options {
+    }
+  }
+  value {
+    name: "ST_LOCATION"
+    number: 1700
+    options {
+    }
+  }
+  value {
+    name: "ST_PRECISE_LOCATION"
+    number: 1701
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_COARSE_LOCATION"
+    number: 1702
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "ST_GEO_FEATURE_FPRINT"
+    number: 1703
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_RELATIONSHIP_ID"
+    number: 1800
+    options {
+    }
+  }
+  value {
+    name: "ST_CUSTOMER_ID"
+    number: 1801
+    options {
+    }
+  }
+  value {
+    name: "ST_PARTNER_ID"
+    number: 1802
+    options {
+    }
+  }
+  value {
+    name: "ST_PUBLISHER_ID"
+    number: 1803
+    options {
+    }
+  }
+  value {
+    name: "ST_RTB_CUSTOMER_DATA"
+    number: 1804
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_PROJECT_NUMBER"
+    number: 1805
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_FOLDER_ID"
+    number: 1806
+    options {
+    }
+  }
+  value {
+    name: "ST_DASHER_CUSTOMER_ID"
+    number: 1807
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_BILLING_ACCOUNT_ID"
+    number: 1808
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_CONTENT"
+    number: 1900
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_QUERY"
+    number: 1901
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_QUERY_MODEL_RESPONSE"
+    number: 1912
+    options {
+    }
+  }
+  value {
+    name: "ST_MODEL_TOOL_RESPONSE_URL"
+    number: 1917
+    options {
+    }
+  }
+  value {
+    name: "ST_PERSONAL_DATA_CROSS_PA_SOURCE"
+    number: 1913
+    options {
+    }
+  }
+  value {
+    name: "ST_AUDIO"
+    number: 1902
+    options {
+    }
+  }
+  value {
+    name: "ST_MUSIC"
+    number: 1903
+    options {
+    }
+  }
+  value {
+    name: "ST_TEXT_TO_SPEECH"
+    number: 1904
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_SECURITY_CONFIGURATION"
+    number: 1905
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_CONFIGURATION"
+    number: 1906
+    options {
+    }
+  }
+  value {
+    name: "ST_UNSTRUCTURED_ADMIN_SETTING"
+    number: 12003
+    options {
+    }
+  }
+  value {
+    name: "ST_STRUCTURED_ADMIN_SETTING"
+    number: 12024
+    options {
+    }
+  }
+  value {
+    name: "ST_UNSTRUCTURED_USER_SETTING"
+    number: 12004
+    options {
+    }
+  }
+  value {
+    name: "ST_STRUCTURED_USER_SETTING"
+    number: 12012
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_DEFINED_ATTRIBUTE"
+    number: 1907
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_LABEL"
+    number: 12005
+    options {
+    }
+  }
+  value {
+    name: "ST_PERSONAL_DATA"
+    number: 2400
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_CORE_CONTENT"
+    number: 1908
+    options {
+    }
+  }
+  value {
+    name: "ST_DOCUMENT_CONTENT"
+    number: 1911
+    options {
+    }
+  }
+  value {
+    name: "ST_EMAIL_CONTENT"
+    number: 2402
+    options {
+    }
+  }
+  value {
+    name: "ST_CALENDAR_CONTENT"
+    number: 2403
+    options {
+    }
+  }
+  value {
+    name: "ST_CONTACT_CONTENT"
+    number: 2404
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_MESSAGE"
+    number: 2405
+    options {
+    }
+  }
+  value {
+    name: "ST_TITLE"
+    number: 12030
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_GROUP_NAME"
+    number: 12036
+    options {
+    }
+  }
+  value {
+    name: "ST_PERSONAL_RENDERED_OUTPUT"
+    number: 2409
+    options {
+    }
+  }
+  value {
+    name: "ST_CREDIT_INFO"
+    number: 2401
+    options {
+    }
+  }
+  value {
+    name: "ST_BODY_SENSOR_DATA"
+    number: 2406
+    options {
+    }
+  }
+  value {
+    name: "ST_VOICE"
+    number: 2407
+    options {
+    }
+  }
+  value {
+    name: "ST_SMART_HOME"
+    number: 2408
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_IMAGE"
+    number: 1909
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_IMAGE_REF"
+    number: 1910
+    options {
+    }
+  }
+  value {
+    name: "ST_CONTENT_SUMMARY"
+    number: 12034
+    options {
+    }
+  }
+  value {
+    name: "ST_THIRD_PARTY_DATA"
+    number: 2000
+    options {
+    }
+  }
+  value {
+    name: "ST_TIMESTAMP"
+    number: 2100
+    options {
+    }
+  }
+  value {
+    name: "ST_SENSITIVE_TIMESTAMP"
+    number: 2101
+    options {
+    }
+  }
+  value {
+    name: "ST_CALENDAR_EVENT_TIMESTAMP"
+    number: 12035
+    options {
+    }
+  }
+  value {
+    name: "ST_DURATION"
+    number: 12025
+    options {
+    }
+  }
+  value {
+    name: "ST_SESSION_ID"
+    number: 2300
+    options {
+    }
+  }
+  value {
+    name: "ST_EXPERIMENT_ID"
+    number: 2301
+    options {
+    }
+  }
+  value {
+    name: "ST_CROSS_DEVICE_SESSION_ID"
+    number: 2302
+    options {
+    }
+  }
+  value {
+    name: "ST_AVOCADO_ID"
+    number: 2500
+    options {
+    }
+  }
+  value {
+    name: "ST_SECURITY_MATERIAL"
+    number: 2600
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_SECURITY_KEY"
+    number: 2601
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_ACCOUNT_CREDENTIAL"
+    number: 2602
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_PAYMENTS_PCI_SAD"
+    number: 2603
+    options {
+      debug_redact: true
+    }
+  }
+  value {
+    name: "ST_CLOUD_IAM_PARENT"
+    number: 2701
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_IAM_ROLE_ID"
+    number: 2702
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_IAM_ROLE_NAME"
+    number: 2703
+    options {
+    }
+  }
+  value {
+    name: "ST_CLOUD_IAM_PERMISSION"
+    number: 2704
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_OPERATIONAL_DATA"
+    number: 2800
+    options {
+    }
+  }
+  value {
+    name: "ST_SYSTEM_DIAGNOSTIC_INFO"
+    number: 12017
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_OPERATIONAL_METRICS"
+    number: 2801
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_GENERATED_USER_METADATA"
+    number: 2901
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_GENERATED_USER_CONTENT_METADATA"
+    number: 2902
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_GENERATED_USER_CONTENT"
+    number: 2903
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_CONTENT_EMBEDDING"
+    number: 2905
+    options {
+    }
+  }
+  value {
+    name: "ST_FRAUD_ABUSE_INFO"
+    number: 2904
+    options {
+    }
+  }
+  value {
+    name: "ST_SYSTEM_CONFIGURATION"
+    number: 12028
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_OBJECT_INFO"
+    number: 3000
+    options {
+    }
+  }
+  value {
+    name: "ST_GOOGLE_OBJECT_VERSION"
+    number: 12016
+    options {
+    }
+  }
+  value {
+    name: "ST_WORKSPACE_OBJECT_INFO"
+    number: 12033
+    options {
+    }
+  }
+  value {
+    name: "ST_WORKSPACE_OBJECT_CONTENT_REFERENCE"
+    number: 12032
+    options {
+    }
+  }
+  value {
+    name: "ST_METRICS"
+    number: 3100
+    options {
+    }
+  }
+  value {
+    name: "ST_PER_USER_METRICS"
+    number: 12009
+    options {
+    }
+  }
+  value {
+    name: "ST_CROSS_USER_METRICS"
+    number: 12010
+    options {
+    }
+  }
+  value {
+    name: "ST_PER_CUSTOMER_METRICS"
+    number: 12038
+    options {
+    }
+  }
+  value {
+    name: "ST_ACCESS_LEVEL"
+    number: 12023
+    options {
+    }
+  }
+  value {
+    name: "ST_USER_ACTION"
+    number: 12008
+    options {
+    }
+  }
+  value {
+    name: "ST_STRUCTURED_REQUEST_PARAMETER"
+    number: 12027
+    options {
+    }
+  }
+  value {
+    name: "ST_CONTENT_DEPENDENT"
+    number: 9900
+    options {
+    }
+  }
+  value {
+    name: "ST_DEBUG_INFO"
+    number: 9901
+    options {
+    }
+  }
+  value {
+    name: "ST_KEY_VALUE_PAIR"
+    number: 9902
+    options {
+    }
+  }
+  value {
+    name: "ST_KEY"
+    number: 9903
+    options {
+    }
+  }
+  value {
+    name: "ST_VALUE"
+    number: 9904
+    options {
+    }
+  }
+  value {
+    name: "ST_REFERER_URL"
+    number: 9905
+    options {
+    }
+  }
+  value {
+    name: "ST_REMOTE_DEVICE_INFO"
+    number: 13000
+    options {
+    }
+  }
+  value {
+    name: "ST_SENSITIVE_SIZE"
+    number: 13100
+    options {
+    }
+  }
+  value {
+    name: "ST_SENSITIVE_QUALITY_SIGNALS"
+    number: 13200
+    options {
+    }
+  }
+  value {
+    name: "ST_PLATINUM_ID"
+    number: 1011
+    options {
+    }
+  }
+  value {
+    name: "ST_ADWORDS_CUSTOMER_ID"
+    number: 1122
+    options {
+    }
+  }
+  value {
+    name: "ST_ADWORDS_USER_ID"
+    number: 1123
+    options {
+    }
+  }
+  value {
+    name: "ST_DEVICE_ID"
+    number: 1124
+    options {
+    }
+  }
+  value {
+    name: "ST_PUBLISHER_PROVIDED_ID"
+    number: 1125
+    options {
+    }
+  }
+  value {
+    name: "ST_ADVERTISER_USER_ID"
+    number: 1126
+    options {
+    }
+  }
+  value {
+    name: "ST_SURROGATE_IP_ID"
+    number: 1012
+    options {
+    }
+  }
+  value {
+    name: "ST_SURROGATE_PII_ID"
+    number: 1013
+    options {
+    }
+  }
+  value {
+    name: "ST_NEBULA_CLUSTER_ID"
+    number: 1014
+    options {
+    }
+  }
+  value {
+    name: "ST_REVERSIBLE_PSEUDONYMOUS_ID"
+    number: 1015
+    options {
+    }
+  }
+  value {
+    name: "ST_IRREVERSIBLE_PSEUDONYMOUS_ID"
+    number: 1016
+    options {
+    }
+  }
+  value {
+    name: "ST_SURROGATE_ID"
+    number: 1017
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_VIDEO_ID"
+    number: 14101
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_PLAYLIST_ID"
+    number: 14102
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_CHANNEL_ID"
+    number: 14103
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_OWNERSHIP_SNAPSHOT_ID"
+    number: 14104
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_USER_ID"
+    number: 14105
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_OFFER_SHORT_ID"
+    number: 14107
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_POST_ID"
+    number: 14108
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_POST_COMMENT_ID"
+    number: 14109
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_COMMENT_ID"
+    number: 14110
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_CLAIM_ID"
+    number: 14111
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_OWNERSHIP_FINGERPRINT"
+    number: 14112
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_SURROGATE_SUB_VIDEO_ENTITY_ID"
+    number: 14113
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_FEATURE"
+    number: 14201
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EVENT_ID"
+    number: 14202
+    options {
+    }
+  }
+  value {
+    name: "ST_YOUTUBE_EXTERNAL_SUB_VIDEO_ENTITY_ID"
+    number: 14204
+    options {
+    }
+  }
+  reserved_range {
+    start: 10000
+    end: 10999
+  }
+  reserved_range {
+    start: 11000
+    end: 11999
+  }
+  reserved_range {
+    start: 12002
+    end: 12002
+  }
+  reserved_range {
+    start: 12006
+    end: 12006
+  }
+  reserved_range {
+    start: 12007
+    end: 12007
+  }
+  reserved_range {
+    start: 12013
+    end: 12013
+  }
+  reserved_range {
+    start: 12014
+    end: 12014
+  }
+  reserved_range {
+    start: 12018
+    end: 12018
+  }
+  reserved_range {
+    start: 12019
+    end: 12019
+  }
+  reserved_range {
+    start: 12020
+    end: 12020
+  }
+  reserved_range {
+    start: 12021
+    end: 12021
+  }
+  reserved_range {
+    start: 12022
+    end: 12022
+  }
+  reserved_range {
+    start: 12026
+    end: 12026
+  }
+  reserved_range {
+    start: 12029
+    end: 12029
+  }
+  reserved_range {
+    start: 12037
+    end: 12037
+  }
+  reserved_range {
+    start: 12039
+    end: 12999
+  }
+}
+enum_type {
+  name: "DataFormat"
+  value {
+    name: "DF_NONE"
+    number: 0
+  }
+  value {
+    name: "DF_HTTPHEADER"
+    number: 1
+  }
+  value {
+    name: "DF_COOKIE"
+    number: 2
+  }
+  value {
+    name: "DF_URL"
+    number: 3
+  }
+  value {
+    name: "DF_CGI_ARGS"
+    number: 4
+  }
+  value {
+    name: "DF_HOST_ORDER"
+    number: 5
+  }
+  value {
+    name: "DF_BYTE_SWAPPED"
+    number: 6
+  }
+  value {
+    name: "DF_LOGGING_ELEMENT_TYPE_ID"
+    number: 7
+  }
+}
+extension {
+  name: "semantic_type"
+  extendee: ".proto2.FieldOptions"
+  number: 40075780
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".datapol.SemanticType"
+  default_value: "ST_NOT_SPECIFIED"
+  json_name: "semanticType"
+}
+extension {
+  name: "qualifier"
+  extendee: ".proto2.FieldOptions"
+  number: 40270992
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.Qualifier"
+  json_name: "qualifier"
+}
+extension {
+  name: "location_qualifier"
+  extendee: ".proto2.FieldOptions"
+  number: 69646961
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.LocationQualifier"
+  json_name: "locationQualifier"
+}
+extension {
+  name: "field_details"
+  extendee: ".proto2.FieldOptions"
+  number: 40093572
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.FieldDetails"
+  json_name: "fieldDetails"
+}
+extension {
+  name: "data_format"
+  extendee: ".proto2.FieldOptions"
+  number: 40221563
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".datapol.DataFormat"
+  default_value: "DF_NONE"
+  json_name: "dataFormat"
+}
+extension {
+  name: "retention"
+  extendee: ".proto2.FieldOptions"
+  number: 40223876
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".datapol.RetentionSpec"
+  json_name: "retention"
+}
+extension {
+  name: "msg_semantic_type"
+  extendee: ".proto2.MessageOptions"
+  number: 41149386
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".datapol.SemanticType"
+  default_value: "ST_NOT_SPECIFIED"
+  json_name: "msgSemanticType"
+}
+extension {
+  name: "msg_qualifier"
+  extendee: ".proto2.MessageOptions"
+  number: 41551199
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.Qualifier"
+  json_name: "msgQualifier"
+}
+extension {
+  name: "msg_location_qualifier"
+  extendee: ".proto2.MessageOptions"
+  number: 69646961
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.LocationQualifier"
+  json_name: "msgLocationQualifier"
+}
+extension {
+  name: "msg_details"
+  extendee: ".proto2.MessageOptions"
+  number: 41744383
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.MessageDetails"
+  json_name: "msgDetails"
+}
+extension {
+  name: "msg_retention"
+  extendee: ".proto2.MessageOptions"
+  number: 41909987
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".datapol.RetentionSpec"
+  json_name: "msgRetention"
+}
+extension {
+  name: "file_vetted_for_datapol_annotations"
+  extendee: ".proto2.FileOptions"
+  number: 43601160
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  default_value: "false"
+  json_name: "fileVettedForDatapolAnnotations"
+}
+extension {
+  name: "file_vetting_status"
+  extendee: ".proto2.FileOptions"
+  number: 71304954
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fileVettingStatus"
+}
+extension {
+  name: "enum_details"
+  extendee: ".proto2.EnumOptions"
+  number: 525000035
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".datapol.EnumDetails"
+  json_name: "enumDetails"
+}
+options {
+  java_package: "com.google.protos.datapol"
+  java_outer_classname: "SemanticAnnotations"
+  cc_enable_arenas: true
+  objc_class_prefix: "GCDP"
+}

@@ -1,0 +1,986 @@
+name: "google/api/url_map.proto"
+package: "google.api"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "UrlMap"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "default_backend"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GfeTarget"
+    json_name: "defaultBackend"
+  }
+  field {
+    name: "rules"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.UrlMap.UrlMapRule"
+    json_name: "rules"
+  }
+  field {
+    name: "http_config"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.HttpFrontendOptions"
+    json_name: "httpConfig"
+  }
+  field {
+    name: "rls"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.RLSTarget"
+    options {
+      deprecated: true
+    }
+    json_name: "rls"
+  }
+  nested_type {
+    name: "UrlMapRule"
+    field {
+      name: "selector"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "selector"
+    }
+    field {
+      name: "backend"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.GfeTarget"
+      oneof_index: 0
+      json_name: "backend"
+    }
+    field {
+      name: "legacy_gfe_service"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.LegacyGfeService"
+      oneof_index: 0
+      json_name: "legacyGfeService"
+    }
+    field {
+      name: "easyapis_routing_config"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.EasyApisRoutingConfig"
+      oneof_index: 0
+      json_name: "easyapisRoutingConfig"
+    }
+    field {
+      name: "rls"
+      number: 9
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.RLSTarget"
+      oneof_index: 0
+      json_name: "rls"
+    }
+    field {
+      name: "scotty"
+      number: 10
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.ScottyTarget"
+      oneof_index: 0
+      json_name: "scotty"
+    }
+    field {
+      name: "traffic_mover"
+      number: 13
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.TrafficMoverTarget"
+      oneof_index: 0
+      json_name: "trafficMover"
+    }
+    field {
+      name: "example_paths"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "examplePaths"
+    }
+    field {
+      name: "path_regex"
+      number: 5
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "pathRegex"
+    }
+    field {
+      name: "path_exact"
+      number: 11
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "pathExact"
+    }
+    field {
+      name: "path_prefix"
+      number: 12
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      json_name: "pathPrefix"
+    }
+    field {
+      name: "headers"
+      number: 14
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.UrlMap.UrlMapRule.Header"
+      json_name: "headers"
+    }
+    field {
+      name: "grpc_location"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "grpcLocation"
+    }
+    nested_type {
+      name: "Header"
+      field {
+        name: "key"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "key"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "value"
+      }
+    }
+    oneof_decl {
+      name: "specifier"
+    }
+    reserved_range {
+      start: 4
+      end: 5
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "BackendOptions"
+  field {
+    name: "healthz_string"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "healthzString"
+  }
+  field {
+    name: "max_connections"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.BackendOptions.MaxConnections"
+    json_name: "maxConnections"
+  }
+  field {
+    name: "backend_responsiveness"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.BackendOptions.BackendResponsiveness"
+    json_name: "backendResponsiveness"
+  }
+  field {
+    name: "backend_picking_algorithm"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.BackendOptions.BackendPickingAlgorithm"
+    json_name: "backendPickingAlgorithm"
+  }
+  field {
+    name: "shuffle_sharding_option"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendOptions.ShuffleShardingOption"
+    json_name: "shuffleShardingOption"
+  }
+  field {
+    name: "stickiness_option"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.BackendOptions.StickinessOption"
+    json_name: "stickinessOption"
+  }
+  nested_type {
+    name: "ShuffleShardingOption"
+    field {
+      name: "shard_size"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      oneof_index: 0
+      json_name: "shardSize"
+      proto3_optional: true
+    }
+    field {
+      name: "key_builder"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "keyBuilder"
+    }
+    oneof_decl {
+      name: "_shard_size"
+    }
+  }
+  enum_type {
+    name: "MaxConnections"
+    value {
+      name: "MAX_CONNECTIONS_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "MAX_CONNECTIONS_LOW"
+      number: 1
+    }
+    value {
+      name: "MAX_CONNECTIONS_MEDIUM"
+      number: 2
+    }
+    value {
+      name: "MAX_CONNECTIONS_HIGH"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "BackendResponsiveness"
+    value {
+      name: "BACKEND_RESPONSIVENESS_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "BACKEND_RESPONSIVENESS_FAST"
+      number: 1
+    }
+    value {
+      name: "BACKEND_RESPONSIVENESS_MEDIUM"
+      number: 2
+    }
+    value {
+      name: "BACKEND_RESPONSIVENESS_SLOW"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "BackendPickingAlgorithm"
+    value {
+      name: "PICKING_ALGORITHM_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "PICKING_ALGORITHM_WEIGHTED_ROUND_ROBIN"
+      number: 1
+    }
+    value {
+      name: "PICKING_ALGORITHM_LEAST_LOADED"
+      number: 2
+    }
+    value {
+      name: "PICKING_ALGORITHM_SHUFFLE_SHARDING"
+      number: 4
+    }
+    reserved_range {
+      start: 3
+      end: 3
+    }
+  }
+  enum_type {
+    name: "StickinessOption"
+    value {
+      name: "STICKINESS_NONE"
+      number: 0
+    }
+    value {
+      name: "STICKINESS_SOFT_CLIENT_IP_PORT"
+      number: 1
+    }
+    value {
+      name: "STICKINESS_HARD_TASK_LEVEL"
+      number: 10
+    }
+  }
+}
+message_type {
+  name: "GfeTarget"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "target"
+  }
+  field {
+    name: "cloudpath_target"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "cloudpathTarget"
+  }
+  field {
+    name: "backend_options"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendOptions"
+    json_name: "backendOptions"
+  }
+  field {
+    name: "traffic_mover_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trafficMoverId"
+  }
+}
+message_type {
+  name: "LegacyGfeService"
+  field {
+    name: "service"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "service"
+  }
+}
+message_type {
+  name: "EasyApisRoutingConfig"
+  field {
+    name: "backend_target_template"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "backendTargetTemplate"
+  }
+  field {
+    name: "locations"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "locations"
+  }
+  field {
+    name: "traffic_mover_id"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trafficMoverId"
+  }
+}
+message_type {
+  name: "HttpFrontendOptions"
+  field {
+    name: "qos_class"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.HttpFrontendOptions.QosClass"
+    json_name: "qosClass"
+  }
+  field {
+    name: "grpc_mode"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.HttpFrontendOptions.GrpcMode"
+    json_name: "grpcMode"
+  }
+  field {
+    name: "request_size"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.HttpFrontendOptions.RequestSize"
+    json_name: "requestSize"
+  }
+  field {
+    name: "cache_hit_log_fallthrough_denom"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "cacheHitLogFallthroughDenom"
+  }
+  field {
+    name: "dos_service"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "dosService"
+  }
+  field {
+    name: "block_in_embargoed_countries"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "blockInEmbargoedCountries"
+  }
+  field {
+    name: "block_geographically_for_enterprise_management"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "blockGeographicallyForEnterpriseManagement"
+  }
+  field {
+    name: "allow_internal_redirects"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowInternalRedirects"
+  }
+  field {
+    name: "cookie_policy"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "cookiePolicy"
+  }
+  field {
+    name: "allow_websocket_upgrade"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowWebsocketUpgrade"
+  }
+  field {
+    name: "response_encoding"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.HttpFrontendOptions.ResponseEncoding"
+    json_name: "responseEncoding"
+  }
+  field {
+    name: "tcp_keepalive"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.HttpFrontendOptions.TcpKeepalive"
+    json_name: "tcpKeepalive"
+  }
+  enum_type {
+    name: "QosClass"
+    value {
+      name: "QOS_CLASS_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "QOS_CLASS_AF2"
+      number: 4
+    }
+    value {
+      name: "QOS_CLASS_AF3"
+      number: 5
+    }
+    value {
+      name: "QOS_CLASS_AF4"
+      number: 6
+    }
+  }
+  enum_type {
+    name: "GrpcMode"
+    value {
+      name: "GRPC_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "GRPC_DISABLED"
+      number: 1
+    }
+    value {
+      name: "GRPC_ENABLED_SIMPLE"
+      number: 2
+    }
+    value {
+      name: "GRPC_ENABLED_WITH_BACKEND_GRPC"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "RequestSize"
+    value {
+      name: "REQUEST_SIZE_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "REQUEST_SIZE_LOW"
+      number: 1
+    }
+    value {
+      name: "REQUEST_SIZE_MEDIUM"
+      number: 2
+    }
+    value {
+      name: "REQUEST_SIZE_HIGH"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "ResponseEncoding"
+    value {
+      name: "RESPONSE_ENCODING_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "RESPONSE_ENCODING_SMART_GZIP"
+      number: 1
+    }
+    value {
+      name: "RESPONSE_ENCODING_ORIGINAL"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "TcpKeepalive"
+    value {
+      name: "TCP_KEEPALIVE_DEFAULT"
+      number: 0
+    }
+    value {
+      name: "TCP_KEEPALIVE_DISABLED"
+      number: 1
+    }
+    value {
+      name: "TCP_KEEPALIVE_FAST"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "ScottyTarget"
+  field {
+    name: "target"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "target"
+  }
+  field {
+    name: "universe"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "universe"
+  }
+  field {
+    name: "location"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "location"
+  }
+  field {
+    name: "partition"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "partition"
+  }
+  field {
+    name: "sub_partition"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "subPartition"
+  }
+  field {
+    name: "customer"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "customer"
+  }
+  field {
+    name: "backend_options"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendOptions"
+    json_name: "backendOptions"
+  }
+  field {
+    name: "traffic_mover_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trafficMoverId"
+  }
+}
+message_type {
+  name: "RLSTarget"
+  field {
+    name: "http_keybuilders"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.HttpKeyBuilder"
+    json_name: "httpKeybuilders"
+  }
+  field {
+    name: "grpc_keybuilders"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GrpcKeyBuilder"
+    json_name: "grpcKeybuilders"
+  }
+  field {
+    name: "lookup_service"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "lookupService"
+  }
+  field {
+    name: "namespace"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "namespace"
+  }
+  field {
+    name: "valid_lb_services"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "validLbServices"
+  }
+  field {
+    name: "default_lb_service"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "defaultLbService"
+  }
+  field {
+    name: "backend_options"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendOptions"
+    json_name: "backendOptions"
+  }
+  field {
+    name: "traffic_mover_id"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trafficMoverId"
+  }
+}
+message_type {
+  name: "TrafficMoverTarget"
+  field {
+    name: "original_backend_traffic_mover_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "originalBackendTrafficMoverId"
+  }
+  field {
+    name: "alternative_backend_traffic_mover_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "alternativeBackendTrafficMoverId"
+  }
+  field {
+    name: "traffic_fraction"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    options {
+    }
+    oneof_index: 0
+    json_name: "trafficFraction"
+  }
+  field {
+    name: "cleanup_phase"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    oneof_index: 0
+    json_name: "cleanupPhase"
+  }
+  field {
+    name: "force_alternative_service_if_header_present"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "forceAlternativeServiceIfHeaderPresent"
+  }
+  field {
+    name: "force_original_service_if_header_present"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "forceOriginalServiceIfHeaderPresent"
+  }
+  field {
+    name: "force_original_service_if_header_not_present"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "forceOriginalServiceIfHeaderNotPresent"
+  }
+  oneof_decl {
+    name: "migration_config"
+  }
+}
+message_type {
+  name: "HttpKeyBuilder"
+  field {
+    name: "host_patterns"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "hostPatterns"
+  }
+  field {
+    name: "path_patterns"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "pathPatterns"
+  }
+  field {
+    name: "query_parameters"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.NameMatcher"
+    json_name: "queryParameters"
+  }
+  field {
+    name: "headers"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.NameMatcher"
+    json_name: "headers"
+  }
+  field {
+    name: "constant_keys"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.HttpKeyBuilder.ConstantKeysEntry"
+    json_name: "constantKeys"
+  }
+  nested_type {
+    name: "ConstantKeysEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "NameMatcher"
+  field {
+    name: "key"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "key"
+  }
+  field {
+    name: "names"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "names"
+  }
+  field {
+    name: "required_match"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "requiredMatch"
+  }
+}
+message_type {
+  name: "GrpcKeyBuilder"
+  field {
+    name: "names"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GrpcKeyBuilder.Name"
+    json_name: "names"
+  }
+  field {
+    name: "extra_keys"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GrpcKeyBuilder.ExtraKeys"
+    json_name: "extraKeys"
+  }
+  field {
+    name: "headers"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.NameMatcher"
+    json_name: "headers"
+  }
+  field {
+    name: "constant_keys"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.GrpcKeyBuilder.ConstantKeysEntry"
+    json_name: "constantKeys"
+  }
+  nested_type {
+    name: "Name"
+    field {
+      name: "service"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "service"
+    }
+    field {
+      name: "method"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "method"
+    }
+  }
+  nested_type {
+    name: "ExtraKeys"
+    field {
+      name: "host"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "host"
+    }
+    field {
+      name: "service"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "service"
+    }
+    field {
+      name: "method"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "method"
+    }
+  }
+  nested_type {
+    name: "ConstantKeysEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "UrlMapProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

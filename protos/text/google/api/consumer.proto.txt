@@ -1,0 +1,70 @@
+name: "google/api/consumer.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+message_type {
+  name: "ProjectProperties"
+  field {
+    name: "properties"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Property"
+    json_name: "properties"
+  }
+}
+message_type {
+  name: "Property"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.Property.PropertyType"
+    json_name: "type"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  enum_type {
+    name: "PropertyType"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "INT64"
+      number: 1
+    }
+    value {
+      name: "BOOL"
+      number: 2
+    }
+    value {
+      name: "STRING"
+      number: 3
+    }
+    value {
+      name: "DOUBLE"
+      number: 4
+    }
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ConsumerProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

@@ -1,0 +1,529 @@
+name: "google/api/tex.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/wrappers.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Tex"
+  field {
+    name: "backend_proto_translation"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendProtoTranslation"
+    json_name: "backendProtoTranslation"
+  }
+  field {
+    name: "parameters"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ParameterRule"
+    options {
+      deprecated: true
+    }
+    json_name: "parameters"
+  }
+  field {
+    name: "etag"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ETag"
+    json_name: "etag"
+  }
+  field {
+    name: "strict_parsing_rules"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.StrictParsingRule"
+    json_name: "strictParsingRules"
+  }
+  field {
+    name: "template_sources"
+    number: 900
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.TemplateSource"
+    json_name: "templateSources"
+  }
+  field {
+    name: "frontend_proto_descriptors"
+    number: 901
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FileDescriptorSet"
+    json_name: "frontendProtoDescriptors"
+  }
+  field {
+    name: "backend_proto_descriptors"
+    number: 902
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".proto2.FileDescriptorSet"
+    json_name: "backendProtoDescriptors"
+  }
+}
+message_type {
+  name: "StrictParsingRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "strict_parsing_checks"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.api.StrictParsingChecks"
+    json_name: "strictParsingChecks"
+  }
+  field {
+    name: "hide_merge_conflict_values"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hideMergeConflictValues"
+  }
+  field {
+    name: "resolve_multiple_values_for_singular_fields"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+      deprecated: true
+    }
+    json_name: "resolveMultipleValuesForSingularFields"
+  }
+}
+message_type {
+  name: "ParameterRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "parameters"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.Parameter"
+    json_name: "parameters"
+  }
+}
+message_type {
+  name: "Parameter"
+  field {
+    name: "path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "path"
+  }
+  field {
+    name: "required"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "required"
+  }
+  field {
+    name: "max_value"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Int64Value"
+    json_name: "maxValue"
+  }
+  field {
+    name: "min_value"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Int64Value"
+    json_name: "minValue"
+  }
+  field {
+    name: "pattern"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pattern"
+  }
+  field {
+    name: "repeated"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "repeated"
+  }
+  field {
+    name: "default_value"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.StringValue"
+    json_name: "defaultValue"
+  }
+  field {
+    name: "type"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ParameterType"
+    json_name: "type"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+  reserved_range {
+    start: 4
+    end: 5
+  }
+}
+message_type {
+  name: "TemplateSource"
+  field {
+    name: "path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "path"
+  }
+  field {
+    name: "content"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "content"
+  }
+}
+message_type {
+  name: "BackendProtoTranslation"
+  field {
+    name: "templates"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.TemplateReference"
+    json_name: "templates"
+  }
+  field {
+    name: "rules"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.BackendProtoTranslationRule"
+    json_name: "rules"
+  }
+}
+message_type {
+  name: "TemplateReference"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "info"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.TemplateReference.InfoEntry"
+    json_name: "info"
+  }
+  nested_type {
+    name: "InfoEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.TemplateInfo"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+message_type {
+  name: "TemplateInfo"
+  field {
+    name: "path"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "path"
+  }
+  field {
+    name: "assignment_direction"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.TemplateInfo.AssignmentDirection"
+    json_name: "assignmentDirection"
+  }
+  enum_type {
+    name: "AssignmentDirection"
+    value {
+      name: "ASSIGNMENT_DIRECTION_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "BACKEND_TO_FRONTEND"
+      number: 1
+    }
+    value {
+      name: "FRONTEND_TO_BACKEND"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "BackendProtoTranslationRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "request_templates"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.TemplateInvocation"
+    json_name: "requestTemplates"
+  }
+  field {
+    name: "response_templates"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.TemplateInvocation"
+    json_name: "responseTemplates"
+  }
+  field {
+    name: "enable_partial_response"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enablePartialResponse"
+  }
+  reserved_range {
+    start: 5
+    end: 6
+  }
+}
+message_type {
+  name: "TemplateInvocation"
+  field {
+    name: "template"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "template"
+  }
+  field {
+    name: "args"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "args"
+  }
+  field {
+    name: "output"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "output"
+  }
+}
+message_type {
+  name: "ETag"
+  field {
+    name: "rules"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ETagRule"
+    json_name: "rules"
+  }
+}
+message_type {
+  name: "ETagRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "enabled"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "enabled"
+  }
+  field {
+    name: "source_field"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "sourceField"
+  }
+  field {
+    name: "etag_format"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ETagRule.ETagFormat"
+    json_name: "etagFormat"
+  }
+  field {
+    name: "suppress_header"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "suppressHeader"
+  }
+  field {
+    name: "pass_star_to_backend"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "passStarToBackend"
+  }
+  field {
+    name: "use_body_resource_etag"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "useBodyResourceEtag"
+  }
+  enum_type {
+    name: "ETagFormat"
+    value {
+      name: "UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "CONFIG_AND_RESOURCE"
+      number: 1
+    }
+    value {
+      name: "RESOURCE_ONLY"
+      number: 2
+    }
+    value {
+      name: "QUOTED_RESOURCE_ONLY"
+      number: 3
+    }
+    value {
+      name: "AUTO_RESOURCE_ONLY"
+      number: 4
+    }
+  }
+}
+enum_type {
+  name: "StrictParsingChecks"
+  value {
+    name: "STRICT_PARSING_CHECKS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "UNKNOWN_NAME"
+    number: 1
+  }
+  value {
+    name: "INVALID_VALUE"
+    number: 2
+  }
+  value {
+    name: "MISSING_FIELD"
+    number: 3
+  }
+}
+enum_type {
+  name: "ParameterType"
+  value {
+    name: "PARAMETER_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "STRING"
+    number: 1
+  }
+  value {
+    name: "BOOLEAN"
+    number: 2
+  }
+  value {
+    name: "INT32"
+    number: 3
+  }
+  value {
+    name: "INT64"
+    number: 4
+  }
+  value {
+    name: "UINT32"
+    number: 5
+  }
+  value {
+    name: "UINT64"
+    number: 6
+  }
+  value {
+    name: "FLOAT"
+    number: 7
+  }
+  value {
+    name: "DOUBLE"
+    number: 8
+  }
+  value {
+    name: "BYTES"
+    number: 9
+  }
+  value {
+    name: "DATETIME"
+    number: 10
+  }
+  value {
+    name: "DATE"
+    number: 11
+  }
+  value {
+    name: "ETAG"
+    number: 12
+  }
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "TexProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/serviceconfig;serviceconfig"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

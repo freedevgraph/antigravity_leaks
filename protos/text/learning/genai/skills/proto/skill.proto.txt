@@ -1,0 +1,205 @@
+name: "learning/genai/skills/proto/skill.proto"
+package: "genai.skills"
+dependency: "google/api/visibility.proto"
+dependency: "learning/genai/skills/proto/skill_custom_extensions.proto"
+dependency: "security/thinmint/proto/core/thinmint_core.proto"
+message_type {
+  name: "SkillFile"
+  field {
+    name: "mime_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "mimeType"
+  }
+  field {
+    name: "text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "text"
+  }
+  field {
+    name: "data"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "data"
+  }
+  field {
+    name: "guri"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    oneof_index: 0
+    json_name: "guri"
+  }
+  field {
+    name: "thin_mint"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".thinmint.ThinMint"
+    options {
+    }
+    json_name: "thinMint"
+  }
+  oneof_decl {
+    name: "content"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "Skill"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "skill_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "skillId"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "content"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "content"
+  }
+  field {
+    name: "allowed_tools"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "allowedTools"
+  }
+  field {
+    name: "metadata"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".genai.skills.Skill.MetadataEntry"
+    json_name: "metadata"
+  }
+  field {
+    name: "inline_resources"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.skills.Skill.InlineResources"
+    oneof_index: 0
+    json_name: "inlineResources"
+  }
+  field {
+    name: "zipped_resources"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.skills.SkillFile"
+    oneof_index: 0
+    json_name: "zippedResources"
+  }
+  field {
+    name: "version"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "version"
+  }
+  field {
+    name: "channels"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "channels"
+  }
+  field {
+    name: "custom_extensions"
+    number: 100
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.skills.SkillCustomExtensions"
+    options {
+    }
+    json_name: "customExtensions"
+  }
+  nested_type {
+    name: "MetadataEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "InlineResources"
+    field {
+      name: "resources"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".genai.skills.Skill.InlineResources.ResourcesEntry"
+      json_name: "resources"
+    }
+    nested_type {
+      name: "ResourcesEntry"
+      field {
+        name: "key"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        json_name: "key"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".genai.skills.SkillFile"
+        json_name: "value"
+      }
+      options {
+        map_entry: true
+      }
+    }
+  }
+  oneof_decl {
+    name: "resources"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

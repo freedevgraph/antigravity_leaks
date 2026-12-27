@@ -1,0 +1,206 @@
+name: "devtools/jetski/telemetry/extensions/stained_creds_command.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "StainedCredsCommandEvent"
+  field {
+    name: "trajectory_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "trajectoryId"
+  }
+  field {
+    name: "execution_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "executionId"
+  }
+  field {
+    name: "step_index"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "stepIndex"
+  }
+  field {
+    name: "state"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.StainedCredsCommandEvent.State"
+    options {
+    }
+    json_name: "state"
+  }
+  field {
+    name: "reason"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.StainedCredsCommandEvent.Reason"
+    options {
+    }
+    json_name: "reason"
+  }
+  field {
+    name: "outcome"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.StainedCredsCommandEvent.Outcome"
+    options {
+    }
+    json_name: "outcome"
+  }
+  field {
+    name: "failure_class"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".devtools.jetski.telemetry.extensions.StainedCredsCommandEvent.FailureClass"
+    options {
+    }
+    json_name: "failureClass"
+  }
+  field {
+    name: "had_sandbox_errors"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "hadSandboxErrors"
+  }
+  field {
+    name: "ran_in_sandbox"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "ranInSandbox"
+  }
+  enum_type {
+    name: "State"
+    value {
+      name: "STATE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "STATE_STAINED"
+      number: 1
+    }
+    value {
+      name: "STATE_FELL_BACK_TO_HUMAN"
+      number: 2
+    }
+    value {
+      name: "STATE_DISABLED"
+      number: 3
+    }
+    value {
+      name: "STATE_UNSTAINED"
+      number: 4
+    }
+  }
+  enum_type {
+    name: "Reason"
+    value {
+      name: "REASON_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "REASON_OK"
+      number: 1
+    }
+    value {
+      name: "REASON_CERT_UNPARSEABLE"
+      number: 2
+    }
+    value {
+      name: "REASON_CERT_EXPIRED_NO_VALID_HUMAN"
+      number: 3
+    }
+    value {
+      name: "REASON_CERT_EXPIRED"
+      number: 4
+    }
+    value {
+      name: "REASON_ENV_OVERRIDE"
+      number: 5
+    }
+    value {
+      name: "REASON_FLAG_OFF"
+      number: 6
+    }
+    value {
+      name: "REASON_FLAG_NOT_LOADED"
+      number: 7
+    }
+    value {
+      name: "REASON_NO_CERT_FILE"
+      number: 8
+    }
+    value {
+      name: "REASON_USER_LOOKUP_FAILED"
+      number: 9
+    }
+  }
+  enum_type {
+    name: "Outcome"
+    value {
+      name: "OUTCOME_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "OUTCOME_SUCCEEDED"
+      number: 1
+    }
+    value {
+      name: "OUTCOME_FAILED"
+      number: 2
+    }
+    value {
+      name: "OUTCOME_TIMED_OUT"
+      number: 3
+    }
+  }
+  enum_type {
+    name: "FailureClass"
+    value {
+      name: "FAILURE_CLASS_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FAILURE_CLASS_OTHER"
+      number: 1
+    }
+    value {
+      name: "FAILURE_CLASS_AGENT_POLICY_REJECTION"
+      number: 2
+    }
+    value {
+      name: "FAILURE_CLASS_EXPIRED_STAINED_CERT"
+      number: 3
+    }
+    value {
+      name: "FAILURE_CLASS_RPC_PERMISSION_DENIED"
+      number: 4
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

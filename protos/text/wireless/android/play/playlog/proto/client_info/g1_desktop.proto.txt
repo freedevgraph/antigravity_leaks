@@ -1,0 +1,44 @@
+name: "wireless/android/play/playlog/proto/client_info/g1_desktop.proto"
+package: "wireless_android_play_playlog"
+dependency: "google/api/inclusion.proto"
+dependency: "java/com/google/apps/jspb/jspb_generate_object_format.proto"
+dependency: "logs/proto/logs_annotations/logs_annotations.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "G1DesktopClientInfo"
+  field {
+    name: "build_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "buildVersion"
+  }
+  field {
+    name: "g1_desktop_client_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".wireless_android_play_playlog.G1DesktopClientInfo.G1DesktopClientType"
+    json_name: "g1DesktopClientType"
+  }
+  enum_type {
+    name: "G1DesktopClientType"
+    value {
+      name: "CLIENT_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "PHENOTYPE"
+      number: 1
+    }
+  }
+}
+options {
+  java_package: "com.google.wireless.android.play.playlog.proto"
+  java_outer_classname: "G1DesktopProto"
+  java_multiple_files: true
+  cc_enable_arenas: true
+  objc_class_prefix: "CADP"
+}

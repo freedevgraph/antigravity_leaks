@@ -1,0 +1,377 @@
+name: "logs/proto/wireless/performance/mobile/memory_metric.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/wireless/performance/mobile/annotations.proto"
+dependency: "logs/proto/wireless/performance/mobile/process_stats.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "storage/googlesql/public/proto/type_annotation.proto"
+message_type {
+  name: "MemoryUsageMetric"
+  field {
+    name: "memory_stats"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.MemoryStats"
+    json_name: "memoryStats"
+  }
+  field {
+    name: "process_stats"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.ProcessStats"
+    json_name: "processStats"
+  }
+  field {
+    name: "memory_event_code"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.MemoryUsageMetric.MemoryEventCode"
+    json_name: "memoryEventCode"
+  }
+  field {
+    name: "device_stats"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.DeviceStats"
+    json_name: "deviceStats"
+  }
+  field {
+    name: "activity_name"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "activityName"
+  }
+  enum_type {
+    name: "MemoryEventCode"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "APP_CREATED"
+      number: 1
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "APP_TO_BACKGROUND"
+      number: 2
+    }
+    value {
+      name: "APP_TO_FOREGROUND"
+      number: 3
+    }
+    value {
+      name: "APP_IN_BACKGROUND_FOR_SECONDS"
+      number: 4
+    }
+    value {
+      name: "APP_IN_FOREGROUND_FOR_SECONDS"
+      number: 5
+    }
+    value {
+      name: "DELTA_OF_MEMORY"
+      number: 6
+    }
+    value {
+      name: "PERIODIC"
+      number: 7
+    }
+  }
+  options {
+  }
+}
+message_type {
+  name: "MemoryStats"
+  field {
+    name: "android_memory_stats"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.AndroidMemoryStats"
+    json_name: "androidMemoryStats"
+  }
+  reserved_range {
+    start: 2
+    end: 3
+  }
+}
+message_type {
+  name: "AndroidMemoryStats"
+  field {
+    name: "dalvik_pss_kb"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "dalvikPssKb"
+  }
+  field {
+    name: "native_pss_kb"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "nativePssKb"
+  }
+  field {
+    name: "other_pss_kb"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "otherPssKb"
+  }
+  field {
+    name: "dalvik_private_dirty_kb"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "dalvikPrivateDirtyKb"
+  }
+  field {
+    name: "native_private_dirty_kb"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "nativePrivateDirtyKb"
+  }
+  field {
+    name: "other_private_dirty_kb"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "otherPrivateDirtyKb"
+  }
+  field {
+    name: "total_pss_by_mem_info_kb"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "totalPssByMemInfoKb"
+  }
+  field {
+    name: "total_private_clean_kb"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "totalPrivateCleanKb"
+  }
+  field {
+    name: "total_shared_dirty_kb"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "totalSharedDirtyKb"
+  }
+  field {
+    name: "total_swappable_pss_kb"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "totalSwappablePssKb"
+  }
+  field {
+    name: "other_graphics_pss_kb"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "otherGraphicsPssKb"
+  }
+  field {
+    name: "summary_java_heap_kb"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "summaryJavaHeapKb"
+  }
+  field {
+    name: "summary_code_kb"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "summaryCodeKb"
+  }
+  field {
+    name: "summary_stack_kb"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "summaryStackKb"
+  }
+  field {
+    name: "summary_graphics_kb"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "summaryGraphicsKb"
+  }
+  field {
+    name: "summary_private_other_kb"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "summaryPrivateOtherKb"
+  }
+  field {
+    name: "summary_system_kb"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "summarySystemKb"
+  }
+  field {
+    name: "available_memory_kb"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "availableMemoryKb"
+  }
+  field {
+    name: "total_memory_mb"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "totalMemoryMb"
+  }
+  field {
+    name: "rss_hwm_kb"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "rssHwmKb"
+  }
+  field {
+    name: "total_rss_kb"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "totalRssKb"
+  }
+  field {
+    name: "anon_rss_kb"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "anonRssKb"
+  }
+  field {
+    name: "swap_kb"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "swapKb"
+  }
+  field {
+    name: "vm_size_kb"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "vmSizeKb"
+  }
+  field {
+    name: "dmabuf_rss_bytes"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "dmabufRssBytes"
+  }
+  field {
+    name: "dmabuf_rss_hwm_bytes"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "dmabufRssHwmBytes"
+  }
+  field {
+    name: "dmabuf_pss_bytes"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "dmabufPssBytes"
+  }
+  field {
+    name: "memory_snapshot_rss_hwm_bytes"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotRssHwmBytes"
+  }
+  field {
+    name: "memory_snapshot_rss_bytes"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotRssBytes"
+  }
+  field {
+    name: "memory_snapshot_anon_rss_bytes"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotAnonRssBytes"
+  }
+  field {
+    name: "memory_snapshot_file_rss_bytes"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotFileRssBytes"
+  }
+  field {
+    name: "memory_snapshot_shmem_rss_bytes"
+    number: 32
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotShmemRssBytes"
+  }
+  field {
+    name: "memory_snapshot_swap_bytes"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotSwapBytes"
+  }
+  field {
+    name: "memory_snapshot_vss_bytes"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotVssBytes"
+  }
+  field {
+    name: "memory_snapshot_process_memory_usage_bytes"
+    number: 35
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotProcessMemoryUsageBytes"
+  }
+  field {
+    name: "memory_snapshot_package_memory_usage_bytes"
+    number: 36
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "memorySnapshotPackageMemoryUsageBytes"
+  }
+  options {
+  }
+}
+message_type {
+  name: "DeviceStats"
+  field {
+    name: "is_screen_on"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "isScreenOn"
+  }
+}
+options {
+  java_package: "logs.proto.wireless.performance.mobile"
+  objc_class_prefix: "PRMS"
+}

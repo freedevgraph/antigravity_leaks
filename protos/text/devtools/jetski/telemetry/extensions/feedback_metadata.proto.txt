@@ -1,0 +1,170 @@
+name: "devtools/jetski/telemetry/extensions/feedback_metadata.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/api_server_pb/api_server.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+message_type {
+  name: "FeedbackMetadata"
+  field {
+    name: "completion_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "completionId"
+  }
+  field {
+    name: "prompt_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "promptId"
+  }
+  field {
+    name: "source"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.CompletionSource"
+    options {
+    }
+    json_name: "source"
+  }
+  field {
+    name: "feedback"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.api_server_pb.FeedbackType"
+    options {
+    }
+    json_name: "feedback"
+  }
+  field {
+    name: "extra_info"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.api_server_pb.FeedbackExtraInfo"
+    options {
+    }
+    json_name: "extraInfo"
+  }
+  field {
+    name: "latency_ms"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "latencyMs"
+  }
+  field {
+    name: "network_latency_ms"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "networkLatencyMs"
+  }
+  field {
+    name: "debounce_latency_ms"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "debounceLatencyMs"
+  }
+  field {
+    name: "client_latency_ms"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "clientLatencyMs"
+  }
+  field {
+    name: "feedback_delay_ms"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "feedbackDelayMs"
+  }
+  field {
+    name: "provider_source"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.codeium_common_pb.ProviderSource"
+    options {
+    }
+    json_name: "providerSource"
+  }
+  field {
+    name: "view_columns_open"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "viewColumnsOpen"
+  }
+  field {
+    name: "has_active_vim_extension"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "hasActiveVimExtension"
+  }
+  field {
+    name: "ide_version"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ideVersion"
+  }
+  field {
+    name: "ide_name"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ideName"
+  }
+  field {
+    name: "os"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "os"
+  }
+  options {
+    features {
+    }
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_outer_classname: "FeedbackMetadataOuterClass"
+  features {
+    field_presence: IMPLICIT
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/java/protobuf/java_features.proto"

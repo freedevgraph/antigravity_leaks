@@ -1,0 +1,165 @@
+name: "logs/proto/wireless/performance/mobile/heap_profile_metric.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "google/protobuf/duration.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "HeapProfileMetric"
+  field {
+    name: "duration"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "duration"
+  }
+  field {
+    name: "heap_profile"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "heapProfile"
+  }
+  field {
+    name: "memory_snapshot_start"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HeapProfileMetric.MemorySnapshot"
+    json_name: "memorySnapshotStart"
+  }
+  field {
+    name: "memory_snapshot_stop"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HeapProfileMetric.MemorySnapshot"
+    json_name: "memorySnapshotStop"
+  }
+  field {
+    name: "total_mem"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "totalMem"
+  }
+  field {
+    name: "profiling_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.HeapProfileMetric.ProfilingType"
+    json_name: "profilingType"
+  }
+  field {
+    name: "profile_status"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.HeapProfileMetric.ProfileStatus"
+    json_name: "profileStatus"
+  }
+  field {
+    name: "stop_reason"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.HeapProfileMetric.StopReason"
+    json_name: "stopReason"
+  }
+  nested_type {
+    name: "MemorySnapshot"
+    field {
+      name: "anon_rss_kb"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "anonRssKb"
+    }
+    field {
+      name: "swap_kb"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "swapKb"
+    }
+  }
+  enum_type {
+    name: "ProfilingType"
+    value {
+      name: "PROFILING_TYPE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "JAVA"
+      number: 1
+    }
+    value {
+      name: "NATIVE"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "ProfileStatus"
+    value {
+      name: "PROFILE_STATUS_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ERROR_FAILED_RATE_LIMIT_SYSTEM"
+      number: 1
+    }
+    value {
+      name: "ERROR_FAILED_RATE_LIMIT_PROCESS"
+      number: 2
+    }
+    value {
+      name: "ERROR_FAILED_PROFILING_IN_PROGRESS"
+      number: 3
+    }
+    value {
+      name: "ERROR_FAILED_EXECUTING"
+      number: 4
+    }
+    value {
+      name: "ERROR_FAILED_POST_PROCESSING"
+      number: 5
+    }
+    value {
+      name: "ERROR_FAILED_NO_DISK_SPACE"
+      number: 6
+    }
+    value {
+      name: "ERROR_FAILED_INVALID_REQUEST"
+      number: 7
+    }
+    value {
+      name: "ERROR_UNKNOWN"
+      number: 8
+    }
+    value {
+      name: "ERROR_NONE"
+      number: 9
+    }
+  }
+  enum_type {
+    name: "StopReason"
+    value {
+      name: "STOP_REASON_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "STOP_PROFILING"
+      number: 1
+    }
+    value {
+      name: "TIMEOUT"
+      number: 2
+    }
+  }
+}
+options {
+  java_package: "logs.proto.wireless.performance.mobile"
+  java_outer_classname: "HeapProfileMetricProto"
+}

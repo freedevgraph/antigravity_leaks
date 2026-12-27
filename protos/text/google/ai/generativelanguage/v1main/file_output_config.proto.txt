@@ -1,0 +1,74 @@
+name: "google/ai/generativelanguage/v1main/file_output_config.proto"
+package: "google.ai.generativelanguage.v1main"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "FileOutputConfig"
+  field {
+    name: "inline"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.FileOutputConfig.Inline"
+    options {
+    }
+    oneof_index: 0
+    json_name: "inline"
+  }
+  field {
+    name: "stored"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.ai.generativelanguage.v1main.FileOutputConfig.Stored"
+    options {
+    }
+    oneof_index: 0
+    json_name: "stored"
+  }
+  nested_type {
+    name: "Blobstore"
+    field {
+      name: "root_directory"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "rootDirectory"
+    }
+  }
+  nested_type {
+    name: "Inline"
+  }
+  nested_type {
+    name: "Stored"
+    field {
+      name: "blobstore"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.ai.generativelanguage.v1main.FileOutputConfig.Blobstore"
+      options {
+      }
+      oneof_index: 0
+      json_name: "blobstore"
+    }
+    oneof_decl {
+      name: "storage"
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "config"
+  }
+}
+options {
+  java_package: "com.google.ai.generativelanguage.v1main"
+  java_outer_classname: "FileOutputConfigProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

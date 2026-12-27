@@ -1,0 +1,26 @@
+name: "net/proto2/bridge/proto/message_set.proto"
+package: "proto2.bridge"
+message_type {
+  name: "MessageSet"
+  extension_range {
+    start: 4
+    end: 525000000
+  }
+  extension_range {
+    start: 525000000
+    end: 525100000
+  }
+  extension_range {
+    start: 525100000
+    end: 2147483647
+  }
+  options {
+    message_set_wire_format: true
+    deprecated: true
+  }
+}
+options {
+  java_outer_classname: "MessageSetProtos"
+  java_multiple_files: true
+  objc_class_prefix: "GPB"
+}

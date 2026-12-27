@@ -1,0 +1,120 @@
+name: "logs/proto/wireless/performance/mobile/cpu_profiling.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "google/api/inclusion.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "DeviceMetadata"
+  field {
+    name: "before_state"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.DeviceState"
+    json_name: "beforeState"
+  }
+  field {
+    name: "after_state"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.DeviceState"
+    json_name: "afterState"
+  }
+  field {
+    name: "battery_drop_percent"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_FLOAT
+    json_name: "batteryDropPercent"
+  }
+}
+message_type {
+  name: "DeviceState"
+  field {
+    name: "screen_on"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "screenOn"
+  }
+  field {
+    name: "charging"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "charging"
+  }
+  field {
+    name: "wifi_on"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "wifiOn"
+  }
+  field {
+    name: "bluetooth_on"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "bluetoothOn"
+  }
+}
+message_type {
+  name: "CpuProfilingMetric"
+  field {
+    name: "trace_blob"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "traceBlob"
+  }
+  field {
+    name: "device_metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.DeviceMetadata"
+    json_name: "deviceMetadata"
+  }
+  field {
+    name: "samples_per_epoch"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    json_name: "samplesPerEpoch"
+  }
+  field {
+    name: "sample_duration_scheduled"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "sampleDurationScheduled"
+  }
+  field {
+    name: "sample_duration_actual"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "sampleDurationActual"
+  }
+  field {
+    name: "sample_frequency"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "sampleFrequency"
+  }
+  field {
+    name: "sample_buffer_size"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "sampleBufferSize"
+  }
+}
+options {
+  java_package: "logs.proto.wireless.performance.mobile"
+  objc_class_prefix: "PRMS"
+}

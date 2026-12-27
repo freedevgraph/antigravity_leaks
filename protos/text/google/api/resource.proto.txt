@@ -1,0 +1,294 @@
+name: "google/api/resource.proto"
+package: "google.api"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "ResourceDescriptor"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  field {
+    name: "pattern"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "pattern"
+  }
+  field {
+    name: "name_field"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nameField"
+  }
+  field {
+    name: "history"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.api.ResourceDescriptor.History"
+    json_name: "history"
+  }
+  field {
+    name: "plural"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "plural"
+  }
+  field {
+    name: "singular"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "singular"
+  }
+  field {
+    name: "name_descriptor"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ResourceDescriptor.ResourceNameDescriptor"
+    options {
+    }
+    json_name: "nameDescriptor"
+  }
+  field {
+    name: "style"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.api.ResourceDescriptor.Style"
+    json_name: "style"
+  }
+  nested_type {
+    name: "ResourceNameDescriptor"
+    field {
+      name: "pattern"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "pattern"
+    }
+    field {
+      name: "parent_type"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "parentType"
+    }
+    field {
+      name: "parent_name_extractor"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "parentNameExtractor"
+    }
+    field {
+      name: "location_extractor"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "locationExtractor"
+    }
+    field {
+      name: "supported_location_types"
+      number: 5
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".google.api.ResourceDescriptor.ResourceNameDescriptor.LocationType"
+      options {
+      }
+      json_name: "supportedLocationTypes"
+    }
+    enum_type {
+      name: "LocationType"
+      value {
+        name: "LOCATION_TYPE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "CLOUD_ZONE"
+        number: 1
+      }
+      value {
+        name: "CLOUD_REGION"
+        number: 2
+      }
+      value {
+        name: "GOOGLE_MANAGED_MULTI_REGION"
+        number: 3
+      }
+      value {
+        name: "STANDARD_MANAGED_MULTI_REGION"
+        number: 4
+      }
+      value {
+        name: "CUSTOMER_MANAGED_MULTI_REGION"
+        number: 5
+      }
+      value {
+        name: "GLOBAL"
+        number: 6
+      }
+      options {
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "History"
+    value {
+      name: "HISTORY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "ORIGINALLY_SINGLE_PATTERN"
+      number: 1
+    }
+    value {
+      name: "FUTURE_MULTI_PATTERN"
+      number: 2
+    }
+  }
+  enum_type {
+    name: "Style"
+    value {
+      name: "STYLE_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DECLARATIVE_FRIENDLY"
+      number: 1
+    }
+    value {
+      name: "KRM"
+      number: 2
+      options {
+      }
+    }
+  }
+  reserved_range {
+    start: 8
+    end: 9
+  }
+  reserved_range {
+    start: 9
+    end: 10
+  }
+}
+message_type {
+  name: "ResourceReference"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  field {
+    name: "child_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "childType"
+  }
+}
+message_type {
+  name: "ResourceContainer"
+  field {
+    name: "rules"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.ResourceContainerRule"
+    json_name: "rules"
+  }
+  options {
+    deprecated: true
+  }
+}
+message_type {
+  name: "ResourceContainerRule"
+  field {
+    name: "selector"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "selector"
+  }
+  field {
+    name: "type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "type"
+  }
+  options {
+    deprecated: true
+  }
+}
+extension {
+  name: "resource"
+  extendee: ".proto2.MessageOptions"
+  number: 1053
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ResourceDescriptor"
+  json_name: "resource"
+}
+extension {
+  name: "resource_reference"
+  extendee: ".proto2.FieldOptions"
+  number: 1055
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ResourceReference"
+  json_name: "resourceReference"
+}
+extension {
+  name: "resource_definition"
+  extendee: ".proto2.FileOptions"
+  number: 1053
+  label: LABEL_REPEATED
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ResourceDescriptor"
+  json_name: "resourceDefinition"
+}
+extension {
+  name: "method_resource"
+  extendee: ".proto2.MethodOptions"
+  number: 463459046
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ResourceReference"
+  options {
+  }
+  json_name: "methodResource"
+}
+extension {
+  name: "resource_container"
+  extendee: ".proto2.FieldOptions"
+  number: 135496935
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.ResourceContainerRule"
+  options {
+    deprecated: true
+  }
+  json_name: "resourceContainer"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "ResourceProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

@@ -1,0 +1,708 @@
+name: "gdata/rosy/proto/data.proto"
+package: "gdata"
+dependency: "google/api/inclusion.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Media"
+  field {
+    name: "content_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "contentType"
+  }
+  field {
+    name: "timestamp"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    json_name: "timestamp"
+  }
+  field {
+    name: "token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "token"
+  }
+  field {
+    name: "length"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "length"
+  }
+  field {
+    name: "filename"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "filename"
+  }
+  field {
+    name: "reference_type"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".gdata.Media.ReferenceType"
+    json_name: "referenceType"
+  }
+  field {
+    name: "path"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "path"
+  }
+  field {
+    name: "blob_ref"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      deprecated: true
+    }
+    json_name: "blobRef"
+  }
+  field {
+    name: "inline"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "inline"
+  }
+  field {
+    name: "media_id"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "mediaId"
+  }
+  field {
+    name: "hash"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "hash"
+  }
+  field {
+    name: "algorithm"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      deprecated: true
+    }
+    json_name: "algorithm"
+  }
+  field {
+    name: "composite_media"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".gdata.CompositeMedia"
+    json_name: "compositeMedia"
+  }
+  field {
+    name: "bigstore_object_ref"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      deprecated: true
+    }
+    json_name: "bigstoreObjectRef"
+  }
+  field {
+    name: "object_id"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.ObjectId"
+    json_name: "objectId"
+  }
+  field {
+    name: "blobstore2_info"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.Blobstore2Info"
+    json_name: "blobstore2Info"
+  }
+  field {
+    name: "diff_version_response"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.DiffVersionResponse"
+    json_name: "diffVersionResponse"
+  }
+  field {
+    name: "diff_checksums_response"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.DiffChecksumsResponse"
+    json_name: "diffChecksumsResponse"
+  }
+  field {
+    name: "diff_download_response"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.DiffDownloadResponse"
+    json_name: "diffDownloadResponse"
+  }
+  field {
+    name: "diff_upload_request"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.DiffUploadRequest"
+    json_name: "diffUploadRequest"
+  }
+  field {
+    name: "diff_upload_response"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.DiffUploadResponse"
+    json_name: "diffUploadResponse"
+  }
+  field {
+    name: "content_type_info"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.ContentTypeInfo"
+    json_name: "contentTypeInfo"
+  }
+  field {
+    name: "download_parameters"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.DownloadParameters"
+    json_name: "downloadParameters"
+  }
+  field {
+    name: "crc32c_hash"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_FIXED32
+    options {
+    }
+    json_name: "crc32cHash"
+  }
+  field {
+    name: "md5_hash"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "md5Hash"
+  }
+  field {
+    name: "sha1_hash"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "sha1Hash"
+  }
+  field {
+    name: "sha256_hash"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "sha256Hash"
+  }
+  field {
+    name: "sha512_hash"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+    }
+    json_name: "sha512Hash"
+  }
+  field {
+    name: "is_potential_retry"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    json_name: "isPotentialRetry"
+  }
+  field {
+    name: "cosmo_binary_reference"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "cosmoBinaryReference"
+  }
+  field {
+    name: "hash_verified"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "hashVerified"
+  }
+  enum_type {
+    name: "ReferenceType"
+    value {
+      name: "PATH"
+      number: 1
+    }
+    value {
+      name: "BLOB_REF"
+      number: 2
+    }
+    value {
+      name: "INLINE"
+      number: 3
+    }
+    value {
+      name: "GET_MEDIA"
+      number: 4
+    }
+    value {
+      name: "COMPOSITE_MEDIA"
+      number: 5
+    }
+    value {
+      name: "BIGSTORE_REF"
+      number: 6
+    }
+    value {
+      name: "DIFF_VERSION_RESPONSE"
+      number: 7
+    }
+    value {
+      name: "DIFF_CHECKSUMS_RESPONSE"
+      number: 8
+    }
+    value {
+      name: "DIFF_DOWNLOAD_RESPONSE"
+      number: 9
+    }
+    value {
+      name: "DIFF_UPLOAD_REQUEST"
+      number: 10
+    }
+    value {
+      name: "DIFF_UPLOAD_RESPONSE"
+      number: 11
+    }
+    value {
+      name: "COSMO_BINARY_REFERENCE"
+      number: 12
+    }
+    value {
+      name: "ARBITRARY_BYTES"
+      number: 13
+    }
+  }
+}
+message_type {
+  name: "DownloadParameters"
+  field {
+    name: "allow_gzip_compression"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "allowGzipCompression"
+  }
+  field {
+    name: "ignore_range"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "ignoreRange"
+  }
+  reserved_range {
+    start: 3
+    end: 4
+  }
+}
+message_type {
+  name: "CompositeMedia"
+  field {
+    name: "length"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "length"
+  }
+  field {
+    name: "reference_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".gdata.CompositeMedia.ReferenceType"
+    json_name: "referenceType"
+  }
+  field {
+    name: "path"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "path"
+  }
+  field {
+    name: "blob_ref"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      deprecated: true
+    }
+    json_name: "blobRef"
+  }
+  field {
+    name: "inline"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "inline"
+  }
+  field {
+    name: "object_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.ObjectId"
+    json_name: "objectId"
+  }
+  field {
+    name: "blobstore2_info"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.Blobstore2Info"
+    json_name: "blobstore2Info"
+  }
+  field {
+    name: "cosmo_binary_reference"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "cosmoBinaryReference"
+  }
+  field {
+    name: "crc32c_hash"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_FIXED32
+    json_name: "crc32cHash"
+  }
+  field {
+    name: "md5_hash"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "md5Hash"
+  }
+  field {
+    name: "sha1_hash"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "sha1Hash"
+  }
+  enum_type {
+    name: "ReferenceType"
+    value {
+      name: "PATH"
+      number: 1
+    }
+    value {
+      name: "BLOB_REF"
+      number: 2
+    }
+    value {
+      name: "INLINE"
+      number: 3
+    }
+    value {
+      name: "BIGSTORE_REF"
+      number: 4
+    }
+    value {
+      name: "COSMO_BINARY_REFERENCE"
+      number: 5
+    }
+  }
+}
+message_type {
+  name: "Blobstore2Info"
+  field {
+    name: "blob_id"
+    number: 1
+    label: LABEL_REQUIRED
+    type: TYPE_STRING
+    json_name: "blobId"
+  }
+  field {
+    name: "blob_generation"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "blobGeneration"
+  }
+  field {
+    name: "read_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "readToken"
+  }
+  field {
+    name: "upload_metadata_container"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "uploadMetadataContainer"
+  }
+  field {
+    name: "download_read_handle"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "downloadReadHandle"
+  }
+  field {
+    name: "download_external_read_token"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "downloadExternalReadToken"
+  }
+  field {
+    name: "upload_fragment_list_creation_info"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "uploadFragmentListCreationInfo"
+  }
+}
+message_type {
+  name: "ObjectId"
+  field {
+    name: "bucket_name"
+    number: 1
+    label: LABEL_REQUIRED
+    type: TYPE_STRING
+    json_name: "bucketName"
+  }
+  field {
+    name: "object_name"
+    number: 2
+    label: LABEL_REQUIRED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "objectName"
+  }
+  field {
+    name: "generation"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "generation"
+  }
+}
+message_type {
+  name: "DiffVersionResponse"
+  field {
+    name: "object_version"
+    number: 1
+    label: LABEL_REQUIRED
+    type: TYPE_STRING
+    json_name: "objectVersion"
+  }
+  field {
+    name: "object_size_bytes"
+    number: 2
+    label: LABEL_REQUIRED
+    type: TYPE_INT64
+    json_name: "objectSizeBytes"
+  }
+}
+message_type {
+  name: "DiffChecksumsResponse"
+  field {
+    name: "object_version"
+    number: 1
+    label: LABEL_REQUIRED
+    type: TYPE_STRING
+    json_name: "objectVersion"
+  }
+  field {
+    name: "object_size_bytes"
+    number: 2
+    label: LABEL_REQUIRED
+    type: TYPE_INT64
+    json_name: "objectSizeBytes"
+  }
+  field {
+    name: "chunk_size_bytes"
+    number: 3
+    label: LABEL_REQUIRED
+    type: TYPE_INT64
+    json_name: "chunkSizeBytes"
+  }
+  field {
+    name: "checksums_location"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.CompositeMedia"
+    json_name: "checksumsLocation"
+  }
+  field {
+    name: "object_location"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.CompositeMedia"
+    json_name: "objectLocation"
+  }
+}
+message_type {
+  name: "DiffDownloadResponse"
+  field {
+    name: "object_location"
+    number: 1
+    label: LABEL_REQUIRED
+    type: TYPE_MESSAGE
+    type_name: ".gdata.CompositeMedia"
+    json_name: "objectLocation"
+  }
+}
+message_type {
+  name: "DiffUploadRequest"
+  field {
+    name: "object_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "objectVersion"
+  }
+  field {
+    name: "object_info"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.CompositeMedia"
+    json_name: "objectInfo"
+  }
+  field {
+    name: "checksums_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.CompositeMedia"
+    json_name: "checksumsInfo"
+  }
+}
+message_type {
+  name: "DiffUploadResponse"
+  field {
+    name: "object_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "objectVersion"
+  }
+  field {
+    name: "original_object"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".gdata.CompositeMedia"
+    json_name: "originalObject"
+  }
+}
+message_type {
+  name: "ContentTypeInfo"
+  field {
+    name: "best_guess"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "bestGuess"
+  }
+  field {
+    name: "from_header"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fromHeader"
+  }
+  field {
+    name: "from_file_name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "fromFileName"
+  }
+  field {
+    name: "from_url_path"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "fromUrlPath"
+  }
+  field {
+    name: "from_bytes"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "fromBytes"
+  }
+  field {
+    name: "from_fusion_id"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "fromFusionId"
+  }
+  field {
+    name: "fusion_id_detection_metadata"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    json_name: "fusionIdDetectionMetadata"
+  }
+}
+options {
+  objc_class_prefix: "GDATA"
+}

@@ -1,0 +1,16 @@
+name: "third_party/jetski/cortex_pb/options.proto"
+package: "exa.cortex_pb"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "internal_only"
+  extendee: ".proto2.FieldOptions"
+  number: 535815292
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "internalOnly"
+}
+options {
+  java_package: "com.exafunction.codeium.cortex"
+  java_multiple_files: true
+}
+syntax: "proto3"

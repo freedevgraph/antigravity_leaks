@@ -1,0 +1,22 @@
+name: "google/api/annotations.proto"
+package: "google.api"
+dependency: "google/api/http.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+extension {
+  name: "http"
+  extendee: ".proto2.MethodOptions"
+  number: 72295728
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.api.HttpRule"
+  json_name: "http"
+}
+options {
+  java_package: "com.google.api"
+  java_outer_classname: "AnnotationsProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/annotations;annotations"
+  cc_enable_arenas: true
+  objc_class_prefix: "GAPI"
+}
+syntax: "proto3"

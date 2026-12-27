@@ -1,0 +1,244 @@
+name: "google/longrunning/operations.proto"
+package: "google.longrunning"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/client.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/protobuf/any.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/empty.proto"
+dependency: "google/rpc/status.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Operation"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "metadata"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    json_name: "metadata"
+  }
+  field {
+    name: "done"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "done"
+  }
+  field {
+    name: "error"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.Status"
+    oneof_index: 0
+    json_name: "error"
+  }
+  field {
+    name: "response"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Any"
+    oneof_index: 0
+    json_name: "response"
+  }
+  oneof_decl {
+    name: "result"
+  }
+}
+message_type {
+  name: "GetOperationRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+}
+message_type {
+  name: "ListOperationsRequest"
+  field {
+    name: "name"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "filter"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "filter"
+  }
+  field {
+    name: "page_size"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pageToken"
+  }
+  field {
+    name: "return_partial_success"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "returnPartialSuccess"
+  }
+}
+message_type {
+  name: "ListOperationsResponse"
+  field {
+    name: "operations"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.longrunning.Operation"
+    json_name: "operations"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+  field {
+    name: "unreachable"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "unreachable"
+  }
+}
+message_type {
+  name: "CancelOperationRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+}
+message_type {
+  name: "DeleteOperationRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+}
+message_type {
+  name: "WaitOperationRequest"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "name"
+  }
+  field {
+    name: "timeout"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    json_name: "timeout"
+  }
+}
+message_type {
+  name: "OperationInfo"
+  field {
+    name: "response_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "responseType"
+  }
+  field {
+    name: "metadata_type"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "metadataType"
+  }
+}
+service {
+  name: "Operations"
+  method {
+    name: "ListOperations"
+    input_type: ".google.longrunning.ListOperationsRequest"
+    output_type: ".google.longrunning.ListOperationsResponse"
+    options {
+    }
+  }
+  method {
+    name: "GetOperation"
+    input_type: ".google.longrunning.GetOperationRequest"
+    output_type: ".google.longrunning.Operation"
+    options {
+    }
+  }
+  method {
+    name: "DeleteOperation"
+    input_type: ".google.longrunning.DeleteOperationRequest"
+    output_type: ".google.protobuf.Empty"
+    options {
+    }
+  }
+  method {
+    name: "CancelOperation"
+    input_type: ".google.longrunning.CancelOperationRequest"
+    output_type: ".google.protobuf.Empty"
+    options {
+    }
+  }
+  method {
+    name: "WaitOperation"
+    input_type: ".google.longrunning.WaitOperationRequest"
+    output_type: ".google.longrunning.Operation"
+    options {
+    }
+  }
+}
+extension {
+  name: "operation_info"
+  extendee: ".proto2.MethodOptions"
+  number: 1049
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".google.longrunning.OperationInfo"
+  json_name: "operationInfo"
+}
+options {
+  java_package: "com.google.longrunning"
+  java_outer_classname: "OperationsProto"
+  java_multiple_files: true
+  go_package: "cloud.google.com/go/longrunning/autogen/longrunningpb;longrunningpb"
+  cc_enable_arenas: true
+  objc_class_prefix: "GLRUN"
+  csharp_namespace: "Google.LongRunning"
+  php_namespace: "Google\\LongRunning"
+}
+syntax: "proto3"

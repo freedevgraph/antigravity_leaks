@@ -1,0 +1,91 @@
+name: "devtools/jetski/telemetry/extensions/input_completion.proto"
+package: "devtools.jetski.telemetry.extensions"
+dependency: "devtools/ai/flow/autocomplete/logging.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/language_server_pb/language_server.proto"
+dependency: "util/task/status.proto"
+message_type {
+  name: "InputCompletion"
+  field {
+    name: "completion_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "completionId"
+  }
+  field {
+    name: "cascade_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cascadeId"
+  }
+  field {
+    name: "info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".devtools.ai.autocomplete.LogEntry"
+    json_name: "info"
+  }
+  field {
+    name: "status"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".util.StatusProto"
+    options {
+    }
+    json_name: "status"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "InputCompletionFeedback"
+  field {
+    name: "completion_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "completionId"
+  }
+  field {
+    name: "feedback"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.language_server_pb.CompletionFeedback"
+    options {
+    }
+    json_name: "feedback"
+  }
+  field {
+    name: "duration_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "durationMs"
+  }
+  field {
+    name: "output_text_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "outputTextId"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+}
+syntax: "editions"
+edition: EDITION_2026

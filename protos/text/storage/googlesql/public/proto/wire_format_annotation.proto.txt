@@ -1,0 +1,82 @@
+name: "storage/googlesql/public/proto/wire_format_annotation.proto"
+package: "googlesql"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "WireFormatAnnotationEmptyMessage"
+}
+enum_type {
+  name: "TableType"
+  value {
+    name: "DEFAULT_TABLE_TYPE"
+    number: 0
+  }
+  value {
+    name: "SQL_TABLE"
+    number: 1
+  }
+  value {
+    name: "VALUE_TABLE"
+    number: 2
+  }
+}
+extension {
+  name: "struct_field_name"
+  extendee: ".proto2.FieldOptions"
+  number: 69661525
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "structFieldName"
+}
+extension {
+  name: "is_raw_proto"
+  extendee: ".proto2.FieldOptions"
+  number: 163760138
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "isRawProto"
+}
+extension {
+  name: "is_hidden_column"
+  extendee: ".proto2.FieldOptions"
+  number: 337961191
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "isHiddenColumn"
+}
+extension {
+  name: "is_measure"
+  extendee: ".proto2.FieldOptions"
+  number: 535801544
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "isMeasure"
+}
+extension {
+  name: "is_wrapper"
+  extendee: ".proto2.MessageOptions"
+  number: 49730018
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "isWrapper"
+}
+extension {
+  name: "is_struct"
+  extendee: ".proto2.MessageOptions"
+  number: 49727810
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "isStruct"
+}
+extension {
+  name: "table_type"
+  extendee: ".proto2.MessageOptions"
+  number: 86830980
+  label: LABEL_OPTIONAL
+  type: TYPE_ENUM
+  type_name: ".googlesql.TableType"
+  json_name: "tableType"
+}
+options {
+  java_package: "com.google.storage.googlesql"
+  java_outer_classname: "WireFormatAnnotationProto"
+}

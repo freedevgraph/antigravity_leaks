@@ -1,0 +1,590 @@
+name: "google/api/expr/v1alpha1/syntax.proto"
+package: "google.api.expr.v1alpha1"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "google/protobuf/timestamp.proto"
+message_type {
+  name: "ParsedExpr"
+  field {
+    name: "expr"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr"
+    json_name: "expr"
+  }
+  field {
+    name: "source_info"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.SourceInfo"
+    json_name: "sourceInfo"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "Expr"
+  field {
+    name: "id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "id"
+  }
+  field {
+    name: "const_expr"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Constant"
+    oneof_index: 0
+    json_name: "constExpr"
+  }
+  field {
+    name: "ident_expr"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr.Ident"
+    oneof_index: 0
+    json_name: "identExpr"
+  }
+  field {
+    name: "select_expr"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr.Select"
+    oneof_index: 0
+    json_name: "selectExpr"
+  }
+  field {
+    name: "call_expr"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr.Call"
+    oneof_index: 0
+    json_name: "callExpr"
+  }
+  field {
+    name: "list_expr"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr.CreateList"
+    oneof_index: 0
+    json_name: "listExpr"
+  }
+  field {
+    name: "struct_expr"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr.CreateStruct"
+    oneof_index: 0
+    json_name: "structExpr"
+  }
+  field {
+    name: "comprehension_expr"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.Expr.Comprehension"
+    oneof_index: 0
+    json_name: "comprehensionExpr"
+  }
+  nested_type {
+    name: "Ident"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "name"
+    }
+  }
+  nested_type {
+    name: "Select"
+    field {
+      name: "operand"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "operand"
+    }
+    field {
+      name: "field"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "field"
+    }
+    field {
+      name: "test_only"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      json_name: "testOnly"
+    }
+  }
+  nested_type {
+    name: "Call"
+    field {
+      name: "target"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "target"
+    }
+    field {
+      name: "function"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "function"
+    }
+    field {
+      name: "args"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "args"
+    }
+  }
+  nested_type {
+    name: "CreateList"
+    field {
+      name: "elements"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "elements"
+    }
+    field {
+      name: "optional_indices"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_INT32
+      json_name: "optionalIndices"
+    }
+  }
+  nested_type {
+    name: "CreateStruct"
+    field {
+      name: "message_name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "messageName"
+    }
+    field {
+      name: "entries"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr.CreateStruct.Entry"
+      json_name: "entries"
+    }
+    nested_type {
+      name: "Entry"
+      field {
+        name: "id"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        json_name: "id"
+      }
+      field {
+        name: "field_key"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        oneof_index: 0
+        json_name: "fieldKey"
+      }
+      field {
+        name: "map_key"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.api.expr.v1alpha1.Expr"
+        oneof_index: 0
+        json_name: "mapKey"
+      }
+      field {
+        name: "value"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".google.api.expr.v1alpha1.Expr"
+        json_name: "value"
+      }
+      field {
+        name: "optional_entry"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_BOOL
+        json_name: "optionalEntry"
+      }
+      oneof_decl {
+        name: "key_kind"
+      }
+    }
+  }
+  nested_type {
+    name: "Comprehension"
+    field {
+      name: "iter_var"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "iterVar"
+    }
+    field {
+      name: "iter_var2"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "iterVar2"
+    }
+    field {
+      name: "iter_range"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "iterRange"
+    }
+    field {
+      name: "accu_var"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "accuVar"
+    }
+    field {
+      name: "accu_init"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "accuInit"
+    }
+    field {
+      name: "loop_condition"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "loopCondition"
+    }
+    field {
+      name: "loop_step"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "loopStep"
+    }
+    field {
+      name: "result"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "result"
+    }
+  }
+  oneof_decl {
+    name: "expr_kind"
+  }
+  reserved_range {
+    start: 1
+    end: 2
+  }
+}
+message_type {
+  name: "Constant"
+  field {
+    name: "null_value"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.protobuf.NullValue"
+    oneof_index: 0
+    json_name: "nullValue"
+  }
+  field {
+    name: "bool_value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    oneof_index: 0
+    json_name: "boolValue"
+  }
+  field {
+    name: "int64_value"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    oneof_index: 0
+    json_name: "int64Value"
+  }
+  field {
+    name: "uint64_value"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_UINT64
+    oneof_index: 0
+    json_name: "uint64Value"
+  }
+  field {
+    name: "double_value"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    oneof_index: 0
+    json_name: "doubleValue"
+  }
+  field {
+    name: "string_value"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    oneof_index: 0
+    json_name: "stringValue"
+  }
+  field {
+    name: "bytes_value"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    oneof_index: 0
+    json_name: "bytesValue"
+  }
+  field {
+    name: "duration_value"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "durationValue"
+  }
+  field {
+    name: "timestamp_value"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+      deprecated: true
+    }
+    oneof_index: 0
+    json_name: "timestampValue"
+  }
+  oneof_decl {
+    name: "constant_kind"
+  }
+}
+message_type {
+  name: "SourceInfo"
+  field {
+    name: "syntax_version"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "syntaxVersion"
+  }
+  field {
+    name: "location"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "location"
+  }
+  field {
+    name: "line_offsets"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    json_name: "lineOffsets"
+  }
+  field {
+    name: "positions"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.SourceInfo.PositionsEntry"
+    json_name: "positions"
+  }
+  field {
+    name: "macro_calls"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.SourceInfo.MacroCallsEntry"
+    json_name: "macroCalls"
+  }
+  field {
+    name: "extensions"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.api.expr.v1alpha1.SourceInfo.Extension"
+    json_name: "extensions"
+  }
+  nested_type {
+    name: "PositionsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "MacroCallsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.Expr"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "Extension"
+    field {
+      name: "id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "id"
+    }
+    field {
+      name: "affected_components"
+      number: 2
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".google.api.expr.v1alpha1.SourceInfo.Extension.Component"
+      json_name: "affectedComponents"
+    }
+    field {
+      name: "version"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.api.expr.v1alpha1.SourceInfo.Extension.Version"
+      json_name: "version"
+    }
+    nested_type {
+      name: "Version"
+      field {
+        name: "major"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        json_name: "major"
+      }
+      field {
+        name: "minor"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        json_name: "minor"
+      }
+    }
+    enum_type {
+      name: "Component"
+      value {
+        name: "COMPONENT_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "COMPONENT_PARSER"
+        number: 1
+      }
+      value {
+        name: "COMPONENT_TYPE_CHECKER"
+        number: 2
+      }
+      value {
+        name: "COMPONENT_RUNTIME"
+        number: 3
+      }
+    }
+  }
+}
+message_type {
+  name: "SourcePosition"
+  field {
+    name: "location"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "location"
+  }
+  field {
+    name: "offset"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "offset"
+  }
+  field {
+    name: "line"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "line"
+  }
+  field {
+    name: "column"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "column"
+  }
+}
+options {
+  java_package: "com.google.api.expr.v1alpha1"
+  java_outer_classname: "SyntaxProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/api/expr/v1alpha1;expr"
+}
+syntax: "proto3"

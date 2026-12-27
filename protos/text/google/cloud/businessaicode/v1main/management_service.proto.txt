@@ -1,0 +1,3 @@
+name: "google/cloud/businessaicode/v1main/management_service.proto"
+package: "google.cloud.businessaicode.v1main"
+dependency: "v1beta"

@@ -1,0 +1,75 @@
+
+)learning/genai/api/genai_versioning.protogaos.apigoogle/api/http.protogoogle/api/policy.protogoogle/api/resource.proto!net/proto2/proto/descriptor.proto"›
+VersioningMapJ
+restriction (2(.gaos.api.VersioningMap.RestrictionEntryRrestriction>
+RestrictionEntry
+key (	Rkey
+value (	Rvalue:8"›
+VisibilityMapJ
+restriction (2(.gaos.api.VisibilityMap.RestrictionEntryRrestriction>
+RestrictionEntry
+key (	Rkey
+value (	Rvalue:8"¶
+HttpRuleMapO
+platform_https (2(.gaos.api.HttpRuleMap.PlatformHttpsEntryRplatformHttpsV
+PlatformHttpsEntry
+key (	Rkey*
+value (2.google.api.HttpRuleRvalue:8"Î
+MethodPolicyMap\
+platform_policies (2/.gaos.api.MethodPolicyMap.PlatformPoliciesEntryRplatformPolicies]
+PlatformPoliciesEntry
+key (	Rkey.
+value (2.google.api.MethodPolicyRvalue:8"‡
+ResourceReferenceMap€
+platform_resource_references (2>.gaos.api.ResourceReferenceMap.PlatformResourceReferencesEntryRplatformResourceReferencesl
+PlatformResourceReferencesEntry
+key (	Rkey3
+value (2.google.api.ResourceReferenceRvalue:8"ä
+ResourceDescriptorMape
+platform_resources (26.gaos.api.ResourceDescriptorMap.PlatformResourcesEntryRplatformResourcesd
+PlatformResourcesEntry
+key (	Rkey4
+value (2.google.api.ResourceDescriptorRvalue:8"™
+ResponseMapping
+
+media_type (	R	mediaType
+schema_name (	R
+schemaNameF
+vendor_extensions (2.gaos.api.VendorExtensionRvendorExtensions"9
+VendorExtension
+key (	Rkey
+value (	Rvalue:Z
+versioning_map.proto2.ServiceOptionsÝ»«ú (2.gaos.api.VersioningMapRversioningMap:8
+	platforms.proto2.ServiceOptionsÞ»«ú (	R	platforms:M
+visibility_exclusion.proto2.ServiceOptionsß»«ú (	RvisibilityExclusion:f
+method_versioning_map.proto2.MethodOptionsÞ»«ú (2.gaos.api.VersioningMapRmethodVersioningMap:D
+method_platforms.proto2.MethodOptionsß»«ú (	RmethodPlatforms:f
+method_visibility_map.proto2.MethodOptionsà»«ú (2.gaos.api.VisibilityMapRmethodVisibilityMap:X
+method_http_map.proto2.MethodOptionsá»«ú (2.gaos.api.HttpRuleMapRmethodHttpMap:`
+method_policy_map.proto2.MethodOptionsâ»«ú (2.gaos.api.MethodPolicyMapRmethodPolicyMap:a
+response_mappings.proto2.MethodOptionså»«ú (2.gaos.api.ResponseMappingRresponseMappings:@
+request_schema.proto2.MethodOptionsæ»«ú (	RrequestSchema::
+is_internal.proto2.MethodOptionsç»«ú (R
+isInternal:Y
+method_visibility_exclusion.proto2.MethodOptionsé»«ú (	RmethodVisibilityExclusion:i
+message_versioning_map.proto2.MessageOptionsæà¾ÿ (2.gaos.api.VersioningMapRmessageVersioningMap:G
+message_platforms.proto2.MessageOptionsçà¾ÿ (	RmessagePlatforms:i
+message_visibility_map.proto2.MessageOptionsèà¾ÿ (2.gaos.api.VisibilityMapRmessageVisibilityMap:m
+message_resource_map.proto2.MessageOptionséà¾ÿ (2.gaos.api.ResourceDescriptorMapRmessageResourceMap:L
+schema_name_override.proto2.MessageOptionsïà¾ÿ (	RschemaNameOverride:\
+message_visibility_exclusion.proto2.MessageOptionsäÞÄÿ (	RmessageVisibilityExclusion:c
+field_versioning_map.proto2.FieldOptions“¼«ú (2.gaos.api.VersioningMapRfieldVersioningMap:A
+field_platforms.proto2.FieldOptions”¼«ú (	RfieldPlatforms:c
+field_visibility_map.proto2.FieldOptions•¼«ú (2.gaos.api.VisibilityMapRfieldVisibilityMap:y
+field_resource_reference_map.proto2.FieldOptions–¼«ú (2.gaos.api.ResourceReferenceMapRfieldResourceReferenceMap:V
+field_visibility_exclusion.proto2.FieldOptions¢¼«ú (	RfieldVisibilityExclusion:U
+field_schema_name_override.proto2.FieldOptions¬¼«ú (	RfieldSchemaNameOverride:`
+enum_versioning_map.proto2.EnumOptionsÙ»«ú (2.gaos.api.VersioningMapRenumVersioningMap:>
+enum_platforms.proto2.EnumOptionsÚ»«ú (	RenumPlatforms:`
+enum_visibility_map.proto2.EnumOptionsÛ»«ú (2.gaos.api.VisibilityMapRenumVisibilityMap:S
+enum_visibility_exclusion.proto2.EnumOptionsÜ»«ú (	RenumVisibilityExclusion:g
+value_versioning_map.proto2.EnumValueOptionsÂè¾ÿ (2.gaos.api.VersioningMapRvalueVersioningMap:E
+value_platforms.proto2.EnumValueOptionsÃè¾ÿ (	RvaluePlatforms:g
+value_visibility_map.proto2.EnumValueOptionsÄè¾ÿ (2.gaos.api.VisibilityMapRvalueVisibilityMap:Z
+value_visibility_exclusion.proto2.EnumValueOptionsèè¾ÿ (	RvalueVisibilityExclusionB+
+com.gaos.apiBGenaiVersioningProtoP’beditionspè

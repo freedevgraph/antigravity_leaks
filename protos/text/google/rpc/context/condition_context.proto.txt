@@ -1,0 +1,62 @@
+name: "google/rpc/context/condition_context.proto"
+package: "google.rpc.context"
+dependency: "google/api/visibility.proto"
+message_type {
+  name: "Match"
+  field {
+    name: "entity_tags"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    json_name: "entityTags"
+  }
+  field {
+    name: "exists"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    json_name: "exists"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ConditionRequestContext"
+  field {
+    name: "if_match"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.context.Match"
+    json_name: "ifMatch"
+  }
+  field {
+    name: "if_none_match"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.rpc.context.Match"
+    json_name: "ifNoneMatch"
+  }
+  options {
+  }
+}
+message_type {
+  name: "ConditionResponseContext"
+  field {
+    name: "entity_tag"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "entityTag"
+  }
+  options {
+  }
+}
+options {
+  java_package: "com.google.rpc.context"
+  java_outer_classname: "ConditionContextProto"
+  java_multiple_files: true
+  objc_class_prefix: "RPC"
+}
+syntax: "proto3"

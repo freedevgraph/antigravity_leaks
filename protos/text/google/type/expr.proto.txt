@@ -1,0 +1,41 @@
+name: "google/type/expr.proto"
+package: "google.type"
+message_type {
+  name: "Expr"
+  field {
+    name: "expression"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "expression"
+  }
+  field {
+    name: "title"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "title"
+  }
+  field {
+    name: "description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "description"
+  }
+  field {
+    name: "location"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "location"
+  }
+}
+options {
+  java_package: "com.google.type"
+  java_outer_classname: "ExprProto"
+  java_multiple_files: true
+  go_package: "google.golang.org/genproto/googleapis/type/expr;expr"
+  objc_class_prefix: "GTP"
+}
+syntax: "proto3"

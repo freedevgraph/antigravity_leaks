@@ -1,0 +1,932 @@
+name: "third_party/jetski/remote_agent_proxy_pb/voice_trajectory.proto"
+package: "exa.remote_agent_proxy_pb"
+dependency: "google/protobuf/duration.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "google/rpc/code.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+dependency: "third_party/jetski/codeium_common_pb/codeium_common.proto"
+dependency: "third_party/jetski/project_pb/project.proto"
+message_type {
+  name: "VoiceTrajectory"
+  field {
+    name: "voice_trajectory_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "voiceTrajectoryId"
+  }
+  field {
+    name: "cascade_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "cascadeId"
+  }
+  field {
+    name: "metadata"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.VoiceTrajectoryMetadata"
+    json_name: "metadata"
+  }
+  field {
+    name: "start_time"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "startTime"
+  }
+  field {
+    name: "end_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "endTime"
+  }
+  field {
+    name: "status"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.VoiceTrajectoryStatus"
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "error"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.VoiceError"
+    json_name: "error"
+  }
+  field {
+    name: "steps"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.VoiceStep"
+    json_name: "steps"
+  }
+  field {
+    name: "stats"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.VoiceTrajectoryStats"
+    json_name: "stats"
+  }
+  field {
+    name: "call_id"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "callId"
+  }
+  field {
+    name: "synced_to_cascade_time"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "syncedToCascadeTime"
+  }
+  field {
+    name: "summary"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "summary"
+  }
+  field {
+    name: "summary_points"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "summaryPoints"
+  }
+  field {
+    name: "summary_pending"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "summaryPending"
+  }
+}
+message_type {
+  name: "VoiceTrajectoryMetadata"
+  field {
+    name: "runtime_environment"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.codeium_common_pb.RuntimeEnvironment"
+    json_name: "runtimeEnvironment"
+  }
+  field {
+    name: "backend"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.project_pb.BackendType"
+    options {
+    }
+    json_name: "backend"
+  }
+  field {
+    name: "voice"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.Voice"
+    options {
+    }
+    json_name: "voice"
+  }
+  field {
+    name: "variant_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "variantId"
+  }
+  field {
+    name: "client_version"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientVersion"
+  }
+  field {
+    name: "rap_release"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "rapRelease"
+  }
+  field {
+    name: "talker_interaction_id"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "talkerInteractionId"
+  }
+  field {
+    name: "language_server_version"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "languageServerVersion"
+  }
+  field {
+    name: "speak_progress"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "speakProgress"
+  }
+  field {
+    name: "client_type"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "clientType"
+  }
+}
+message_type {
+  name: "VoiceStep"
+  field {
+    name: "status"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.VoiceStepStatus"
+    options {
+    }
+    json_name: "status"
+  }
+  field {
+    name: "start_time"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "startTime"
+  }
+  field {
+    name: "end_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    options {
+    }
+    json_name: "endTime"
+  }
+  field {
+    name: "error"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.VoiceError"
+    json_name: "error"
+  }
+  field {
+    name: "user_speech"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.UserSpeech"
+    oneof_index: 0
+    json_name: "userSpeech"
+  }
+  field {
+    name: "talker_speech"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.TalkerSpeech"
+    oneof_index: 0
+    json_name: "talkerSpeech"
+  }
+  field {
+    name: "thinker_handoff"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.ThinkerHandoff"
+    oneof_index: 0
+    json_name: "thinkerHandoff"
+  }
+  field {
+    name: "thinker_note"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.ThinkerNote"
+    oneof_index: 0
+    json_name: "thinkerNote"
+  }
+  field {
+    name: "reconnect"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.Reconnect"
+    oneof_index: 0
+    json_name: "reconnect"
+  }
+  field {
+    name: "talker_tool_call"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.TalkerToolCall"
+    oneof_index: 0
+    json_name: "talkerToolCall"
+  }
+  oneof_decl {
+    name: "payload"
+  }
+}
+message_type {
+  name: "UserSpeech"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "text"
+  }
+  field {
+    name: "asr_final_text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "asrFinalText"
+  }
+  field {
+    name: "ghost_texts"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ghostTexts"
+  }
+}
+message_type {
+  name: "TalkerSpeech"
+  field {
+    name: "text"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "text"
+  }
+  field {
+    name: "spoken_char_count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    oneof_index: 0
+    json_name: "spokenCharCount"
+    proto3_optional: true
+  }
+  oneof_decl {
+    name: "_spoken_char_count"
+  }
+}
+message_type {
+  name: "ThinkerHandoff"
+  field {
+    name: "invocation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "invocationId"
+  }
+  field {
+    name: "request"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "request"
+  }
+  field {
+    name: "answer"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "answer"
+  }
+  field {
+    name: "cascade_step_indices"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "cascadeStepIndices"
+  }
+}
+message_type {
+  name: "ThinkerNote"
+  field {
+    name: "kind"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.ThinkerNoteKind"
+    options {
+    }
+    json_name: "kind"
+  }
+  field {
+    name: "text"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "text"
+  }
+  field {
+    name: "spoken"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "spoken"
+  }
+  field {
+    name: "cascade_step_indices"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "cascadeStepIndices"
+  }
+}
+message_type {
+  name: "Reconnect"
+  field {
+    name: "stream"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.VoiceComponent"
+    options {
+    }
+    json_name: "stream"
+  }
+  field {
+    name: "cause"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".exa.remote_agent_proxy_pb.VoiceError"
+    json_name: "cause"
+  }
+  field {
+    name: "attempt_count"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+    }
+    json_name: "attemptCount"
+  }
+  field {
+    name: "talker_interaction_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "talkerInteractionId"
+  }
+}
+message_type {
+  name: "TalkerToolCall"
+  field {
+    name: "invocation_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "invocationId"
+  }
+  field {
+    name: "tool"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.TalkerTool"
+    options {
+    }
+    json_name: "tool"
+  }
+  field {
+    name: "decision"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.PermissionDecision"
+    options {
+    }
+    json_name: "decision"
+  }
+  field {
+    name: "note"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "note"
+  }
+  field {
+    name: "result"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "result"
+  }
+}
+message_type {
+  name: "VoiceError"
+  field {
+    name: "reason"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.VoiceErrorReason"
+    options {
+    }
+    json_name: "reason"
+  }
+  field {
+    name: "component"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".exa.remote_agent_proxy_pb.VoiceComponent"
+    options {
+    }
+    json_name: "component"
+  }
+  field {
+    name: "code"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.rpc.Code"
+    options {
+    }
+    oneof_index: 0
+    json_name: "code"
+    proto3_optional: true
+  }
+  field {
+    name: "trace_id"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "traceId"
+  }
+  field {
+    name: "detail"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "detail"
+  }
+  oneof_decl {
+    name: "_code"
+  }
+}
+message_type {
+  name: "VoiceTrajectoryStats"
+  field {
+    name: "microphone_duration"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "microphoneDuration"
+  }
+  field {
+    name: "silent_microphone_duration"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "silentMicrophoneDuration"
+  }
+  field {
+    name: "talker_duration"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Duration"
+    options {
+    }
+    json_name: "talkerDuration"
+  }
+}
+enum_type {
+  name: "Voice"
+  value {
+    name: "VOICE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VOICE_FOLA"
+    number: 1
+  }
+  value {
+    name: "VOICE_ARLO"
+    number: 2
+  }
+  value {
+    name: "VOICE_CLEO"
+    number: 3
+  }
+  value {
+    name: "VOICE_FINN"
+    number: 4
+  }
+  value {
+    name: "VOICE_GERO"
+    number: 5
+  }
+  value {
+    name: "VOICE_LORA"
+    number: 6
+  }
+  value {
+    name: "VOICE_NENO"
+    number: 7
+  }
+  value {
+    name: "VOICE_OLIN"
+    number: 8
+  }
+  value {
+    name: "VOICE_TARI"
+    number: 9
+  }
+  value {
+    name: "VOICE_ZEPHYR"
+    number: 10
+  }
+}
+enum_type {
+  name: "VoiceTrajectoryStatus"
+  value {
+    name: "VOICE_TRAJECTORY_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VOICE_TRAJECTORY_STATUS_RUNNING"
+    number: 1
+  }
+  value {
+    name: "VOICE_TRAJECTORY_STATUS_USER_ENDED"
+    number: 2
+  }
+  value {
+    name: "VOICE_TRAJECTORY_STATUS_TALKER_ENDED"
+    number: 3
+  }
+  value {
+    name: "VOICE_TRAJECTORY_STATUS_ERROR"
+    number: 4
+  }
+  value {
+    name: "VOICE_TRAJECTORY_STATUS_ABANDONED"
+    number: 5
+  }
+}
+enum_type {
+  name: "VoiceStepStatus"
+  value {
+    name: "VOICE_STEP_STATUS_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VOICE_STEP_STATUS_RUNNING"
+    number: 1
+  }
+  value {
+    name: "VOICE_STEP_STATUS_DONE"
+    number: 2
+  }
+  value {
+    name: "VOICE_STEP_STATUS_ERROR"
+    number: 3
+  }
+  value {
+    name: "VOICE_STEP_STATUS_CANCELED"
+    number: 4
+  }
+}
+enum_type {
+  name: "ThinkerNoteKind"
+  value {
+    name: "THINKER_NOTE_KIND_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "THINKER_NOTE_KIND_PROGRESS"
+    number: 1
+  }
+  value {
+    name: "THINKER_NOTE_KIND_NEEDS_INPUT"
+    number: 2
+  }
+  value {
+    name: "THINKER_NOTE_KIND_CANCELED"
+    number: 3
+  }
+}
+enum_type {
+  name: "TalkerTool"
+  value {
+    name: "TALKER_TOOL_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "TALKER_TOOL_CANCEL_THINKER"
+    number: 1
+  }
+  value {
+    name: "TALKER_TOOL_ANSWER_PERMISSION"
+    number: 2
+  }
+  value {
+    name: "TALKER_TOOL_SET_PROGRESS_UPDATES"
+    number: 3
+  }
+  value {
+    name: "TALKER_TOOL_HANG_UP"
+    number: 4
+  }
+}
+enum_type {
+  name: "PermissionDecision"
+  value {
+    name: "PERMISSION_DECISION_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "PERMISSION_DECISION_ALLOW_ONCE"
+    number: 1
+  }
+  value {
+    name: "PERMISSION_DECISION_ALLOW_CONVERSATION"
+    number: 2
+  }
+  value {
+    name: "PERMISSION_DECISION_ALLOW_WORKSPACE"
+    number: 3
+  }
+  value {
+    name: "PERMISSION_DECISION_ALLOW_GLOBAL"
+    number: 4
+  }
+  value {
+    name: "PERMISSION_DECISION_ALLOW_PROJECT"
+    number: 5
+  }
+  value {
+    name: "PERMISSION_DECISION_DENY"
+    number: 6
+  }
+}
+enum_type {
+  name: "VoiceErrorReason"
+  value {
+    name: "VOICE_ERROR_REASON_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VOICE_ERROR_REASON_UNCLASSIFIED"
+    number: 1
+  }
+  value {
+    name: "VOICE_ERROR_REASON_ACCESS_DENIED"
+    number: 2
+  }
+  value {
+    name: "VOICE_ERROR_REASON_CREDENTIAL_EXPIRED"
+    number: 3
+  }
+  value {
+    name: "VOICE_ERROR_REASON_CREDENTIAL_RESTRICTED"
+    number: 4
+  }
+  value {
+    name: "VOICE_ERROR_REASON_QUOTA_EXHAUSTED"
+    number: 5
+  }
+  value {
+    name: "VOICE_ERROR_REASON_CAPACITY_EXHAUSTED"
+    number: 6
+  }
+  value {
+    name: "VOICE_ERROR_REASON_SERVER_UNAVAILABLE"
+    number: 7
+  }
+  value {
+    name: "VOICE_ERROR_REASON_ROUTE_NOT_FOUND"
+    number: 8
+  }
+  value {
+    name: "VOICE_ERROR_REASON_START_TIMEOUT"
+    number: 9
+  }
+  value {
+    name: "VOICE_ERROR_REASON_CALL_TIMEOUT"
+    number: 10
+  }
+  value {
+    name: "VOICE_ERROR_REASON_STREAM_EXPIRED"
+    number: 11
+  }
+  value {
+    name: "VOICE_ERROR_REASON_STREAM_CANCELED"
+    number: 12
+  }
+  value {
+    name: "VOICE_ERROR_REASON_CONNECTION_LOST"
+    number: 13
+  }
+  value {
+    name: "VOICE_ERROR_REASON_AUDIO_BACKLOG"
+    number: 14
+  }
+  value {
+    name: "VOICE_ERROR_REASON_CLIENT_OUTDATED"
+    number: 15
+  }
+  value {
+    name: "VOICE_ERROR_REASON_REQUEST_REJECTED"
+    number: 16
+  }
+  value {
+    name: "VOICE_ERROR_REASON_HISTORY_UNAVAILABLE"
+    number: 17
+  }
+  value {
+    name: "VOICE_ERROR_REASON_NO_RESPONSE"
+    number: 18
+  }
+}
+enum_type {
+  name: "VoiceComponent"
+  value {
+    name: "VOICE_COMPONENT_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "VOICE_COMPONENT_MICROPHONE"
+    number: 1
+  }
+  value {
+    name: "VOICE_COMPONENT_CLIENT"
+    number: 2
+  }
+  value {
+    name: "VOICE_COMPONENT_LANGUAGE_SERVER"
+    number: 3
+  }
+  value {
+    name: "VOICE_COMPONENT_RAP"
+    number: 4
+  }
+  value {
+    name: "VOICE_COMPONENT_TALKER"
+    number: 5
+  }
+  value {
+    name: "VOICE_COMPONENT_TRANSCRIBER"
+    number: 6
+  }
+  value {
+    name: "VOICE_COMPONENT_THINKER"
+    number: 7
+  }
+}
+options {
+  java_package: "com.exafunction.codeium.remoteagentproxy"
+  java_outer_classname: "RemoteAgentProxyVoiceTrajectoryProto"
+  java_multiple_files: true
+}
+syntax: "proto3"

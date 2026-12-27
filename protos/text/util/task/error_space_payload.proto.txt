@@ -1,0 +1,29 @@
+name: "util/task/error_space_payload.proto"
+package: "util"
+message_type {
+  name: "ErrorSpacePayload"
+  field {
+    name: "code"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+  }
+  field {
+    name: "space"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+      features {
+      }
+    }
+  }
+}
+options {
+  features {
+    utf8_validation: NONE
+  }
+}
+syntax: "editions"
+edition: EDITION_2026
+option_dependency: "third_party/protobuf/cpp_features.proto"

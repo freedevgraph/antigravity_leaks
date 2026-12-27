@@ -1,0 +1,100 @@
+name: "learning/gemini/agents/projects/memory/backend/storage.proto"
+package: "learning.gemini.memory"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "GroupBackendConfig"
+  field {
+    name: "memory_service"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".learning.gemini.memory.GroupBackendConfig.MemoryServiceConfig"
+    oneof_index: 0
+    json_name: "memoryService"
+  }
+  nested_type {
+    name: "MemoryServiceConfig"
+    field {
+      name: "application_id"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "applicationId"
+    }
+  }
+  oneof_decl {
+    name: "config"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+message_type {
+  name: "StorageRef"
+  field {
+    name: "backend_type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".learning.gemini.memory.StorageBackendType"
+    json_name: "backendType"
+  }
+  field {
+    name: "memory_service"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".learning.gemini.memory.StorageRef.MemoryServiceRef"
+    oneof_index: 0
+    json_name: "memoryService"
+  }
+  nested_type {
+    name: "MemoryServiceRef"
+    field {
+      name: "application_id"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "applicationId"
+    }
+    field {
+      name: "fact_version"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "factVersion"
+    }
+  }
+  oneof_decl {
+    name: "backend_metadata"
+  }
+  visibility: VISIBILITY_EXPORT
+}
+enum_type {
+  name: "StorageBackendType"
+  value {
+    name: "STORAGE_BACKEND_TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "STORAGE_BACKEND_TYPE_INLINE_SPANNER"
+    number: 1
+  }
+  value {
+    name: "STORAGE_BACKEND_TYPE_MEMORY_SERVICE"
+    number: 2
+  }
+  visibility: VISIBILITY_EXPORT
+}
+options {
+  java_package: "com.google.learning.gemini.memory"
+  java_outer_classname: "StorageProto"
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

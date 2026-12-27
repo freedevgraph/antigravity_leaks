@@ -1,0 +1,13 @@
+
+,learning/genai/beyond/files/proto/file.protobeyond.files>learning/genai/beyond/files/proto/extended_file_metadata.proto<storage/datapol/annotations/proto/semantic_annotations.proto"†
+File
+guri (	B  ð˜ÌRguri
+data (B	  ð˜ìRdata6
+metadata (2.beyond.files.FileMetadataRmetadataJJ"É
+FileMetadata
+name (	B  ð˜ìRname
+	mime_type (	RmimeType(
+source_guri (	B  ð˜ÌR
+sourceGuriO
+extended_metadata (2".beyond.files.ExtendedFileMetadataRextendedMetadataJB0
+,com.google.learning.genai.beyond.files.protoPbeditionspè

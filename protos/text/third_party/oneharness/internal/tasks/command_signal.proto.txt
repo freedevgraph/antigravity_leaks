@@ -1,0 +1,23 @@
+name: "third_party/oneharness/internal/tasks/command_signal.proto"
+package: "oneharness.internal.tasks.internal"
+message_type {
+  name: "CommandProgressTick"
+}
+message_type {
+  name: "CommandNotificationTimeout"
+}
+message_type {
+  name: "CommandOutputReady"
+}
+message_type {
+  name: "CommandStreamFlushTick"
+}
+message_type {
+  name: "CommandExited"
+}
+options {
+  features {
+  }
+}
+syntax: "editions"
+edition: EDITION_2024

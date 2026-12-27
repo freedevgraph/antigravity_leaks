@@ -1,0 +1,131 @@
+name: "frameworks/protobuf/protoui/protoui.proto"
+package: "frameworks.protobuf.protoui"
+dependency: "net/proto2/proto/descriptor.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ReplaceText"
+  field {
+    name: "match"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "match"
+  }
+  field {
+    name: "replace_with"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".frameworks.protobuf.protoui.ReplaceText.ReplacementValue"
+    json_name: "replaceWith"
+  }
+  enum_type {
+    name: "ReplacementValue"
+    value {
+      name: "UNDEFINED"
+      number: 0
+    }
+    value {
+      name: "SSO_USER"
+      number: 1
+    }
+  }
+}
+message_type {
+  name: "FieldUiOptions"
+  field {
+    name: "displayed_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayedName"
+  }
+  field {
+    name: "short_description"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "shortDescription"
+  }
+  field {
+    name: "long_description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "longDescription"
+  }
+  field {
+    name: "replace"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".frameworks.protobuf.protoui.ReplaceText"
+    json_name: "replace"
+  }
+}
+message_type {
+  name: "OneOfGroupUiOptions"
+  field {
+    name: "displayed_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayedName"
+  }
+  field {
+    name: "initially_expanded"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    default_value: "true"
+    json_name: "initiallyExpanded"
+  }
+  field {
+    name: "short_description"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "shortDescription"
+  }
+}
+message_type {
+  name: "EnumValueUiOptions"
+  field {
+    name: "displayed_name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "displayedName"
+  }
+}
+extension {
+  name: "field_ui"
+  extendee: ".proto2.FieldOptions"
+  number: 325921004
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".frameworks.protobuf.protoui.FieldUiOptions"
+  json_name: "fieldUi"
+}
+extension {
+  name: "oneof_ui"
+  extendee: ".proto2.OneofOptions"
+  number: 325921004
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".frameworks.protobuf.protoui.OneOfGroupUiOptions"
+  json_name: "oneofUi"
+}
+extension {
+  name: "enum_value_ui"
+  extendee: ".proto2.EnumValueOptions"
+  number: 388265573
+  label: LABEL_OPTIONAL
+  type: TYPE_MESSAGE
+  type_name: ".frameworks.protobuf.protoui.EnumValueUiOptions"
+  json_name: "enumValueUi"
+}
+options {
+  java_package: "com.google.frameworks.protobuf.protoui"
+  java_multiple_files: true
+}

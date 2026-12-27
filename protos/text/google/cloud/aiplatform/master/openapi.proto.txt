@@ -1,0 +1,379 @@
+name: "google/cloud/aiplatform/master/openapi.proto"
+package: "google.cloud.aiplatform.master"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "google/protobuf/struct.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "Schema"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.cloud.aiplatform.master.Type"
+    options {
+    }
+    json_name: "type"
+  }
+  field {
+    name: "format"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "format"
+  }
+  field {
+    name: "title"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "title"
+  }
+  field {
+    name: "description"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "description"
+  }
+  field {
+    name: "nullable"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_BOOL
+    options {
+    }
+    json_name: "nullable"
+  }
+  field {
+    name: "default"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Value"
+    options {
+    }
+    json_name: "default"
+  }
+  field {
+    name: "items"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "items"
+  }
+  field {
+    name: "prefix_items"
+    number: 30
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "prefixItems"
+  }
+  field {
+    name: "min_items"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "minItems"
+  }
+  field {
+    name: "max_items"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "maxItems"
+  }
+  field {
+    name: "enum"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "enum"
+  }
+  field {
+    name: "properties"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema.PropertiesEntry"
+    options {
+    }
+    json_name: "properties"
+  }
+  field {
+    name: "property_ordering"
+    number: 25
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "propertyOrdering"
+  }
+  field {
+    name: "required"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "required"
+  }
+  field {
+    name: "min_properties"
+    number: 14
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "minProperties"
+  }
+  field {
+    name: "max_properties"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "maxProperties"
+  }
+  field {
+    name: "minimum"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "minimum"
+  }
+  field {
+    name: "maximum"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_DOUBLE
+    options {
+    }
+    json_name: "maximum"
+  }
+  field {
+    name: "min_length"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "minLength"
+  }
+  field {
+    name: "max_length"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "maxLength"
+  }
+  field {
+    name: "pattern"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "pattern"
+  }
+  field {
+    name: "example"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Value"
+    options {
+    }
+    json_name: "example"
+  }
+  field {
+    name: "one_of"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "oneOf"
+  }
+  field {
+    name: "any_of"
+    number: 11
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "anyOf"
+  }
+  field {
+    name: "all_of"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "allOf"
+  }
+  field {
+    name: "not"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "not"
+  }
+  field {
+    name: "additional_properties"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Value"
+    options {
+    }
+    json_name: "additionalProperties"
+  }
+  field {
+    name: "additional_properties_schema"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema"
+    options {
+    }
+    json_name: "additionalPropertiesSchema"
+  }
+  field {
+    name: "ref"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "ref"
+  }
+  field {
+    name: "defs"
+    number: 28
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.cloud.aiplatform.master.Schema.DefsEntry"
+    options {
+    }
+    json_name: "defs"
+  }
+  nested_type {
+    name: "PropertiesEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.Schema"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+  nested_type {
+    name: "DefsEntry"
+    field {
+      name: "key"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "key"
+    }
+    field {
+      name: "value"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.cloud.aiplatform.master.Schema"
+      json_name: "value"
+    }
+    options {
+      map_entry: true
+    }
+  }
+}
+enum_type {
+  name: "Type"
+  value {
+    name: "TYPE_UNSPECIFIED"
+    number: 0
+  }
+  value {
+    name: "STRING"
+    number: 1
+  }
+  value {
+    name: "NUMBER"
+    number: 2
+  }
+  value {
+    name: "INTEGER"
+    number: 3
+  }
+  value {
+    name: "BOOLEAN"
+    number: 4
+  }
+  value {
+    name: "ARRAY"
+    number: 5
+  }
+  value {
+    name: "OBJECT"
+    number: 6
+  }
+  value {
+    name: "NULL"
+    number: 7
+  }
+}
+options {
+  java_package: "com.google.cloud.aiplatform.master"
+  java_outer_classname: "OpenApiProto"
+  java_multiple_files: true
+  csharp_namespace: "Google.Cloud.AIPlatform.Master"
+  php_namespace: "Google\\Cloud\\AIPlatform\\Master"
+  ruby_package: "Google::Cloud::AIPlatform::Master"
+}
+syntax: "proto3"

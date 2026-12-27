@@ -1,0 +1,652 @@
+name: "privacy/data_governance/attributes/proto/data_integrity.proto"
+package: "privacy.data_governance.attributes"
+dependency: "google/api/inclusion.proto"
+dependency: "google/protobuf/duration.proto"
+dependency: "privacy/data_governance/attributes/proto/classification.proto"
+message_type {
+  name: "DataIntegrity"
+  field {
+    name: "contact_team_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "contactTeamId"
+  }
+  field {
+    name: "plan_id"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "planId"
+  }
+  field {
+    name: "source_of_truth"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.DataIntegrity.SourceOfTruth"
+    options {
+    }
+    json_name: "sourceOfTruth"
+  }
+  field {
+    name: "business_importance"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.DataIntegrity.BusinessImportance"
+    options {
+    }
+    json_name: "businessImportance"
+  }
+  field {
+    name: "data_integrity_ring"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.DataIntegrity.DataIntegrityRing"
+    options {
+    }
+    json_name: "dataIntegrityRing"
+  }
+  field {
+    name: "recovery_objective_set"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.DataIntegrity.RecoveryObjectiveSet"
+    options {
+    }
+    json_name: "recoveryObjectiveSet"
+  }
+  field {
+    name: "custom"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Custom"
+    json_name: "custom"
+  }
+  nested_type {
+    name: "RecoveryPointObjective"
+    field {
+      name: "max_age_of_recovery_point"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Toolbox.DurationObjective"
+      options {
+      }
+      json_name: "maxAgeOfRecoveryPoint"
+    }
+  }
+  nested_type {
+    name: "RecoveryWindowObjective"
+    field {
+      name: "min_recovery_data_retention"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Toolbox.DurationObjective"
+      options {
+      }
+      json_name: "minRecoveryDataRetention"
+    }
+  }
+  nested_type {
+    name: "RecoveryTimeObjective"
+    field {
+      name: "recovery_time_objective"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.Toolbox.DurationObjective"
+      options {
+      }
+      json_name: "recoveryTimeObjective"
+    }
+    field {
+      name: "max_fraction_of_rto_for_restore"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_FLOAT
+      options {
+      }
+      json_name: "maxFractionOfRtoForRestore"
+    }
+  }
+  nested_type {
+    name: "RecoveryObjectiveSet"
+    field {
+      name: "recovery_scenario"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.RecoveryScenario"
+      options {
+      }
+      json_name: "recoveryScenario"
+    }
+    field {
+      name: "rpo"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.DataIntegrity.RecoveryPointObjective"
+      options {
+      }
+      json_name: "rpo"
+    }
+    field {
+      name: "rwo"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.DataIntegrity.RecoveryWindowObjective"
+      options {
+      }
+      json_name: "rwo"
+    }
+    field {
+      name: "rto"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.DataIntegrity.RecoveryTimeObjective"
+      options {
+      }
+      json_name: "rto"
+    }
+  }
+  enum_type {
+    name: "SourceOfTruth"
+    value {
+      name: "UNDEFINED_SOURCE_OF_TRUTH"
+      number: 0
+    }
+    value {
+      name: "SOURCE_OF_TRUTH_YES"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "SOURCE_OF_TRUTH_NO"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "BusinessImportance"
+    value {
+      name: "UNDEFINED_BUSINESS_IMPORTANCE"
+      number: 0
+    }
+    value {
+      name: "BUSINESS_IMPORTANCE_CRITICAL"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "BUSINESS_IMPORTANCE_MINOR"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "DataIntegrityRing"
+    value {
+      name: "DATA_INTEGRITY_RING_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "DATA_INTEGRITY_RING_MISSION_CRITICAL"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "DATA_INTEGRITY_RING_HIGH_VALUE"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "DATA_INTEGRITY_RING_MEDIUM_VALUE"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "DATA_INTEGRITY_RING_LOW_VALUE"
+      number: 4
+      options {
+      }
+    }
+    value {
+      name: "DATA_INTEGRITY_RING_UNPROTECTED"
+      number: 5
+      options {
+      }
+    }
+    value {
+      name: "DATA_INTEGRITY_RING_NA"
+      number: 6
+      options {
+      }
+    }
+  }
+}
+message_type {
+  name: "Toolbox"
+  nested_type {
+    name: "DurationObjective"
+    field {
+      name: "goal"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      oneof_index: 0
+      json_name: "goal"
+      proto3_optional: true
+    }
+    field {
+      name: "period"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      oneof_index: 1
+      json_name: "period"
+      proto3_optional: true
+    }
+    field {
+      name: "error_budget"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_DOUBLE
+      options {
+      }
+      oneof_index: 2
+      json_name: "errorBudget"
+      proto3_optional: true
+    }
+    oneof_decl {
+      name: "_goal"
+    }
+    oneof_decl {
+      name: "_period"
+    }
+    oneof_decl {
+      name: "_error_budget"
+    }
+  }
+  enum_type {
+    name: "RecoveryScenario"
+    value {
+      name: "UNDEFINED_RECOVERY_SCENARIO"
+      number: 0
+    }
+    value {
+      name: "RECOVERY_SCENARIO_INFRASTRUCTURE_FAILURE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "RECOVERY_SCENARIO_APPLICATION_FAILURE"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "BackupStatus"
+    value {
+      name: "BACKUP_STATUS_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "NO_BACKUPS"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "MANUAL_BACKUPS"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "AUTOMATIC_BACKUPS"
+      number: 3
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "BackupAlertStatus"
+    value {
+      name: "BACKUPALERTSTATUS_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "NO_ALERTS"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "ALERTING"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "RecoveryType"
+    value {
+      name: "RECOVERY_TYPE_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "NO_RECOVERY_POSSIBLE"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "REGENERATE"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "RESTORE"
+      number: 3
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "RecoveryTestingStatus"
+    value {
+      name: "RECOVERY_TESTING_UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "NO_RECOVERY_TESTING"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "MANUAL_RESTORE_TESTING"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "AUTOMATED_RESTORE_TESTING"
+      number: 3
+      options {
+      }
+    }
+    value {
+      name: "AUTOMATED_RESTORE_TESTING_WITH_MONITORING"
+      number: 4
+      options {
+      }
+    }
+  }
+}
+message_type {
+  name: "Custom"
+  field {
+    name: "geo"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Custom.Geo"
+    options {
+    }
+    json_name: "geo"
+  }
+  field {
+    name: "play"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Custom.Play"
+    options {
+    }
+    json_name: "play"
+  }
+  field {
+    name: "platdev"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.Custom.PlatDev"
+    options {
+    }
+    json_name: "platdev"
+  }
+  nested_type {
+    name: "Geo"
+    field {
+      name: "backup_status"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.BackupStatus"
+      options {
+      }
+      json_name: "backupStatus"
+    }
+    field {
+      name: "recovery_point_objective"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "recoveryPointObjective"
+    }
+    field {
+      name: "full_restore_estimate"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "fullRestoreEstimate"
+    }
+    field {
+      name: "backup_alert_status"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.BackupAlertStatus"
+      options {
+      }
+      json_name: "backupAlertStatus"
+    }
+    field {
+      name: "recovery_type"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.RecoveryType"
+      options {
+      }
+      json_name: "recoveryType"
+    }
+    field {
+      name: "recovery_testing_status"
+      number: 6
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.RecoveryTestingStatus"
+      options {
+      }
+      json_name: "recoveryTestingStatus"
+    }
+  }
+  nested_type {
+    name: "Play"
+    field {
+      name: "backup_status"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.BackupStatus"
+      options {
+      }
+      json_name: "backupStatus"
+    }
+    field {
+      name: "recovery_point_objective"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "recoveryPointObjective"
+    }
+    field {
+      name: "single_key_restore_estimate"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "singleKeyRestoreEstimate"
+    }
+    field {
+      name: "full_restore_estimate"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.protobuf.Duration"
+      options {
+      }
+      json_name: "fullRestoreEstimate"
+    }
+    field {
+      name: "backup_alert_status"
+      number: 7
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.BackupAlertStatus"
+      options {
+      }
+      json_name: "backupAlertStatus"
+    }
+    field {
+      name: "replication_type"
+      number: 8
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Custom.Play.ReplicationType"
+      options {
+      }
+      json_name: "replicationType"
+    }
+    field {
+      name: "recovery_type"
+      number: 9
+      label: LABEL_REPEATED
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Toolbox.RecoveryType"
+      options {
+      }
+      json_name: "recoveryType"
+    }
+    enum_type {
+      name: "ReplicationType"
+      value {
+        name: "UNDEFINED_REPLICATIONTYPE"
+        number: 0
+      }
+      value {
+        name: "SINGLY_HOMED"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "MULTI_ZONE"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "MULTI_REGION"
+        number: 3
+        options {
+        }
+      }
+    }
+  }
+  nested_type {
+    name: "PlatDev"
+    field {
+      name: "durability"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.Custom.PlatDev.Durability"
+      options {
+      }
+      json_name: "durability"
+    }
+    enum_type {
+      name: "Durability"
+      value {
+        name: "UNDEFINED_DURABILITY"
+        number: 0
+      }
+      value {
+        name: "AUTHORITATIVE"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "DERIVABLE"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "TRIVIAL"
+        number: 3
+        options {
+        }
+      }
+    }
+  }
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes"
+  java_multiple_files: true
+}
+syntax: "proto3"

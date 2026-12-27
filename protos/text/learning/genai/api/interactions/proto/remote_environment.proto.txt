@@ -1,0 +1,876 @@
+name: "learning/genai/api/interactions/proto/remote_environment.proto"
+package: "genai"
+dependency: "google/api/inclusion.proto"
+dependency: "google/api/visibility.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "FilesystemRequest"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "read_file"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.ReadFile"
+    oneof_index: 0
+    json_name: "readFile"
+  }
+  field {
+    name: "write_file"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.WriteFile"
+    oneof_index: 0
+    json_name: "writeFile"
+  }
+  field {
+    name: "write_file_data"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.WriteFileData"
+    oneof_index: 0
+    json_name: "writeFileData"
+  }
+  field {
+    name: "stat"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.Stat"
+    oneof_index: 0
+    json_name: "stat"
+  }
+  field {
+    name: "read_dir"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.ReadDir"
+    oneof_index: 0
+    json_name: "readDir"
+  }
+  field {
+    name: "mkdir_all"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.MkdirAll"
+    oneof_index: 0
+    json_name: "mkdirAll"
+  }
+  field {
+    name: "remove"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.Remove"
+    oneof_index: 0
+    json_name: "remove"
+  }
+  field {
+    name: "rename"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.Rename"
+    oneof_index: 0
+    json_name: "rename"
+  }
+  field {
+    name: "cancel"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemRequest.Cancel"
+    oneof_index: 0
+    json_name: "cancel"
+  }
+  nested_type {
+    name: "ReadFile"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "path"
+    }
+    field {
+      name: "offset"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "offset"
+    }
+    field {
+      name: "max_bytes"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "maxBytes"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "WriteFile"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "path"
+    }
+    field {
+      name: "permissions"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "permissions"
+    }
+    field {
+      name: "append"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "append"
+    }
+    field {
+      name: "data"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "data"
+    }
+    field {
+      name: "more_data"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "moreData"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "WriteFileData"
+    field {
+      name: "data"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "data"
+    }
+    field {
+      name: "more_data"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "moreData"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Stat"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "path"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "ReadDir"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "path"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "MkdirAll"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "path"
+    }
+    field {
+      name: "permissions"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "permissions"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Remove"
+    field {
+      name: "path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "path"
+    }
+    field {
+      name: "recursive"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "recursive"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Rename"
+    field {
+      name: "old_path"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "oldPath"
+    }
+    field {
+      name: "new_path"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "newPath"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Cancel"
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "operation"
+  }
+}
+message_type {
+  name: "FilesystemResponse"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "error"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemResponse.Error"
+    oneof_index: 0
+    json_name: "error"
+  }
+  field {
+    name: "read_file_data"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemResponse.ReadFileData"
+    oneof_index: 0
+    json_name: "readFileData"
+  }
+  field {
+    name: "stat"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemResponse.FileInfo"
+    oneof_index: 0
+    json_name: "stat"
+  }
+  field {
+    name: "read_dir_data"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemResponse.ReadDirData"
+    oneof_index: 0
+    json_name: "readDirData"
+  }
+  field {
+    name: "done"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.FilesystemResponse.Done"
+    oneof_index: 0
+    json_name: "done"
+  }
+  nested_type {
+    name: "Error"
+    field {
+      name: "code"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".genai.FilesystemResponse.Error.Code"
+      options {
+      }
+      json_name: "code"
+    }
+    field {
+      name: "message"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "message"
+    }
+    enum_type {
+      name: "Code"
+      value {
+        name: "CODE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "NOT_EXIST"
+        number: 1
+      }
+      value {
+        name: "EXIST"
+        number: 2
+      }
+      value {
+        name: "PERMISSION"
+        number: 3
+      }
+      value {
+        name: "IS_DIR"
+        number: 4
+      }
+      value {
+        name: "NOT_DIR"
+        number: 5
+      }
+      value {
+        name: "INVALID"
+        number: 6
+      }
+      value {
+        name: "UNIMPLEMENTED"
+        number: 7
+      }
+      value {
+        name: "CANCELLED"
+        number: 8
+      }
+      value {
+        name: "OTHER"
+        number: 9
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "ReadFileData"
+    field {
+      name: "data"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "data"
+    }
+    field {
+      name: "more_data"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "moreData"
+    }
+    field {
+      name: "total_size"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "totalSize"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "FileInfo"
+    field {
+      name: "name"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "name"
+    }
+    field {
+      name: "type"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".genai.FilesystemResponse.FileInfo.Type"
+      options {
+      }
+      json_name: "type"
+    }
+    field {
+      name: "permissions"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT32
+      options {
+      }
+      json_name: "permissions"
+    }
+    field {
+      name: "size"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "size"
+    }
+    field {
+      name: "mod_time_micros"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "modTimeMicros"
+    }
+    enum_type {
+      name: "Type"
+      value {
+        name: "TYPE_UNSPECIFIED"
+        number: 0
+      }
+      value {
+        name: "TYPE_REGULAR"
+        number: 1
+      }
+      value {
+        name: "TYPE_DIRECTORY"
+        number: 2
+      }
+      value {
+        name: "TYPE_SYMLINK"
+        number: 3
+      }
+      value {
+        name: "TYPE_NAMED_PIPE"
+        number: 4
+      }
+      value {
+        name: "TYPE_SOCKET"
+        number: 5
+      }
+      value {
+        name: "TYPE_DEVICE"
+        number: 6
+      }
+      value {
+        name: "TYPE_CHAR_DEVICE"
+        number: 7
+      }
+      value {
+        name: "TYPE_IRREGULAR"
+        number: 8
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "ReadDirData"
+    field {
+      name: "entries"
+      number: 1
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".genai.FilesystemResponse.FileInfo"
+      json_name: "entries"
+    }
+    field {
+      name: "more_data"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BOOL
+      options {
+      }
+      json_name: "moreData"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Done"
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "result"
+  }
+}
+message_type {
+  name: "CommandExecutionRequest"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "start"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CommandExecutionRequest.Start"
+    oneof_index: 0
+    json_name: "start"
+  }
+  field {
+    name: "stdin"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CommandExecutionRequest.Stdin"
+    oneof_index: 0
+    json_name: "stdin"
+  }
+  field {
+    name: "close_stdin"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CommandExecutionRequest.CloseStdin"
+    oneof_index: 0
+    json_name: "closeStdin"
+  }
+  field {
+    name: "cancel"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CommandExecutionRequest.Cancel"
+    oneof_index: 0
+    json_name: "cancel"
+  }
+  nested_type {
+    name: "Start"
+    field {
+      name: "command_line"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "commandLine"
+    }
+    field {
+      name: "working_dir"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "workingDir"
+    }
+    field {
+      name: "env"
+      number: 3
+      label: LABEL_REPEATED
+      type: TYPE_MESSAGE
+      type_name: ".genai.CommandExecutionRequest.Start.EnvironmentVariable"
+      json_name: "env"
+    }
+    field {
+      name: "output_file"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "outputFile"
+    }
+    field {
+      name: "max_streamed_bytes"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_INT64
+      options {
+      }
+      json_name: "maxStreamedBytes"
+    }
+    nested_type {
+      name: "EnvironmentVariable"
+      field {
+        name: "name"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_BYTES
+        options {
+          ctype: CORD
+        }
+        json_name: "name"
+      }
+      field {
+        name: "value"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_BYTES
+        options {
+          ctype: CORD
+        }
+        json_name: "value"
+      }
+      options {
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Stdin"
+    field {
+      name: "data"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      options {
+        ctype: CORD
+      }
+      json_name: "data"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "CloseStdin"
+    options {
+    }
+  }
+  nested_type {
+    name: "Cancel"
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "operation"
+  }
+}
+message_type {
+  name: "CommandExecutionResponse"
+  field {
+    name: "request_id"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    json_name: "requestId"
+  }
+  field {
+    name: "started"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CommandExecutionResponse.Started"
+    oneof_index: 0
+    json_name: "started"
+  }
+  field {
+    name: "stdout"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    oneof_index: 0
+    json_name: "stdout"
+  }
+  field {
+    name: "stderr"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_BYTES
+    options {
+      ctype: CORD
+    }
+    oneof_index: 0
+    json_name: "stderr"
+  }
+  field {
+    name: "exited"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CommandExecutionResponse.Exited"
+    oneof_index: 0
+    json_name: "exited"
+  }
+  field {
+    name: "error"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".genai.CommandExecutionResponse.Error"
+    oneof_index: 0
+    json_name: "error"
+  }
+  nested_type {
+    name: "Started"
+    options {
+    }
+  }
+  nested_type {
+    name: "Exited"
+    field {
+      name: "exit_code"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "exitCode"
+    }
+    field {
+      name: "signal"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_INT32
+      options {
+      }
+      json_name: "signal"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "Error"
+    field {
+      name: "message"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      options {
+      }
+      json_name: "message"
+    }
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "event"
+  }
+}
+options {
+  java_package: "com.google.genai"
+  features {
+    field_presence: IMPLICIT
+    enum_type: OPEN
+  }
+}
+syntax: "editions"
+edition: EDITION_2023

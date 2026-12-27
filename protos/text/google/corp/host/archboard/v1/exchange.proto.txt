@@ -1,0 +1,376 @@
+name: "google/corp/host/archboard/v1/exchange.proto"
+package: "google.corp.host.archboard.v1"
+dependency: "google/api/annotations.proto"
+dependency: "google/api/field_behavior.proto"
+dependency: "google/corp/host/archboard/v1/shared.proto"
+dependency: "google/corp/host/archboard/v1/taxonomy.proto"
+dependency: "google/protobuf/field_mask.proto"
+dependency: "google/protobuf/timestamp.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "ExchangeRequest"
+  field {
+    name: "identifier"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.Identifier"
+    json_name: "identifier"
+  }
+  field {
+    name: "star_mask"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "starMask"
+  }
+}
+message_type {
+  name: "ExchangeResponse"
+  field {
+    name: "star"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.ArchboardStar"
+    json_name: "star"
+  }
+}
+message_type {
+  name: "BatchExchangeRequest"
+  field {
+    name: "identifiers"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.Identifier"
+    json_name: "identifiers"
+  }
+  field {
+    name: "star_mask"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "starMask"
+  }
+}
+message_type {
+  name: "BatchExchangeResponse"
+  field {
+    name: "matches"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.BatchExchangeResponse.Match"
+    json_name: "matches"
+  }
+  field {
+    name: "not_found_identifiers"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.Identifier"
+    json_name: "notFoundIdentifiers"
+  }
+  nested_type {
+    name: "Match"
+    field {
+      name: "identifier"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.corp.host.archboard.v1.Identifier"
+      json_name: "identifier"
+    }
+    field {
+      name: "star"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".google.corp.host.archboard.v1.ArchboardStar"
+      json_name: "star"
+    }
+  }
+}
+message_type {
+  name: "Identifier"
+  field {
+    name: "type"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.Identifier.Type"
+    json_name: "type"
+  }
+  field {
+    name: "value"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "value"
+  }
+  enum_type {
+    name: "Type"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "ARCHBOARD"
+      number: 1
+    }
+    value {
+      name: "ARCHBOARD_WITH_RETIRED"
+      number: 3
+    }
+    value {
+      name: "PRIMARY_FQDN"
+      number: 2
+    }
+    value {
+      name: "GCE_ID"
+      number: 4
+    }
+    value {
+      name: "MAC_ADDRESS"
+      number: 5
+    }
+    value {
+      name: "EK_CERT_FINGERPRINT"
+      number: 6
+    }
+  }
+}
+message_type {
+  name: "ArchboardStar"
+  field {
+    name: "identity"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.Identity"
+    json_name: "identity"
+  }
+  field {
+    name: "create_time"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "createTime"
+  }
+  field {
+    name: "update_time"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "updateTime"
+  }
+  field {
+    name: "primary_fqdn"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "primaryFqdn"
+  }
+  field {
+    name: "hardware_identifier"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.HardwareIdentifier"
+    json_name: "hardwareIdentifier"
+  }
+}
+message_type {
+  name: "StarConstraints"
+  field {
+    name: "start_last_updated_at"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "startLastUpdatedAt"
+  }
+  field {
+    name: "end_last_updated_at"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.Timestamp"
+    json_name: "endLastUpdatedAt"
+  }
+  field {
+    name: "taxonomy_types"
+    number: 3
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.Type"
+    options {
+    }
+    json_name: "taxonomyTypes"
+  }
+  field {
+    name: "taxonomy_filter_strategy"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".google.corp.host.archboard.v1.StarConstraints.FilterStrategy"
+    options {
+    }
+    json_name: "taxonomyFilterStrategy"
+  }
+  enum_type {
+    name: "FilterStrategy"
+    value {
+      name: "FILTER_STRATEGY_UNSPECIFIED"
+      number: 0
+    }
+    value {
+      name: "FILTER_STRATEGY_INCLUDE"
+      number: 1
+    }
+    value {
+      name: "FILTER_STRATEGY_EXCLUDE"
+      number: 2
+    }
+  }
+}
+message_type {
+  name: "SearchRequest"
+  field {
+    name: "query"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "query"
+  }
+  field {
+    name: "page_size"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pageToken"
+  }
+  field {
+    name: "star_mask"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "starMask"
+  }
+}
+message_type {
+  name: "SearchResponse"
+  field {
+    name: "results"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.ArchboardStar"
+    json_name: "results"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+}
+message_type {
+  name: "ListArchboardStarsRequest"
+  field {
+    name: "page_size"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "pageSize"
+  }
+  field {
+    name: "page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "pageToken"
+  }
+  field {
+    name: "star_mask"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.protobuf.FieldMask"
+    json_name: "starMask"
+  }
+  field {
+    name: "constraints"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.StarConstraints"
+    json_name: "constraints"
+  }
+}
+message_type {
+  name: "ListArchboardStarsResponse"
+  field {
+    name: "results"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".google.corp.host.archboard.v1.ArchboardStar"
+    json_name: "results"
+  }
+  field {
+    name: "next_page_token"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "nextPageToken"
+  }
+}
+service {
+  name: "ArchboardExchange"
+  method {
+    name: "Exchange"
+    input_type: ".google.corp.host.archboard.v1.ExchangeRequest"
+    output_type: ".google.corp.host.archboard.v1.ExchangeResponse"
+    options {
+    }
+  }
+  method {
+    name: "BatchExchange"
+    input_type: ".google.corp.host.archboard.v1.BatchExchangeRequest"
+    output_type: ".google.corp.host.archboard.v1.BatchExchangeResponse"
+    options {
+    }
+  }
+  method {
+    name: "Search"
+    input_type: ".google.corp.host.archboard.v1.SearchRequest"
+    output_type: ".google.corp.host.archboard.v1.SearchResponse"
+    options {
+    }
+  }
+  method {
+    name: "ListArchboardStars"
+    input_type: ".google.corp.host.archboard.v1.ListArchboardStarsRequest"
+    output_type: ".google.corp.host.archboard.v1.ListArchboardStarsResponse"
+    options {
+    }
+  }
+}
+options {
+}
+syntax: "proto3"

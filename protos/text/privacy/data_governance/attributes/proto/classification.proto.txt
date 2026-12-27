@@ -1,0 +1,1128 @@
+name: "privacy/data_governance/attributes/proto/classification.proto"
+package: "privacy.data_governance.attributes.classification"
+dependency: "google/api/inclusion.proto"
+dependency: "net/proto2/proto/descriptor.proto"
+message_type {
+  name: "Category"
+  field {
+    name: "location"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "location"
+  }
+  field {
+    name: "financial"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "financial"
+  }
+  field {
+    name: "payment_instrument"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "paymentInstrument"
+  }
+  field {
+    name: "health"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "health"
+  }
+  field {
+    name: "hipaa"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "hipaa"
+  }
+  field {
+    name: "employee"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "employee"
+  }
+  field {
+    name: "geo_location"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.classification.Category.GeoLocation"
+    options {
+    }
+    json_name: "geoLocation"
+  }
+  field {
+    name: "children_data"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+      deprecated: true
+    }
+    json_name: "childrenData"
+  }
+  field {
+    name: "children_product"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "childrenProduct"
+  }
+  field {
+    name: "audio_data"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "audioData"
+  }
+  field {
+    name: "has_xfood"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "hasXfood"
+  }
+  field {
+    name: "consumer_health_and_fitness"
+    number: 13
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.ConsumerHealthAndFitness"
+    options {
+      deprecated: true
+    }
+    json_name: "consumerHealthAndFitness"
+  }
+  field {
+    name: "public_user_data"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.PublicUserData"
+    options {
+    }
+    json_name: "publicUserData"
+  }
+  field {
+    name: "minors_data"
+    number: 15
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.classification.Category.MinorData"
+    options {
+    }
+    json_name: "minorsData"
+  }
+  field {
+    name: "user_class"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".privacy.data_governance.attributes.classification.Category.UserClass"
+    json_name: "userClass"
+  }
+  field {
+    name: "smart_home"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+    options {
+    }
+    json_name: "smartHome"
+  }
+  field {
+    name: "children_data_lifecycle_type"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".privacy.data_governance.attributes.classification.Category.ChildrenDataLifecycleType"
+    options {
+    }
+    oneof_index: 0
+    json_name: "childrenDataLifecycleType"
+    proto3_optional: true
+  }
+  nested_type {
+    name: "GeoLocation"
+    field {
+      name: "location_type"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.GeoLocation.LocationType"
+      json_name: "locationType"
+    }
+    field {
+      name: "coarse"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.GeoLocation.Coarse"
+      json_name: "coarse"
+    }
+    field {
+      name: "traces"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.GeoLocation.Traces"
+      json_name: "traces"
+    }
+    enum_type {
+      name: "LocationType"
+      value {
+        name: "LOCATION_UNDEFINED"
+        number: 0
+      }
+      value {
+        name: "USER_LOCATION"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "USER_DIRECT_LOCATION"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "USER_INDIRECT_LOCATION"
+        number: 3
+        options {
+        }
+      }
+      value {
+        name: "USER_CONTEXTUAL_LOCATION"
+        number: 4
+        options {
+        }
+      }
+      value {
+        name: "NOT_A_USER_LOCATION"
+        number: 5
+        options {
+        }
+      }
+      value {
+        name: "USER_PLACE_OF_INTEREST"
+        number: 7
+        options {
+        }
+      }
+      value {
+        name: "USER_HOME_LOCATION"
+        number: 8
+        options {
+        }
+      }
+      value {
+        name: "USER_WORK_LOCATION"
+        number: 9
+        options {
+        }
+      }
+      value {
+        name: "LOCATION_OTHER"
+        number: 6
+        options {
+        }
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "Coarse"
+      value {
+        name: "COARSE_UNDEFINED"
+        number: 0
+      }
+      value {
+        name: "NOT_COARSE"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "COARSE_AT_1_PLUS_1_LEVEL"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "COARSE_AT_3_PLUS_1_LEVEL"
+        number: 3
+        options {
+        }
+      }
+      value {
+        name: "COARSE_AT_COUNTRY_LEVEL"
+        number: 4
+        options {
+        }
+      }
+      value {
+        name: "COARSE_OTHER"
+        number: 5
+        options {
+        }
+      }
+      options {
+      }
+    }
+    enum_type {
+      name: "Traces"
+      value {
+        name: "TRACES_UNDEFINED"
+        number: 0
+      }
+      value {
+        name: "CONTAIN_MULTIPLE_LOCATIONS"
+        number: 1
+        options {
+        }
+      }
+      value {
+        name: "ONLY_SINGLE_LOCATION"
+        number: 2
+        options {
+        }
+      }
+      value {
+        name: "TRACES_OTHER"
+        number: 3
+        options {
+        }
+      }
+      options {
+      }
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "TeensCategory"
+    field {
+      name: "teens_data"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "teensData"
+    }
+  }
+  nested_type {
+    name: "ChildrenCategory"
+    field {
+      name: "children_data"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "childrenData"
+    }
+    field {
+      name: "unicorns_data"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "unicornsData"
+    }
+    field {
+      name: "griffins_data"
+      number: 3
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "griffinsData"
+    }
+    field {
+      name: "edu_children_data"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "eduChildrenData"
+    }
+  }
+  nested_type {
+    name: "MinorData"
+    field {
+      name: "teens_category"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.classification.Category.TeensCategory"
+      json_name: "teensCategory"
+    }
+    field {
+      name: "children_category"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.classification.Category.ChildrenCategory"
+      json_name: "childrenCategory"
+    }
+  }
+  nested_type {
+    name: "ManagedCategory"
+    field {
+      name: "non_edu_managed"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "nonEduManaged"
+    }
+    field {
+      name: "edu"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "edu"
+    }
+    options {
+    }
+  }
+  nested_type {
+    name: "UserClass"
+    field {
+      name: "managed"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".privacy.data_governance.attributes.classification.Category.ManagedCategory"
+      options {
+      }
+      json_name: "managed"
+    }
+    field {
+      name: "any_managed_account"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".privacy.data_governance.attributes.classification.Category.HasCategory"
+      options {
+      }
+      json_name: "anyManagedAccount"
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "HasCategory"
+    value {
+      name: "UNDEFINED"
+      number: 0
+    }
+    value {
+      name: "YES"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "NO"
+      number: 2
+      options {
+      }
+    }
+  }
+  enum_type {
+    name: "ConsumerHealthAndFitness"
+    value {
+      name: "CONSUMER_HEALTH_AND_FITNESS_TYPE_UNDEFINED"
+      number: 0
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "CHF_PROTECTED_HEALTH_INFORMATION"
+      number: 1
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "CHF_NON_PROTECTED_HEALTH_INFORMATION"
+      number: 2
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "CHF_ENTERPRISE"
+      number: 3
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "CHF_RESEARCH"
+      number: 4
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "CHF_ACHF"
+      number: 5
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "CHF_ACHF_MBD_HFALD"
+      number: 6
+      options {
+        deprecated: true
+      }
+    }
+    value {
+      name: "CHF_ACHF_NON_MBD_HFALD"
+      number: 7
+      options {
+        deprecated: true
+      }
+    }
+    options {
+      deprecated: true
+    }
+  }
+  enum_type {
+    name: "PublicUserData"
+    value {
+      name: "PUBLIC_USER_DATA_UNDEFINED"
+      number: 0
+    }
+    value {
+      name: "NOT_PUBLIC_USER_DATA"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "PUBLIC_USER_DATA"
+      number: 2
+      options {
+      }
+    }
+    value {
+      name: "SEPARATED_PUBLIC_USER_DATA"
+      number: 3
+      options {
+      }
+    }
+    options {
+    }
+  }
+  enum_type {
+    name: "ChildrenDataLifecycleType"
+    value {
+      name: "CHILDREN_DATA_LIFECYCLE_TYPE_UNDEFINED"
+      number: 0
+    }
+    value {
+      name: "CHILDREN_DATA_LIFECYCLE_TYPE_USER_AGE_BASED"
+      number: 1
+      options {
+      }
+    }
+    value {
+      name: "CHILDREN_DATA_LIFECYCLE_TYPE_DATA_CREATION_TIME_BASED"
+      number: 2
+      options {
+      }
+    }
+    options {
+    }
+  }
+  options {
+  }
+  oneof_decl {
+    name: "_children_data_lifecycle_type"
+  }
+  reserved_range {
+    start: 6
+    end: 7
+  }
+}
+enum_type {
+  name: "Source"
+  value {
+    name: "SOURCE_UNDEFINED"
+    number: 0
+  }
+  value {
+    name: "SOURCE_OTHER"
+    number: 1
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SOURCE_GOOGLE"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_OTHER_BETS"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_GENERATED_TEST"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_USER"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_END_USER"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_CUSTOMER"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_CUSTOMER_OF_CUSTOMER"
+    number: 10
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SOURCE_ENTERPRISE_CUSTOMER"
+    number: 11
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "SOURCE_PUBLIC"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_THIRD_PARTY"
+    number: 9
+    options {
+    }
+  }
+  value {
+    name: "SOURCE_BUSINESS_USER"
+    number: 12
+    options {
+    }
+  }
+  options {
+  }
+}
+enum_type {
+  name: "SemanticContext"
+  value {
+    name: "CONTEXT_UNDEFINED"
+    number: 0
+  }
+  value {
+    name: "CONTEXT_OTHER"
+    number: 1
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "CONTEXT_METADATA"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "CONTEXT_CONTENT"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "CONTEXT_CORE_CONTENT"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "CONTEXT_SECURITY_CONFIGURATION"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "CONTEXT_CONFIGURATION"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "CONTEXT_ATTRIBUTE"
+    number: 6
+    options {
+    }
+  }
+  options {
+  }
+}
+enum_type {
+  name: "Confidentiality"
+  value {
+    name: "CONFIDENTIALITY_UNDEFINED"
+    number: 0
+  }
+  value {
+    name: "CONFIDENTIALITY_PUBLIC"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "CONFIDENTIALITY_CONFIDENTIAL"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "CONFIDENTIALITY_NEED_TO_KNOW"
+    number: 3
+    options {
+    }
+  }
+  options {
+  }
+}
+enum_type {
+  name: "DatasetTag"
+  value {
+    name: "UNKNOWN_DATASET"
+    number: 0
+  }
+  value {
+    name: "OTHER_DATASET"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "HULK"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "OOLONG"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "PHOTOS_BACKEND_DATA"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "PHOTOS_BACKEND_GMAIL_DATA"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "PHOTOS_BACKEND_BENCHMARKS_DATA"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "GMAIL_DATA"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "LOCAL_REVIEWS"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "DATASET_FOOTPRINTS_ASSISTANT_DATA"
+    number: 9
+    options {
+      deprecated: true
+    }
+  }
+  value {
+    name: "DATASET_FOOTPRINTS_CHROME_DATA"
+    number: 10
+    options {
+    }
+  }
+  value {
+    name: "DATASET_FOOTPRINTS_LENS_DATA"
+    number: 11
+    options {
+    }
+  }
+  value {
+    name: "DATASET_FOOTPRINTS_PHOTOS_DATA"
+    number: 12
+    options {
+    }
+  }
+  value {
+    name: "DATASET_FOOTPRINTS_SPEECH_DATA"
+    number: 13
+    options {
+    }
+  }
+  value {
+    name: "DATASET_ASSISTANT_DATA"
+    number: 14
+    options {
+    }
+  }
+  value {
+    name: "DATASET_PAYMENTS_DATA"
+    number: 15
+    options {
+    }
+  }
+  value {
+    name: "DATASET_ML_WORKFLOW_DATA"
+    number: 16
+    options {
+    }
+  }
+}
+enum_type {
+  name: "Identifiability"
+  value {
+    name: "IDENTIFIABILITY_UNDEFINED"
+    number: 0
+  }
+  value {
+    name: "IDENTIFIABILITY_IDENTIFIABLE"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "IDENTIFIABILITY_PSEUDONYMOUS"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "IDENTIFIABILITY_ANONYMOUS"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "IDENTIFIABILITY_TWO_PHASE_AGGREGATED"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "IDENTIFIABILITY_INHERENTLY_NON_IDENTIFIABLE"
+    number: 5
+    options {
+    }
+  }
+  options {
+  }
+}
+enum_type {
+  name: "Pseudonymization"
+  value {
+    name: "PSEUDONYMIZATION_UNDEFINED"
+    number: 0
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_PER_USER_UNAGGREGATED_PSEUDO_IDENTIFIED"
+    number: 1
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_PER_USER_UNAGGREGATED_DEIDENTIFIED"
+    number: 2
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_PER_USER_AGGREGATED_PSEUDO_IDENTIFIED"
+    number: 3
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_PER_USER_AGGREGATED_DEIDENTIFIED"
+    number: 4
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_MULTI_USER_AGGREGATED_WITH_ID_LISTS"
+    number: 5
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_MULTI_USER_AGGREGATED_WITH_ID_COUNTS"
+    number: 6
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_MULTI_USER_AGGREGATED_NO_IDS"
+    number: 7
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_PER_USER_NONSTANDARD"
+    number: 8
+    options {
+    }
+  }
+  value {
+    name: "PSEUDONYMIZATION_MULTI_USER_NONSTANDARD"
+    number: 9
+    options {
+    }
+  }
+  options {
+  }
+}
+extension {
+  name: "label"
+  extendee: ".proto2.EnumValueOptions"
+  number: 204438976
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "label"
+}
+extension {
+  name: "description"
+  extendee: ".proto2.EnumValueOptions"
+  number: 204438977
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "description"
+}
+extension {
+  name: "parent"
+  extendee: ".proto2.EnumValueOptions"
+  number: 206747693
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "parent"
+}
+extension {
+  name: "expected_confidentiality"
+  extendee: ".proto2.EnumValueOptions"
+  number: 307833595
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "expectedConfidentiality"
+}
+extension {
+  name: "disabled"
+  extendee: ".proto2.EnumValueOptions"
+  number: 308218636
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "disabled"
+}
+extension {
+  name: "go_link"
+  extendee: ".proto2.EnumValueOptions"
+  number: 321358229
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "goLink"
+}
+extension {
+  name: "deprecated_message"
+  extendee: ".proto2.EnumValueOptions"
+  number: 377074388
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "deprecatedMessage"
+}
+extension {
+  name: "deprecated_as_an_error"
+  extendee: ".proto2.EnumValueOptions"
+  number: 376796538
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "deprecatedAsAnError"
+}
+extension {
+  name: "field_label"
+  extendee: ".proto2.FieldOptions"
+  number: 233938569
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldLabel"
+}
+extension {
+  name: "field_description"
+  extendee: ".proto2.FieldOptions"
+  number: 233938575
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldDescription"
+}
+extension {
+  name: "field_expected_confidentiality"
+  extendee: ".proto2.FieldOptions"
+  number: 307041375
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldExpectedConfidentiality"
+}
+extension {
+  name: "field_disabled"
+  extendee: ".proto2.FieldOptions"
+  number: 308602115
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "fieldDisabled"
+}
+extension {
+  name: "field_go_link"
+  extendee: ".proto2.FieldOptions"
+  number: 321231810
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldGoLink"
+}
+extension {
+  name: "field_deprecated_message"
+  extendee: ".proto2.FieldOptions"
+  number: 377079205
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "fieldDeprecatedMessage"
+}
+extension {
+  name: "field_deprecated_as_an_error"
+  extendee: ".proto2.FieldOptions"
+  number: 377276026
+  label: LABEL_OPTIONAL
+  type: TYPE_BOOL
+  json_name: "fieldDeprecatedAsAnError"
+}
+extension {
+  name: "enum_description"
+  extendee: ".proto2.EnumOptions"
+  number: 306455367
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "enumDescription"
+}
+extension {
+  name: "enum_go_link"
+  extendee: ".proto2.EnumOptions"
+  number: 321189327
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "enumGoLink"
+}
+extension {
+  name: "message_description"
+  extendee: ".proto2.MessageOptions"
+  number: 306457841
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "messageDescription"
+}
+extension {
+  name: "message_go_link"
+  extendee: ".proto2.MessageOptions"
+  number: 321173585
+  label: LABEL_OPTIONAL
+  type: TYPE_STRING
+  json_name: "messageGoLink"
+}
+options {
+  java_package: "com.google.privacy.datagovernance.attributes.classification"
+  java_multiple_files: true
+}
+syntax: "proto3"

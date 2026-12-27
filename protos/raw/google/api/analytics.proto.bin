@@ -1,0 +1,21 @@
+
+google/api/analytics.proto
+google.apigoogle/api/inclusion.protogoogle/api/visibility.proto!net/proto2/proto/descriptor.proto"þ
+	Analytics_
+producer_destinations (2*.google.api.Analytics.AnalyticsDestinationRproducerDestinations/
+rules (2.google.api.AnalyticsRuleRrules_
+AnalyticsDestination-
+monitored_resource (	RmonitoredResource
+metrics (	Rmetrics"Å
+AnalyticsRule
+selector (	Rselectora
+sampling_configuration (2*.google.api.AnalyticsSamplingConfigurationRsamplingConfigurationt
+business_intelligence (2&.google.api.BusinessIntelligenceConfigBúÒä“GOOGLE_INTERNALRbusinessIntelligence?
+append_trace_id (BúÒä“GOOGLE_INTERNALRappendTraceId"p
+AnalyticsSamplingConfiguration'
+enable_sampling (RenableSampling%
+sampling_ratio (RsamplingRatio"m
+BusinessIntelligenceConfig6
+active_developer_method (RactiveDeveloperMethod:úÒä“GOOGLE_INTERNALBTŠÕÛÒ%
+#proto_file:google/api/service.proto
+com.google.apiBAnalyticsProtoP¢GAPIbproto3

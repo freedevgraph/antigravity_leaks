@@ -1,0 +1,881 @@
+name: "logs/proto/wireless/performance/mobile/battery_metric.proto"
+package: "logs.proto.wireless.performance.mobile"
+dependency: "google/api/inclusion.proto"
+dependency: "logs/proto/wireless/performance/mobile/annotations.proto"
+dependency: "logs/proto/wireless/performance/mobile/extension_metric.proto"
+dependency: "storage/datapol/annotations/proto/semantic_annotations.proto"
+message_type {
+  name: "BatteryUsageMetric"
+  field {
+    name: "battery_stats_diff"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.BatteryStatsDiff"
+    json_name: "batteryStatsDiff"
+  }
+}
+message_type {
+  name: "BatteryStatsDiff"
+  field {
+    name: "start_info"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.BatteryStatsDiff.SampleInfo"
+    json_name: "startInfo"
+  }
+  field {
+    name: "start_hashed_custom_event_name"
+    number: 8
+    label: LABEL_OPTIONAL
+    type: TYPE_FIXED64
+    json_name: "startHashedCustomEventName"
+  }
+  field {
+    name: "start_custom_event_name"
+    number: 9
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    json_name: "startCustomEventName"
+  }
+  field {
+    name: "start_constant_event_name"
+    number: 10
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "startConstantEventName"
+  }
+  field {
+    name: "start_metric_extension"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.MetricExtension"
+    json_name: "startMetricExtension"
+  }
+  field {
+    name: "end_info"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_ENUM
+    type_name: ".logs.proto.wireless.performance.mobile.BatteryStatsDiff.SampleInfo"
+    json_name: "endInfo"
+  }
+  field {
+    name: "duration_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "durationMs"
+  }
+  field {
+    name: "wakelock_stats"
+    number: 4
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.WakelockStats"
+    options {
+      deprecated: true
+    }
+    json_name: "wakelockStats"
+  }
+  field {
+    name: "sync_stats"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.SyncStats"
+    options {
+      deprecated: true
+    }
+    json_name: "syncStats"
+  }
+  field {
+    name: "uid_health_proto_diff"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.UidHealthProto"
+    json_name: "uidHealthProtoDiff"
+  }
+  field {
+    name: "elaped_realtime_ms"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "elapedRealtimeMs"
+  }
+  field {
+    name: "charge_counter_diff_uah"
+    number: 12
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "chargeCounterDiffUah"
+  }
+  enum_type {
+    name: "SampleInfo"
+    value {
+      name: "UNKNOWN"
+      number: 0
+    }
+    value {
+      name: "FOREGROUND_TO_BACKGROUND"
+      number: 1
+    }
+    value {
+      name: "BACKGROUND_TO_FOREGROUND"
+      number: 2
+    }
+    value {
+      name: "FOREGROUND_SERVICE_START"
+      number: 3
+    }
+    value {
+      name: "FOREGROUND_SERVICE_STOP"
+      number: 4
+    }
+    value {
+      name: "CUSTOM_MEASURE_START"
+      number: 5
+    }
+    value {
+      name: "CUSTOM_MEASURE_STOP"
+      number: 6
+    }
+  }
+}
+message_type {
+  name: "UidHealthProto"
+  field {
+    name: "realtime_battery_ms"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "realtimeBatteryMs"
+  }
+  field {
+    name: "uptime_battery_ms"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "uptimeBatteryMs"
+  }
+  field {
+    name: "realtime_screen_off_battery_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+    }
+    json_name: "realtimeScreenOffBatteryMs"
+  }
+  field {
+    name: "uptime_screen_off_battery_ms"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "uptimeScreenOffBatteryMs"
+  }
+  field {
+    name: "wakelocks_full"
+    number: 5
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "wakelocksFull"
+  }
+  field {
+    name: "wakelocks_partial"
+    number: 6
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "wakelocksPartial"
+  }
+  field {
+    name: "wakelocks_window"
+    number: 7
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "wakelocksWindow"
+  }
+  field {
+    name: "wakelocks_draw"
+    number: 8
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "wakelocksDraw"
+  }
+  field {
+    name: "syncs"
+    number: 9
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "syncs"
+  }
+  field {
+    name: "jobs"
+    number: 10
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "jobs"
+  }
+  field {
+    name: "gps_sensor"
+    number: 11
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "gpsSensor"
+  }
+  field {
+    name: "sensors"
+    number: 12
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "sensors"
+  }
+  field {
+    name: "stats_pids"
+    number: 13
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.PidHealthProto"
+    json_name: "statsPids"
+  }
+  field {
+    name: "stats_processes"
+    number: 14
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.ProcessHealthProto"
+    json_name: "statsProcesses"
+  }
+  field {
+    name: "stats_packages"
+    number: 15
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.PackageHealthProto"
+    json_name: "statsPackages"
+  }
+  field {
+    name: "wifi_idle_ms"
+    number: 16
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiIdleMs"
+  }
+  field {
+    name: "wifi_rx_ms"
+    number: 17
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiRxMs"
+  }
+  field {
+    name: "wifi_tx_ms"
+    number: 18
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiTxMs"
+  }
+  field {
+    name: "wifi_power_mams"
+    number: 19
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiPowerMams"
+  }
+  field {
+    name: "bluetooth_idle_ms"
+    number: 20
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothIdleMs"
+  }
+  field {
+    name: "bluetooth_rx_ms"
+    number: 21
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothRxMs"
+  }
+  field {
+    name: "bluetooth_tx_ms"
+    number: 22
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothTxMs"
+  }
+  field {
+    name: "bluetooth_power_mams"
+    number: 23
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothPowerMams"
+  }
+  field {
+    name: "mobile_idle_ms"
+    number: 24
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobileIdleMs"
+  }
+  field {
+    name: "mobile_rx_ms"
+    number: 25
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobileRxMs"
+  }
+  field {
+    name: "mobile_tx_ms"
+    number: 26
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobileTxMs"
+  }
+  field {
+    name: "mobile_power_mams"
+    number: 27
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobilePowerMams"
+  }
+  field {
+    name: "wifi_running_ms"
+    number: 28
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiRunningMs"
+  }
+  field {
+    name: "wifi_full_lock_ms"
+    number: 29
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiFullLockMs"
+  }
+  field {
+    name: "wifi_scan"
+    number: 30
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "wifiScan"
+  }
+  field {
+    name: "wifi_multicast_ms"
+    number: 31
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiMulticastMs"
+  }
+  field {
+    name: "audio"
+    number: 32
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    options {
+    }
+    json_name: "audio"
+  }
+  field {
+    name: "video"
+    number: 33
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    options {
+    }
+    json_name: "video"
+  }
+  field {
+    name: "flashlight"
+    number: 34
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "flashlight"
+  }
+  field {
+    name: "camera"
+    number: 35
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "camera"
+  }
+  field {
+    name: "foreground_activity"
+    number: 36
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "foregroundActivity"
+  }
+  field {
+    name: "bluetooth_scan"
+    number: 37
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "bluetoothScan"
+  }
+  field {
+    name: "process_state_top_ms"
+    number: 38
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "processStateTopMs"
+  }
+  field {
+    name: "process_state_foreground_service_ms"
+    number: 39
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "processStateForegroundServiceMs"
+  }
+  field {
+    name: "process_state_top_sleeping_ms"
+    number: 40
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "processStateTopSleepingMs"
+  }
+  field {
+    name: "process_state_foreground_ms"
+    number: 41
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "processStateForegroundMs"
+  }
+  field {
+    name: "process_state_background_ms"
+    number: 42
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "processStateBackgroundMs"
+  }
+  field {
+    name: "process_state_cached_ms"
+    number: 43
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "processStateCachedMs"
+  }
+  field {
+    name: "vibrator"
+    number: 44
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "vibrator"
+  }
+  field {
+    name: "other_user_activity_count"
+    number: 45
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "otherUserActivityCount"
+  }
+  field {
+    name: "button_user_activity_count"
+    number: 46
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "buttonUserActivityCount"
+  }
+  field {
+    name: "touch_user_activity_count"
+    number: 47
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "touchUserActivityCount"
+  }
+  field {
+    name: "mobile_rx_bytes"
+    number: 48
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobileRxBytes"
+  }
+  field {
+    name: "mobile_tx_bytes"
+    number: 49
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobileTxBytes"
+  }
+  field {
+    name: "wifi_rx_bytes"
+    number: 50
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiRxBytes"
+  }
+  field {
+    name: "wifi_tx_bytes"
+    number: 51
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiTxBytes"
+  }
+  field {
+    name: "bluetooth_rx_bytes"
+    number: 52
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothRxBytes"
+  }
+  field {
+    name: "bluetooth_tx_bytes"
+    number: 53
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothTxBytes"
+  }
+  field {
+    name: "mobile_rx_packets"
+    number: 54
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobileRxPackets"
+  }
+  field {
+    name: "mobile_tx_packets"
+    number: 55
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "mobileTxPackets"
+  }
+  field {
+    name: "wifi_rx_packets"
+    number: 56
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiRxPackets"
+  }
+  field {
+    name: "wifi_tx_packets"
+    number: 57
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "wifiTxPackets"
+  }
+  field {
+    name: "bluetooth_rx_packets"
+    number: 58
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothRxPackets"
+  }
+  field {
+    name: "bluetooth_tx_packets"
+    number: 59
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "bluetoothTxPackets"
+  }
+  field {
+    name: "mobile_radio_active"
+    number: 61
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Timer"
+    json_name: "mobileRadioActive"
+  }
+  field {
+    name: "user_cpu_time_ms"
+    number: 62
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "userCpuTimeMs"
+  }
+  field {
+    name: "system_cpu_time_ms"
+    number: 63
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "systemCpuTimeMs"
+  }
+  field {
+    name: "cpu_power_mams"
+    number: 64
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "cpuPowerMams"
+  }
+}
+message_type {
+  name: "PidHealthProto"
+}
+message_type {
+  name: "ProcessHealthProto"
+  field {
+    name: "user_time_ms"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "userTimeMs"
+  }
+  field {
+    name: "system_time_ms"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "systemTimeMs"
+  }
+  field {
+    name: "starts_count"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "startsCount"
+  }
+  field {
+    name: "crashes_count"
+    number: 4
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "crashesCount"
+  }
+  field {
+    name: "anr_count"
+    number: 5
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "anrCount"
+  }
+  field {
+    name: "foreground_ms"
+    number: 6
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "foregroundMs"
+  }
+  field {
+    name: "name"
+    number: 7
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HashedString"
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "PackageHealthProto"
+  field {
+    name: "stats_services"
+    number: 1
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.ServiceHealthProto"
+    json_name: "statsServices"
+  }
+  field {
+    name: "wakeup_alarms_count"
+    number: 2
+    label: LABEL_REPEATED
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.Counter"
+    json_name: "wakeupAlarmsCount"
+  }
+  field {
+    name: "name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HashedString"
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "ServiceHealthProto"
+  field {
+    name: "start_service_count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "startServiceCount"
+  }
+  field {
+    name: "launch_count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "launchCount"
+  }
+  field {
+    name: "name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HashedString"
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "Timer"
+  field {
+    name: "count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "count"
+  }
+  field {
+    name: "duration_ms"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    json_name: "durationMs"
+  }
+  field {
+    name: "name"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HashedString"
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "Counter"
+  field {
+    name: "count"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    json_name: "count"
+  }
+  field {
+    name: "name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HashedString"
+    options {
+    }
+    json_name: "name"
+  }
+}
+message_type {
+  name: "HashedString"
+  field {
+    name: "hash"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_FIXED64
+    json_name: "hash"
+  }
+  field {
+    name: "unhashed_name"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_STRING
+    options {
+    }
+    json_name: "unhashedName"
+  }
+}
+message_type {
+  name: "WakelockStats"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HashedString"
+    options {
+      deprecated: true
+    }
+    json_name: "name"
+  }
+  field {
+    name: "count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+      deprecated: true
+    }
+    json_name: "count"
+  }
+  field {
+    name: "duration_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+      deprecated: true
+    }
+    json_name: "durationMs"
+  }
+}
+message_type {
+  name: "SyncStats"
+  field {
+    name: "name"
+    number: 1
+    label: LABEL_OPTIONAL
+    type: TYPE_MESSAGE
+    type_name: ".logs.proto.wireless.performance.mobile.HashedString"
+    options {
+      deprecated: true
+    }
+    json_name: "name"
+  }
+  field {
+    name: "count"
+    number: 2
+    label: LABEL_OPTIONAL
+    type: TYPE_INT32
+    options {
+      deprecated: true
+    }
+    json_name: "count"
+  }
+  field {
+    name: "duration_ms"
+    number: 3
+    label: LABEL_OPTIONAL
+    type: TYPE_INT64
+    options {
+      deprecated: true
+    }
+    json_name: "durationMs"
+  }
+}
+options {
+  java_package: "logs.proto.wireless.performance.mobile"
+  objc_class_prefix: "PRMS"
+}
